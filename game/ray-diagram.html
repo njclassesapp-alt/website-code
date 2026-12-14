@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes દ્વારા બનાવેલ અરીસા અને લેન્સ કિરણાકૃતિ લાઇવ સિમ્યુલેટર — ધોરણ ૯-૧૦ વિજ્ઞાન (NCERT ગુજરાતી)">
+<title>NJ Classes — અરીસા અને લેન્સ કિરણાકૃતિ સિમ્યુલેટર | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --canvas-bg: #070c18;
+    --grid-line: rgba(148, 163, 184, 0.08);
+    --axis-line: #64748b;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --success: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    --glass-fill: rgba(56, 189, 248, 0.22);
+    --glass-stroke: #38bdf8;
+    --mirror-back: #94a3b8;
+  }
+
+  body.light-mode {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #e2e8f0;
+    --canvas-bg: #ffffff;
+    --grid-line: rgba(15, 23, 42, 0.06);
+    --axis-line: #475569;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: rgba(15, 23, 42, 0.14);
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+    --glass-fill: rgba(14, 165, 233, 0.18);
+    --glass-stroke: #0284c7;
+    --mirror-back: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.25s ease, color 0.25s ease;
+    padding-bottom: 28px;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #6d28d9 100%);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+
+  .nj-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+  }
+
+  .nj-badge:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .creator-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(250, 204, 21, 0.2);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .brand h1 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .brand p {
+    font-size: 0.79rem;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s, background 0.2s, filter 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: scale(0.95); }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b, #eab308);
+    color: #0f172a;
+    box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, #10b981, #22c55e);
+    color: #052e16;
+    box-shadow: 0 3px 12px rgba(34, 197, 94, 0.35);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1440px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Device Selector Tabs */
+  .device-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .dev-tab {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .dev-tab:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .dev-tab.active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(124, 58, 237, 0.24));
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+
+  body.light-mode .dev-tab.active {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border-color: #2563eb;
+  }
+
+  .dev-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dev-title { font-size: 0.94rem; font-weight: 800; }
+  .dev-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 1px; }
+
+  /* Preset Bar */
+  .preset-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .preset-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .preset-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    flex: 1;
+  }
+
+  .preset-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s;
+    white-space: nowrap;
+  }
+
+  .preset-btn:hover { border-color: var(--accent); }
+
+  .preset-btn.active {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+  }
+  /* Workspace Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 355px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  /* Stage Card */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 11px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .stage-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .drag-hint {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stage-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .seg-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .seg-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chk-pill input { accent-color: #38bdf8; cursor: pointer; }
+
+  .mini-action-btn {
+    background: var(--surface-2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-action-btn:hover { border-color: var(--accent); }
+
+  .svg-frame {
+    width: 100%;
+    background: var(--canvas-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    position: relative;
+    touch-action: none;
+  }
+
+  svg#simSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  .ray-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    justify-content: center;
+    margin-top: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-line { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+  .leg-dashed { width: 18px; height: 0; border-top: 2.5px dashed #a855f7; display: inline-block; }
+
+  /* Side Controls Panel */
+  .side-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .slider-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .val-badge {
+    background: var(--surface-2);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-btn:active { transform: scale(0.92); }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  /* Math & Step-by-Step Box */
+  .math-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 12px;
+    padding: 11px;
+  }
+
+  .math-formula {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .math-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .math-cell {
+    background: var(--surface);
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .math-cell.full { grid-column: span 2; }
+  .math-cell span { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 700; }
+  .math-cell strong { font-size: 0.88rem; font-weight: 800; }
+
+  .step-calc {
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.77rem;
+    line-height: 1.55;
+  }
+
+  .step-calc-title {
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 3px;
+    font-size: 0.78rem;
+  }
+
+  /* 4 Result Cards */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid #38bdf8;
+  }
+
+  .res-card.c2 { border-left-color: #22c55e; }
+  .res-card.c3 { border-left-color: #f59e0b; }
+  .res-card.c4 { border-left-color: #ec4899; }
+
+  .res-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .res-value { font-size: 1rem; font-weight: 800; line-height: 1.3; }
+
+  /* Practical Use Banner */
+  .use-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .use-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .use-text strong { color: var(--accent); font-size: 0.84rem; display: block; margin-bottom: 2px; }
+  .use-text p { font-size: 0.9rem; font-weight: 600; }
+
+  /* NJ Classes Footer Brand Card */
+  .nj-footer-card {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.16), rgba(109, 40, 217, 0.18));
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .nj-footer-info h3 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .nj-footer-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .playstore-cta {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  }
+  .playstore-cta:hover { filter: brightness(1.08); }
+
+  /* Ray Draw Animations */
+  .ray-anim { stroke-dasharray: 1400; stroke-dashoffset: 0; }
+  .ray-anim.playing { animation: drawRay 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes drawRay { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+
+  .draggable-obj { cursor: ew-resize; }
+  .draggable-obj:hover .drag-halo { opacity: 0.32; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 860px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .modal-head {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .modal-head h2 { font-size: 1.08rem; font-weight: 800; }
+
+  .close-btn {
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .modal-body { padding: 16px; }
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  table.ref-table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 0.86rem; }
+  table.ref-table th, table.ref-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+  table.ref-table th { background: var(--surface-2); font-weight: 800; }
+  table.ref-table tbody tr { cursor: pointer; transition: background 0.15s; }
+  table.ref-table tbody tr:hover { background: rgba(56, 189, 248, 0.14); }
+
+  /* Quiz UI */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .quiz-q { font-size: 1.04rem; font-weight: 800; margin-bottom: 14px; line-height: 1.5; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+
+  .quiz-opt {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #4ade80; }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #f87171; }
+  body.light-mode .quiz-opt.correct { color: #15803d; }
+  body.light-mode .quiz-opt.wrong { color: #b91c1c; }
+
+  .quiz-fb {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.86rem;
+    display: none;
+  }
+
+  .quiz-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* Responsive Breakpoints for Mobile & Tablet */
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 820px) {
+    .device-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    header { padding: 10px 12px; position: static; }
+    .brand h1 { font-size: 1.06rem; }
+    .brand p { font-size: 0.74rem; }
+    .header-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .header-actions .btn { padding: 7px 6px; font-size: 0.72rem; }
+    .container { padding: 0 9px; gap: 10px; }
+    .dev-tab { padding: 8px 9px; gap: 8px; }
+    .dev-icon { width: 32px; height: 32px; }
+    .dev-title { font-size: 0.84rem; }
+    .dev-sub { font-size: 0.68rem; }
+    .preset-card { padding: 9px 10px; }
+    .preset-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .preset-btn { font-size: 0.77rem; padding: 6px 11px; }
+    .stage-card { padding: 8px; }
+    .drag-hint { font-size: 0.73rem; }
+    .result-grid { grid-template-columns: 1fr; gap: 8px; }
+    .res-card { padding: 10px 12px; }
+    .res-value { font-size: 0.94rem; }
+    .nj-footer-card { flex-direction: column; text-align: center; }
+    .playstore-cta { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-top">
+        <a class="nj-badge" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+        <span class="creator-pill">👨‍🏫 By Nitesh Jogal</span>
+      </div>
+      <h1>🔦 અરીસા અને લેન્સ — કિરણાકૃતિ સિમ્યુલેટર</h1>
+      <p>વસ્તુ ખસેડો અને પ્રતિબિંબ, સૂત્ર, સ્ટેપ-બાય-સ્ટેપ ગણતરી તથા ક્વિઝ લાઇવ સમજો</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-amber" id="replayBtn">✨ એનિમેશન</button>
+      <button class="btn btn-emerald" id="autoDemoBtn">▶ ઓટો-ડેમો</button>
+      <button class="btn btn-glass" id="quizModalBtn">🧠 ક્વિઝ</button>
+      <button class="btn btn-glass" id="tableModalBtn">📋 કોષ્ટક</button>
+      <button class="btn btn-glass" id="fullscreenBtn">⛶ ફુલસ્ક્રીન</button>
+      <button class="btn btn-glass" id="themeBtn">☀️ લાઇટ</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Device Selector -->
+  <div class="device-bar" id="deviceBar">
+    <button class="dev-tab active" data-dev="concave_mirror">
+      <div class="dev-icon">
+        <svg width="24" height="24" viewBox="0 0 26 26"><path d="M16 3 Q8 13 16 23" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><line x1="17" y1="5" x2="20" y2="3" stroke="#94a3b8" stroke-width="1.5"/><line x1="15" y1="13" x2="18" y2="11" stroke="#94a3b8" stroke-width="1.5"/><line x1="17" y1="21" x2="20" y2="19" stroke="#94a3b8" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <div class="dev-title">અંતર્ગોળ અરીસો</div>
+        <div class="dev-sub">Concave Mirror (અભિસારી)</div>
+      </div>
+    </button>
+
+    <button class="dev-tab" data-dev="convex_mirror">
+      <div class="dev-icon">
+        <svg width="24" height="24" viewBox="0 0 26 26"><path d="M12 3 Q20 13 12 23" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><line x1="11" y1="6" x2="8" y2="8" stroke="#94a3b8" stroke-width="1.5"/><line x1="13" y1="13" x2="10" y2="15" stroke="#94a3b8" stroke-width="1.5"/><line x1="11" y1="20" x2="8" y2="22" stroke="#94a3b8" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <div class="dev-title">બહિર્ગોળ અરીસો</div>
+        <div class="dev-sub">Convex Mirror (અપસારી)</div>
+      </div>
+    </button>
+
+    <button class="dev-tab" data-dev="convex_lens">
+      <div class="dev-icon">
+        <svg width="24" height="24" viewBox="0 0 26 26"><path d="M13 2 Q20 13 13 24 Q6 13 13 2 Z" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="2.2"/></svg>
+      </div>
+      <div>
+        <div class="dev-title">બહિર્ગોળ લેન્સ</div>
+        <div class="dev-sub">Convex Lens (અભિસારી)</div>
+      </div>
+    </button>
+
+    <button class="dev-tab" data-dev="concave_lens">
+      <div class="dev-icon">
+        <svg width="24" height="24" viewBox="0 0 26 26"><path d="M8 2 L18 2 Q13 13 18 24 L8 24 Q13 13 8 2 Z" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="2.2"/></svg>
+      </div>
+      <div>
+        <div class="dev-title">અંતર્ગોળ લેન્સ</div>
+        <div class="dev-sub">Concave Lens (અપસારી)</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Quick Preset Positions -->
+  <div class="preset-card">
+    <span class="preset-label">📍 વસ્તુનું સ્થાન:</span>
+    <div id="presetButtons" class="preset-scroll"></div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <div class="stage-card" id="stageCard">
+      <div class="stage-topbar">
+        <div class="drag-hint">👆 <b>ટચ / માઉસ:</b> વસ્તુને ડાબે-જમણે ખસેડો</div>
+        <div class="stage-tools">
+          <div class="seg-switch" title="વસ્તુનો પ્રકાર બદલો">
+            <button class="seg-btn active" id="objTypeArrow">⬆ તીર</button>
+            <button class="seg-btn" id="objTypeCandle">🕯️ મીણબત્તી</button>
+          </div>
+          <label class="chk-pill"><input type="checkbox" id="chkRay1" checked> કિરણ-૧</label>
+          <label class="chk-pill"><input type="checkbox" id="chkRay2" checked> કિરણ-૨</label>
+          <label class="chk-pill"><input type="checkbox" id="chkRay3"> કિરણ-૩</label>
+          <label class="chk-pill"><input type="checkbox" id="chkLabels" checked> માપ</label>
+          <label class="chk-pill"><input type="checkbox" id="chkSign"> સંજ્ઞા (±)</label>
+          <button class="mini-action-btn" id="downloadPngBtn">📥 PNG સેવ</button>
+        </div>
+      </div>
+
+      <div class="svg-frame">
+        <svg id="simSvg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="ray-legend">
+        <span class="leg-item"><span class="leg-line" style="background:#ef4444;"></span> વસ્તુ (AB)</span>
+        <span class="leg-item"><span class="leg-line" style="background:#22c55e;"></span> પ્રતિબિંબ (A'B')</span>
+        <span class="leg-item"><span class="leg-line" style="background:#facc15;"></span> સમાંતર કિરણ</span>
+        <span class="leg-item"><span class="leg-line" style="background:#38bdf8;"></span> ધ્રુવ/કેન્દ્ર કિરણ</span>
+        <span class="leg-item"><span class="leg-line" style="background:#f472b6;"></span> ચકાસણી કિરણ</span>
+        <span class="leg-item"><span class="leg-dashed"></span> આભાસી કિરણ</span>
+      </div>
+    </div>
+
+    <!-- Side Controls & Step-by-Step Math -->
+    <div class="side-panel">
+      <div class="panel-header">
+        <div class="panel-title">🎛️ માપ અને ગણતરી</div>
+        <button class="mini-action-btn" id="resetBtn">↺ રીસેટ</button>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>વસ્તુનું અંતર (u)</span>
+          <span class="val-badge" id="uBadge">-30.0 cm</span>
+        </div>
+        <div class="slider-row">
+          <button class="step-btn" id="uMinus" aria-label="ઘટાડો">−</button>
+          <input type="range" id="uSlider" min="5" max="52" step="0.5" value="30">
+          <button class="step-btn" id="uPlus" aria-label="વધારો">+</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>કેન્દ્રલંબાઈ (f)</span>
+          <span class="val-badge" id="fBadge">-15.0 cm</span>
+        </div>
+        <div class="slider-row">
+          <button class="step-btn" id="fMinus" aria-label="ઘટાડો">−</button>
+          <input type="range" id="fSlider" min="10" max="22" step="1" value="15">
+          <button class="step-btn" id="fPlus" aria-label="વધારો">+</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>વસ્તુની ઊંચાઈ (h)</span>
+          <span class="val-badge" id="hBadge">4.0 cm</span>
+        </div>
+        <div class="slider-row">
+          <button class="step-btn" id="hMinus" aria-label="ઘટાડો">−</button>
+          <input type="range" id="hSlider" min="2" max="6" step="0.5" value="4">
+          <button class="step-btn" id="hPlus" aria-label="વધારો">+</button>
+        </div>
+      </div>
+
+      <div class="math-box">
+        <div class="math-formula" id="formulaDisplay">અરીસાનું સૂત્ર: 1/f = 1/v + 1/u</div>
+        <div class="math-grid">
+          <div class="math-cell"><span>વસ્તુ અંતર (u)</span><strong id="mU">-30.0 cm</strong></div>
+          <div class="math-cell"><span>કેન્દ્રલંબાઈ (f)</span><strong id="mF">-15.0 cm</strong></div>
+          <div class="math-cell"><span>પ્રતિબિંબ અંતર (v)</span><strong id="mV">-30.0 cm</strong></div>
+          <div class="math-cell"><span>મોટવણી (m = h'/h)</span><strong id="mMag">-1.00x</strong></div>
+          <div class="math-cell full" id="mPowerCell">
+            <span id="mPowerLabel">વક્રતાત્રિજ્યા (R = 2f)</span>
+            <strong id="mPower">-30.0 cm</strong>
+          </div>
+        </div>
+        <div class="step-calc">
+          <div class="step-calc-title">🧮 સ્ટેપ-બાય-સ્ટેપ ગણતરી (લાઇવ):</div>
+          <div id="stepCalcBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Live Result Cards -->
+  <div class="result-grid">
+    <div class="res-card">
+      <div class="res-label">૧. વસ્તુનું સ્થાન (Object Position)</div>
+      <div class="res-value" id="resObjPos">વક્રતાકેન્દ્ર C પર</div>
+    </div>
+    <div class="res-card c2">
+      <div class="res-label">૨. પ્રતિબિંબનું સ્થાન (Image Position)</div>
+      <div class="res-value" id="resImgPos">વક્રતાકેન્દ્ર C પર</div>
+    </div>
+    <div class="res-card c3">
+      <div class="res-label">૩. પ્રતિબિંબનો પ્રકાર (Nature)</div>
+      <div class="res-value" id="resNature">વાસ્તવિક અને ઊલટું</div>
+    </div>
+    <div class="res-card c4">
+      <div class="res-label">૪. પ્રતિબિંબનું પરિમાણ (Relative Size)</div>
+      <div class="res-value" id="resSize">વસ્તુના જેવડું જ (સમાન કદ)</div>
+    </div>
+  </div>
+
+  <!-- Practical Use Banner -->
+  <div class="use-banner">
+    <div class="use-icon">💡</div>
+    <div class="use-text">
+      <strong>વ્યવહારુ ઉપયોગ (રોજિંદા જીવનમાં ઉપયોગ):</strong>
+      <p id="resApp">પ્રયોગશાળામાં અંતર્ગોળ અરીસાની કેન્દ્રલંબાઈ ચોકસાઈપૂર્વક માપવા માટે.</p>
+    </div>
+  </div>
+
+  <!-- NJ Classes Official Credit Footer -->
+  <div class="nj-footer-card">
+    <div class="nj-footer-info">
+      <h3>🌟 Created &amp; Developed by Nitesh Jogal — NJ Classes</h3>
+      <p>ધોરણ ૯-૧૦ વિજ્ઞાન (પ્રકરણ: પ્રકાશ — પરાવર્તન અને વક્રીભવન) • NCERT ગુજરાતી માધ્યમ • ૧૦૦% ઓફલાઇન સિમ્યુલેટર</p>
+    </div>
+    <a class="playstore-cta" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+      📲 NJ Classes App ડાઉનલોડ કરો
+    </a>
+  </div>
+</div>
+
+<!-- Textbook Summary Table Modal -->
+<div class="modal-backdrop" id="tableModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTableTitle">📋 પાઠ્યપુસ્તક સારાંશ કોષ્ટક — NJ Classes</h2>
+      <button class="close-btn" id="closeTableModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">કોઈપણ હરોળ (Row) પર ક્લિક કરવાથી તે સ્થિતિની કિરણાકૃતિ તરત જ સ્ક્રીન પર ખુલી જશે:</p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>ક્રમ</th>
+              <th>વસ્તુનું સ્થાન</th>
+              <th>પ્રતિબિંબનું સ્થાન</th>
+              <th>પ્રતિબિંબનું પરિમાણ</th>
+              <th>પ્રતિબિંબનો પ્રકાર</th>
+            </tr>
+          </thead>
+          <tbody id="refTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Board IMP Quiz Modal -->
+<div class="modal-backdrop" id="quizModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🧠 બોર્ડ IMP કિરણાકૃતિ ક્વિઝ — NJ Classes (Nitesh Jogal)</h2>
+      <button class="close-btn" id="closeQuizModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="quiz-meta">
+        <span id="quizProgress">પ્રશ્ન 1 / 10</span>
+        <span id="quizScoreBadge">સ્કોર: 0</span>
+      </div>
+      <div class="quiz-q" id="quizQuestion"></div>
+      <div class="quiz-opts" id="quizOptions"></div>
+      <div class="quiz-fb" id="quizFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-amber" id="quizSeeDiagBtn" style="display:none;">👁️ આની આકૃતિ જુઓ</button>
+        <button class="btn btn-emerald" id="quizNextBtn" style="display:none;">આગળનો પ્રશ્ન ➔</button>
+        <button class="btn btn-glass" id="quizRestartBtn" style="display:none; background:#2563eb;">🔄 ફરીથી રમો</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const state = {
+  device: "concave_mirror",
+  f: 15,
+  u: 30,
+  h: 4,
+  isInfinity: false,
+  objStyle: "arrow", // "arrow" or "candle"
+  showRay1: true,
+  showRay2: true,
+  showRay3: false,
+  showLabels: true,
+  showSign: false,
+  animateFlag: true,
+  autoDemoTimer: null,
+  autoDir: -1
+};
+
+const PRESETS = {
+  concave_mirror: [
+    { id: "inf", label: "અનંત અંતરે (∞)", inf: true, uMul: 3.5, imgPos: "મુખ્ય કેન્દ્ર F પર", size: "અત્યંત નાનું (બિંદુવત)", nature: "વાસ્તવિક અને ઊલટું", app: "સૂર્યકૂકર અને સોલાર ભઠ્ઠીમાં સૂર્યના કિરણોને એક બિંદુએ કેન્દ્રિત કરી ગરમી ઉત્પન્ન કરવા." },
+    { id: "beyond_c", label: "C થી દૂર", inf: false, uMul: 2.6, imgPos: "F અને C ની વચ્ચે", size: "વસ્તુ કરતાં નાનું", nature: "વાસ્તવિક અને ઊલટું", app: "દૂરની વસ્તુનું નાનું અને સ્પષ્ટ વાસ્તવિક પ્રતિબિંબ મેળવવા." },
+    { id: "at_c", label: "C પર", inf: false, uMul: 2.0, imgPos: "વક્રતાકેન્દ્ર C પર", size: "વસ્તુના જેવડું જ (સમાન કદ)", nature: "વાસ્તવિક અને ઊલટું", app: "પ્રયોગશાળામાં અંતર્ગોળ અરીસાની કેન્દ્રલંબાઈ ચોકસાઈપૂર્વક માપવા માટે." },
+    { id: "between_cf", label: "C અને F ની વચ્ચે", inf: false, uMul: 1.45, imgPos: "C થી દૂર", size: "વસ્તુ કરતાં મોટું (વિવર્ધિત)", nature: "વાસ્તવિક અને ઊલટું", app: "પ્રોજેક્ટર અને પડદા પર મોટું પ્રતિબિંબ મેળવવા માટે." },
+    { id: "at_f", label: "મુખ્ય કેન્દ્ર F પર", inf: false, uMul: 1.0, imgPos: "અનંત અંતરે (∞)", size: "અત્યંત મોટું", nature: "વાસ્તવિક અને ઊલટું", app: "ટોર્ચ, સર્ચલાઇટ અને વાહનોની હેડલાઇટમાં શક્તિશાળી સમાંતર પ્રકાશકિરણો મેળવવા." },
+    { id: "between_pf", label: "P અને F ની વચ્ચે", inf: false, uMul: 0.55, imgPos: "અરીસાની પાછળ", size: "વસ્તુ કરતાં મોટું (વિવર્ધિત)", nature: "આભાસી અને ચત્તું", app: "દાઢી કરવાના અરીસા (Shaving Mirror) અને દાંતના ડૉક્ટર (Dentist) દ્વારા દાંતનું મોટું પ્રતિબિંબ જોવા." }
+  ],
+  convex_mirror: [
+    { id: "inf", label: "અનંત અંતરે (∞)", inf: true, uMul: 3.5, imgPos: "અરીસાની પાછળ મુખ્ય કેન્દ્ર F પર", size: "અત્યંત નાનું (બિંદુવત)", nature: "આભાસી અને ચત્તું", app: "વિશાળ વિસ્તારમાંથી આવતા પ્રકાશને અપસારી કરવા." },
+    { id: "between_inf_p", label: "અનંત અંતર અને P ની વચ્ચે", inf: false, uMul: 1.7, imgPos: "અરીસાની પાછળ P અને F ની વચ્ચે", size: "વસ્તુ કરતાં નાનું", nature: "આભાસી અને ચત્તું", app: "વાહનોમાં પાછળનો ટ્રાફિક જોવા સાઇડ મિરર (Rear-view Mirror) તથા દુકાનોમાં સુરક્ષા અરીસા તરીકે." }
+  ],
+  convex_lens: [
+    { id: "inf", label: "અનંત અંતરે (∞)", inf: true, uMul: 3.5, imgPos: "મુખ્ય કેન્દ્ર F₂ પર", size: "અત્યંત નાનું (બિંદુવત)", nature: "વાસ્તવિક અને ઊલટું", app: "બિલોરી કાચ વડે સૂર્યના કિરણોને કાગળ પર કેન્દ્રિત કરી ગરમી ઉત્પન્ન કરવા માટે." },
+    { id: "beyond_2f1", label: "2F₁ થી દૂર", inf: false, uMul: 2.6, imgPos: "F₂ અને 2F₂ ની વચ્ચે", size: "વસ્તુ કરતાં નાનું", nature: "વાસ્તવિક અને ઊલટું", app: "કેમેરાના લેન્સ અને માનવ આંખના નેત્રમણિ દ્વારા વસ્તુનું નાનું પ્રતિબિંબ રચવા." },
+    { id: "at_2f1", label: "2F₁ પર", inf: false, uMul: 2.0, imgPos: "2F₂ પર", size: "વસ્તુના જેવડું જ (સમાન કદ)", nature: "વાસ્તવિક અને ઊલટું", app: "ફોટોકોપી મશીન અને ટેલિસ્કોપમાં સમાન કદનું પ્રતિબિંબ મેળવવા." },
+    { id: "between_f1_2f1", label: "F₁ અને 2F₁ ની વચ્ચે", inf: false, uMul: 1.45, imgPos: "2F₂ થી દૂર", size: "વસ્તુ કરતાં મોટું (વિવર્ધિત)", nature: "વાસ્તવિક અને ઊલટું", app: "સિનેમા પ્રોજેક્ટર અને સ્લાઇડ પ્રોજેક્ટરમાં પડદા પર મોટું ચિત્ર મેળવવા." },
+    { id: "at_f1", label: "મુખ્ય કેન્દ્ર F₁ પર", inf: false, uMul: 1.0, imgPos: "અનંત અંતરે (∞)", size: "અત્યંત મોટું", nature: "વાસ્તવિક અને ઊલટું", app: "સ્પોટલાઇટ અને લેબોરેટરીના કોલિમેટરમાં સમાંતર પ્રકાશકિરણો મેળવવા." },
+    { id: "between_of1", label: "O અને F₁ ની વચ્ચે", inf: false, uMul: 0.55, imgPos: "વસ્તુ તરફની બાજુએ જ", size: "વસ્તુ કરતાં મોટું (વિવર્ધિત)", nature: "આભાસી અને ચત્તું", app: "બિલોરી કાચ (Magnifying Glass), ઘડિયાળીના ચશ્મા અને સાદા સૂક્ષ્મદર્શક યંત્રમાં." }
+  ],
+  concave_lens: [
+    { id: "inf", label: "અનંત અંતરે (∞)", inf: true, uMul: 3.5, imgPos: "વસ્તુ તરફ મુખ્ય કેન્દ્ર F₁ પર", size: "અત્યંત નાનું (બિંદુવત)", nature: "આભાસી અને ચત્તું", app: "લેસર બીમને પહોળો કરવા અને ઓપ્ટિકલ સાધનોમાં." },
+    { id: "between_inf_o", label: "અનંત અંતર અને O ની વચ્ચે", inf: false, uMul: 1.7, imgPos: "વસ્તુ તરફ F₁ અને O ની વચ્ચે", size: "વસ્તુ કરતાં નાનું", nature: "આભાસી અને ચત્તું", app: "લઘુદ્રષ્ટિની ખામી (Myopia - દૂરનું ઝાંખું દેખાવું) નિવારવાના ચશ્મામાં તથા દરવાજાના પીપ-હોલમાં." }
+  ]
+};
+
+const QUIZ_DATA = [
+  {
+    q: "અંતર્ગોળ અરીસા દ્વારા આભાસી, ચત્તું અને વસ્તુ કરતાં મોટું પ્રતિબિંબ મેળવવા વસ્તુને ક્યાં મૂકવી જોઈએ?",
+    opts: ["મુખ્ય કેન્દ્ર F પર", "વક્રતાકેન્દ્ર C પર", "ધ્રુવ P અને મુખ્ય કેન્દ્ર F ની વચ્ચે", "C થી દૂર"],
+    ans: 2,
+    exp: "અંતર્ગોળ અરીસામાં માત્ર P અને F ની વચ્ચે વસ્તુ મૂકવાથી જ અરીસાની પાછળ આભાસી, ચત્તું અને વિવર્ધિત પ્રતિબિંબ મળે છે.",
+    dev: "concave_mirror", presetIdx: 5
+  },
+  {
+    q: "વાહનોના સાઇડ મિરર (Rear-view Mirror) તરીકે કયો અરીસો વપરાય છે?",
+    opts: ["અંતર્ગોળ અરીસો", "બહિર્ગોળ અરીસો", "સમતલ અરીસો", "બહિર્ગોળ લેન્સ"],
+    ans: 1,
+    exp: "બહિર્ગોળ અરીસો હંમેશા ચત્તું અને નાનું પ્રતિબિંબ આપે છે તથા વિશાળ દ્રષ્ટિક્ષેત્ર પૂરું પાડે છે.",
+    dev: "convex_mirror", presetIdx: 1
+  },
+  {
+    q: "બહિર્ગોળ લેન્સ દ્વારા વસ્તુના જેવડું જ વાસ્તવિક પ્રતિબિંબ મેળવવા વસ્તુને ક્યાં મૂકવી જોઈએ?",
+    opts: ["મુખ્ય કેન્દ્ર F₁ પર", "2F₁ પર", "O અને F₁ ની વચ્ચે", "અનંત અંતરે"],
+    ans: 1,
+    exp: "વસ્તુને 2F₁ પર મૂકતાં પ્રતિબિંબ બીજી તરફ 2F₂ પર, વાસ્તવિક, ઊલટું અને વસ્તુના કદ જેવડું જ (m = -1) મળે છે.",
+    dev: "convex_lens", presetIdx: 2
+  },
+  {
+    q: "દાંતના ડૉક્ટર (Dentist) દર્દીના દાંતનું મોટું પ્રતિબિંબ જોવા કયો અરીસો વાપરે છે?",
+    opts: ["બહિર્ગોળ અરીસો", "સમતલ અરીસો", "અંતર્ગોળ અરીસો", "અંતર્ગોળ લેન્સ"],
+    ans: 2,
+    exp: "અંતર્ગોળ અરીસો દાંત (P અને F વચ્ચે) નું ચત્તું અને મોટું આભાસી પ્રતિબિંબ દર્શાવે છે.",
+    dev: "concave_mirror", presetIdx: 5
+  },
+  {
+    q: "અંતર્ગોળ લેન્સ દ્વારા રચાતું પ્રતિબિંબ હંમેશા કેવું હોય છે?",
+    opts: ["વાસ્તવિક અને ઊલટું", "આભાસી, ચત્તું અને નાનું", "આભાસી, ચત્તું અને મોટું", "વાસ્તવિક અને સમાન કદનું"],
+    ans: 1,
+    exp: "અંતર્ગોળ લેન્સ અપસારી હોવાથી તે દરેક સ્થાન માટે હંમેશા આભાસી, ચત્તું અને વસ્તુ કરતાં નાનું પ્રતિબિંબ રચે છે.",
+    dev: "concave_lens", presetIdx: 1
+  },
+  {
+    q: "કારની હેડલાઇટ અને ટોર્ચમાં સમાંતર પ્રકાશકિરણો મેળવવા બલ્બને અંતર્ગોળ અરીસાના કયા સ્થાને રાખવામાં આવે છે?",
+    opts: ["વક્રતાકેન્દ્ર C પર", "મુખ્ય કેન્દ્ર F પર", "P અને F ની વચ્ચે", "C થી દૂર"],
+    ans: 1,
+    exp: "મુખ્ય કેન્દ્ર F પર પ્રકાશનો સ્ત્રોત મૂકતાં પરાવર્તિત કિરણો મુખ્ય અક્ષને સમાંતર થઈ અનંત અંતર સુધી જાય છે.",
+    dev: "concave_mirror", presetIdx: 4
+  },
+  {
+    q: "શબ્દકોશના નાના અક્ષરો વાંચવા માટે તમે કયો લેન્સ પસંદ કરશો?",
+    opts: ["અંતર્ગોળ લેન્સ", "બહિર્ગોળ લેન્સ (વસ્તુ O અને F₁ વચ્ચે)", "બહિર્ગોળ લેન્સ (વસ્તુ 2F₁ થી દૂર)", "સમતલ કાચ"],
+    ans: 1,
+    exp: "બહિર્ગોળ લેન્સમાં વસ્તુ O અને F₁ વચ્ચે હોય ત્યારે તે બિલોરી કાચ (Magnifying Glass) તરીકે વર્તે છે.",
+    dev: "convex_lens", presetIdx: 5
+  },
+  {
+    q: "જો કોઈ બહિર્ગોળ લેન્સની કેન્દ્રલંબાઈ f = +20 cm હોય, તો તેનો પાવર (P) કેટલો થાય?",
+    opts: ["+5.0 D", "-5.0 D", "+0.5 D", "+2.0 D"],
+    ans: 0,
+    exp: "લેન્સનો પાવર P = 100 / f(cm) = 100 / (+20) = +5.0 D (ડાયોપ્ટર).",
+    dev: "convex_lens", presetIdx: 1
+  },
+  {
+    q: "અરીસાનું સાચું સૂત્ર કયું છે?",
+    opts: ["1/v - 1/u = 1/f", "1/v + 1/u = 1/f", "1/u - 1/v = 1/f", "v + u = f"],
+    ans: 1,
+    exp: "અરીસાનું સૂત્ર 1/f = 1/v + 1/u છે, જ્યારે લેન્સનું સૂત્ર 1/f = 1/v - 1/u છે.",
+    dev: "concave_mirror", presetIdx: 2
+  },
+  {
+    q: "નવી કાર્તેઝિયન સંજ્ઞા પ્રણાલી મુજબ વસ્તુનું અંતર (u) હંમેશા કેવું લેવામાં આવે છે?",
+    opts: ["ધન (+)", "ઋણ (−)", "શૂન્ય (0)", "અરીસા પર આધાર રાખે છે"],
+    ans: 1,
+    exp: "વસ્તુને હંમેશા અરીસા કે લેન્સની ડાબી બાજુ રાખવામાં આવે છે, તેથી વસ્તુ અંતર u હંમેશા ઋણ (−) લેવાય છે.",
+    dev: "concave_mirror", presetIdx: 1
+  }
+];
+
+const svg = document.getElementById("simSvg");
+const uSlider = document.getElementById("uSlider");
+const fSlider = document.getElementById("fSlider");
+const hSlider = document.getElementById("hSlider");
+
+function buildPresets() {
+  const container = document.getElementById("presetButtons");
+  container.innerHTML = "";
+  PRESETS[state.device].forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "preset-btn";
+    btn.textContent = p.label;
+    btn.dataset.idx = idx;
+    btn.onclick = () => {
+      stopAutoDemo();
+      state.isInfinity = p.inf;
+      if (!p.inf) {
+        state.u = Math.max(5, Math.min(52, Math.round(p.uMul * state.f * 2) / 2));
+        uSlider.value = state.u;
+      }
+      state.animateFlag = true;
+      updateAll();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function classifyPosition() {
+  const { device, f, u, isInfinity } = state;
+  const eps = 0.35;
+
+  if (device === "concave_mirror") {
+    if (isInfinity) return PRESETS.concave_mirror[0];
+    if (Math.abs(u - 2 * f) <= eps) return PRESETS.concave_mirror[2];
+    if (Math.abs(u - f) <= eps) return PRESETS.concave_mirror[4];
+    if (u > 2 * f) return PRESETS.concave_mirror[1];
+    if (u > f) return PRESETS.concave_mirror[3];
+    return PRESETS.concave_mirror[5];
+  }
+  if (device === "convex_mirror") {
+    return isInfinity ? PRESETS.convex_mirror[0] : PRESETS.convex_mirror[1];
+  }
+  if (device === "convex_lens") {
+    if (isInfinity) return PRESETS.convex_lens[0];
+    if (Math.abs(u - 2 * f) <= eps) return PRESETS.convex_lens[2];
+    if (Math.abs(u - f) <= eps) return PRESETS.convex_lens[4];
+    if (u > 2 * f) return PRESETS.convex_lens[1];
+    if (u > f) return PRESETS.convex_lens[3];
+    return PRESETS.convex_lens[5];
+  }
+  return isInfinity ? PRESETS.concave_lens[0] : PRESETS.concave_lens[1];
+}
+
+function computeOptics() {
+  const { device, f, u, h, isInfinity } = state;
+  const isMirror = device.includes("mirror");
+  let f_signed = (device === "concave_mirror" || device === "concave_lens") ? -f : +f;
+  const u_signed = isInfinity ? -Infinity : -u;
+  let v_signed = 0, m = 0, atFocus = false;
+
+  if (isInfinity) {
+    v_signed = f_signed;
+    m = 0;
+  } else if (Math.abs(u - f) < 0.2 && (device === "concave_mirror" || device === "convex_lens")) {
+    atFocus = true;
+    v_signed = Infinity;
+    m = Infinity;
+  } else {
+    if (isMirror) {
+      v_signed = 1 / ((1 / f_signed) - (1 / u_signed));
+      m = -v_signed / u_signed;
+    } else {
+      v_signed = 1 / ((1 / f_signed) + (1 / u_signed));
+      m = v_signed / u_signed;
+    }
+  }
+
+  const h_img = atFocus ? Infinity : (isInfinity ? 0 : m * h);
+  const powerD = 100 / f_signed;
+  return { isMirror, f_signed, u_signed, v_signed, m, h_img, atFocus, powerD };
+}
+
+function fmtSign(num, dec = 1) {
+  return `${num > 0 ? "+" : ""}${num.toFixed(dec)}`;
+}
+
+function updateStepByStepMath(opt) {
+  const box = document.getElementById("stepCalcBody");
+  if (state.isInfinity) {
+    box.innerHTML = `વસ્તુ અનંત અંતરે (u = −∞) હોવાથી <b>1/u = 0</b><br>`
+      + `⇒ 1/v = 1/f ⇒ <b>v = f = ${fmtSign(opt.f_signed)} cm</b><br>`
+      + `⇒ પ્રતિબિંબ બિંદુવત (h' ≈ 0 cm) રચાય છે.`;
+    return;
+  }
+  if (opt.atFocus) {
+    box.innerHTML = `વસ્તુ મુખ્ય કેન્દ્ર પર (u = −${state.f.toFixed(1)} cm) છે.<br>`
+      + `⇒ 1/v = 0 ⇒ <b>v = ∞ (અનંત અંતરે)</b><br>`
+      + `⇒ કિરણો સમાંતર હોવાથી પ્રતિબિંબ અત્યંત મોટું રચાય છે.`;
+    return;
+  }
+
+  const fStr = fmtSign(opt.f_signed);
+  const uStr = opt.u_signed.toFixed(1);
+  const vStr = fmtSign(opt.v_signed);
+  const op = opt.isMirror ? "−" : "+";
+  const mFormula = opt.isMirror ? "m = −v / u" : "m = v / u";
+
+  box.innerHTML = `1) 1/v = 1/(${fStr}) ${op} 1/(${uStr})<br>`
+    + `⇒ <b>v = ${vStr} cm</b> (${opt.v_signed > 0 ? "જમણી બાજુ" : "ડાબી બાજુ"})<br>`
+    + `2) ${mFormula} = <b>${fmtSign(opt.m, 2)}</b><br>`
+    + `3) ઊંચાઈ h' = m × h = <b>${fmtSign(opt.h_img, 1)} cm</b> (${opt.h_img < 0 ? "ઊલટું" : "ચત્તું"})`;
+}
+
+function updateUI(caseInfo, opt) {
+  const { device, h, isInfinity } = state;
+  const presetList = PRESETS[device];
+  document.querySelectorAll(".preset-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", presetList[idx].id === caseInfo.id);
+  });
+
+  uSlider.disabled = isInfinity;
+  document.getElementById("uBadge").textContent = isInfinity ? "∞ (અનંત)" : `${opt.u_signed.toFixed(1)} cm`;
+  document.getElementById("fBadge").textContent = `${fmtSign(opt.f_signed)} cm`;
+  document.getElementById("hBadge").textContent = `${h.toFixed(1)} cm`;
+
+  document.getElementById("formulaDisplay").textContent = opt.isMirror
+    ? "અરીસાનું સૂત્ર: 1/f = 1/v + 1/u"
+    : "લેન્સનું સૂત્ર: 1/f = 1/v − 1/u";
+
+  document.getElementById("mU").textContent = isInfinity ? "−∞" : `${opt.u_signed.toFixed(1)} cm`;
+  document.getElementById("mF").textContent = `${fmtSign(opt.f_signed)} cm`;
+  document.getElementById("mV").textContent = isInfinity
+    ? `${fmtSign(opt.f_signed)} cm`
+    : (opt.atFocus ? "∞ (અનંત)" : `${fmtSign(opt.v_signed)} cm`);
+  document.getElementById("mMag").textContent = isInfinity
+    ? "≈ 0 (બિંદુવત)"
+    : (opt.atFocus ? "∞ (અત્યંત મોટું)" : `${fmtSign(opt.m, 2)}x`);
+
+  if (opt.isMirror) {
+    document.getElementById("mPowerLabel").textContent = "વક્રતાત્રિજ્યા (R = 2f)";
+    document.getElementById("mPower").textContent = `${fmtSign(opt.f_signed * 2)} cm`;
+  } else {
+    document.getElementById("mPowerLabel").textContent = "લેન્સનો પાવર (P = 100 / f)";
+    document.getElementById("mPower").textContent = `${fmtSign(opt.powerD, 2)} D (ડાયોપ્ટર)`;
+  }
+
+  updateStepByStepMath(opt);
+
+  document.getElementById("resObjPos").textContent = caseInfo.label;
+  document.getElementById("resImgPos").textContent = caseInfo.imgPos;
+  document.getElementById("resNature").textContent = caseInfo.nature;
+  document.getElementById("resSize").textContent = caseInfo.size;
+  document.getElementById("resApp").textContent = caseInfo.app;
+}
+function drawObjectVisual(x, yBase, yTip, color, labelTop, labelBot, isVirtual = false, isDraggable = false) {
+  const dir = yTip < yBase ? -1 : 1; // -1 = erect (up), +1 = inverted (down)
+  const len = Math.abs(yTip - yBase);
+  const dash = isVirtual ? 'stroke-dasharray="6,4"' : '';
+  const cls = isDraggable ? 'class="draggable-obj" id="dragObjGroup"' : '';
+  let s = `<g ${cls}>`;
+
+  if (isDraggable) {
+    s += `<rect class="drag-halo" x="${x - 28}" y="${Math.min(yBase, yTip) - 22}" width="56" height="${len + 44}" rx="14" fill="${color}" opacity="0.14"/>`;
+  }
+
+  if (state.objStyle === "candle" && len >= 14) {
+    const bodyH = len * 0.64;
+    const bodyW = Math.max(8, Math.min(16, len * 0.16));
+    const bodyY = dir === -1 ? (yBase - bodyH) : yBase;
+    const waxCol = isDraggable ? "#fca5a5" : "#86efac";
+    const op = isVirtual ? 'opacity="0.72"' : '';
+
+    s += `<g ${op}>`;
+    s += `<rect x="${x - bodyW / 2}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="3" fill="${waxCol}" stroke="${color}" stroke-width="2" ${dash}/>`;
+    const wickStart = yBase + dir * bodyH;
+    const wickEnd = yBase + dir * (bodyH + len * 0.08);
+    s += `<line x1="${x}" y1="${wickStart}" x2="${x}" y2="${wickEnd}" stroke="#cbd5e1" stroke-width="2"/>`;
+    const flameW = bodyW * 0.65;
+    const flameMid = yBase + dir * (bodyH + len * 0.22);
+    s += `<path d="M ${x} ${wickEnd} Q ${x - flameW} ${flameMid} ${x} ${yTip} Q ${x + flameW} ${flameMid} ${x} ${wickEnd} Z" fill="#f97316"/>`;
+    s += `<path d="M ${x} ${wickEnd + dir * 2} Q ${x - flameW * 0.45} ${flameMid} ${x} ${yTip - dir * 3} Q ${x + flameW * 0.45} ${flameMid} ${x} ${wickEnd + dir * 2} Z" fill="#fef08a"/>`;
+    s += `</g>`;
+  } else {
+    const head = Math.min(14, Math.max(7, len * 0.25));
+    s += `<line x1="${x}" y1="${yBase}" x2="${x}" y2="${yTip}" stroke="${color}" stroke-width="4.2" stroke-linecap="round" ${dash}/>`;
+    if (len > 3) {
+      s += `<polygon points="${x},${yTip} ${x - 7.5},${yTip - dir * head} ${x + 7.5},${yTip - dir * head}" fill="${color}"/>`;
+    }
+  }
+
+  if (labelTop) {
+    s += `<text x="${x}" y="${yTip + dir * 16}" text-anchor="middle" fill="${color}" font-size="14" font-weight="800">${labelTop}</text>`;
+  }
+  if (labelBot) {
+    s += `<text x="${x}" y="${yBase - dir * 16}" text-anchor="middle" fill="${color}" font-size="14" font-weight="800">${labelBot}</text>`;
+  }
+  s += `</g>`;
+  return s;
+}
+
+function renderSVG(opt) {
+  const { device, f, u, h, isInfinity, showRay1, showRay2, showRay3, showLabels, showSign, animateFlag } = state;
+  const W = 1000, H = 500;
+  const y0 = 255;
+  const x0 = opt.isMirror ? 640 : 500;
+  const fPx = opt.isMirror ? 115 : 105;
+  const pxPerCm = fPx / f;
+  const animCls = animateFlag ? "ray-anim playing" : "ray-anim";
+
+  let out = `
+  <defs>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#facc15"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6"/>
+    </marker>
+  </defs>`;
+
+  // Grid
+  for (let gx = 40; gx < W; gx += 40) {
+    out += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="var(--grid-line)" stroke-width="1"/>`;
+  }
+  for (let gy = 35; gy < H; gy += 40) {
+    out += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="var(--grid-line)" stroke-width="1"/>`;
+  }
+
+  // Subtle NJ Classes Watermark
+  out += `<text x="${W - 18}" y="26" text-anchor="end" fill="var(--text-muted)" opacity="0.5" font-size="13" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
+
+  // Optional Cartesian Sign Convention Overlay
+  if (showSign) {
+    out += `<g opacity="0.88">
+      <line x1="${x0}" y1="20" x2="${x0}" y2="${H - 20}" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5,5"/>
+      <rect x="26" y="14" width="215" height="26" rx="8" fill="rgba(239,68,68,0.16)" stroke="#ef4444"/>
+      <text x="133" y="31" text-anchor="middle" fill="#f87171" font-size="12" font-weight="800">← ડાબી બાજુ (−X) | આપાત કિરણ →</text>
+      <rect x="${x0 + 14}" y="42" width="135" height="24" rx="8" fill="rgba(34,197,94,0.16)" stroke="#22c55e"/>
+      <text x="${x0 + 81}" y="58" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="800">જમણી બાજુ (+X) →</text>
+      <text x="${x0 + 8}" y="32" fill="#38bdf8" font-size="12" font-weight="800">↑ +Y (ચત્તું)</text>
+      <text x="${x0 + 8}" y="${H - 26}" fill="#f59e0b" font-size="12" font-weight="800">↓ −Y (ઊલટું)</text>
+    </g>`;
+  }
+
+  // Principal Axis
+  out += `<line x1="25" y1="${y0}" x2="${W - 25}" y2="${y0}" stroke="var(--axis-line)" stroke-width="2"/>`;
+  out += `<text x="36" y="${y0 - 8}" fill="var(--text-muted)" font-size="12" font-weight="700">મુખ્ય અક્ષ (Principal Axis)</text>`;
+
+  // Optical Element with mathematically exact Bezier curve (Pole at exact x0)
+  const elH = 165;
+  const curveShift = 18;
+  if (device === "concave_mirror") {
+    out += `<path d="M ${x0 - curveShift} ${y0 - elH} Q ${x0 + curveShift} ${y0} ${x0 - curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="4.5" stroke-linecap="round"/>`;
+    for (let t = -0.9; t <= 0.92; t += 0.14) {
+      const yy = y0 + t * elH;
+      const xx = x0 - curveShift * t * t;
+      out += `<line x1="${xx + 2}" y1="${yy}" x2="${xx + 12}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.8"/>`;
+    }
+  } else if (device === "convex_mirror") {
+    out += `<path d="M ${x0 + curveShift} ${y0 - elH} Q ${x0 - curveShift} ${y0} ${x0 + curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="4.5" stroke-linecap="round"/>`;
+    for (let t = -0.9; t <= 0.92; t += 0.14) {
+      const yy = y0 + t * elH;
+      const xx = x0 + curveShift * t * t;
+      out += `<line x1="${xx + 2}" y1="${yy}" x2="${xx + 12}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.8"/>`;
+    }
+  } else if (device === "convex_lens") {
+    out += `<line x1="${x0}" y1="${y0 - elH - 12}" x2="${x0}" y2="${y0 + elH + 12}" stroke="var(--axis-line)" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+    out += `<path d="M ${x0} ${y0 - elH} Q ${x0 + 34} ${y0} ${x0} ${y0 + elH} Q ${x0 - 34} ${y0} ${x0} ${y0 - elH} Z" fill="var(--glass-fill)" stroke="var(--glass-stroke)" stroke-width="3"/>`;
+  } else {
+    out += `<line x1="${x0}" y1="${y0 - elH - 12}" x2="${x0}" y2="${y0 + elH + 12}" stroke="var(--axis-line)" stroke-width="1.2" stroke-dasharray="4,4"/>`;
+    out += `<path d="M ${x0 - 20} ${y0 - elH} L ${x0 + 20} ${y0 - elH} Q ${x0 + 6} ${y0} ${x0 + 20} ${y0 + elH} L ${x0 - 20} ${y0 + elH} Q ${x0 - 6} ${y0} ${x0 - 20} ${y0 - elH} Z" fill="var(--glass-fill)" stroke="var(--glass-stroke)" stroke-width="3"/>`;
+  }
+
+  // Focal & Center Points
+  const pts = [];
+  if (opt.isMirror) {
+    pts.push({ x: x0, label: "P" });
+    if (device === "concave_mirror") {
+      pts.push({ x: x0 - fPx, label: "F" }, { x: x0 - 2 * fPx, label: "C" });
+    } else {
+      pts.push({ x: x0 + fPx, label: "F" }, { x: x0 + 2 * fPx, label: "C" });
+    }
+  } else {
+    pts.push(
+      { x: x0, label: "O" },
+      { x: x0 - fPx, label: "F₁" },
+      { x: x0 - 2 * fPx, label: "2F₁" },
+      { x: x0 + fPx, label: "F₂" },
+      { x: x0 + 2 * fPx, label: "2F₂" }
+    );
+  }
+  pts.forEach(pt => {
+    out += `<circle cx="${pt.x}" cy="${y0}" r="4.5" fill="#facc15" stroke="#0f172a" stroke-width="1.2"/>`;
+    out += `<text x="${pt.x}" y="${y0 + 22}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">${pt.label}</text>`;
+  });
+
+  // Case A: Object at Infinity
+  if (isInfinity) {
+    const offsets = [-95, -48, 48, 95];
+    out += `<text x="45" y="68" fill="#ef4444" font-size="15" font-weight="800">☀ અનંત અંતરે રહેલી વસ્તુમાંથી આવતા સમાંતર કિરણો</text>`;
+    offsets.forEach((dy, i) => {
+      const yRay = y0 + dy;
+      const col = i % 2 === 0 ? "#facc15" : "#38bdf8";
+      const mk = i % 2 === 0 ? "url(#arr-yellow)" : "url(#arr-cyan)";
+      out += `<line class="${animCls}" x1="35" y1="${yRay}" x2="${x0}" y2="${yRay}" stroke="${col}" stroke-width="2.6" marker-end="${mk}"/>`;
+
+      if (device === "concave_mirror") {
+        const slope = (y0 - yRay) / ((x0 - fPx) - x0);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="35" y2="${yRay + slope * (35 - x0)}" stroke="${col}" stroke-width="2.6" marker-end="${mk}"/>`;
+      } else if (device === "convex_mirror") {
+        const fx = x0 + fPx;
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+        const slope = (yRay - y0) / (x0 - fx);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="35" y2="${yRay + slope * (35 - x0)}" stroke="${col}" stroke-width="2.6" marker-end="${mk}"/>`;
+      } else if (device === "convex_lens") {
+        const slope = (y0 - yRay) / ((x0 + fPx) - x0);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 35}" y2="${yRay + slope * (W - 35 - x0)}" stroke="${col}" stroke-width="2.6" marker-end="${mk}"/>`;
+      } else {
+        const fx = x0 - fPx;
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+        const slope = (yRay - y0) / (x0 - fx);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 35}" y2="${yRay + slope * (W - 35 - x0)}" stroke="${col}" stroke-width="2.6" marker-end="${mk}"/>`;
+      }
+    });
+
+    const imgX = (device === "concave_mirror" || device === "concave_lens") ? x0 - fPx : x0 + fPx;
+    out += `<circle cx="${imgX}" cy="${y0}" r="8" fill="#22c55e" stroke="#fff" stroke-width="2"/>`;
+    out += `<text x="${imgX}" y="${y0 - 16}" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="800">બિંદુવત પ્રતિબિંબ</text>`;
+    svg.innerHTML = out;
+    state.animateFlag = false;
+    return;
+  }
+
+  // Case B: Finite Object Distance (Paraxial exact intersection at x0)
+  const objX = x0 - u * pxPerCm;
+  const objHpx = h * pxPerCm;
+  const objTipY = y0 - objHpx;
+  let imgX = 0, imgTipY = 0;
+  const isVirtual = !opt.atFocus && ((opt.isMirror && opt.v_signed > 0) || (!opt.isMirror && opt.v_signed < 0));
+
+  if (!opt.atFocus) {
+    imgX = x0 + opt.v_signed * pxPerCm;
+    imgTipY = y0 - opt.h_img * pxPerCm;
+  }
+
+  // --- RAY 1: Parallel to Principal Axis ---
+  if (showRay1) {
+    out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${objTipY}" stroke="#facc15" stroke-width="2.7" marker-end="url(#arr-yellow)"/>`;
+    if (device === "concave_mirror") {
+      const fx = x0 - fPx;
+      const slope = (y0 - objTipY) / (fx - x0);
+      const xEnd = isVirtual ? 50 : Math.min(50, imgX - 40);
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${xEnd}" y2="${objTipY + slope * (xEnd - x0)}" stroke="#facc15" stroke-width="2.7" marker-end="url(#arr-yellow)"/>`;
+      if (isVirtual) {
+        out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      }
+    } else if (device === "convex_mirror") {
+      const fx = x0 + fPx;
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${fx}" y2="${y0}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      const slope = (objTipY - y0) / (x0 - fx);
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="50" y2="${objTipY + slope * (50 - x0)}" stroke="#facc15" stroke-width="2.7" marker-end="url(#arr-yellow)"/>`;
+    } else if (device === "convex_lens") {
+      const fx = x0 + fPx;
+      const slope = (y0 - objTipY) / (fx - x0);
+      const xEnd = isVirtual ? W - 50 : Math.max(W - 50, imgX + 40);
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${xEnd}" y2="${objTipY + slope * (xEnd - x0)}" stroke="#facc15" stroke-width="2.7" marker-end="url(#arr-yellow)"/>`;
+      if (isVirtual) {
+        out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      }
+    } else {
+      const fx = x0 - fPx;
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${fx}" y2="${y0}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      const slope = (objTipY - y0) / (x0 - fx);
+      out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${W - 50}" y2="${objTipY + slope * (W - 50 - x0)}" stroke="#facc15" stroke-width="2.7" marker-end="url(#arr-yellow)"/>`;
+    }
+  }
+
+  // --- RAY 2: Through Pole P (Mirrors - Fixed Exact Reflection!) or Optical Center O (Lenses) ---
+  if (showRay2) {
+    out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${y0}" stroke="#38bdf8" stroke-width="2.7" marker-end="url(#arr-cyan)"/>`;
+    if (opt.isMirror) {
+      // Exact reflection: angle i = angle r -> reflected ray goes downward-left
+      const xEnd = isVirtual ? 50 : Math.min(50, imgX - 40);
+      const yEnd = y0 + (objHpx / (x0 - objX)) * (x0 - xEnd);
+      out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${yEnd}" stroke="#38bdf8" stroke-width="2.7" marker-end="url(#arr-cyan)"/>`;
+      if (isVirtual) {
+        out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      }
+    } else {
+      const slope = (y0 - objTipY) / (x0 - objX);
+      const xEnd = isVirtual ? W - 50 : Math.max(W - 50, imgX + 40);
+      out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${y0 + slope * (xEnd - x0)}" stroke="#38bdf8" stroke-width="2.7" marker-end="url(#arr-cyan)"/>`;
+      if (isVirtual) {
+        out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="6,5"/>`;
+      }
+    }
+  }
+
+  // --- RAY 3: Optional Verification Ray (Through C or F) ---
+  if (showRay3) {
+    if (device === "concave_mirror" && !opt.atFocus) {
+      const fx = x0 - fPx;
+      const slope = (y0 - objTipY) / (fx - objX);
+      const yHit = objTipY + slope * (x0 - objX);
+      if (Math.abs(yHit - y0) <= elH) {
+        out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+        const xEnd = isVirtual ? 50 : Math.min(50, imgX - 40);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${xEnd}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+        if (isVirtual) {
+          out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+        }
+      }
+    } else if (device === "convex_mirror") {
+      const cx = x0 + 2 * fPx;
+      const slope = (y0 - objTipY) / (cx - objX);
+      const yHit = objTipY + slope * (x0 - objX);
+      out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+      out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${cx}" y2="${y0}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+    } else if (device === "convex_lens" && !opt.atFocus) {
+      const f1x = x0 - fPx;
+      const slope = (y0 - objTipY) / (f1x - objX);
+      const yHit = objTipY + slope * (x0 - objX);
+      if (Math.abs(yHit - y0) <= elH) {
+        out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+        const xEnd = isVirtual ? W - 50 : Math.max(W - 50, imgX + 40);
+        out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${xEnd}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+        if (isVirtual) {
+          out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+        }
+      }
+    } else if (device === "concave_lens") {
+      const f2x = x0 + fPx;
+      const slope = (y0 - objTipY) / (f2x - objX);
+      const yHit = objTipY + slope * (x0 - objX);
+      out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+      out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${W - 50}" y2="${yHit}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-pink)"/>`;
+      out += `<line class="${animCls}" x1="${x0}" y1="${yHit}" x2="${imgX}" y2="${imgTipY}" stroke="#a855f7" stroke-width="2" stroke-dasharray="6,5"/>`;
+    }
+  }
+
+  // Draw Object & Image
+  out += drawObjectVisual(objX, y0, objTipY, "#ef4444", "B", "A", false, true);
+
+  if (opt.atFocus) {
+    out += `<rect x="36" y="42" width="440" height="34" rx="10" fill="rgba(250,204,21,0.16)" stroke="#facc15"/>`;
+    out += `<text x="256" y="64" text-anchor="middle" fill="#facc15" font-size="13.5" font-weight="800">⚡ કિરણો સમાંતર હોવાથી પ્રતિબિંબ અનંત અંતરે (∞) રચાય છે</text>`;
+  } else if (imgX > 22 && imgX < W - 22) {
+    out += drawObjectVisual(imgX, y0, imgTipY, "#22c55e", "B'", "A'", isVirtual, false);
+  } else {
+    out += `<rect x="36" y="42" width="420" height="34" rx="10" fill="rgba(34,197,94,0.16)" stroke="#22c55e"/>`;
+    out += `<text x="246" y="64" text-anchor="middle" fill="#22c55e" font-size="13.5" font-weight="800">🔍 પ્રતિબિંબ ખૂબ દૂર (v = ${fmtSign(opt.v_signed)} cm) અને અત્યંત મોટું રચાય છે</text>`;
+  }
+
+  // Distance Dimension Lines
+  if (showLabels) {
+    const dimY = H - 34;
+    out += `<line x1="${objX}" y1="${dimY}" x2="${x0}" y2="${dimY}" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+    out += `<text x="${(objX + x0) / 2}" y="${dimY - 5}" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="800">u = −${u.toFixed(1)} cm</text>`;
+
+    if (!opt.atFocus && imgX > 30 && imgX < W - 30) {
+      const dimY2 = H - 12;
+      out += `<line x1="${x0}" y1="${dimY2}" x2="${imgX}" y2="${dimY2}" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4,3"/>`;
+      out += `<text x="${(x0 + imgX) / 2}" y="${dimY2 - 4}" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="800">v = ${fmtSign(opt.v_signed)} cm</text>`;
+    }
+  }
+
+  svg.innerHTML = out;
+  state.animateFlag = false;
+  attachDragHandlers(x0, pxPerCm);
+}
+
+// Touch & Mouse Dragging
+let dragging = false;
+let currentDragMeta = { x0: 640, pxPerCm: 7.6 };
+
+function attachDragHandlers(x0, pxPerCm) {
+  currentDragMeta = { x0, pxPerCm };
+  const grp = document.getElementById("dragObjGroup");
+  if (!grp) return;
+  const startDrag = (e) => {
+    stopAutoDemo();
+    dragging = true;
+    e.preventDefault();
+  };
+  grp.addEventListener("mousedown", startDrag);
+  grp.addEventListener("touchstart", startDrag, { passive: false });
+}
+
+function handlePointerMove(clientX) {
+  if (!dragging) return;
+  const rect = svg.getBoundingClientRect();
+  const svgX = ((clientX - rect.left) / rect.width) * 1000;
+  let newU = (currentDragMeta.x0 - svgX) / currentDragMeta.pxPerCm;
+  newU = Math.max(5, Math.min(52, Math.round(newU * 2) / 2));
+  if (newU !== state.u) {
+    state.u = newU;
+    state.isInfinity = false;
+    uSlider.value = newU;
+    updateAll();
+  }
+}
+
+window.addEventListener("mousemove", (e) => handlePointerMove(e.clientX));
+window.addEventListener("touchmove", (e) => {
+  if (dragging && e.touches.length) {
+    e.preventDefault();
+    handlePointerMove(e.touches[0].clientX);
+  }
+}, { passive: false });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("touchend", 
