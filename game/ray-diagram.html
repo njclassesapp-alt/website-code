@@ -1687,4 +1687,270 @@ window.addEventListener("touchmove", (e) => {
   }
 }, { passive: false });
 window.addEventListener("mouseup", () => { dragging = false; });
-window.addEventListener("touchend", 
+window.addEventListener("touchend", () => { dragging = false; });
+
+function updateAll() {
+  const caseInfo = classifyPosition();
+  const opt = computeOptics();
+  updateUI(caseInfo, opt);
+  renderSVG(opt);
+}
+
+// Auto-Demo Animation Mode
+function stopAutoDemo() {
+  if (state.autoDemoTimer) {
+    clearInterval(state.autoDemoTimer);
+    state.autoDemoTimer = null;
+    const btn = document.getElementById("autoDemoBtn");
+    btn.textContent = "▶ ઓટો-ડેમો";
+    btn.className = "btn btn-emerald";
+  }
+}
+
+document.getElementById("autoDemoBtn").onclick = () => {
+  if (state.autoDemoTimer) {
+    stopAutoDemo();
+    return;
+  }
+  state.isInfinity = false;
+  const btn = document.getElementById("autoDemoBtn");
+  btn.textContent = "⏹ ડેમો રોકો";
+  btn.className = "btn btn-danger";
+  state.autoDemoTimer = setInterval(() => {
+    let nextU = state.u + state.autoDir * 0.5;
+    if (nextU <= 7) { nextU = 7; state.autoDir = 1; }
+    if (nextU >= 46) { nextU = 46; state.autoDir = -1; }
+    state.u = Math.round(nextU * 2) / 2;
+    uSlider.value = state.u;
+    updateAll();
+  }, 90);
+};
+
+// PNG Diagram Export with NJ Classes Watermark
+document.getElementById("downloadPngBtn").onclick = () => {
+  try {
+    const cs = getComputedStyle(document.body);
+    let svgText = new XMLSerializer().serializeToString(svg);
+    const vars = ["--canvas-bg", "--grid-line", "--axis-line", "--text", "--text-muted", "--glass-fill", "--glass-stroke", "--mirror-back"];
+    vars.forEach(v => {
+      svgText = svgText.split(`var(${v})`).join(cs.getPropertyValue(v).trim());
+    });
+    const bg = cs.getPropertyValue("--canvas-bg").trim();
+    const img = new Image();
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 600);
+      ctx.drawImage(img, 0, 0, 1200, 600);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.download = `NJ_Classes_${state.device}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    };
+    img.src = url;
+  } catch (err) {
+    alert("તમારા બ્રાઉઝરમાં સીધો PNG ડાઉનલોડ સપોર્ટ નથી. તમે સ્ક્રીનશોટ લઈ શકો છો.");
+  }
+};
+
+// Control & UI Event Listeners
+function selectDevice(devKey) {
+  stopAutoDemo();
+  document.querySelectorAll(".dev-tab").forEach(t => t.classList.toggle("active", t.dataset.dev === devKey));
+  state.device = devKey;
+  state.isInfinity = false;
+  state.u = (devKey === "convex_mirror" || devKey === "concave_lens")
+    ? Math.round(1.7 * state.f)
+    : Math.round(2.0 * state.f);
+  uSlider.value = state.u;
+  state.animateFlag = true;
+  buildPresets();
+  updateAll();
+}
+
+document.querySelectorAll(".dev-tab").forEach(tab => {
+  tab.onclick = () => selectDevice(tab.dataset.dev);
+});
+
+document.getElementById("objTypeArrow").onclick = () => {
+  state.objStyle = "arrow";
+  document.getElementById("objTypeArrow").classList.add("active");
+  document.getElementById("objTypeCandle").classList.remove("active");
+  updateAll();
+};
+document.getElementById("objTypeCandle").onclick = () => {
+  state.objStyle = "candle";
+  document.getElementById("objTypeCandle").classList.add("active");
+  document.getElementById("objTypeArrow").classList.remove("active");
+  updateAll();
+};
+
+function bindStepper(slider, minusId, plusId, key, min, max, step) {
+  const applyVal = (v) => {
+    stopAutoDemo();
+    const clamped = Math.max(min, Math.min(max, Math.round(v / step) * step));
+    state[key] = clamped;
+    if (key === "u") state.isInfinity = false;
+    slider.value = clamped;
+    updateAll();
+  };
+  slider.oninput = () => applyVal(parseFloat(slider.value));
+  document.getElementById(minusId).onclick = () => applyVal(state[key] - step);
+  document.getElementById(plusId).onclick = () => applyVal(state[key] + step);
+}
+
+bindStepper(uSlider, "uMinus", "uPlus", "u", 5, 52, 0.5);
+bindStepper(fSlider, "fMinus", "fPlus", "f", 10, 22, 1);
+bindStepper(hSlider, "hMinus", "hPlus", "h", 2, 6, 0.5);
+
+document.getElementById("resetBtn").onclick = () => {
+  stopAutoDemo();
+  state.f = 15; fSlider.value = 15;
+  state.h = 4; hSlider.value = 4;
+  state.u = 30; uSlider.value = 30;
+  state.isInfinity = false;
+  state.animateFlag = true;
+  updateAll();
+};
+
+document.getElementById("chkRay1").onchange = (e) => { state.showRay1 = e.target.checked; updateAll(); };
+document.getElementById("chkRay2").onchange = (e) => { state.showRay2 = e.target.checked; updateAll(); };
+document.getElementById("chkRay3").onchange = (e) => { state.showRay3 = e.target.checked; updateAll(); };
+document.getElementById("chkLabels").onchange = (e) => { state.showLabels = e.target.checked; updateAll(); };
+document.getElementById("chkSign").onchange = (e) => { state.showSign = e.target.checked; updateAll(); };
+
+document.getElementById("replayBtn").onclick = () => {
+  state.animateFlag = true;
+  updateAll();
+};
+
+document.getElementById("themeBtn").onclick = () => {
+  document.body.classList.toggle("light-mode");
+  const isLight = document.body.classList.contains("light-mode");
+  document.getElementById("themeBtn").textContent = isLight ? "🌙 ડાર્ક" : "☀️ લાઇટ";
+};
+
+document.getElementById("fullscreenBtn").onclick = () => {
+  const el = document.documentElement;
+  if (!document.fullscreenElement) {
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+};
+
+// Textbook Summary Table Modal
+const tableModal = document.getElementById("tableModal");
+document.getElementById("tableModalBtn").onclick = () => {
+  const devNames = {
+    concave_mirror: "અંતર્ગોળ અરીસા (Concave Mirror)",
+    convex_mirror: "બહિર્ગોળ અરીસા (Convex Mirror)",
+    convex_lens: "બહિર્ગોળ લેન્સ (Convex Lens)",
+    concave_lens: "અંતર્ગોળ લેન્સ (Concave Lens)"
+  };
+  document.getElementById("modalTableTitle").textContent = `📋 ${devNames[state.device]} — NJ Classes કોષ્ટક`;
+  const tbody = document.getElementById("refTableBody");
+  tbody.innerHTML = "";
+  PRESETS[state.device].forEach((p, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${idx + 1}</td><td><b>${p.label}</b></td><td>${p.imgPos}</td><td>${p.size}</td><td>${p.nature}</td>`;
+    tr.onclick = () => {
+      stopAutoDemo();
+      state.isInfinity = p.inf;
+      if (!p.inf) {
+        state.u = Math.max(5, Math.min(52, Math.round(p.uMul * state.f * 2) / 2));
+        uSlider.value = state.u;
+      }
+      state.animateFlag = true;
+      tableModal.classList.remove("open");
+      updateAll();
+    };
+    tbody.appendChild(tr);
+  });
+  tableModal.classList.add("open");
+};
+document.getElementById("closeTableModal").onclick = () => tableModal.classList.remove("open");
+tableModal.onclick = (e) => { if (e.target === tableModal) tableModal.classList.remove("open"); };
+
+// Board IMP Quiz Engine
+const quizModal = document.getElementById("quizModal");
+let qIndex = 0, qScore = 0;
+
+function loadQuizQuestion() {
+  const item = QUIZ_DATA[qIndex];
+  document.getElementById("quizProgress").textContent = `પ્રશ્ન ${qIndex + 1} / ${QUIZ_DATA.length}`;
+  document.getElementById("quizScoreBadge").textContent = `સ્કોર: ${qScore}`;
+  document.getElementById("quizQuestion").textContent = item.q;
+  const optsEl = document.getElementById("quizOptions");
+  optsEl.innerHTML = "";
+  const fb = document.getElementById("quizFeedback");
+  fb.style.display = "none";
+  document.getElementById("quizNextBtn").style.display = "none";
+  document.getElementById("quizSeeDiagBtn").style.display = "none";
+  document.getElementById("quizRestartBtn").style.display = "none";
+
+  item.opts.forEach((txt, idx) => {
+    const b = document.createElement("button");
+    b.className = "quiz-opt";
+    b.textContent = `${["A", "B", "C", "D"][idx]}. ${txt}`;
+    b.onclick = () => {
+      document.querySelectorAll(".quiz-opt").forEach((btn, bi) => {
+        btn.disabled = true;
+        if (bi === item.ans) btn.classList.add("correct");
+      });
+      if (idx === item.ans) {
+        qScore++;
+        fb.innerHTML = `<b style="color:#22c55e;">✅ સાચો જવાબ!</b> ${item.exp}`;
+      } else {
+        b.classList.add("wrong");
+        fb.innerHTML = `<b style="color:#ef4444;">❌ ખોટો જવાબ.</b> ${item.exp}`;
+      }
+      document.getElementById("quizScoreBadge").textContent = `સ્કોર: ${qScore}`;
+      fb.style.display = "block";
+      document.getElementById("quizSeeDiagBtn").style.display = "inline-flex";
+      if (qIndex < QUIZ_DATA.length - 1) {
+        document.getElementById("quizNextBtn").style.display = "inline-flex";
+      } else {
+        fb.innerHTML += `<br><br>🏆 <b>ક્વિઝ પૂર્ણ!</b> તમારો કુલ સ્કોર: <b>${qScore} / ${QUIZ_DATA.length}</b> — NJ Classes (Nitesh Jogal)`;
+        document.getElementById("quizRestartBtn").style.display = "inline-flex";
+      }
+    };
+    optsEl.appendChild(b);
+  });
+}
+
+document.getElementById("quizModalBtn").onclick = () => {
+  qIndex = 0; qScore = 0;
+  loadQuizQuestion();
+  quizModal.classList.add("open");
+};
+document.getElementById("quizNextBtn").onclick = () => { qIndex++; loadQuizQuestion(); };
+document.getElementById("quizRestartBtn").onclick = () => { qIndex = 0; qScore = 0; loadQuizQuestion(); };
+document.getElementById("quizSeeDiagBtn").onclick = () => {
+  const item = QUIZ_DATA[qIndex];
+  quizModal.classList.remove("open");
+  selectDevice(item.dev);
+  const preset = PRESETS[item.dev][item.presetIdx];
+  state.isInfinity = preset.inf;
+  if (!preset.inf) {
+    state.u = Math.max(5, Math.min(52, Math.round(preset.uMul * state.f * 2) / 2));
+    uSlider.value = state.u;
+  }
+  state.animateFlag = true;
+  updateAll();
+};
+document.getElementById("closeQuizModal").onclick = () => quizModal.classList.remove("open");
+quizModal.onclick = (e) => { if (e.target === quizModal) quizModal.classList.remove("open"); };
+
+// Init
+buildPresets();
+updateAll();
+</script>
+</body>
+</html>
