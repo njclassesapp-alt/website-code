@@ -1913,4 +1913,99 @@ const SYMBOLS = [
   { name: "રિહોસ્ટેટ (ચલ અવરોધ)", svg: `<path d="M15 28 L35 28 L43 16 L55 40 L67 16 L79 40 L91 16 L100 28 L125 28" fill="none" stroke="#38bdf8" stroke-width="3"/><line x1="35" y1="42" x2="102" y2="8" stroke="#facc15" stroke-width="2.5"/><polygon points="105,6 94,7 100,15" fill="#facc15"/>` },
   { name: "વિદ્યુત બલ્બ (Bulb)", svg: `<line x1="18" y1="30" x2="52" y2="30" stroke="#38bdf8" stroke-width="3"/><path d="M52 30 Q60 8 70 24 Q80 8 88 30" fill="none" stroke="#facc15" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#facc15" stroke-width="2"/><line x1="88" y1="30" x2="122" y2="30" stroke="#38bdf8" stroke-width="3"/>` },
   { name: "એમીટર (Ammeter - શ્રેણી)", svg: `<line x1="15" y1="24" x2="50" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#22c55e" stroke-width="3"/><text x="70" y="30" text-anchor="middle" fill="#22c55e" font-size="16" font-weight="800">A</text><line x1="90" y1="24" x2="125" y2="24" stroke="#38bdf8" stroke-width="3"/>` },
-  { name: "વોલ્ટમીટર (Voltmeter - સમાંતર)", svg: `<line x1="15" y1="24" x2="50" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#a855f7" stroke-width="3"/><text x="70" y="30" text-anchor="middle" fill="#a855f7" font-size="16" font-weight="800">V<
+  { name: "વોલ્ટમીટર (Voltmeter - સમાંતર)", svg: `<line x1="15" y1="24" x2="50" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#a855f7" stroke-width="3"/><text x="70" y="30" text-anchor="middle" fill="#a855f7" font-size="16" font-weight="800">V</text><line x1="90" y1="24" x2="125" y2="24" stroke="#38bdf8" stroke-width="3"/>` }
+];
+
+document.getElementById("symbolsGrid").innerHTML = SYMBOLS.map(item => `
+  <div class="sym-card">
+    <svg viewBox="0 0 140 48">${item.svg}</svg>
+    <div class="sym-name">${item.name}</div>
+  </div>
+`).join("");
+
+const symbolsModal = document.getElementById("symbolsModal");
+document.getElementById("symbolsModalBtn").onclick = () => symbolsModal.classList.add("open");
+document.getElementById("closeSymbolsModal").onclick = () => symbolsModal.classList.remove("open");
+symbolsModal.onclick = (e) => { if (e.target === symbolsModal) symbolsModal.classList.remove("open"); };
+
+// 12-Question Board IMP Quiz
+const QUIZ_DATA = [
+  { q: "વિદ્યુતપ્રવાહ માપવા માટે વપરાતા એમીટર (Ammeter) ને પરિપથમાં હંમેશા કયા જોડાણમાં જોડવામાં આવે છે?", opts: ["સમાંતર જોડાણમાં", "શ્રેણી જોડાણમાં", "કોઈપણ જોડાણમાં", "બેટરીની બહાર"], ans: 1, exp: "એમીટરનો અવરોધ અત્યંત ઓછો હોય છે અને આખો પ્રવાહ તેમાંથી પસાર થાય તે માટે તેને હંમેશા શ્રેણીમાં જોડાય છે.", mode: "ohms" },
+  { q: "વોલ્ટમીટર (Voltmeter) ને પરિપથના બે બિંદુઓ વચ્ચે કઈ રીતે જોડવામાં આવે છે?", opts: ["શ્રેણીમાં", "સમાંતરમાં", "માત્ર બેટરી સાથે", "માત્ર કળ સાથે"], ans: 1, exp: "બે છેડા વચ્ચેનો વિદ્યુતસ્થિતિમાનનો તફાવત (V) માપવા વોલ્ટમીટરને હંમેશા સમાંતરમાં જોડાય છે.", mode: "ohms" },
+  { q: "ઓહ્મના નિયમ મુજબ અચળ તાપમાને V વિરુદ્ધ I નો આલેખ કેવો મળે છે?", opts: ["વક્ર રેખા", "પરવલય", "ઉગમબિંદુમાંથી પસાર થતી સુરેખા", "વર્તુળ"], ans: 2, exp: "V ∝ I હોવાથી V-I આલેખ ઉગમબિંદુમાંથી પસાર થતી સુરેખા મળે છે અને તેનો ઢાળ અવરોધ (R) દર્શાવે છે.", mode: "ohms" },
+  { q: "જો પરિપથમાં 12 V ની બેટરી સાથે 6 Ω નો અવરોધ જોડવામાં આવે, તો વિદ્યુતપ્રવાહ (I) કેટલો વહેશે?", opts: ["0.5 A", "2 A", "6 A", "72 A"], ans: 1, exp: "ઓહ્મના નિયમ મુજબ I = V / R = 12 / 6 = 2 A.", mode: "ohms" },
+  { q: "4 Ω, 6 Ω અને 10 Ω ના ત્રણ અવરોધોને શ્રેણીમાં જોડતાં સમતુલ્ય અવરોધ કેટલો થાય?", opts: ["2 Ω", "10 Ω", "20 Ω", "240 Ω"], ans: 2, exp: "શ્રેણી જોડાણમાં Rs = R₁ + R₂ + R₃ = 4 + 6 + 10 = 20 Ω.", mode: "series" },
+  { q: "ઘરગથ્થુ વિદ્યુત પરિપથમાં બલ્બ, પંખા અને ટીવીને કયા જોડાણમાં જોડવામાં આવે છે?", opts: ["શ્રેણી જોડાણ", "સમાંતર જોડાણ", "મિશ્ર જોડાણ", "માત્ર અર્થિંગ સાથે"], ans: 1, exp: "સમાંતર જોડાણમાં દરેક ઉપકરણને પૂરો વોલ્ટેજ મળે છે અને કોઈ એક બગડે તો બાકીના ચાલુ રહે છે.", mode: "parallel" },
+  { q: "અવરોધનો SI એકમ કયો છે?", opts: ["એમ્પિયર (A)", "વોલ્ટ (V)", "ઓહ્મ (Ω)", "વોટ (W)"], ans: 2, exp: "જ્યોર્જ સાયમન ઓહ્મના સન્માનમાં અવરોધનો SI એકમ ઓહ્મ (Ω) રાખવામાં આવ્યો છે.", mode: "ohms" },
+  { q: "6 Ω અને 3 Ω ના બે અવરોધોને સમાંતરમાં જોડતાં તેમનો સમતુલ્ય અવરોધ (Rp) કેટલો થાય?", opts: ["9 Ω", "4.5 Ω", "2 Ω", "1.5 Ω"], ans: 2, exp: "1/Rp = 1/6 + 1/3 = 3/6 = 1/2 ⇒ Rp = 2 Ω.", mode: "parallel" },
+  { q: "જૂલના તાપીય નિયમનું સાચું સૂત્ર કયું છે?", opts: ["H = IRt", "H = I²Rt", "H = V/R", "H = I/Rt"], ans: 1, exp: "જૂલના તાપીય નિયમ મુજબ ઉત્પન્ન ઉષ્મા H = I²Rt હોય છે.", mode: "ohms" },
+  { q: "જો કોઈ વાહક તારની લંબાઈ બમણી કરવામાં આવે (આડછેદ અચળ રાખીને), તો તેનો અવરોધ કેવો થાય?", opts: ["અડધો થાય", "બમણો થાય", "ચાર ગણો થાય", "અચળ રહે"], ans: 1, exp: "R ∝ l હોવાથી લંબાઈ બમણી કરતાં અવરોધ પણ બમણો થાય છે.", mode: "ohms" },
+  { q: "1 kWh (૧ યુનિટ વિદ્યુત ઊર્જા) બરાબર કેટલા જૂલ (J) થાય?", opts: ["3.6 × 10³ J", "3.6 × 10⁵ J", "3.6 × 10⁶ J", "36 × 10⁶ J"], ans: 2, exp: "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J.", mode: "ohms" },
+  { q: "વિદ્યુત બલ્બનો ફિલામેન્ટ બનાવવા માટે કઈ ધાતુનો ઉપયોગ થાય છે?", opts: ["તાંબું", "એલ્યુમિનિયમ", "ટંગસ્ટન", "લોખંડ"], ans: 2, exp: "ટંગસ્ટનનું ગલનબિંદુ ખૂબ જ ઊંચું (3380 °C) હોવાથી તે બલ્બના ફિલામેન્ટ માટે શ્રેષ્ઠ છે.", mode: "ohms" }
+];
+
+const quizModal = document.getElementById("quizModal");
+let qIdx = 0, qScore = 0;
+
+function loadQuiz() {
+  const item = QUIZ_DATA[qIdx];
+  document.getElementById("quizProgress").textContent = `પ્રશ્ન ${qIdx + 1} / ${QUIZ_DATA.length}`;
+  document.getElementById("quizScoreBadge").textContent = `સ્કોર: ${qScore}`;
+  document.getElementById("quizQuestion").textContent = item.q;
+  const optBox = document.getElementById("quizOptions");
+  optBox.innerHTML = "";
+  const fb = document.getElementById("quizFeedback");
+  fb.style.display = "none";
+  document.getElementById("quizNextBtn").style.display = "none";
+  document.getElementById("quizTryLabBtn").style.display = "none";
+  document.getElementById("quizRestartBtn").style.display = "none";
+
+  item.opts.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "quiz-opt";
+    b.textContent = `${["A", "B", "C", "D"][i]}. ${txt}`;
+    b.onclick = () => {
+      document.querySelectorAll(".quiz-opt").forEach((el, idx) => {
+        el.disabled = true;
+        if (idx === item.ans) el.classList.add("correct");
+      });
+      if (i === item.ans) {
+        qScore++;
+        fb.innerHTML = `<b style="color:#22c55e;">✅ સાચો જવાબ!</b> ${item.exp}`;
+      } else {
+        b.classList.add("wrong");
+        fb.innerHTML = `<b style="color:#ef4444;">❌ ખોટો જવાબ.</b> ${item.exp}`;
+      }
+      document.getElementById("quizScoreBadge").textContent = `સ્કોર: ${qScore}`;
+      fb.style.display = "block";
+      document.getElementById("quizTryLabBtn").style.display = "inline-flex";
+      if (qIdx < QUIZ_DATA.length - 1) {
+        document.getElementById("quizNextBtn").style.display = "inline-flex";
+      } else {
+        fb.innerHTML += `<br><br>🏆 <b>ક્વિઝ પૂર્ણ!</b> તમારો કુલ સ્કોર: <b>${qScore} / ${QUIZ_DATA.length}</b> — NJ Classes (Nitesh Jogal)`;
+        document.getElementById("quizRestartBtn").style.display = "inline-flex";
+      }
+    };
+    optBox.appendChild(b);
+  });
+}
+
+document.getElementById("quizModalBtn").onclick = () => { qIdx = 0; qScore = 0; loadQuiz(); quizModal.classList.add("open"); };
+document.getElementById("quizNextBtn").onclick = () => { qIdx++; loadQuiz(); };
+document.getElementById("quizRestartBtn").onclick = () => { qIdx = 0; qScore = 0; loadQuiz(); };
+document.getElementById("quizTryLabBtn").onclick = () => {
+  const targetMode = QUIZ_DATA[qIdx].mode;
+  quizModal.classList.remove("open");
+  document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === targetMode));
+  state.mode = targetMode;
+  updateAll();
+};
+document.getElementById("closeQuizModal").onclick = () => quizModal.classList.remove("open");
+quizModal.onclick = (e) => { if (e.target === quizModal) quizModal.classList.remove("open"); };
+
+// Init
+renderObsTable();
+updateAll();
+</script>
+</body>
+</html>
