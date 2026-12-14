@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes દ્વારા બનાવેલ વિદ્યુત પરિપથ, ઓહ્મનો નિયમ, શ્રેણી અને સમાંતર જોડાણ લાઇવ સિમ્યુલેટર — ધોરણ ૧૦ વિજ્ઞાન">
+<title>NJ Classes — વિદ્યુત પરિપથ અને ઓહ્મનો નિયમ લેબ | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #111b2e;
+    --surface-2: #1c2942;
+    --canvas-bg: #050a14;
+    --grid-line: rgba(148, 163, 184, 0.08);
+    --wire-col: #64748b;
+    --wire-active: #38bdf8;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --amber: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  }
+
+  body.light-mode {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #e2e8f0;
+    --canvas-bg: #f8fafc;
+    --grid-line: rgba(15, 23, 42, 0.06);
+    --wire-col: #64748b;
+    --wire-active: #0284c7;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: rgba(15, 23, 42, 0.14);
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 30px;
+    line-height: 1.45;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 48%, #7c3aed 100%);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+
+  .nj-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+  }
+  .nj-badge:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .creator-pill {
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: rgba(250, 204, 21, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.6);
+    color: #fef08a;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .brand h1 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .brand p {
+    font-size: 0.79rem;
+    opacity: 0.92;
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.14s, filter 0.2s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.95); }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b, #eab308);
+    color: #0f172a;
+    box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35);
+  }
+
+  .btn-emerald {
+    background: linear-gradient(135deg, #10b981, #22c55e);
+    color: #052e16;
+    box-shadow: 0 3px 12px rgba(34, 197, 94, 0.35);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1440px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* 3 Lab Mode Tabs */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .mode-tab {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  .mode-tab:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(124, 58, 237, 0.24));
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.26);
+  }
+
+  body.light-mode .mode-tab.active {
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border-color: #2563eb;
+  }
+
+  .mode-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .mode-title { font-size: 0.96rem; font-weight: 800; }
+  .mode-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Main Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  /* Circuit Stage Card */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .stage-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .stage-left-tools, .stage-right-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .power-pill {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+  }
+  .power-pill.on {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #052e16;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+  }
+  .power-pill.off {
+    background: linear-gradient(135deg, #991b1b, #ef4444);
+    color: #fff;
+  }
+
+  .seg-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-pill input { accent-color: #38bdf8; cursor: pointer; }
+
+  .mini-btn {
+    background: var(--surface-2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-btn:hover { border-color: var(--accent); }
+
+  .svg-frame {
+    width: 100%;
+    background: var(--canvas-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  svg#circuitSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+
+  /* Smooth Current Flow Animation */
+  @keyframes chargeFlow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .flow-dots {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 4 20;
+    animation-name: chargeFlow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .svg-clickable {
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .svg-clickable:hover { opacity: 0.85; }
+
+  .circuit-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+    margin-top: 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  /* Side Controls Panel */
+  .side-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .slider-group {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.81rem;
+    font-weight: 700;
+  }
+
+  .val-badge {
+    background: var(--surface-2);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .step-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-btn:active { transform: scale(0.92); }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .fault-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px dashed rgba(245, 158, 11, 0.45);
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .branch-btn {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .branch-btn.on { background: rgba(34, 197, 94, 0.22); color: #4ade80; border-color: #22c55e; }
+  .branch-btn.off { background: rgba(239, 68, 68, 0.22); color: #f87171; border-color: #ef4444; }
+  body.light-mode .branch-btn.on { color: #15803d; }
+  body.light-mode .branch-btn.off { color: #b91c1c; }
+
+  /* Math Dashboard */
+  .math-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: 12px;
+    padding: 11px;
+  }
+
+  .math-formula {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .math-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .math-cell {
+    background: var(--surface);
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .math-cell.full { grid-column: span 2; }
+  .math-cell span { display: block; font-size: 0.69rem; color: var(--text-muted); font-weight: 700; }
+  .math-cell strong { font-size: 0.88rem; font-weight: 800; }
+
+  .step-calc {
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.77rem;
+    line-height: 1.55;
+  }
+
+  .step-calc-title {
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 3px;
+    font-size: 0.78rem;
+  }
+
+  /* V-I Graph & Observation Section */
+  .lab-analytics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .analytics-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-head h3 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .graph-frame {
+    background: var(--canvas-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  svg#viGraphSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .obs-table-wrap {
+    max-height: 225px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  table.obs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.81rem;
+    text-align: center;
+  }
+
+  table.obs-table th, table.obs-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.obs-table th {
+    background: var(--surface-2);
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+  }
+
+  /* 4 Live Result / Concept Cards */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid #38bdf8;
+  }
+  .res-card.c2 { border-left-color: #22c55e; }
+  .res-card.c3 { border-left-color: #f59e0b; }
+  .res-card.c4 { border-left-color: #ec4899; }
+
+  .res-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .res-value { font-size: 0.98rem; font-weight: 800; line-height: 1.35; }
+
+  /* Practical Use Banner */
+  .use-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .use-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .use-text strong { color: var(--accent); font-size: 0.84rem; display: block; margin-bottom: 2px; }
+  .use-text p { font-size: 0.89rem; font-weight: 600; }
+
+  /* NJ Classes Footer Brand Card */
+  .nj-footer-card {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), rgba(109, 40, 217, 0.2));
+    border: 1.5px solid rgba(56, 189, 248, 0.36);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nj-footer-info h3 { font-size: 0.98rem; font-weight: 800; color: var(--accent); }
+  .nj-footer-info p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  .playstore-cta {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  }
+  .playstore-cta:hover { filter: brightness(1.08); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 880px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .modal-head {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .modal-head h2 { font-size: 1.06rem; font-weight: 800; }
+
+  .close-btn {
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .modal-body { padding: 16px; }
+
+  .symbols-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .sym-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .sym-card svg { width: 100%; height: 48px; display: block; margin: 0 auto 6px; }
+  .sym-name { font-size: 0.8rem; font-weight: 800; }
+
+  .formula-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .f-chip {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* Quiz UI */
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .quiz-q { font-size: 1.02rem; font-weight: 800; margin-bottom: 14px; line-height: 1.5; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+
+  .quiz-opt {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #4ade80; }
+  .quiz-opt.wrong { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #f87171; }
+  body.light-mode .quiz-opt.correct { color: #15803d; }
+  body.light-mode .quiz-opt.wrong { color: #b91c1c; }
+
+  .quiz-fb {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.86rem;
+    display: none;
+  }
+
+  .quiz-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+    .lab-analytics { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 820px) {
+    .mode-bar { grid-template-columns: 1fr; gap: 8px; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    header { padding: 10px 12px; position: static; }
+    .brand h1 { font-size: 1.06rem; }
+    .brand p { font-size: 0.74rem; }
+    .header-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .header-actions .btn { padding: 7px 6px; font-size: 0.72rem; }
+    .container { padding: 0 9px; gap: 10px; }
+    .mode-tab { padding: 9px 11px; }
+    .mode-icon { width: 34px; height: 34px; font-size: 1.1rem; }
+    .mode-title { font-size: 0.88rem; }
+    .stage-card { padding: 9px; }
+    .result-grid { grid-template-columns: 1fr; gap: 8px; }
+    .nj-footer-card { flex-direction: column; text-align: center; }
+    .playstore-cta { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-top">
+        <a class="nj-badge" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+        <span class="creator-pill">👨‍🏫 By Nitesh Jogal</span>
+      </div>
+      <h1>⚡ વિદ્યુત પરિપથ અને ઓહ્મનો નિયમ — લાઇવ ફિઝિક્સ લેબ</h1>
+      <p>વોલ્ટેજ (V), અવરોધ (R), પ્રવાહ (I), શ્રેણી-સમાંતર જોડાણ, V-I ગ્રાફ અને બોર્ડ ક્વિઝ લાઇવ સમજો</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-emerald" id="autoDemoBtn">▶ ઓટો-ડેમો</button>
+      <button class="btn btn-amber" id="quizModalBtn">🧠 બોર્ડ ક્વિઝ</button>
+      <button class="btn btn-glass" id="symbolsModalBtn">📐 સંજ્ઞા અને સૂત્રો</button>
+      <button class="btn btn-glass" id="fullscreenBtn">⛶ ફુલસ્ક્રીન</button>
+      <button class="btn btn-glass" id="themeBtn">☀️ લાઇટ</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 3 Lab Modes -->
+  <div class="mode-bar">
+    <button class="mode-tab active" data-mode="ohms">
+      <div class="mode-icon">⚡</div>
+      <div>
+        <div class="mode-title">૧. ઓહ્મનો નિયમ (V = I·R)</div>
+        <div class="mode-sub">એમીટર, વોલ્ટમીટર, બલ્બ અને લાઇવ V-I ગ્રાફ</div>
+      </div>
+    </button>
+
+    <button class="mode-tab" data-mode="series">
+      <div class="mode-icon">🔗</div>
+      <div>
+        <div class="mode-title">૨. શ્રેણી જોડાણ (Series)</div>
+        <div class="mode-sub">Rs = R₁ + R₂ + R₃ • સમાન પ્રવાહ, વહેંચાયેલો વોલ્ટેજ</div>
+      </div>
+    </button>
+
+    <button class="mode-tab" data-mode="parallel">
+      <div class="mode-icon">🔀</div>
+      <div>
+        <div class="mode-title">૩. સમાંતર જોડાણ (Parallel)</div>
+        <div class="mode-sub">1/Rp = 1/R₁ + 1/R₂ + 1/R₃ • દરેક શાખાની અલગ સ્વીચ</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left: Interactive SVG Circuit Stage -->
+    <div class="stage-card">
+      <div class="stage-topbar">
+        <div class="stage-left-tools">
+          <button class="power-pill on" id="switchToggleBtn">🟢 કળ (Switch): ચાલુ (ON)</button>
+          <div class="seg-switch" id="loadSwitchWrap" title="લોડ બદલો">
+            <button class="seg-btn active" id="loadResistorBtn">〰 અવરોધ</button>
+            <button class="seg-btn" id="loadBulbBtn">💡 બલ્બ</button>
+          </div>
+        </div>
+        <div class="stage-right-tools">
+          <div class="seg-switch" title="પ્રવાહની દિશા બદલો">
+            <button class="seg-btn active" id="flowConvBtn">⚡ રૈવાજિક (+→−)</button>
+            <button class="seg-btn" id="flowElecBtn">🔵 ઇલેક્ટ્રોન (−→+)</button>
+          </div>
+          <label class="chk-pill"><input type="checkbox" id="chkShowMeters" checked> મીટર</label>
+          <button class="mini-btn" id="downloadPngBtn">📥 PNG સેવ</button>
+        </div>
+      </div>
+
+      <div class="svg-frame">
+        <svg id="circuitSvg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="circuit-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#facc15;"></span> રૈવાજિક પ્રવાહ (+ થી −)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span> ઇલેક્ટ્રોન પ્રવાહ (− થી +)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#22c55e;"></span> એમીટર (A - શ્રેણીમાં)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#a855f7;"></span> વોલ્ટમીટર (V - સમાંતરમાં)</span>
+        <span class="leg-item">👆 <b>ટિપ:</b> પરિપથમાં રહેલી કળ (Switch) પર ક્લિક કરીને પણ ચાલુ/બંધ કરી શકાય છે!</span>
+      </div>
+    </div>
+
+    <!-- Right: Controls & Step-by-Step Calculations -->
+    <div class="side-panel">
+      <div class="panel-header">
+        <div class="panel-title">🎛️ લેબ નિયંત્રણ અને ગણતરી</div>
+        <button class="mini-btn" id="resetBtn">↺ રીસેટ</button>
+      </div>
+
+      <!-- Battery Voltage Slider -->
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>🔋 બેટરી વોલ્ટેજ (V)</span>
+          <span class="val-badge" id="vBadge">12.0 V</span>
+        </div>
+        <div class="slider-row">
+          <button class="step-btn" id="vMinus">−</button>
+          <input type="range" id="vSlider" min="1" max="24" step="0.5" value="12">
+          <button class="step-btn" id="vPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Mode 1: Single Resistance Slider -->
+      <div id="ohmControls">
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>〰 અવરોધ (R)</span>
+            <span class="val-badge" id="rBadge">6.0 Ω</span>
+          </div>
+          <div class="slider-row">
+            <button class="step-btn" id="rMinus">−</button>
+            <input type="range" id="rSlider" min="1" max="30" step="0.5" value="6">
+            <button class="step-btn" id="rPlus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2 & 3: Three Resistors Sliders -->
+      <div id="multiRControls" style="display:none; flex-direction:column; gap:8px;">
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>〰 અવરોધ R₁</span>
+            <span class="val-badge" id="r1Badge">4.0 Ω</span>
+          </div>
+          <div class="slider-row">
+            <button class="step-btn" id="r1Minus">−</button>
+            <input type="range" id="r1Slider" min="1" max="20" step="1" value="4">
+            <button class="step-btn" id="r1Plus">+</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>〰 અવરોધ R₂</span>
+            <span class="val-badge" id="r2Badge">6.0 Ω</span>
+          </div>
+          <div class="slider-row">
+            <button class="step-btn" id="r2Minus">−</button>
+            <input type="range" id="r2Slider" min="1" max="20" step="1" value="6">
+            <button class="step-btn" id="r2Plus">+</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <div class="slider-head">
+            <span>〰 અવરોધ R₃</span>
+            <span class="val-badge" id="r3Badge">12.0 Ω</span>
+          </div>
+          <div class="slider-row">
+            <button class="step-btn" id="r3Minus">−</button>
+            <input type="range" id="r3Slider" min="1" max="20" step="1" value="12">
+            <button class="step-btn" id="r3Plus">+</button>
+          </div>
+        </div>
+        <!-- Interactive Fault / Branch Switches -->
+        <div class="fault-box" id="faultControlWrap"></div>
+      </div>
+
+      <!-- Time Slider for Joule's Heating Law -->
+      <div class="slider-group">
+        <div class="slider-head">
+          <span>⏱️ સમય t (જૂલ ઉષ્મા H = I²Rt માટે)</span>
+          <span class="val-badge" id="tBadge">10 s</span>
+        </div>
+        <div class="slider-row">
+          <button class="step-btn" id="tMinus">−</button>
+          <input type="range" id="tSlider" min="1" max="60" step="1" value="10">
+          <button class="step-btn" id="tPlus">+</button>
+        </div>
+      </div>
+
+      <!-- Live Physics Readings & Step-by-Step Math -->
+      <div class="math-box">
+        <div class="math-formula" id="formulaDisplay">ઓહ્મનો નિયમ: V = I × R ⇒ I = V / R</div>
+        <div class="math-grid">
+          <div class="math-cell"><span>કુલ વોલ્ટેજ (V)</span><strong id="mV">12.0 V</strong></div>
+          <div class="math-cell"><span>સમતુલ્ય અવરોધ (Req)</span><strong id="mR">6.00 Ω</strong></div>
+          <div class="math-cell"><span>કુલ પ્રવાહ (I)</span><strong id="mI" style="color:#22c55e;">2.00 A</strong></div>
+          <div class="math-cell"><span>વિદ્યુત પાવર (P = VI)</span><strong id="mP" style="color:#facc15;">24.0 W</strong></div>
+          <div class="math-cell full">
+            <span>🔥 ઉત્પન્ન ઉષ્મા ઊર્જા (જૂલનો નિયમ: H = I²Rt)</span>
+            <strong id="mH" style="color:#fb923c;">240.0 J (જૂલ)</strong>
+          </div>
+        </div>
+        <div class="step-calc">
+          <div class="step-calc-title">🧮 સ્ટેપ-બાય-સ્ટેપ ગણતરી (લાઇવ):</div>
+          <div id="stepCalcBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Live V-I Graph & Observation Table -->
+  <div class="lab-analytics" id="analyticsSection">
+    <div class="analytics-card">
+      <div class="card-head">
+        <h3>📈 લાઇવ V વિરુદ્ધ I આલેખ (V-I Graph • ઢાળ = અવરોધ R)</h3>
+        <span style="font-size:0.76rem; color:var(--text-muted); font-weight:700;">સીધી રેખા ⇒ V ∝ I</span>
+      </div>
+      <div class="graph-frame">
+        <svg id="viGraphSvg" viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <div class="analytics-card">
+      <div class="card-head">
+        <h3>📋 પ્રયોગશાળા અવલોકન કોષ્ટક (V / I = અચળ)</h3>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-emerald" id="recordBtn" style="padding:5px 11px; font-size:0.75rem;">➕ રીડિંગ નોંધો</button>
+          <button class="mini-btn" id="clearObsBtn">🗑️ સાફ કરો</button>
+        </div>
+      </div>
+      <div class="obs-table-wrap">
+        <table class="obs-table">
+          <thead>
+            <tr>
+              <th>ક્રમ</th>
+              <th>મોડ</th>
+              <th>વોલ્ટેજ (V)</th>
+              <th>પ્રવાહ (I)</th>
+              <th>R = V/I (Ω)</th>
+              <th>પાવર (W)</th>
+            </tr>
+          </thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Live Concept Cards -->
+  <div class="result-grid">
+    <div class="res-card">
+      <div class="res-label" id="res1Label">૧. ઓહ્મનો નિયમ (નિયમ)</div>
+      <div class="res-value" id="res1Val">V ∝ I (અચળ તાપમાને)</div>
+    </div>
+    <div class="res-card c2">
+      <div class="res-label" id="res2Label">૨. વિદ્યુતપ્રવાહની સ્થિતિ</div>
+      <div class="res-value" id="res2Val">2.00 A (મધ્યમ પ્રવાહ)</div>
+    </div>
+    <div class="res-card c3">
+      <div class="res-label" id="res3Label">૩. વિદ્યુતભાર (Q = I × t)</div>
+      <div class="res-value" id="res3Val">20.0 C (કુલંબ)</div>
+    </div>
+    <div class="res-card c4">
+      <div class="res-label" id="res4Label">૪. ખાસ બોર્ડ મુદ્દો</div>
+      <div class="res-value" id="res4Val">અવરોધ બમણો કરતાં પ્રવાહ અડધો થાય છે</div>
+    </div>
+  </div>
+
+  <!-- Real-life Application Banner -->
+  <div class="use-banner">
+    <div class="use-icon">💡</div>
+    <div class="use-text">
+      <strong>વ્યવહારુ ઉપયોગ અને બોર્ડ પરીક્ષા માટે ખાસ નોંધ:</strong>
+      <p id="resApp">ઓહ્મના નિયમનો ઉપયોગ ઇલેક્ટ્રોનિક પરિપથમાં યોગ્ય અવરોધ પસંદ કરવા, ફ્યુઝની ક્ષમતા નક્કી કરવા અને પંખાના રેગ્યુલેટરમાં પ્રવાહ નિયંત્રિત કરવા થાય છે.</p>
+    </div>
+  </div>
+
+  <!-- NJ Classes Official Credit Footer -->
+  <div class="nj-footer-card">
+    <div class="nj-footer-info">
+      <h3>🌟 Created &amp; Developed by Nitesh Jogal — NJ Classes</h3>
+      <p>ધોરણ ૧૦ વિજ્ઞાન (પ્રકરણ: વિદ્યુત — Electricity) • NCERT ગુજરાતી માધ્યમ • ૧૦૦% ઓફલાઇન ઇન્ટરેક્ટિવ લેબ</p>
+    </div>
+    <a class="playstore-cta" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+      📲 NJ Classes App ડાઉનલોડ કરો
+    </a>
+  </div>
+</div>
+
+<!-- NCERT Circuit Symbols & Formulas Modal -->
+<div class="modal-backdrop" id="symbolsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📐 NCERT વિદ્યુત પરિપથની સંજ્ઞાઓ અને સૂત્રો — NJ Classes</h2>
+      <button class="close-btn" id="closeSymbolsModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3 style="font-size:0.95rem; color:var(--accent); margin-bottom:10px;">૧. પરિપથના ઘટકોની પ્રમાણિત સંજ્ઞાઓ (કોષ્ટક 11.1):</h3>
+      <div class="symbols-grid" id="symbolsGrid"></div>
+
+      <h3 style="font-size:0.95rem; color:var(--accent); margin:12px 0 10px;">૨. બોર્ડ પરીક્ષા માટે અત્યંત મહત્વના સૂત્રો અને SI એકમો:</h3>
+      <div class="formula-list">
+        <div class="f-chip">વિદ્યુતપ્રવાહ: <b>I = Q / t</b> (એકમ: એમ્પિયર - A)</div>
+        <div class="f-chip">વિદ્યુતસ્થિતિમાન: <b>V = W / Q</b> (એકમ: વોલ્ટ - V)</div>
+        <div class="f-chip">ઓહ્મનો નિયમ: <b>V = I · R</b> (એકમ: ઓહ્મ - Ω)</div>
+        <div class="f-chip">અવરોધકતા: <b>R = ρ · (l / A)</b> (એકમ: Ω·m)</div>
+        <div class="f-chip">શ્રેણી જોડાણ: <b>Rs = R₁ + R₂ + R₃</b></div>
+        <div class="f-chip">સમાંતર જોડાણ: <b>1/Rp = 1/R₁ + 1/R₂ + 1/R₃</b></div>
+        <div class="f-chip">જૂલનો તાપીય નિયમ: <b>H = I²Rt = VIt</b> (જૂલ - J)</div>
+        <div class="f-chip">વિદ્યુત પાવર: <b>P = VI = I²R = V²/R</b> (વોટ - W)</div>
+        <div class="f-chip">વ્યાપારિક એકમ: <b>1 kWh (1 યુનિટ) = 3.6 × 10⁶ J</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Board IMP Quiz Modal -->
+<div class="modal-backdrop" id="quizModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🧠 બોર્ડ IMP વિદ્યુત ક્વિઝ (૧૨ પ્રશ્નો) — NJ Classes (Nitesh Jogal)</h2>
+      <button class="close-btn" id="closeQuizModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="quiz-meta">
+        <span id="quizProgress">પ્રશ્ન 1 / 12</span>
+        <span id="quizScoreBadge">સ્કોર: 0</span>
+      </div>
+      <div class="quiz-q" id="quizQuestion"></div>
+      <div class="quiz-opts" id="quizOptions"></div>
+      <div class="quiz-fb" id="quizFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-amber" id="quizTryLabBtn" style="display:none;">⚡ લેબમાં જુઓ</button>
+        <button class="btn btn-emerald" id="quizNextBtn" style="display:none;">આગળનો પ્રશ્ન ➔</button>
+        <button class="btn btn-glass" id="quizRestartBtn" style="display:none; background:#2563eb;">🔄 ફરીથી રમો</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const state = {
+  mode: "ohms",        // "ohms", "series", "parallel"
+  switchOn: true,
+  loadType: "resistor",// "resistor" or "bulb" (in Ohm's mode)
+  flowType: "conv",    // "conv" (+ to -) or "elec" (- to +)
+  showMeters: true,
+  V: 12,
+  R: 6,
+  R1: 4,
+  R2: 6,
+  R3: 12,
+  t: 10,
+  seriesR2Broken: false,
+  pSwitch: [true, true, true],
+  obsList: [],
+  autoDemoTimer: null,
+  autoDir: 1
+};
+
+const circuitSvg = document.getElementById("circuitSvg");
+
+function computeCircuit() {
+  const { mode, switchOn, V, R, R1, R2, R3, t, seriesR2Broken, pSwitch } = state;
+  let Req = 0, I = 0, P = 0, H = 0, Q = 0;
+  let V1 = 0, V2 = 0, V3 = 0;
+  let I1 = 0, I2 = 0, I3 = 0;
+  let isOpen = !switchOn;
+
+  if (mode === "ohms") {
+    Req = R;
+    if (!isOpen) I = V / Req;
+  } else if (mode === "series") {
+    if (seriesR2Broken) {
+      isOpen = true;
+      Req = Infinity;
+      I = 0;
+    } else {
+      Req = R1 + R2 + R3;
+      if (!isOpen) {
+        I = V / Req;
+        V1 = I * R1;
+        V2 = I * R2;
+        V3 = I * R3;
+      }
+    }
+  } else if (mode === "parallel") {
+    let invR = 0;
+    if (pSwitch[0]) invR += 1 / R1;
+    if (pSwitch[1]) invR += 1 / R2;
+    if (pSwitch[2]) invR += 1 / R3;
+
+    if (invR === 0) {
+      isOpen = true;
+      Req = Infinity;
+      I = 0;
+    } else {
+      Req = 1 / invR;
+      if (!isOpen) {
+        I1 = pSwitch[0] ? V / R1 : 0;
+        I2 = pSwitch[1] ? V / R2 : 0;
+        I3 = pSwitch[2] ? V / R3 : 0;
+        I = I1 + I2 + I3;
+      }
+    }
+  }
+
+  P = V * I;
+  H = P * t; // H = V*I*t = I^2*R*t
+  Q = I * t;
+  return { Req, I, P, H, Q, V1, V2, V3, I1, I2, I3, isOpen };
+}
+
+function flowDuration(curr) {
+  if (curr <= 0.01) return "0s";
+  const dur = Math.max(0.18, Math.min(3.2, 2.0 / curr));
+  return `${dur.toFixed(2)}s`;
+}
+
+function drawResistorZigzag(cx, cy, w, h, label, subLabel, heatRatio = 0, broken = false) {
+  const xStart = cx - w / 2;
+  const xEnd = cx + w / 2;
+  let s = "";
+
+  if (heatRatio > 0.12 && !broken) {
+    const glowOp = Math.min(0.65, heatRatio * 0.55);
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${w * 0.62}" ry="${h * 1.3}" fill="url(#heatGlow)" opacity="${glowOp.toFixed(2)}"/>`;
+  }
+
+  if (broken) {
+    s += `<path d="M ${xStart} ${cy} L ${cx - 18} ${cy} L ${cx - 10} ${cy - 14}" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<path d="M ${xEnd} ${cy} L ${cx + 18} ${cy} L ${cx + 10} ${cy + 14}" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#ef4444" font-size="19" font-weight="800">✖</text>`;
+  } else {
+    const peaks = 6;
+    const dx = w / peaks;
+    let d = `M ${xStart} ${cy}`;
+    for (let i = 0; i < peaks; i++) {
+      const px = xStart + (i + 0.5) * dx;
+      const py = cy + (i % 2 === 0 ? -h / 2 : h / 2);
+      d += ` L ${px} ${py}`;
+    }
+    d += ` L ${xEnd} ${cy}`;
+    const col = heatRatio > 0.7 ? "#fb923c" : "#38bdf8";
+    s += `<rect x="${xStart - 6}" y="${cy - h / 2 - 5}" width="${w + 12}" height="${h + 10}" rx="8" fill="var(--canvas-bg)" opacity="0.88"/>`;
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+
+  if (label) {
+    s += `<text x="${cx}" y="${cy - h / 2 - 12}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">${label}</text>`;
+  }
+  if (subLabel) {
+    s += `<text x="${cx}" y="${cy + h / 2 + 20}" text-anchor="middle" fill="#facc15" font-size="13" font-weight="800">${subLabel}</text>`;
+  }
+  return s;
+}
+
+function drawBulbVisual(cx, cy, power, curr) {
+  const brightness = Math.min(1, power / 48);
+  const overload = curr > 10;
+  let s = "";
+
+  if (brightness > 0.02) {
+    const rad = 42 + brightness * 56;
+    s += `<circle cx="${cx}" cy="${cy - 8}" r="${rad}" fill="url(#bulbGlow)" opacity="${(0.25 + brightness * 0.75).toFixed(2)}"/>`;
+  }
+
+  // Clear wire gap behind bulb
+  s += `<rect x="${cx - 48}" y="${cy - 22}" width="96" height="44" rx="12" fill="var(--canvas-bg)"/>`;
+  // Bulb leads
+  s += `<path d="M ${cx - 48} ${cy} L ${cx - 16} ${cy} L ${cx - 12} ${cy - 22}" fill="none" stroke="var(--wire-active)" stroke-width="3.5"/>`;
+  s += `<path d="M ${cx + 48} ${cy} L ${cx + 16} ${cy} L ${cx + 12} ${cy - 22}" fill="none" stroke="var(--wire-active)" stroke-width="3.5"/>`;
+  // Glass globe
+  const glassFill = brightness > 0.02 ? `rgba(250, 204, 21, ${(0.14 + brightness * 0.52).toFixed(2)})` : "rgba(148,163,184,0.12)";
+  s += `<circle cx="${cx}" cy="${cy - 18}" r="36" fill="${glassFill}" stroke="${overload ? '#ef4444' : '#facc15'}" stroke-width="3"/>`;
+  // Filament coil
+  const filCol = brightness > 0.02 ? (overload ? "#ef4444" : "#fef08a") : "#64748b";
+  s += `<path d="M ${cx - 12} ${cy - 22} Q ${cx - 6} ${cy - 38} ${cx} ${cy - 22} Q ${cx + 6} ${cy - 38} ${cx + 12} ${cy - 22}" fill="none" stroke="${filCol}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // Metal Base
+  s += `<rect x="${cx - 15}" y="${cy + 14}" width="30" height="14" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>`;
+  // Label
+  const statusTxt = brightness <= 0.01 ? "બંધ (OFF)" : (overload ? "⚠️ વધુ પ્રવાહ!" : `પ્રકાશ: ${Math.round(brightness * 100)}%`);
+  s += `<text x="${cx}" y="${cy - 62}" text-anchor="middle" fill="${overload ? '#ef4444' : '#facc15'}" font-size="14" font-weight="800">💡 બલ્બ (${state.R.toFixed(1)} Ω) — ${statusTxt}</text>`;
+  return s;
+}
+
+function drawBattery(cx, cy, voltage) {
+  const cells = Math.min(4, Math.max(1, Math.ceil(voltage / 6)));
+  const span = cells * 26;
+  const xL = cx - span / 2;
+  const xR = cx + span / 2;
+  let s = `<rect x="${xL - 8}" y="${cy - 34}" width="${span + 16}" height="68" rx="10" fill="var(--canvas-bg)"/>`;
+
+  for (let i = 0; i < cells; i++) {
+    const bx = xL + i * 26;
+    // Tall positive plate (left)
+    s += `<line x1="${bx + 4}" y1="${cy - 28}" x2="${bx + 4}" y2="${cy + 28}" stroke="#ef4444" stroke-width="3.8" stroke-linecap="round"/>`;
+    // Short thick negative plate (right)
+    s += `<line x1="${bx + 17}" y1="${cy - 15}" x2="${bx + 17}" y2="${cy + 15}" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>`;
+    if (i < cells - 1) {
+      s += `<line x1="${bx + 20}" y1="${cy}" x2="${bx + 30}" y2="${cy}" stroke="var(--wire-col)" stroke-width="3" stroke-dasharray="3,2"/>`;
+    }
+  }
+  s += `<text x="${xL - 12}" y="${cy - 12}" text-anchor="middle" fill="#ef4444" font-size="18" font-weight="800">+</text>`;
+  s += `<text x="${xR + 12}" y="${cy - 12}" text-anchor="middle" fill="#38bdf8" font-size="20" font-weight="800">−</text>`;
+  s += `<rect x="${cx - 64}" y="${cy + 34}" width="128" height="24" rx="8" fill="rgba(239,68,68,0.16)" stroke="#ef4444"/>`;
+  s += `<text x="${cx}" y="${cy + 50}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">🔋 બેટરી: ${voltage.toFixed(1)} V</text>`;
+  return s;
+}
+
+function drawMainSwitch(cx, cy, isOn) {
+  let s = `<g class="svg-clickable" id="svgMainSwitch">`;
+  s += `<rect x="${cx - 44}" y="${cy - 34}" width="88" height="58" rx="10" fill="var(--canvas-bg)"/>`;
+  s += `<circle cx="${cx - 28}" cy="${cy}" r="5.5" fill="#facc15"/>`;
+  s += `<circle cx="${cx + 28}" cy="${cy}" r="5.5" fill="#facc15"/>`;
+  if (isOn) {
+    s += `<line x1="${cx - 28}" y1="${cy}" x2="${cx + 28}" y2="${cy}" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>`;
+    s += `<text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="#22c55e" font-size="12.5" font-weight="800">કળ: બંધ (ON)</text>`;
+  } else {
+    s += `<line x1="${cx - 28}" y1="${cy}" x2="${cx + 22}" y2="${cy - 26}" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>`;
+    s += `<text x="${cx}" y="${cy + 28}" text-anchor="middle" fill="#ef4444" font-size="12.5" font-weight="800">કળ: ખુલ્લી (OFF)</text>`;
+  }
+  s += `</g>`;
+  return s;
+}
+
+function drawMeterCircle(cx, cy, letter, valText, color, labelPos = "right") {
+  let s = `<g>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="26" fill="var(--surface)" stroke="${color}" stroke-width="3.5"/>`;
+  s += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" fill="${color}" font-size="20" font-weight="800">${letter}</text>`;
+  const bx = labelPos === "right" ? cx + 34 : (labelPos === "bottom" ? cx - 48 : cx - 126);
+  const by = labelPos === "bottom" ? cy + 32 : cy - 14;
+  s += `<rect x="${bx}" y="${by}" width="96" height="27" rx="8" fill="var(--surface-2)" stroke="${color}" stroke-width="1.5"/>`;
+  s += `<text x="${bx + 48}" y="${by + 18}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">${valText}</text>`;
+  s += `</g>`;
+  return s;
+}
+
+function renderCircuitSVG(calc) {
+  const W = 1000, H = 500;
+  const dotCol = state.flowType === "conv" ? "#facc15" : "#38bdf8";
+
+  let out = `
+  <defs>
+    <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heatGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>`;
+
+  // Grid Background
+  for (let gx = 40; gx < W; gx += 40) out += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="var(--grid-line)" stroke-width="1"/>`;
+  for (let gy = 40; gy < H; gy += 40) out += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="var(--grid-line)" stroke-width="1"/>`;
+
+  // NJ Classes Watermark
+  out += `<text x="${W - 16}" y="25" text-anchor="end" fill="var(--text-muted)" opacity="0.55" font-size="13" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
+
+  if (state.mode === "ohms") {
+    // Main loop path
+    const cwPath = "M 455 405 L 150 405 L 150 115 L 840 115 L 840 405 L 545 405";
+    const ccwPath = "M 545 405 L 840 405 L 840 115 L 150 115 L 150 405 L 455 405";
+    const activePath = state.flowType === "conv" ? cwPath : ccwPath;
+
+    out += `<path d="${cwPath}" fill="none" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5" stroke-linejoin="round"/>`;
+    if (!calc.isOpen && calc.I > 0) {
+      out += `<path class="flow-dots" d="${activePath}" stroke="${dotCol}" stroke-width="6.5" style="animation-duration:${flowDuration(calc.I)}"/>`;
+    }
+
+    // Parallel Voltmeter Branch
+    if (state.showMeters) {
+      out += `<path d="M 330 115 L 330 235 L 670 235 L 670 115" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="6,4"/>`;
+      out += `<circle cx="330" cy="115" r="5" fill="#a855f7"/><circle cx="670" cy="115" r="5" fill="#a855f7"/>`;
+      out += drawMeterCircle(500, 235, "V", `${calc.isOpen ? "0.0" : state.V.toFixed(1)} V`, "#a855f7", "bottom");
+      out += drawMeterCircle(840, 255, "A", `${calc.I.toFixed(2)} A`, "#22c55e", "right");
+    }
+
+    // Load: Resistor or Glowing Bulb
+    if (state.loadType === "bulb") {
+      out += drawBulbVisual(500, 115, calc.P, calc.I);
+    } else {
+      out += drawResistorZigzag(500, 115, 160, 34, `અવરોધ R = ${state.R.toFixed(1)} Ω`, `પાવર P = ${calc.P.toFixed(1)} W`, calc.P / 50, false);
+    }
+
+    out += drawBattery(500, 405, state.V);
+    out += drawMainSwitch(715, 405, state.switchOn);
+    out += `<text x="28" y="30" fill="var(--accent)" font-size="15" font-weight="800">⚡ ઓહ્મનો નિયમ પરિપથ (V = I × R)</text>`;
+
+  } else if (state.mode === "series") {
+    const cwPath = "M 455 405 L 110 405 L 110 135 L 860 135 L 860 405 L 545 405";
+    const ccwPath = "M 545 405 L 860 405 L 860 135 L 110 135 L 110 405 L 455 405";
+    const activePath = state.flowType === "conv" ? cwPath : ccwPath;
+
+    out += `<path d="${cwPath}" fill="none" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5" stroke-linejoin="round"/>`;
+    if (!calc.isOpen && calc.I > 0) {
+      out += `<path class="flow-dots" d="${activePath}" stroke="${dotCol}" stroke-width="6.5" style="animation-duration:${flowDuration(calc.I)}"/>`;
+    }
+
+    // 3 Resistors in Series
+    out += drawResistorZigzag(245, 135, 115, 30, `R₁ = ${state.R1} Ω`, `V₁ = ${calc.V1.toFixed(2)} V`, (calc.I * calc.I * state.R1) / 35, false);
+    out += drawResistorZigzag(485, 135, 115, 30, `R₂ = ${state.R2} Ω`, state.seriesR2Broken ? "તાર તૂટેલો છે!" : `V₂ = ${calc.V2.toFixed(2)} V`, (calc.I * calc.I * state.R2) / 35, state.seriesR2Broken);
+    out += drawResistorZigzag(725, 135, 115, 30, `R₃ = ${state.R3} Ω`, `V₃ = ${calc.V3.toFixed(2)} V`, (calc.I * calc.I * state.R3) / 35, false);
+
+    // Verification Banner inside SVG
+    out += `<rect x="195" y="220" width="580" height="40" rx="11" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)"/>`;
+    if (state.seriesR2Broken) {
+      out += `<text x="485" y="245" text-anchor="middle" fill="#f87171" font-size="14" font-weight="800">⚠️ શ્રેણીમાં એક અવરોધ (R₂) તૂટી જતાં આખો પરિપથ બંધ થઈ ગયો (I = 0 A)!</text>`;
+    } else {
+      out += `<text x="485" y="245" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">સમાન પ્રવાહ I = ${calc.I.toFixed(2)} A | કુલ V = V₁ + V₂ + V₃ = ${(calc.V1 + calc.V2 + calc.V3).toFixed(1)} V</text>`;
+    }
+
+    if (state.showMeters) {
+      out += drawMeterCircle(860, 265, "A", `${calc.I.toFixed(2)} A`, "#22c55e", "right");
+    }
+    out += drawBattery(500, 405, state.V);
+    out += drawMainSwitch(715, 405, state.switchOn);
+    out += `<text x="28" y="30" fill="var(--accent)" font-size="15" font-weight="800">🔗 અવરોધોનું શ્રેણી જોડાણ (Rs = R₁ + R₂ + R₃)</text>`;
+
+  } else {
+    // PARALLEL CIRCUIT
+    const mainLeft = "M 455 415 L 110 415 L 110 190 L 210 190";
+    const mainRight = "M 775 190 L 860 190 L 860 415 L 545 415";
+    const mainLeftRev = "M 210 190 L 110 190 L 110 415 L 455 415";
+    const mainRightRev = "M 545 415 L 860 415 L 860 190 L 775 190";
+
+    // Draw Main Bus Rails
+    out += `<path d="${mainLeft}" fill="none" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5" stroke-linejoin="round"/>`;
+    out += `<path d="${mainRight}" fill="none" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5" stroke-linejoin="round"/>`;
+    out += `<line x1="210" y1="88" x2="210" y2="292" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5"/>`;
+    out += `<line x1="775" y1="88" x2="775" y2="292" stroke="${calc.isOpen ? 'var(--wire-col)' : 'var(--wire-active)'}" stroke-width="5"/>`;
+    out += `<circle cx="210" cy="190" r="6" fill="#facc15"/><circle cx="775" cy="190" r="6" fill="#facc15"/>`;
+
+    if (!calc.isOpen && calc.I > 0) {
+      const mDur = flowDuration(calc.I);
+      out += `<path class="flow-dots" d="${state.flowType === 'conv' ? mainLeft : mainLeftRev}" stroke="${dotCol}" stroke-width="6.5" style="animation-duration:${mDur}"/>`;
+      out += `<path class="flow-dots" d="${state.flowType === 'conv' ? mainRight : mainRightRev}" stroke="${dotCol}" stroke-width="6.5" style="animation-duration:${mDur}"/>`;
+    }
+
+    const branches = [
+      { y: 88, r: state.R1, i: calc.I1, on: state.pSwitch[0], lbl: "R₁", sLbl: "S₁", iLbl: "I₁", idx: 0 },
+      { y: 190, r: state.R2, i: calc.I2, on: state.pSwitch[1], lbl: "R₂", sLbl: "S₂", iLbl: "I₂", idx: 1 },
+      { y: 292, r: state.R3, i: calc.I3, on: state.pSwitch[2], lbl: "R₃", sLbl: "S₃", iLbl: "I₃", idx: 2 }
+    ];
+
+    branches.forEach(br => {
+      const active = state.switchOn && br.on;
+      const bPath = state.flowType === "conv" ? `M 210 ${br.y} L 775 ${br.y}` : `M 775 ${br.y} L 210 ${br.y}`;
+      out += `<line x1="210" y1="${br.y}" x2="775" y2="${br.y}" stroke="${active ? 'var(--wire-active)' : 'var(--wire-col)'}" stroke-width="4"/>`;
+      if (active && br.i > 0) {
+        out += `<path class="flow-dots" d="${bPath}" stroke="${dotCol}" stroke-width="5.5" style="animation-duration:${flowDuration(br.i)}"/>`;
+      }
+      // Clickable Branch Switch
+      out += `<g class="svg-clickable p-branch-sw" data-bidx="${br.idx}">`;
+      out += `<rect x="265" y="${br.y - 16}" width="56" height="32" rx="8" fill="var(--canvas-bg)" stroke="${br.on ? '#22c55e' : '#ef4444'}" stroke-width="1.5"/>`;
+      out += `<text x="293" y="${br.y + 5}" text-anchor="middle" fill="${br.on ? '#4ade80' : '#f87171'}" font-size="12" font-weight="800">${br.sLbl}:${br.on ? 'ON' : 'OFF'}</text>`;
+      out += `</g>`;
+      // Branch Resistor
+      out += drawResistorZigzag(490, br.y, 120, 26, `${br.lbl} = ${br.r} Ω`, "", (br.i * br.i * br.r) / 40, false);
+      // Branch Current Pill
+      out += `<rect x="630" y="${br.y - 15}" width="115" height="28" rx="8" fill="var(--surface-2)" stroke="${active ? '#22c55e' : 'var(--border)'}"/>`;
+      out += `<text x="687" y="${br.y + 4}" text-anchor="middle" fill="${active ? '#4ade80' : 'var(--text-muted)'}" font-size="12.5" font-weight="800">${br.iLbl} = ${br.i.toFixed(2)} A</text>`;
+    });
+
+    if (state.showMeters) {
+      out += drawMeterCircle(860, 295, "A", `${calc.I.toFixed(2)} A`, "#22c55e", "right");
+    }
+    out += drawBattery(500, 415, state.V);
+    out += drawMainSwitch(715, 415, state.switchOn);
+    out += `<text x="28" y="28" fill="var(--accent)" font-size="15" font-weight="800">🔀 અવરોધોનું સમાંતર જોડાણ (સમાન V = ${state.V.toFixed(1)} V, વહેંચાયેલો પ્રવાહ I = I₁+I₂+I₃)</text>`;
+  }
+
+  circuitSvg.innerHTML = out;
+
+  // Bind direct clicks inside SVG (Main Switch & Parallel Branch Switches)
+  const sw = document.getElementById("svgMainSwitch");
+  if (sw) sw.onclick = toggleMainSwitch;
+  document.querySelectorAll(".p-branch-sw").forEach(el => {
+    el.onclick = () => {
+      const idx = parseInt(el.dataset.bidx, 10);
+      state.pSwitch[idx] = !state.pSwitch[idx];
+      updateAll();
+    };
+  });
+}
+function renderVIGraph(calc) {
+  const gSvg = document.getElementById("viGraphSvg");
+  const W = 520, H = 240;
+  const padL = 56, padR = 24, padT = 22, padB = 42;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const maxV = 24;
+  const maxI = Math.max(4, Math.ceil(Math.max(calc.I, ...state.obsList.map(o => o.I), 24 / (isFinite(calc.Req) && calc.Req > 0 ? calc.Req : 6)) / 2) * 2);
+
+  const xOf = (iVal) => padL + (Math.min(iVal, maxI) / maxI) * plotW;
+  const yOf = (vVal) => padT + plotH - (Math.min(vVal, maxV) / maxV) * plotH;
+
+  let s = "";
+  // Grid & Axes
+  for (let i = 0; i <= 4; i++) {
+    const gy = padT + (plotH / 4) * i;
+    const vTick = maxV - (maxV / 4) * i;
+    s += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--grid-line)" stroke-width="1"/>`;
+    s += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-weight="700">${vTick}V</text>`;
+  }
+  for (let i = 0; i <= 4; i++) {
+    const gx = padL + (plotW / 4) * i;
+    const iTick = ((maxI / 4) * i).toFixed(1);
+    s += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="var(--grid-line)" stroke-width="1"/>`;
+    s += `<text x="${gx}" y="${H - padB + 16}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700">${iTick}A</text>`;
+  }
+
+  s += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--wire-col)" stroke-width="2"/>`;
+  s += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--wire-col)" stroke-width="2"/>`;
+  s += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">વિદ્યુતપ્રવાહ I (એમ્પિયર - A) →</text>`;
+  s += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800" transform="rotate(-90 16 ${padT + plotH / 2})">વોલ્ટેજ V (વોલ્ટ) →</text>`;
+
+  // Theoretical Straight Line for current Req
+  if (isFinite(calc.Req) && calc.Req > 0) {
+    const endI = Math.min(maxI, maxV / calc.Req);
+    const endV = endI * calc.Req;
+    s += `<line x1="${xOf(0)}" y1="${yOf(0)}" x2="${xOf(endI)}" y2="${yOf(endV)}" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="6,4"/>`;
+    s += `<text x="${W - padR - 6}" y="${padT + 14}" text-anchor="end" fill="#38bdf8" font-size="11.5" font-weight="800">ઢાળ = Req = ${calc.Req.toFixed(2)} Ω</text>`;
+  }
+
+  // Recorded Observation Points
+  state.obsList.forEach(pt => {
+    s += `<circle cx="${xOf(pt.I)}" cy="${yOf(pt.V)}" r="4.5" fill="#facc15" stroke="#0f172a" stroke-width="1.2"/>`;
+  });
+
+  // Live Operating Point
+  if (!calc.isOpen) {
+    const cx = xOf(calc.I), cy = yOf(state.V);
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${H - padB}" stroke="#22c55e" stroke-width="1.3" stroke-dasharray="3,3"/>`;
+    s += `<line x1="${padL}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#22c55e" stroke-width="1.3" stroke-dasharray="3,3"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#22c55e" stroke="#fff" stroke-width="2"/>`;
+    s += `<text x="${Math.min(W - 85, cx + 10)}" y="${Math.max(36, cy - 8)}" fill="#4ade80" font-size="11.5" font-weight="800">(${calc.I.toFixed(2)}A, ${state.V.toFixed(1)}V)</text>`;
+  }
+
+  gSvg.innerHTML = s;
+}
+
+function renderObsTable() {
+  const tbody = document.getElementById("obsTableBody");
+  if (!state.obsList.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-muted); padding:18px;">હજુ કોઈ રીડિંગ નોંધ્યું નથી. ઉપર <b>"➕ રીડિંગ નોંધો"</b> બટન દબાવો!</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = state.obsList.map((o, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>${o.modeTxt}</td>
+      <td>${o.V.toFixed(1)} V</td>
+      <td>${o.I.toFixed(2)} A</td>
+      <td><b>${o.R.toFixed(2)} Ω</b></td>
+      <td>${o.P.toFixed(1)} W</td>
+    </tr>
+  `).join("");
+}
+
+function updateDashboard(calc) {
+  // Badges
+  document.getElementById("vBadge").textContent = `${state.V.toFixed(1)} V`;
+  document.getElementById("rBadge").textContent = `${state.R.toFixed(1)} Ω`;
+  document.getElementById("r1Badge").textContent = `${state.R1} Ω`;
+  document.getElementById("r2Badge").textContent = `${state.R2} Ω`;
+  document.getElementById("r3Badge").textContent = `${state.R3} Ω`;
+  document.getElementById("tBadge").textContent = `${state.t} s`;
+
+  // Switch Pill
+  const swBtn = document.getElementById("switchToggleBtn");
+  swBtn.className = `power-pill ${state.switchOn ? "on" : "off"}`;
+  swBtn.textContent = state.switchOn ? "🟢 કળ (Switch): ચાલુ (ON)" : "🔴 કળ (Switch): બંધ (OFF)";
+
+  // Controls Visibility
+  document.getElementById("ohmControls").style.display = state.mode === "ohms" ? "block" : "none";
+  document.getElementById("loadSwitchWrap").style.display = state.mode === "ohms" ? "inline-flex" : "none";
+  document.getElementById("multiRControls").style.display = state.mode === "ohms" ? "none" : "flex";
+
+  // Fault / Parallel Switch Controls
+  const fWrap = document.getElementById("faultControlWrap");
+  if (state.mode === "series") {
+    fWrap.innerHTML = `
+      <span>🔧 શ્રેણી ફોલ્ટ ટેસ્ટ:</span>
+      <button class="branch-btn ${state.seriesR2Broken ? 'off' : 'on'}" id="breakR2Btn">
+        ${state.seriesR2Broken ? '✖ R₂ તૂટેલો છે (જોડો)' : '✔ R₂ જોડાયેલો છે (તોડીને જુઓ)'}
+      </button>`;
+    document.getElementById("breakR2Btn").onclick = () => {
+      state.seriesR2Broken = !state.seriesR2Broken;
+      updateAll();
+    };
+  } else if (state.mode === "parallel") {
+    fWrap.innerHTML = `
+      <span>🔀 શાખાની સ્વીચો:</span>
+      <div style="display:flex; gap:5px;">
+        <button class="branch-btn ${state.pSwitch[0] ? 'on' : 'off'}" data-ps="0">S₁: ${state.pSwitch[0] ? 'ON' : 'OFF'}</button>
+        <button class="branch-btn ${state.pSwitch[1] ? 'on' : 'off'}" data-ps="1">S₂: ${state.pSwitch[1] ? 'ON' : 'OFF'}</button>
+        <button class="branch-btn ${state.pSwitch[2] ? 'on' : 'off'}" data-ps="2">S₃: ${state.pSwitch[2] ? 'ON' : 'OFF'}</button>
+      </div>`;
+    fWrap.querySelectorAll("[data-ps]").forEach(b => {
+      b.onclick = () => {
+        const i = parseInt(b.dataset.ps, 10);
+        state.pSwitch[i] = !state.pSwitch[i];
+        updateAll();
+      };
+    });
+  }
+
+  // Math Cells
+  document.getElementById("mV").textContent = `${state.V.toFixed(1)} V`;
+  document.getElementById("mR").textContent = isFinite(calc.Req) ? `${calc.Req.toFixed(2)} Ω` : "∞ (ખુલ્લો પરિપથ)";
+  document.getElementById("mI").textContent = `${calc.I.toFixed(2)} A`;
+  document.getElementById("mP").textContent = `${calc.P.toFixed(1)} W`;
+  document.getElementById("mH").textContent = `${calc.H.toFixed(1)} J (જૂલ)`;
+
+  // Step-by-Step Math & Formula Display
+  const fDisp = document.getElementById("formulaDisplay");
+  const stepEl = document.getElementById("stepCalcBody");
+  if (state.mode === "ohms") {
+    fDisp.textContent = "ઓહ્મનો નિયમ: V = I × R ⇒ I = V / R";
+    stepEl.innerHTML = calc.isOpen
+      ? `કળ ખુલ્લી (OFF) હોવાથી પરિપથ પૂર્ણ નથી ⇒ <b>I = 0.00 A</b>`
+      : `1) I = V / R = ${state.V.toFixed(1)} / ${state.R.toFixed(1)} = <b>${calc.I.toFixed(2)} A</b><br>`
+        + `2) પાવર P = V × I = ${state.V.toFixed(1)} × ${calc.I.toFixed(2)} = <b>${calc.P.toFixed(1)} W</b><br>`
+        + `3) ઉષ્મા H = I²Rt = (${calc.I.toFixed(2)})² × ${state.R.toFixed(1)} × ${state.t} = <b>${calc.H.toFixed(1)} J</b>`;
+  } else if (state.mode === "series") {
+    fDisp.textContent = "શ્રેણી જોડાણ: Rs = R₁ + R₂ + R₃";
+    stepEl.innerHTML = state.seriesR2Broken
+      ? `<b>R₂ તૂટી જવાથી</b> પરિપથ ખુલ્લો થઈ ગયો ⇒ <b>I = 0 A</b> (બધા ઉપકરણો બંધ)`
+      : `1) Rs = ${state.R1} + ${state.R2} + ${state.R3} = <b>${calc.Req.toFixed(1)} Ω</b><br>`
+        + `2) I = V / Rs = ${state.V.toFixed(1)} / ${calc.Req.toFixed(1)} = <b>${calc.I.toFixed(2)} A</b><br>`
+        + `3) V₁=${calc.V1.toFixed(1)}V, V₂=${calc.V2.toFixed(1)}V, V₃=${calc.V3.toFixed(1)}V`;
+  } else {
+    fDisp.textContent = "સમાંતર જોડાણ: 1/Rp = 1/R₁ + 1/R₂ + 1/R₃";
+    stepEl.innerHTML = calc.isOpen
+      ? `કોઈ શાખા અથવા મુખ્ય કળ ચાલુ નથી ⇒ <b>I = 0.00 A</b>`
+      : `1) સમતુલ્ય અવરોધ <b>Rp = ${calc.Req.toFixed(2)} Ω</b> (સૌથી નાના અવરોધ કરતાં પણ ઓછો)<br>`
+        + `2) I₁=${calc.I1.toFixed(2)}A, I₂=${calc.I2.toFixed(2)}A, I₃=${calc.I3.toFixed(2)}A<br>`
+        + `3) કુલ I = I₁ + I₂ + I₃ = <b>${calc.I.toFixed(2)} A</b>`;
+  }
+
+  // 4 Concept Cards & Practical Use Banner
+  const curLevel = calc.I === 0 ? "શૂન્ય પ્રવાહ (બંધ)" : (calc.I < 1.5 ? "ઓછો પ્રવાહ" : (calc.I < 5 ? "મધ્યમ પ્રવાહ" : "ઊંચો પ્રવાહ 🔥"));
+  document.getElementById("res2Val").textContent = `${calc.I.toFixed(2)} A (${curLevel})`;
+  document.getElementById("res3Val").textContent = `${calc.Q.toFixed(1)} C (${state.t} સેકન્ડમાં)`;
+
+  if (state.mode === "ohms") {
+    document.getElementById("res1Label").textContent = "૧. ઓહ્મનો નિયમ";
+    document.getElementById("res1Val").textContent = "V ∝ I (V / I = R અચળ)";
+    document.getElementById("res4Label").textContent = "૪. અવરોધ અને પ્રવાહનો સંબંધ";
+    document.getElementById("res4Val").textContent = "અવરોધ વધારતાં વિદ્યુતપ્રવાહ ઘટે છે (I ∝ 1/R)";
+    document.getElementById("resApp").textContent = "ઓહ્મના નિયમનો ઉપયોગ ઇલેક્ટ્રિક હીટર, ઇસ્ત્રી, ટોસ્ટર, ફ્યુઝ અને પંખાના રેગ્યુલેટરમાં યોગ્ય અવરોધ અને પ્રવાહ નક્કી કરવા માટે થાય છે.";
+  } else if (state.mode === "series") {
+    document.getElementById("res1Label").textContent = "૧. શ્રેણી જોડાણનો ગુણધર્મ";
+    document.getElementById("res1Val").textContent = "દરેક અવરોધમાંથી સમાન પ્રવાહ (I) વહે છે";
+    document.getElementById("res4Label").textContent = "૪. શ્રેણી જોડાણનો ગેરફાયદો";
+    document.getElementById("res4Val").textContent = "એક ઉપકરણ બગડે તો બધા ઉપકરણો બંધ થઈ જાય છે";
+    document.getElementById("resApp").textContent = "દિવાળીની સુશોભનની સીરીઝ લાઇટ્સ (Fairy Lights) અને પરિપથમાં સુરક્ષા માટે ફ્યુઝ તથા એમીટરને હંમેશા શ્રેણીમાં જોડવામાં આવે છે.";
+  } else {
+    document.getElementById("res1Label").textContent = "૧. સમાંતર જોડાણનો ગુણધર્મ";
+    document.getElementById("res1Val").textContent = "દરેક શાખામાં સમાન વોલ્ટેજ (V) મળે છે";
+    document.getElementById("res4Label").textContent = "૪. સમાંતર જોડાણનો ફાયદો";
+    document.getElementById("res4Val").textContent = "કુલ અવરોધ ઘટે છે અને દરેક ઉપકરણ અલગ ચાલુ-બંધ થાય છે";
+    document.getElementById("resApp").textContent = "ઘરગથ્થુ વાયરિંગમાં બલ્બ, પંખા, ટીવી અને ફ્રિજને હંમેશા સમાંતર જોડાણમાં જોડાય છે જેથી દરેકને પૂરા 220V મળે અને અલગ સ્વીચથી નિયંત્રિત કરી શકાય.";
+  }
+}
+
+function updateAll() {
+  const calc = computeCircuit();
+  updateDashboard(calc);
+  renderCircuitSVG(calc);
+  renderVIGraph(calc);
+}
+
+// Switch & Controls Listeners
+function toggleMainSwitch() {
+  stopAutoDemo();
+  state.switchOn = !state.switchOn;
+  updateAll();
+}
+document.getElementById("switchToggleBtn").onclick = toggleMainSwitch;
+
+document.querySelectorAll(".mode-tab").forEach(tab => {
+  tab.onclick = () => {
+    stopAutoDemo();
+    document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    state.mode = tab.dataset.mode;
+    updateAll();
+  };
+});
+
+document.getElementById("loadResistorBtn").onclick = () => {
+  state.loadType = "resistor";
+  document.getElementById("loadResistorBtn").classList.add("active");
+  document.getElementById("loadBulbBtn").classList.remove("active");
+  updateAll();
+};
+document.getElementById("loadBulbBtn").onclick = () => {
+  state.loadType = "bulb";
+  document.getElementById("loadBulbBtn").classList.add("active");
+  document.getElementById("loadResistorBtn").classList.remove("active");
+  updateAll();
+};
+
+document.getElementById("flowConvBtn").onclick = () => {
+  state.flowType = "conv";
+  document.getElementById("flowConvBtn").classList.add("active");
+  document.getElementById("flowElecBtn").classList.remove("active");
+  updateAll();
+};
+document.getElementById("flowElecBtn").onclick = () => {
+  state.flowType = "elec";
+  document.getElementById("flowElecBtn").classList.add("active");
+  document.getElementById("flowConvBtn").classList.remove("active");
+  updateAll();
+};
+
+document.getElementById("chkShowMeters").onchange = (e) => {
+  state.showMeters = e.target.checked;
+  updateAll();
+};
+
+function bindStepper(sliderId, minusId, plusId, key, min, max, step) {
+  const sl = document.getElementById(sliderId);
+  const apply = (val) => {
+    stopAutoDemo();
+    const clamped = Math.max(min, Math.min(max, Math.round(val / step) * step));
+    state[key] = clamped;
+    sl.value = clamped;
+    updateAll();
+  };
+  sl.oninput = () => apply(parseFloat(sl.value));
+  document.getElementById(minusId).onclick = () => apply(state[key] - step);
+  document.getElementById(plusId).onclick = () => apply(state[key] + step);
+}
+
+bindStepper("vSlider", "vMinus", "vPlus", "V", 1, 24, 0.5);
+bindStepper("rSlider", "rMinus", "rPlus", "R", 1, 30, 0.5);
+bindStepper("r1Slider", "r1Minus", "r1Plus", "R1", 1, 20, 1);
+bindStepper("r2Slider", "r2Minus", "r2Plus", "R2", 1, 20, 1);
+bindStepper("r3Slider", "r3Minus", "r3Plus", "R3", 1, 20, 1);
+bindStepper("tSlider", "tMinus", "tPlus", "t", 1, 60, 1);
+
+document.getElementById("resetBtn").onclick = () => {
+  stopAutoDemo();
+  state.switchOn = true;
+  state.V = 12; document.getElementById("vSlider").value = 12;
+  state.R = 6; document.getElementById("rSlider").value = 6;
+  state.R1 = 4; document.getElementById("r1Slider").value = 4;
+  state.R2 = 6; document.getElementById("r2Slider").value = 6;
+  state.R3 = 12; document.getElementById("r3Slider").value = 12;
+  state.t = 10; document.getElementById("tSlider").value = 10;
+  state.seriesR2Broken = false;
+  state.pSwitch = [true, true, true];
+  updateAll();
+};
+
+// Observation Table Recording
+document.getElementById("recordBtn").onclick = () => {
+  const calc = computeCircuit();
+  if (calc.isOpen || calc.I <= 0) {
+    alert("રીડિંગ નોંધવા માટે પહેલા પરિપથની કળ (Switch) ચાલુ કરો!");
+    return;
+  }
+  const mMap = { ohms: "ઓહ્મ", series: "શ્રેણી", parallel: "સમાંતર" };
+  state.obsList.push({
+    modeTxt: mMap[state.mode],
+    V: state.V,
+    I: calc.I,
+    R: calc.Req,
+    P: calc.P
+  });
+  renderObsTable();
+  renderVIGraph(calc);
+};
+
+document.getElementById("clearObsBtn").onclick = () => {
+  state.obsList = [];
+  renderObsTable();
+  updateAll();
+};
+
+// Auto-Demo Mode
+function stopAutoDemo() {
+  if (state.autoDemoTimer) {
+    clearInterval(state.autoDemoTimer);
+    state.autoDemoTimer = null;
+    const b = document.getElementById("autoDemoBtn");
+    b.textContent = "▶ ઓટો-ડેમો";
+    b.className = "btn btn-emerald";
+  }
+}
+
+document.getElementById("autoDemoBtn").onclick = () => {
+  if (state.autoDemoTimer) { stopAutoDemo(); return; }
+  state.switchOn = true;
+  const b = document.getElementById("autoDemoBtn");
+  b.textContent = "⏹ ડેમો રોકો";
+  b.className = "btn btn-danger";
+  state.autoDemoTimer = setInterval(() => {
+    let nextV = state.V + state.autoDir * 0.5;
+    if (nextV >= 24) { nextV = 24; state.autoDir = -1; }
+    if (nextV <= 2) { nextV = 2; state.autoDir = 1; }
+    state.V = nextV;
+    document.getElementById("vSlider").value = nextV;
+    updateAll();
+  }, 110);
+};
+
+// Theme, Fullscreen & PNG Export
+document.getElementById("themeBtn").onclick = () => {
+  document.body.classList.toggle("light-mode");
+  const isL = document.body.classList.contains("light-mode");
+  document.getElementById("themeBtn").textContent = isL ? "🌙 ડાર્ક" : "☀️ લાઇટ";
+  updateAll();
+};
+
+document.getElementById("fullscreenBtn").onclick = () => {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+};
+
+document.getElementById("downloadPngBtn").onclick = () => {
+  try {
+    const cs = getComputedStyle(document.body);
+    let txt = new XMLSerializer().serializeToString(circuitSvg);
+    ["--canvas-bg", "--grid-line", "--wire-col", "--wire-active", "--text", "--text-muted", "--surface", "--surface-2", "--accent", "--border"].forEach(v => {
+      txt = txt.split(`var(${v})`).join(cs.getPropertyValue(v).trim());
+    });
+    const bg = cs.getPropertyValue("--canvas-bg").trim();
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([txt], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = 1200; c.height = 600;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 600);
+      ctx.drawImage(img, 0, 0, 1200, 600);
+      URL.revokeObjectURL(url);
+      const a = document.createElement("a");
+      a.download = `NJ_Classes_Circuit_${state.mode}.png`;
+      a.href = c.toDataURL("image/png");
+      a.click();
+    };
+    img.src = url;
+  } catch (e) {
+    alert("તમારા બ્રાઉઝરમાં PNG ડાઉનલોડ સપોર્ટ નથી. તમે સ્ક્રીનશોટ લઈ શકો છો.");
+  }
+};
+
+// NCERT Circuit Symbols Modal
+const SYMBOLS = [
+  { name: "વિદ્યુત કોષ (Cell)", svg: `<line x1="20" y1="24" x2="62" y2="24" stroke="#38bdf8" stroke-width="3"/><line x1="62" y1="8" x2="62" y2="40" stroke="#ef4444" stroke-width="3.5"/><line x1="78" y1="15" x2="78" y2="33" stroke="#38bdf8" stroke-width="6"/><line x1="78" y1="24" x2="120" y2="24" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "બેટરી (કોષોનું સંયોજન)", svg: `<line x1="15" y1="24" x2="42" y2="24" stroke="#38bdf8" stroke-width="3"/><line x1="42" y1="9" x2="42" y2="39" stroke="#ef4444" stroke-width="3"/><line x1="54" y1="15" x2="54" y2="33" stroke="#38bdf8" stroke-width="5"/><line x1="54" y1="24" x2="72" y2="24" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/><line x1="72" y1="9" x2="72" y2="39" stroke="#ef4444" stroke-width="3"/><line x1="84" y1="15" x2="84" y2="33" stroke="#38bdf8" stroke-width="5"/><line x1="84" y1="24" x2="125" y2="24" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "ખુલ્લી કળ (Open Switch)", svg: `<line x1="18" y1="26" x2="52" y2="26" stroke="#38bdf8" stroke-width="3"/><circle cx="52" cy="26" r="4" fill="#facc15"/><line x1="52" y1="26" x2="86" y2="10" stroke="#ef4444" stroke-width="3"/><circle cx="88" cy="26" r="4" fill="#facc15"/><line x1="88" y1="26" x2="122" y2="26" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "બંધ કળ (Closed Switch)", svg: `<line x1="18" y1="24" x2="52" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="52" cy="24" r="4" fill="#facc15"/><line x1="52" y1="24" x2="88" y2="24" stroke="#22c55e" stroke-width="3.5"/><circle cx="88" cy="24" r="4" fill="#facc15"/><line x1="88" y1="24" x2="122" y2="24" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "અવરોધ (Resistor R)", svg: `<path d="M15 24 L35 24 L43 12 L55 36 L67 12 L79 36 L91 12 L100 24 L125 24" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>` },
+  { name: "રિહોસ્ટેટ (ચલ અવરોધ)", svg: `<path d="M15 28 L35 28 L43 16 L55 40 L67 16 L79 40 L91 16 L100 28 L125 28" fill="none" stroke="#38bdf8" stroke-width="3"/><line x1="35" y1="42" x2="102" y2="8" stroke="#facc15" stroke-width="2.5"/><polygon points="105,6 94,7 100,15" fill="#facc15"/>` },
+  { name: "વિદ્યુત બલ્બ (Bulb)", svg: `<line x1="18" y1="30" x2="52" y2="30" stroke="#38bdf8" stroke-width="3"/><path d="M52 30 Q60 8 70 24 Q80 8 88 30" fill="none" stroke="#facc15" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#facc15" stroke-width="2"/><line x1="88" y1="30" x2="122" y2="30" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "એમીટર (Ammeter - શ્રેણી)", svg: `<line x1="15" y1="24" x2="50" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#22c55e" stroke-width="3"/><text x="70" y="30" text-anchor="middle" fill="#22c55e" font-size="16" font-weight="800">A</text><line x1="90" y1="24" x2="125" y2="24" stroke="#38bdf8" stroke-width="3"/>` },
+  { name: "વોલ્ટમીટર (Voltmeter - સમાંતર)", svg: `<line x1="15" y1="24" x2="50" y2="24" stroke="#38bdf8" stroke-width="3"/><circle cx="70" cy="24" r="18" fill="none" stroke="#a855f7" stroke-width="3"/><text x="70" y="30" text-anchor="middle" fill="#a855f7" font-size="16" font-weight="800">V<
