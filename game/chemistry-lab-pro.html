@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes Virtual Chemistry Lab PRO — ધોરણ 9, 10, 11 અને 12 NCERT ના 165+ રાસાયણિક સૂત્રોની ઇન્ટરેક્ટિવ ફુલ-સ્ક્રીન કેમેસ્ટ્રી લેબ">
+<title>NJ Classes — Virtual Chemistry Lab PRO (Std 9-12) | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg-1: #040814;
+    --bg-2: #0c1630;
+    --surface: rgba(15, 23, 42, 0.88);
+    --surface-solid: #0f172a;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: rgba(56, 189, 248, 0.28);
+    --glow: 0 0 24px rgba(56, 189, 248, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-1);
+    color: var(--text);
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Fullscreen App Wrapper */
+  #gameWrapper {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 35%, #11224a 0%, #070e22 55%, #030611 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    touch-action: manipulation;
+  }
+
+  #gameWrapper:fullscreen,
+  #gameWrapper:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+  }
+
+  /* Live Physics Canvas */
+  #gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  /* Top Premium Navigation Bar */
+  #topBar {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 58, 138, 0.88), rgba(88, 28, 135, 0.86));
+    border-bottom: 1.5px solid var(--border);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+    flex-shrink: 0;
+  }
+
+  .brand-titles h1 {
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .brand-titles span {
+    font-size: 0.68rem;
+    color: #bae6fd;
+    font-weight: 700;
+    display: block;
+  }
+
+  .top-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .top-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+  .top-btn:hover { background: rgba(255, 255, 255, 0.26); }
+  .top-btn:active { transform: scale(0.94); }
+  .top-btn.gold { background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; border-color: transparent; }
+  .top-btn.exit { background: linear-gradient(135deg, #ef4444, #dc2626); border-color: transparent; }
+
+  /* Mode Switcher Strip */
+  #modeStrip {
+    position: relative;
+    z-index: 28;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(7, 13, 28, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+  }
+
+  .mode-pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mode-btn {
+    border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.8);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+
+  /* Challenge Target Banner */
+  #challengeBar {
+    position: relative;
+    z-index: 27;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 12px 0;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 58, 237, 0.24));
+    border: 1.5px solid rgba(250, 204, 21, 0.6);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+
+  .ch-info { text-align: left; }
+  .ch-tag { font-size: 0.7rem; font-weight: 800; color: #fde047; }
+  .ch-target { font-size: 0.96rem; font-weight: 800; color: #fff; }
+  .ch-actions { display: flex; gap: 6px; }
+  /* Bottom Interactive Controls Area */
+  #bottomDock {
+    position: relative;
+    z-index: 30;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  /* Live Formula Selection Tray + Mix Button */
+  #trayZone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+  }
+
+  #actionRow {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  #mixBtn {
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 800;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+    cursor: pointer;
+    animation: pulseMix 1.8s infinite;
+  }
+  @keyframes pulseMix {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .tray-mini-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.88);
+    color: #fff;
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .tray-mini-btn:active { transform: scale(0.94); }
+
+  #selectionTray {
+    display: none;
+    pointer-events: auto;
+    max-width: 96%;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1.5px solid var(--accent);
+    padding: 6px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--glow);
+  }
+
+  .tray-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 0 3px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tray-chip:hover { background: rgba(239, 68, 68, 0.35); border-color: #ef4444; }
+  .tray-chip small { font-size: 0.68rem; opacity: 0.8; }
+
+  /* Element Dock Container */
+  #dockPanel {
+    pointer-events: auto;
+    background: rgba(7, 12, 26, 0.94);
+    border-top: 1.5px solid var(--border);
+    backdrop-filter: blur(12px);
+    padding: 7px 0 9px;
+  }
+
+  .dock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 12px 6px;
+    overflow-x: auto;
+  }
+
+  .cat-tabs, .mult-tabs {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .cat-btn, .mult-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(30, 41, 59, 0.85);
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-btn.active { background: var(--accent); color: #0f172a; border-color: transparent; }
+  .mult-btn.active { background: var(--gold); color: #0f172a; border-color: transparent; }
+
+  #elementScroll {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 0;
+  }
+  #elementScroll::-webkit-scrollbar { height: 5px; }
+  #elementScroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+  #elementList {
+    display: inline-flex;
+    gap: 8px;
+    padding: 2px 12px;
+  }
+
+  .elem-btn {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(145deg, #162038, #0f172a);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  .elem-btn:active { transform: scale(0.9); }
+  .elem-z { position: absolute; top: 3px; left: 5px; font-size: 0.58rem; color: #94a3b8; font-weight: 800; }
+  .elem-sym { font-size: 1.15rem; font-weight: 900; line-height: 1.05; }
+  .elem-name { font-size: 0.6rem; color: #cbd5e1; margin-top: 2px; max-width: 56px; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Result Popup Overlay */
+  #resultOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #resultOverlay.open { display: flex; }
+
+  #resultBox {
+    background: linear-gradient(160deg, #0f172a, #172554);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 22px 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 0 50px rgba(56, 189, 248, 0.45);
+    animation: popIn 0.24s ease-out;
+  }
+  @keyframes popIn { from { transform: scale(0.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .res-formula { font-size: 2.2rem; font-weight: 900; color: #fff; margin: 6px 0 4px; text-shadow: 0 0 18px rgba(56, 189, 248, 0.65); }
+  .res-name { font-size: 1.06rem; font-weight: 800; color: #38bdf8; margin-bottom: 8px; }
+  .res-meta { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .res-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fde047; }
+  .res-eq { background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(56, 189, 248, 0.4); border-radius: 10px; padding: 7px 10px; font-size: 0.8rem; color: #e2e8f0; margin-bottom: 10px; }
+  .res-desc { font-size: 0.88rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; }
+
+  /* Recipe Book Modal (Std 9-12 Encyclopedia) */
+  #bookOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  #bookOverlay.open { display: flex; }
+
+  .book-modal {
+    background: #0f172a;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 900px;
+    height: 88dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.65);
+  }
+
+  .book-head {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .book-head h2 { font-size: 1rem; font-weight: 800; color: #fff; }
+
+  .book-controls {
+    padding: 10px 14px;
+    background: #131f38;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #bookSearch {
+    flex: 1;
+    min-width: 170px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #070d1a;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    outline: none;
+  }
+  #bookSearch:focus { border-color: var(--accent); }
+
+  .book-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+    align-content: start;
+  }
+
+  .recipe-card {
+    background: #17233d;
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .recipe-card.found { border-color: rgba(34, 197, 94, 0.6); background: linear-gradient(145deg, #14273e, #122b2f); }
+  .rc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .rc-f { font-size: 1.2rem; font-weight: 900; color: #38bdf8; }
+  .rc-std { font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(129, 140, 248, 0.25); color: #c7d2fe; }
+  .rc-name { font-size: 0.84rem; font-weight: 800; color: #fff; }
+  .rc-desc { font-size: 0.74rem; color: #94a3b8; line-height: 1.4; }
+  .rc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .rc-atoms { font-size: 0.7rem; color: #fde047; font-weight: 700; }
+
+  /* Premium Intro Splash Screen */
+  #introScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at 50% 25%, #1e3a8a 0%, #0b132b 50%, #030712 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+  }
+
+  .splash-card {
+    max-width: 520px;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 26px;
+    padding: 26px 22px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .splash-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .nj-splash-badge {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .author-splash-badge {
+    background: rgba(250, 204, 21, 0.18);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .splash-icon { font-size: 3.4rem; margin-bottom: 6px; filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.7)); }
+  .splash-card h1 { font-size: 1.7rem; font-weight: 900; color: #38bdf8; text-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+  .splash-sub { font-size: 0.88rem; color: #cbd5e1; margin: 8px 0 16px; line-height: 1.55; }
+
+  .splash-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sf-box {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 9px 6px;
+  }
+  .sf-box strong { display: block; font-size: 1.05rem; color: #facc15; }
+  .sf-box span { font-size: 0.7rem; color: #cbd5e1; font-weight: 700; }
+
+  .btn-play-main {
+    width: 100%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444, #db2777);
+    border: none;
+    padding: 14px 28px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 900;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(239, 68, 68, 0.5);
+    animation: pulseMain 1.7s infinite;
+  }
+  @keyframes pulseMain {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .splash-playstore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: #7dd3fc;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .splash-playstore:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    #topBar { padding: 6px 8px; gap: 5px; }
+    .brand-logo { width: 28px; height: 28px; font-size: 0.95rem; }
+    .brand-titles h1 { font-size: 0.84rem; }
+    .brand-titles span { font-size: 0.62rem; }
+    .stat-pill, .top-btn { padding: 4px 8px; font-size: 0.7rem; }
+    #modeStrip { padding: 5px 8px; }
+    .mode-btn { padding: 4px 9px; font-size: 0.7rem; }
+    .elem-btn { width: 56px; height: 56px; }
+    .elem-sym { font-size: 1.05rem; }
+    #mixBtn { padding: 9px 22px; font-size: 0.9rem; }
+    .splash-card { padding: 20px 15px; }
+    .splash-card h1 { font-size: 1.38rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="gameWrapper">
+  <!-- Live Physics Reaction Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Premium Top Bar -->
+  <div id="topBar">
+    <div class="top-brand">
+      <div class="brand-logo">⚗️</div>
+      <div class="brand-titles">
+        <h1>NJ Classes — Chemistry Lab PRO</h1>
+        <span>By Nitesh Jogal • ધોરણ 9, 10, 11, 12 NCERT</span>
+      </div>
+    </div>
+
+    <div class="top-stats">
+      <span class="stat-pill">⭐ <b id="scoreVal">0</b></span>
+      <span class="stat-pill">🧪 <b id="discVal">0/165</b></span>
+      <button class="top-btn gold" onclick="openRecipeBook()">📖 સૂત્રો</button>
+      <button class="top-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+      <button class="top-btn" id="fsBtn" onclick="toggleFullscreen()">⛶</button>
+      <button class="top-btn exit" onclick="exitGame()">Exit ✕</button>
+    </div>
+  </div>
+
+  <!-- Mode Strip -->
+  <div id="modeStrip">
+    <div class="mode-pills">
+      <button class="mode-btn active" id="modeFreeBtn" onclick="setMode('free')">🧪 ફ્રી લેબ</button>
+      <button class="mode-btn" id="modeChallengeBtn" onclick="setMode('challenge')">🎯 મિશન ચેલેન્જ</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <span style="font-size:0.72rem; color:#94a3b8; font-weight:700;" id="atomCountTxt">પરમાણુ: 0 / 45</span>
+      <a class="top-btn" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer" style="padding:3px 9px; font-size:0.7rem;">📲 NJ App</a>
+    </div>
+  </div>
+
+  <!-- Mission Challenge Banner (Visible in Challenge Mode) -->
+  <div id="challengeBar">
+    <div class="ch-info">
+      <div class="ch-tag" id="chTag">🎯 મિશન ચેલેન્જ • સ્ટ્રીક: 0 🔥</div>
+      <div class="ch-target" id="chTargetName">સલ્ફ્યુરિક એસિડ (Sulfuric Acid) બનાવો!</div>
+    </div>
+    <div class="ch-actions">
+      <button class="top-btn gold" onclick="showChallengeHint()">💡 હિન્ટ</button>
+      <button class="top-btn" onclick="nextChallenge()">⏭️ બદલો</button>
+    </div>
+  </div>
+
+  <!-- Bottom Interactive Tray & Element Dock -->
+  <div id="bottomDock">
+    <div id="trayZone">
+      <div id="actionRow">
+        <button class="tray-mini-btn" onclick="undoAtom()">↩️ Undo</button>
+        <button id="mixBtn" onclick="mixElements()">⚗️ MIX IT!</button>
+        <button class="tray-mini-btn" onclick="resetLab(true)">🗑️ Clear</button>
+      </div>
+      <div id="selectionTray"></div>
+    </div>
+
+    <div id="dockPanel">
+      <div class="dock-header">
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-btn active" data-cat="popular">⭐ લોકપ્રિય</button>
+          <button class="cat-btn" data-cat="all">🔬 બધા (39)</button>
+          <button class="cat-btn" data-cat="nonmetal">🟢 અધાતુ/વાયુ</button>
+          <button class="cat-btn" data-cat="metal">🔵 ધાતુ</button>
+          <button class="cat-btn" data-cat="special">🟣 ખાસ/d-બ્લોક</button>
+        </div>
+        <div class="mult-tabs" title="એક ક્લિકમાં કેટલા પરમાણુ ઉમેરવા">
+          <button class="mult-btn active" data-m="1">×1</button>
+          <button class="mult-btn" data-m="2">×2</button>
+          <button class="mult-btn" data-m="5">×5</button>
+        </div>
+      </div>
+
+      <div id="elementScroll">
+        <div id="elementList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Synthesis Result Modal -->
+<div id="resultOverlay">
+  <div id="resultBox">
+    <div id="resultTitle" style="font-size:1.25rem; font-weight:900;"></div>
+    <div id="resultBody"></div>
+    <button class="btn-play-main" onclick="closeResult()" style="padding:10px 28px; font-size:0.98rem; animation:none;">આગળ વધો ✔</button>
+  </div>
+</div>
+
+<!-- Std 9-12 Recipe Book / Formula Encyclopedia Modal -->
+<div id="bookOverlay">
+  <div class="book-modal">
+    <div class="book-head">
+      <h2>📖 NJ Classes સૂત્ર કોષ (ધોરણ 9, 10, 11, 12 NCERT — 165+ સૂત્રો)</h2>
+      <button class="top-btn exit" onclick="closeRecipeBook()">✕ બંધ</button>
+    </div>
+    <div class="book-controls">
+      <input type="text" id="bookSearch" placeholder="🔍 સૂત્ર, નામ અથવા ઉપયોગ શોધો (દા.ત. H2SO4, મીઠું, બેન્ઝિન)..." oninput="renderRecipeBook()">
+      <div class="cat-tabs" id="bookStdFilter">
+        <button class="cat-btn active" data-std="all">બધા ધોરણ</button>
+        <button class="cat-btn" data-std="9-10">ધોરણ 9-10</button>
+        <button class="cat-btn" data-std="11-12">ધોરણ 11-12</button>
+        <button class="cat-btn" data-std="organic">કાર્બનિક</button>
+        <button class="cat-btn" data-std="found">✅ શોધેલા</button>
+      </div>
+    </div>
+    <div class="book-list" id="bookList"></div>
+  </div>
+</div>
+
+<!-- NJ Classes Premium Fullscreen Intro Splash Screen -->
+<div id="introScreen">
+  <div class="splash-card">
+    <div class="splash-badges">
+      <a class="nj-splash-badge" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+      <span class="author-splash-badge">👨‍🏫 By Nitesh Jogal</span>
+    </div>
+    <div class="splash-icon">🧪</div>
+    <h1>કેમેસ્ટ્રી લેબ PRO</h1>
+    <p class="splash-sub">
+      તત્વો મિક્સ કરો અને <b>ધોરણ ૯, ૧૦, ૧૧ અને ૧૨ NCERT</b> ના તમામ રાસાયણિક સૂત્રો લાઇવ પ્રયોગ દ્વારા બનાવો!<br>
+      <span style="color:#7dd3fc; font-size:0.78rem;">(આ પ્રીમિયમ લેબ ઓટોમેટિક ફુલ-સ્ક્રીનમાં ખુલશે • ૧૦૦% ઓફલાઇન)</span>
+    </p>
+    <div class="splash-features">
+      <div class="sf-box"><strong>165+</strong><span>NCERT સૂત્રો</span></div>
+      <div class="sf-box"><strong>39</strong><span>રાસાયણિક તત્વો</span></div>
+      <div class="sf-box"><strong>9 થી 12</strong><span>સંપૂર્ણ અભ્યાસક્રમ</span></div>
+    </div>
+    <button class="btn-play-main" onclick="startGame()">PLAY NOW ▶️</button>
+    <br>
+    <a class="splash-playstore" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+      📲 Google Play Store પર NJ Classes App ડાઉનલોડ કરો ↗
+    </a>
+  </div>
+</div>
+<script>
+// --- 1. AUDIO SYNTHESIS SYSTEM ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+let soundEnabled = true;
+
+function ensureAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'pop') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'success') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now + i * 0.07);
+        g.gain.setValueAtTime(0.18, now + i * 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.45);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.46);
+      });
+    } else if (type === 'error') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(170, now);
+      osc.frequency.linearRampToValueAtTime(65, now + 0.28);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+// --- 2. 39 ELEMENTS DATABASE (100% Bug-Free Two-Letter Support) ---
+const ELEMENTS = [
+  { s:'H',  z:1,  name:'હાઇડ્રોજન',  color:'#e2e8f0', r:17, cat:'nonmetal', pop:true },
+  { s:'O',  z:8,  name:'ઓક્સિજન',    color:'#ef4444', r:22, cat:'nonmetal', pop:true },
+  { s:'C',  z:6,  name:'કાર્બન',     color:'#475569', r:22, cat:'nonmetal', pop:true },
+  { s:'N',  z:7,  name:'નાઇટ્રોજન',   color:'#3b82f6', r:22, cat:'nonmetal', pop:true },
+  { s:'Cl', z:17, name:'ક્લોરિન',    color:'#22c55e', r:24, cat:'nonmetal', pop:true },
+  { s:'S',  z:16, name:'સલ્ફર',      color:'#eab308', r:23, cat:'nonmetal', pop:true },
+  { s:'Na', z:11, name:'સોડિયમ',     color:'#a855f7', r:25, cat:'metal',    pop:true },
+  { s:'K',  z:19, name:'પોટેશિયમ',   color:'#9333ea', r:26, cat:'metal',    pop:true },
+  { s:'Ca', z:20, name:'કેલ્શિયમ',   color:'#64748b', r:26, cat:'metal',    pop:true },
+  { s:'Mg', z:12, name:'મેગ્નેશિયમ', color:'#16a34a', r:24, cat:'metal',    pop:true },
+  { s:'Al', z:13, name:'એલ્યુમિનિયમ',color:'#94a3b8', r:24, cat:'metal',    pop:true },
+  { s:'Fe', z:26, name:'લોખંડ',      color:'#ea580c', r:25, cat:'metal',    pop:true },
+  { s:'Cu', z:29, name:'તાંબું',     color:'#d97706', r:25, cat:'metal',    pop:true },
+  { s:'Zn', z:30, name:'જસત',        color:'#64748b', r:25, cat:'metal',    pop:true },
+  { s:'P',  z:15, name:'ફોસ્ફરસ',    color:'#f97316', r:23, cat:'nonmetal', pop:true },
+  { s:'Ag', z:47, name:'ચાંદી',      color:'#cbd5e1', r:26, cat:'metal',    pop:true },
+  { s:'Pb', z:82, name:'સીસું',      color:'#52525b', r:27, cat:'metal',    pop:true },
+  { s:'Ba', z:56, name:'બેરિયમ',     color:'#14b8a6', r:27, cat:'metal',    pop:true },
+  { s:'Mn', z:25, name:'મેંગેનીઝ',   color:'#c026d3', r:25, cat:'special',  pop:true },
+  { s:'Cr', z:24, name:'ક્રોમિયમ',   color:'#0ea5e9', r:25, cat:'special',  pop:true },
+  { s:'F',  z:9,  name:'ફ્લોરિન',    color:'#facc15', r:22, cat:'nonmetal', pop:false },
+  { s:'Br', z:35, name:'બ્રોમિન',    color:'#b45309', r:25, cat:'nonmetal', pop:false },
+  { s:'I',  z:53, name:'આયોડિન',     color:'#7e22ce', r:26, cat:'nonmetal', pop:false },
+  { s:'Li', z:3,  name:'લિથિયમ',     color:'#c084fc', r:21, cat:'metal',    pop:false },
+  { s:'Be', z:4,  name:'બેરિલિયમ',   color:'#4ade80', r:21, cat:'metal',    pop:false },
+  { s:'B',  z:5,  name:'બોરોન',      color:'#fb7185', r:22, cat:'nonmetal', pop:false },
+  { s:'Si', z:14, name:'સિલિકોન',    color:'#78716c', r:23, cat:'nonmetal', pop:false },
+  { s:'He', z:2,  name:'હીલિયમ',     color:'#fda4af', r:19, cat:'nonmetal', pop:false },
+  { s:'Ne', z:10, name:'નિયોન',      color:'#fb923c', r:22, cat:'nonmetal', pop:false },
+  { s:'Ar', z:18, name:'આર્ગોન',     color:'#38bdf8', r:24, cat:'nonmetal', pop:false },
+  { s:'Xe', z:54, name:'ઝેનોન',      color:'#6366f1', r:27, cat:'special',  pop:false },
+  { s:'Ti', z:22, name:'ટાઇટેનિયમ',  color:'#94a3b8', r:25, cat:'special',  pop:false },
+  { s:'V',  z:23, name:'વેનેડિયમ',   color:'#8b5cf6', r:25, cat:'special',  pop:false },
+  { s:'Co', z:27, name:'કોબાલ્ટ',    color:'#2563eb', r:25, cat:'special',  pop:false },
+  { s:'Ni', z:28, name:'નિકલ',       color:'#10b981', r:25, cat:'special',  pop:false },
+  { s:'Sn', z:50, name:'ટિન (કલાઈ)', color:'#9ca3af', r:26, cat:'special',  pop:false },
+  { s:'Au', z:79, name:'સોનું',      color:'#f59e0b', r:27, cat:'special',  pop:false },
+  { s:'Hg', z:80, name:'પારો',       color:'#a1a1aa', r:27, cat:'special',  pop:false },
+  { s:'U',  z:92, name:'યુરેનિયમ',   color:'#84cc16', r:28, cat:'special',  pop:false }
+];
+
+const EL_MAP = {};
+ELEMENTS.forEach(e => EL_MAP[e.s] = e);
+
+// --- 3A. FORMULA DATABASE: STD 9 & 10 NCERT (COMPLETE) ---
+const RECIPES_9_10 = [
+  // Basics & Gases
+  { f:'H₂O', c:{H:2,O:1}, name:'પાણી (Water)', std:'9-10', cat:'સામાન્ય', eq:'2H₂ + O₂ → 2H₂O', desc:'જીવનનો આધાર અને સાર્વત્રિક દ્રાવક! 💧' },
+  { f:'O₂', c:{O:2}, name:'ઓક્સિજન વાયુ (Oxygen)', std:'9-10', cat:'વાયુ', eq:'2KClO₃ → 2KCl + 3O₂', desc:'સજીવોનો પ્રાણવાયુ અને દહનપોષક વાયુ! 🫁' },
+  { f:'H₂', c:{H:2}, name:'હાઇડ્રોજન વાયુ (Hydrogen)', std:'9-10', cat:'વાયુ', eq:'Zn + H₂SO₄ → ZnSO₄ + H₂↑', desc:'સૌથી હલકો વાયુ; પોપ (ધડાકા) અવાજ સાથે સળગે! 🎈' },
+  { f:'N₂', c:{N:2}, name:'નાઇટ્રોજન વાયુ (Nitrogen)', std:'9-10', cat:'વાયુ', eq:'વાતાવરણમાં 78% N₂', desc:'ચિપ્સના પેકેટમાં ઓક્સિડેશન રોકવા વપરાય! ☁️' },
+  { f:'O₃', c:{O:3}, name:'ઓઝોન (Ozone)', std:'9-10', cat:'વાયુ', eq:'O₂ + [O] → O₃ (UV)', desc:'સૂર્યના હાનિકારક પારજાંબલી (UV) કિરણોથી રક્ષણ આપે! 🛡️' },
+  { f:'Cl₂', c:{Cl:2}, name:'ક્લોરિન વાયુ (Chlorine)', std:'9-10', cat:'વાયુ', eq:'ક્લોર-આલ્કલી પ્રક્રિયા', desc:'પીવાનું પાણી જંતુમુક્ત કરવા અને બ્લીચિંગ પાવડરમાં! 🏊' },
+  { f:'CO₂', c:{C:1,O:2}, name:'કાર્બન ડાયોક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'CaCO₃ → CaO + CO₂↑', desc:'અગ્નિશામકમાં વપરાય; ચૂનાના નીતર્યા પાણીને દૂધિયું બનાવે! 🌬️' },
+  { f:'CO', c:{C:1,O:1}, name:'કાર્બન મોનોક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'2C + O₂(મર્યાદિત) → 2CO', desc:'અપૂર્ણ દહનથી બનતો અત્યંત ઝેરી વાયુ! ☠️' },
+  { f:'NH₃', c:{N:1,H:3}, name:'એમોનિયા (Ammonia)', std:'9-10', cat:'વાયુ', eq:'N₂ + 3H₂ ⇌ 2NH₃ (હેબર)', desc:'યુરિયા ખાતર અને રેફ્રિજરેશનમાં ઉપયોગી તીવ્ર ગંધવાળો વાયુ! 🌱' },
+  { f:'H₂S', c:{H:2,S:1}, name:'હાઇડ્રોજન સલ્ફાઇડ', std:'9-10', cat:'વાયુ', eq:'FeS + H₂SO₄ → FeSO₄ + H₂S', desc:'સડેલા ઈંડા જેવી દુર્ગંધ ધરાવતો વાયુ! 🥚' },
+  { f:'SO₂', c:{S:1,O:2}, name:'સલ્ફર ડાયોક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'S + O₂ → SO₂', desc:'સલ્ફરના દહનથી બનતો એસિડ વર્ષા માટે જવાબદાર વાયુ! 🏭' },
+  { f:'SO₃', c:{S:1,O:3}, name:'સલ્ફર ટ્રાયોક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'2SO₂ + O₂ → 2SO₃', desc:'પાણી સાથે પ્રક્રિયા કરી સલ્ફ્યુરિક એસિડ બનાવે! 🌧️' },
+  { f:'NO₂', c:{N:1,O:2}, name:'નાઇટ્રોજન ડાયોક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂', desc:'લેડ નાઇટ્રેટને ગરમ કરતાં નીકળતો કથ્થઈ રંગનો ધુમાડો! 🟤' },
+  { f:'NO', c:{N:1,O:1}, name:'નાઇટ્રિક ઓક્સાઇડ', std:'9-10', cat:'વાયુ', eq:'N₂ + O₂ → 2NO', desc:'વાહનોના એન્જિન અને વીજળીના ચમકારા વખતે બને! ⚡' },
+  { f:'N₂O', c:{N:2,O:1}, name:'નાઇટ્રસ ઓક્સાઇડ (લાફિંગ ગેસ)', std:'9-10', cat:'વાયુ', eq:'NH₄NO₃ → N₂O + 2H₂O', desc:'હસાવતો વાયુ (Laughing Gas); દાંતના ઓપરેશનમાં! 😂' },
+  // Acids (Std 9-10)
+  { f:'HCl', c:{H:1,Cl:1}, name:'હાઇડ્રોક્લોરિક એસિડ', std:'9-10', cat:'એસિડ', eq:'H₂ + Cl₂ → 2HCl', desc:'જઠરમાં ખોરાકના પાચન માટે અને બાથરૂમ ક્લીનરમાં! 🧪' },
+  { f:'H₂SO₄', c:{H:2,S:1,O:4}, name:'સલ્ફ્યુરિક એસિડ', std:'9-10', cat:'એસિડ', eq:'SO₃ + H₂O → H₂SO₄', desc:'રસાયણોનો રાજા (King of Chemicals); કારની બેટરીમાં! 🔋' },
+  { f:'HNO₃', c:{H:1,N:1,O:3}, name:'નાઇટ્રિક એસિડ', std:'9-10', cat:'એસિડ', eq:'3NO₂ + H₂O → 2HNO₃ + NO', desc:'પ્રબળ ઓક્સિડેશનકર્તા એસિડ; અમ્લરાજ (Aqua Regia) બનાવવા! ☢️' },
+  { f:'H₂CO₃', c:{H:2,C:1,O:3}, name:'કાર્બોનિક એસિડ', std:'9-10', cat:'એસિડ', eq:'CO₂ + H₂O ⇌ H₂CO₃', desc:'સોડા વોટર અને ઠંડા પીણાંમાં રહેલો નિર્બળ એસિડ! 🥤' },
+  { f:'H₃PO₄', c:{H:3,P:1,O:4}, name:'ફોસ્ફોરિક એસિડ', std:'9-10', cat:'એસિડ', eq:'P₄O₁₀ + 6H₂O → 4H₃PO₄', desc:'ખાતર ઉદ્યોગ અને કોલા ડ્રિંક્સમાં વપરાતો એસિડ! 🧪' },
+  { f:'CH₃COOH', c:{C:2,H:4,O:2}, name:'એસિટિક (ઇથેનોઇક) એસિડ', std:'9-10', cat:'કાર્બનિક', eq:'5-8% દ્રાવણ = વિનેગર', desc:'અથાણાંમાં પ્રિઝર્વેટિવ (સરકો/વિનેગર) તરીકે વપરાય! 🍋' },
+  { f:'HCOOH', c:{C:1,H:2,O:2}, name:'ફોર્મિક (મિથેનોઇક) એસિડ', std:'9-10', cat:'કાર્બનિક', eq:'કીડી અને કવચના ડંખમાં', desc:'કીડીના ડંખમાં રહેલો એસિડ જે બળતરા પેદા કરે છે! 🐜' },
+  // Bases (Std 9-10)
+  { f:'NaOH', c:{Na:1,O:1,H:1}, name:'સોડિયમ હાઇડ્રોક્સાઇડ', std:'9-10', cat:'બેઇઝ', eq:'કોસ્ટિક સોડા (પ્રબળ બેઇઝ)', desc:'સાબુ, ડિટર્જન્ટ અને કાગળ બનાવવાના ઉદ્યોગમાં! 🧼' },
+  { f:'KOH', c:{K:1,O:1,H:1}, name:'પોટેશિયમ હાઇડ્રોક્સાઇડ', std:'9-10', cat:'બેઇઝ', eq:'કોસ્ટિક પોટાશ', desc:'પ્રવાહી સાબુ અને આલ્કલાઇન બેટરીમાં ઉપયોગી! 🧴' },
+  { f:'Ca(OH)₂', c:{Ca:1,O:2,H:2}, name:'કેલ્શિયમ હાઇડ્રોક્સાઇડ', std:'9-10', cat:'બેઇઝ', eq:'CaO + H₂O → Ca(OH)₂', desc:'ફોડેલો ચૂનો (Slaked Lime); દીવાલ ધોળવા માટે! 🧱' },
+  { f:'Mg(OH)₂', c:{Mg:1,O:2,H:2}, name:'મિલ્ક ઓફ મેગ્નેશિયા', std:'9-10', cat:'બેઇઝ', eq:'MgO + H₂O → Mg(OH)₂', desc:'પેટની એસિડિટી મટાડવા એન્ટાસિડ (Antacid) તરીકે! 💊' },
+  { f:'NH₄OH', c:{N:1,H:5,O:1}, name:'એમોનિયમ હાઇડ્રોક્સાઇડ', std:'9-10', cat:'બેઇઝ', eq:'NH₃ + H₂O → NH₄OH', desc:'કાચ સાફ કરવાના ક્લીનર (Window Cleaner) માં! 🪟' },
+  { f:'Al(OH)₃', c:{Al:1,O:3,H:3}, name:'એલ્યુમિનિયમ હાઇડ્રોક્સાઇડ', std:'9-10', cat:'બેઇઝ', eq:'ઉભયગુણી હાઇડ્રોક્સાઇડ', desc:'એન્ટાસિડ દવાઓ અને જળ શુદ્ધિકરણમાં વપરાય! 💊' },
+  // Important Salts (Std 9-10)
+  { f:'NaCl', c:{Na:1,Cl:1}, name:'સોડિયમ ક્લોરાઇડ (મીઠું)', std:'9-10', cat:'ક્ષાર', eq:'HCl + NaOH → NaCl + H₂O', desc:'રસોઈનું સામાન્ય મીઠું (Table Salt); અનેક રસાયણોનો સ્રોત! 🧂' },
+  { f:'NaHCO₃', c:{Na:1,H:1,C:1,O:3}, name:'બેકિંગ સોડા (ખાવાનો સોડા)', std:'9-10', cat:'ક્ષાર', eq:'સોડિયમ હાઇડ્રોજન કાર્બોનેટ', desc:'ભજીયા-કેક પોચા બનાવવા, એન્ટાસિડ અને અગ્નિશામકમાં! 🧁' },
+  { f:'Na₂CO₃', c:{Na:2,C:1,O:3}, name:'ધોવાનો સોડા (Washing Soda)', std:'9-10', cat:'ક્ષાર', eq:'2NaHCO₃ → Na₂CO₃+H₂O+CO₂', desc:'પાણીની સ્થાયી કઠિનતા દૂર કરવા, કાચ અને સાબુ ઉદ્યોગમાં! 👕' },
+  { f:'CaOCl₂', c:{Ca:1,O:1,Cl:2}, name:'બ્લીચિંગ પાવડર (વિરંજન ચૂર્ણ)', std:'9-10', cat:'ક્ષાર', eq:'Ca(OH)₂+Cl₂ → CaOCl₂+H₂O', desc:'કાપડ-કાગળના વિરંજન અને પીવાનું પાણી જંતુમુક્ત કરવા! ✨' },
+  { f:'CaCO₃', c:{Ca:1,C:1,O:3}, name:'કેલ્શિયમ કાર્બોનેટ', std:'9-10', cat:'ક્ષાર', eq:'Ca(OH)₂+CO₂ → CaCO₃+H₂O', desc:'આરસપહાણ (Marble), ચોક અને ચૂનાનો પથ્થર (Limestone)! 🏛️' },
+  { f:'CaSO₄', c:{Ca:1,S:1,O:4}, name:'કેલ્શિયમ સલ્ફેટ (POP આધાર)', std:'9-10', cat:'ક્ષાર', eq:'જીપ્સમ / પ્લાસ્ટર ઓફ પેરિસ', desc:'તૂટેલા હાડકાંના પ્લાસ્ટર અને રમકડાં બનાવવા! 🏥' },
+  { f:'CuSO₄', c:{Cu:1,S:1,O:4}, name:'કોપર સલ્ફેટ (મોરથૂથું)', std:'9-10', cat:'ક્ષાર', eq:'ભૂરા રંગના સ્ફટિક', desc:'વિસ્થાપન પ્રક્રિયા (Fe + CuSO₄) અને ફૂગનાશક તરીકે! 🔵' },
+  { f:'FeSO₄', c:{Fe:1,S:1,O:4}, name:'ફેરસ સલ્ફેટ (લીલો કસીસ)', std:'9-10', cat:'ક્ષાર', eq:'Fe + CuSO₄ → FeSO₄ + Cu', desc:'આછા લીલા રંગના સ્ફટિક; ગરમ કરતાં Fe₂O₃, SO₂, SO₃ આપે! 🟢' },
+  { f:'ZnSO₄', c:{Zn:1,S:1,O:4}, name:'ઝિંક સલ્ફેટ (સફેદ કસીસ)', std:'9-10', cat:'ક્ષાર', eq:'Zn + H₂SO₄ → ZnSO₄ + H₂', desc:'રંગવિહીન દ્રાવણ; ઇલેક્ટ્રોપ્લેટિંગ અને દવામાં વપરાય! ⚪' },
+  { f:'Na₂SO₄', c:{Na:2,S:1,O:4}, name:'સોડિયમ સલ્ફેટ', std:'9-10', cat:'ક્ષાર', eq:'Na₂SO₄ + BaCl₂ → BaSO₄↓', desc:'દ્વિવિસ્થાપન પ્રક્રિયા અને ડિટર્જન્ટ ઉદ્યોગમાં! 🧺' },
+  { f:'BaCl₂', c:{Ba:1,Cl:2}, name:'બેરિયમ ક્લોરાઇડ', std:'9-10', cat:'ક્ષાર', eq:'સલ્ફેટ આયનની કસોટી', desc:'Na₂SO₄ સાથે સફેદ અવક્ષેપ (BaSO₄) આપે છે! 🧪' },
+  { f:'BaSO₄', c:{Ba:1,S:1,O:4}, name:'બેરિયમ સલ્ફેટ (સફેદ અવક્ષેપ)', std:'9-10', cat:'ક્ષાર', eq:'પાણીમાં અદ્રાવ્ય અવક્ષેપ', desc:'દ્વિવિસ્થાપન પ્રક્રિયામાં બનતો સફેદ અવક્ષેપ અને X-ray માં! ☁️' },
+  { f:'AgCl', c:{Ag:1,Cl:1}, name:'સિલ્વર ક્લોરાઇડ', std:'9-10', cat:'ક્ષાર', eq:'2AgCl → 2Ag + Cl₂ (સૂર્યપ્રકાશ)', desc:'સૂર્યપ્રકાશમાં ભૂખરું પડે; બ્લેક-એન્ડ-વ્હાઇટ ફોટોગ્રાફીમાં! 📸' },
+  { f:'AgBr', c:{Ag:1,Br:1}, name:'સિલ્વર બ્રોમાઇડ', std:'9-10', cat:'ક્ષાર', eq:'2AgBr → 2Ag + Br₂ (સૂર્યપ્રકાશ)', desc:'પ્રકાશીય વિઘટન અને ફોટોગ્રાફિક ફિલ્મ બનાવવામાં! 🎞️' },
+  { f:'AgNO₃', c:{Ag:1,N:1,O:3}, name:'સિલ્વર નાઇટ્રેટ', std:'9-10', cat:'ક્ષાર', eq:'AgNO₃ + NaCl → AgCl↓', desc:'ચૂંટણીની અવિલોપ્ય શાહી (Voter Ink) બનાવવામાં! 👆' },
+  { f:'AgI', c:{Ag:1,I:1}, name:'સિલ્વર આયોડાઇડ', std:'9-10', cat:'ક્ષાર', eq:'ક્લાઉડ સીડિંગ પ્રક્રિયક', desc:'કૃત્રિમ વરસાદ (Artificial Rain) વરસાવવા વપરાય! 🌧️' },
+  { f:'Pb(NO₃)₂', c:{Pb:1,N:2,O:6}, name:'લેડ નાઇટ્રેટ', std:'9-10', cat:'ક્ષાર', eq:'Pb(NO₃)₂ + 2KI → PbI₂↓', desc:'ઉષ્મીય વિઘટનમાં NO₂ નો કથ્થઈ ધુમાડો આપે છે! 🧪' },
+  { f:'PbI₂', c:{Pb:1,I:2}, name:'લેડ આયોડાઇડ (પીળો અવક્ષેપ)', std:'9-10', cat:'ક્ષાર', eq:'ચમકતા પીળા અવક્ષેપ', desc:'લેડ નાઇટ્રેટ અને KI ની પ્રક્રિયાથી બનતો પીળો અવક્ષેપ! 🟨' },
+  { f:'KI', c:{K:1,I:1}, name:'પોટેશિયમ આયોડાઇડ', std:'9-10', cat:'ક્ષાર', eq:'આયોડિનયુક્ત મીઠામાં', desc:'Pb(NO₃)₂ સાથે પીળો અવક્ષેપ આપે તથા થાઇરોઇડ રક્ષણમાં! 💊' },
+  { f:'NH₄Cl', c:{N:1,H:4,Cl:1}, name:'એમોનિયમ ક્લોરાઇડ (નવસાર)', std:'9-10', cat:'ક્ષાર', eq:'NH₃ + HCl → NH₄Cl', desc:'ઉર્ધ્વપાતન (Sublimation) પામતો પદાર્થ અને ડ્રાય સેલમાં! 🌫️' },
+  { f:'KCl', c:{K:1,Cl:1}, name:'પોટેશિયમ ક્લોરાઇડ', std:'9-10', cat:'ક્ષાર', eq:'પોટાશ ખાતરનો સ્રોત', desc:'ખેતીના ખાતર અને મેડિકલ સલાઇનમાં ઉપયોગી! 🌱' },
+  { f:'KNO₃', c:{K:1,N:1,O:3}, name:'પોટેશિયમ નાઇટ્રેટ (સોરો)', std:'9-10', cat:'ક્ષાર', eq:'ગનપાવડર અને ફટાકડામાં', desc:'દારૂખાનું, ફટાકડા અને ખાતર બનાવવામાં ઉપયોગી! 🎇' },
+  { f:'Na₂ZnO₂', c:{Na:2,Zn:1,O:2}, name:'સોડિયમ ઝિંકેટ', std:'9-10', cat:'ક્ષાર', eq:'Zn + 2NaOH → Na₂ZnO₂ + H₂', desc:'ઝિંક અને NaOH ની પ્રક્રિયાથી બનતો ધોરણ 10 IMP ક્ષાર! ⚗️' },
+  { f:'NaAlO₂', c:{Na:1,Al:1,O:2}, name:'સોડિયમ એલ્યુમિનેટ', std:'9-10', cat:'ક્ષાર', eq:'Al₂O₃ + 2NaOH → 2NaAlO₂+H₂O', desc:'Al₂O₃ ના ઉભયગુણી સ્વભાવની સાબિતી આપતો ક્ષાર! ⚗️' },
+  { f:'MgCl₂', c:{Mg:1,Cl:2}, name:'મેગ્નેશિયમ ક્લોરાઇડ', std:'9-10', cat:'ક્ષાર', eq:'આયનીય સંયોજન (Mg²⁺, 2Cl⁻)', desc:'દરિયાના પાણીમાં અને ટોફુ/દવા બનાવવામાં! 🌊' },
+  { f:'CaCl₂', c:{Ca:1,Cl:2}, name:'કેલ્શિયમ ક્લોરાઇડ', std:'9-10', cat:'ક્ષાર', eq:'નિર્જળ ભેજશોષક (Desiccant)', desc:'વાયુમાંથી ભેજ શોષવા અને રસ્તા પરનો બરફ પીગળાવવા! ❄️' },
+  { f:'Al₂(SO₄)₃', c:{Al:2,S:3,O:12}, name:'એલ્યુમિનિયમ સલ્ફેટ', std:'9-10', cat:'ક્ષાર', eq:'ફટકડી (Alum) નો ઘટક', desc:'પાણી શુદ્ધ કરવા અને કાગળ ઉદ્યોગમાં ઉપયોગી! 🚰' },
+  // Oxides & Sulfides (Std 9-10)
+  { f:'CaO', c:{Ca:1,O:1}, name:'કેલ્શિયમ ઓક્સાઇડ (કળી ચૂનો)', std:'9-10', cat:'ઓક્સાઇડ', eq:'Quick Lime (ઉષ્માક્ષેપક)', desc:'પાણી ઉમેરતાં પુષ્કળ ગરમી સાથે ફોડેલો ચૂનો બને! 🧱' },
+  { f:'MgO', c:{Mg:1,O:1}, name:'મેગ્નેશિયમ ઓક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'2Mg + O₂ → 2MgO', desc:'મેગ્નેશિયમની પટ્ટી ઝગારા મારતી જ્યોતથી સળગીને સફેદ રાખ બને! ✨' },
+  { f:'Al₂O₃', c:{Al:2,O:3}, name:'એલ્યુમિનિયમ ઓક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'ઉભયગુણી ઓક્સાઇડ (બોક્સાઇટ)', desc:'એસિડ અને બેઇઝ બંને સાથે પ્રક્રિયા કરે; એનોડાઇઝિંગમાં! 🪨' },
+  { f:'ZnO', c:{Zn:1,O:1}, name:'ઝિંક ઓક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'ઉભયગુણી ઓક્સાઇડ', desc:'સનસ્ક્રીન ક્રીમ, રબર ઉદ્યોગ અને દવામાં વપરાય! ☀️' },
+  { f:'Fe₂O₃', c:{Fe:2,O:3}, name:'ફેરિક ઓક્સાઇડ (લોખંડનો કાટ)', std:'9-10', cat:'ઓક્સાઇડ', eq:'Fe₂O₃ + 2Al → 2Fe + Al₂O₃', desc:'રેલવેના પાટા જોડવાની થર્મિટ પ્રક્રિયા અને લોખંડનો કાટ! 🚂' },
+  { f:'Fe₃O₄', c:{Fe:3,O:4}, name:'મેગ્નેટાઇટ (આયર્ન ઓક્સાઇડ)', std:'9-10', cat:'ઓક્સાઇડ', eq:'3Fe + 4H₂O(વરાળ) → Fe₃O₄+4H₂', desc:'લોખંડની વરાળ સાથેની પ્રક્રિયાથી બનતો ચુંબકીય ઓક્સાઇડ! 🧲' },
+  { f:'CuO', c:{Cu:1,O:1}, name:'કોપર(II) ઓક્સાઇડ (કાળો)', std:'9-10', cat:'ઓક્સાઇડ', eq:'2Cu + O₂ → 2CuO', desc:'તાંબાને ગરમ કરતાં બનતું કાળા રંગનું પડ! ⚫' },
+  { f:'Cu₂O', c:{Cu:2,O:1}, name:'ક્યુપ્રસ ઓક્સાઇડ (લાલ)', std:'9-10', cat:'ઓક્સાઇડ', eq:'Cu₂S + O₂ ભુંજન', desc:'લાલ રંગનો ઓક્સાઇડ; ફેહલિંગ કસોટીમાં લાલ અવક્ષેપ! 🔴' },
+  { f:'Na₂O', c:{Na:2,O:1}, name:'સોડિયમ ઓક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'Na₂O + H₂O → 2NaOH', desc:'પ્રબળ બેઝિક ઓક્સાઇડ; કાચ અને સિરામિક્સમાં! 🟠' },
+  { f:'K₂O', c:{K:2,O:1}, name:'પોટેશિયમ ઓક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'K₂O + H₂O → 2KOH', desc:'પાણીમાં ઓગળી આલ્કલી KOH બનાવે! 🟠' },
+  { f:'MnO₂', c:{Mn:1,O:2}, name:'મેંગેનીઝ ડાયોક્સાઇડ', std:'9-10', cat:'ઓક્સાઇડ', eq:'3MnO₂ + 4Al → 3Mn + 2Al₂O₃', desc:'ડ્રાય સેલ બેટરીમાં અને ઉદ્દીપક તરીકે ઉપયોગી! 🔋' },
+  { f:'SiO₂', c:{Si:1,O:2}, name:'સિલિકા (રેતી / ક્વાર્ટ્ઝ)', std:'9-10', cat:'ઓક્સાઇડ', eq:'રેતી અને કાચનો મુખ્ય ઘટક', desc:'કાચ, સિમેન્ટ અને માઇક્રોચિપ્સ બનાવવામાં ઉપયોગી! 🏖️' },
+  { f:'Ag₂S', c:{Ag:2,S:1}, name:'સિલ્વર સલ્ફાઇડ (ચાંદીનો કાટ)', std:'9-10', cat:'ક્ષાર', eq:'2Ag + H₂S → Ag₂S + H₂', desc:'હવામાંના સલ્ફરથી ચાંદીના ઘરેણાં પર લાગતું કાળું પડ! 💍' },
+  { f:'HgS', c:{Hg:1,S:1}, name:'સિનેબાર (મર્ક્યુરી સલ્ફાઇડ)', std:'9-10', cat:'ક્ષાર', eq:'પારાની મુખ્ય કાચી ધાતુ', desc:'ભુંજન દ્વારા પારો મેળવાય છે; લાલ રંગનો પદાર્થ! 🔴' },
+  { f:'ZnS', c:{Zn:1,S:1}, name:'ઝિંક બ્લેન્ડ (ઝિંક સલ્ફાઇડ)', std:'9-10', cat:'ક્ષાર', eq:'2ZnS + 3O₂ → 2ZnO + 2SO₂', desc:'ઝિંકની સલ્ફાઇડ કાચી ધાતુ અને અંધારામાં ચમકતા પદાર્થમાં! 🌟' },
+  // Carbon & Its Compounds (Std 10 Ch 4)
+  { f:'CH₄', c:{C:1,H:4}, name:'મિથેન (CNG / બાયોગેસ)', std:'9-10', cat:'કાર્બનિક', eq:'પ્રથમ આલ્કેન (માર્શ ગેસ)', desc:'કુદરતી વાયુ (CNG) અને ગોબરગેસનો મુખ્ય ઘટક! 🔥' },
+  { f:'C₂H₆', c:{C:2,H:6}, name:'ઇથેન (Ethane)', std:'9-10', cat:'કાર્બનિક', eq:'CₙH₂ₙ₊₂ (n=2)', desc:'કુદરતી વાયુમાં રહેલો સંતૃપ્ત હાઇડ્રોકાર્બન! ⛽' },
+  { f:'C₃H₈', c:{C:3,H:8}, name:'પ્રોપેન (Propane - LPG)', std:'9-10', cat:'કાર્બનિક', eq:'CₙH₂ₙ₊₂ (n=3)', desc:'રસોઈના LPG ગેસ સિલિન્ડરનો મહત્વનો ઘટક! 🔥' },
+  { f:'C₄H₁₀', c:{C:4,H:10}, name:'બ્યુટેન (Butane - LPG)', std:'9-10', cat:'કાર્બનિક', eq:'CₙH₂ₙ₊₂ (n=4)', desc:'LPG સિલિન્ડર અને ગેસ લાઇટરમાં વપરાતું બળતણ! 🔥' },
+  { f:'C₂H₄', c:{C:2,H:4}, name:'ઇથિન / ઇથિલીન (Ethene)', std:'9-10', cat:'કાર્બનિક', eq:'CH₂=CH₂ (દ્વિબંધ)', desc:'પોલિથીન પ્લાસ્ટિક બનાવવા અને ફળો પકવવા માટે! 🛍️' },
+  { f:'C₂H₂', c:{C:2,H:2}, name:'ઇથાઇન / એસિટિલીન (Ethyne)', std:'9-10', cat:'કાર્બનિક', eq:'HC≡CH (ત્રિબંધ)', desc:'ઓક્સિ-એસિટિલીન જ્યોત દ્વારા ધાતુના વેલ્ડિંગમાં! 👨‍🏭' },
+  { f:'CH₃OH', c:{C:1,H:4,O:1}, name:'મિથેનોલ (Methanol)', std:'9-10', cat:'કાર્બનિક', eq:'ઝેરી આલ્કોહોલ (વુડ સ્પિરિટ)', desc:'અત્યંત ઝેરી; થોડી માત્રામાં પણ અંધાપો લાવી શકે! ☠️' },
+  { f:'C₂H₅OH', c:{C:2,H:6,O:1}, name:'ઇથેનોલ (Ethanol)', std:'9-10', cat:'કાર્બનિક', eq:'ટિંક્ચર આયોડિન, કફ સિરપ', desc:'ઉત્તમ દ્રાવક, સેનિટાઇઝર અને બાયો-ફ્યુઅલ તરીકે! 🧪' },
+  { f:'C₆H₁₂O₆', c:{C:6,H:12,O:6}, name:'ગ્લુકોઝ / ફ્રુક્ટોઝ (Glucose)', std:'9-10', cat:'કાર્બનિક', eq:'6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', desc:'પ્રકાશસંશ્લેષણથી બનતો સજીવોની તાત્કાલિક ઊર્જાનો સ્રોત! ⚡' },
+  { f:'C₁₂H₂₂O₁₁', c:{C:12,H:22,O:11}, name:'સુક્રોઝ (ખાંડ / Sucrose)', std:'9-10', cat:'કાર્બનિક', eq:'ડાયસેકેરાઇડ કાર્બોદિત', desc:'શેરડીમાંથી મળતી રોજિંદા વપરાશની ખાંડ! 🍬' }
+];
+// --- 3B. FORMULA DATABASE: STD 11 & 12 NCERT (INORGANIC + ORGANIC + COORDINATION) ---
+const RECIPES_11_12 = [
+  // Halogens, Acids & Peroxides (Std 11-12)
+  { f:'F₂', c:{F:2}, name:'ફ્લોરિન વાયુ (Fluorine)', std:'11-12', cat:'વાયુ', eq:'સૌથી પ્રબળ ઓક્સિડેશનકર્તા', desc:'સૌથી વધુ વિદ્યુતઋણ (4.0) અને અતિ સક્રિય હેલોજન! 🟨' },
+  { f:'Br₂', c:{Br:2}, name:'બ્રોમિન પ્રવાહી (Bromine)', std:'11-12', cat:'વાયુ', eq:'ઓરડાના તાપમાને પ્રવાહી અધાતુ', desc:'લાલ-કથ્થઈ રંગનું અસંતૃપ્તતા કસોટી માટેનું પ્રવાહી! 🩸' },
+  { f:'I₂', c:{I:2}, name:'આયોડિન ઘન (Iodine)', std:'11-12', cat:'સામાન્ય', eq:'સ્ટાર્ચ સાથે ભૂરો-કાળો રંગ', desc:'જાંબલી ચમકદાર ઘન અધાતુ; ઉર્ધ્વપાતન પામે! 🟣' },
+  { f:'HF', c:{H:1,F:1}, name:'હાઇડ્રોફ્લોરિક એસિડ', std:'11-12', cat:'એસિડ', eq:'SiO₂ + 4HF → SiF₄ + 2H₂O', desc:'કાચ પર કોતરણી (Glass Etching) કરવા માટે વપરાય! 🪟' },
+  { f:'HBr', c:{H:1,Br:1}, name:'હાઇડ્રોબ્રોમિક એસિડ', std:'11-12', cat:'એસિડ', eq:'માર્કોવનિકોવ યોગશીલ પ્રક્રિયા', desc:'ઓર્ગેનિક સંશ્લેષણમાં વપરાતો પ્રબળ એસિડ! 🧪' },
+  { f:'HI', c:{H:1,I:1}, name:'હાઇડ્રોઆયોડિક એસિડ', std:'11-12', cat:'એસિડ', eq:'સૌથી પ્રબળ હેલોજન એસિડ', desc:'ઝીસેલ વિધિ અને ઇથરના વિખંડનમાં ઉપયોગી! 🧪' },
+  { f:'H₂O₂', c:{H:2,O:2}, name:'હાઇડ્રોજન પેરોક્સાઇડ', std:'11-12', cat:'સામાન્ય', eq:'ખુલ્લા પુસ્તક જેવો આકાર', desc:'ઘા સાફ કરવા (એન્ટિસેપ્ટિક) અને વાળ/કાપડના બ્લીચિંગમાં! 🩹' },
+  { f:'HNO₂', c:{H:1,N:1,O:2}, name:'નાઇટ્રસ એસિડ', std:'11-12', cat:'એસિડ', eq:'ડાયએઝોટાઇઝેશન પ્રક્રિયા', desc:'એનિલિનમાંથી બેન્ઝિન ડાયએઝોનિયમ ક્લોરાઇડ બનાવવા! 💧' },
+  { f:'H₂SO₃', c:{H:2,S:1,O:3}, name:'સલ્ફ્યુરસ એસિડ', std:'11-12', cat:'એસિડ', eq:'SO₂ + H₂O → H₂SO₃', desc:'એસિડ વર્ષાનો ઘટક અને રિડક્શનકર્તા એસિડ! 🌧️' },
+  { f:'H₂S₂O₇', c:{H:2,S:2,O:7}, name:'ઓલિયમ (પાયરોસલ્ફ્યુરિક એસિડ)', std:'11-12', cat:'એસિડ', eq:'H₂SO₄ + SO₃ → H₂S₂O₇', desc:'સંપર્ક વિધિ (Contact Process) માં H₂SO₄ બનાવવા! ⚗️' },
+  { f:'H₂S₂O₈', c:{H:2,S:2,O:8}, name:'માર્શલનો એસિડ (પેરોક્સોડાયસલ્ફ્યુરિક)', std:'11-12', cat:'એસિડ', eq:'પેરોક્સાઇડ (-O-O-) બંધ', desc:'પ્રબળ ઓક્સિડેશનકર્તા; ધોરણ 12 p-બ્લોક IMP! ☢️' },
+  { f:'HClO₄', c:{H:1,Cl:1,O:4}, name:'પરક્લોરિક એસિડ', std:'11-12', cat:'એસિડ', eq:'Cl ની ઓક્સિડેશન અવસ્થા +7', desc:'સૌથી પ્રબળ ઓક્સોએસિડ અને રોકેટ પ્રોપેલન્ટમાં! 🚀' },
+  { f:'HClO', c:{H:1,Cl:1,O:1}, name:'હાઇપોક્લોરસ એસિડ', std:'11-12', cat:'એસિડ', eq:'Cl₂ + H₂O → HCl + HClO', desc:'નવજાત ઓક્સિજન દ્વારા વિરંજન (Bleaching) ક્રિયા કરે! ✨' },
+  { f:'H₃BO₃', c:{H:3,B:1,O:3}, name:'બોરિક એસિડ (ઓર્થોબોરિક)', std:'11-12', cat:'એસિડ', eq:'એકબેઝિક લુઇસ એસિડ', desc:'કેરમ પાવડર, આંખના એન્ટિસેપ્ટિક અને અનાજ જાળવણીમાં! ⚪' },
+  { f:'H₃PO₃', c:{H:3,P:1,O:3}, name:'ફોસ્ફોરસ એસિડ', std:'11-12', cat:'એસિડ', eq:'દ્વિબેઝિક એસિડ (1 P-H બંધ)', desc:'પ્રબળ રિડક્શનકર્તા; AgNO₃ નું ચાંદીમાં રિડક્શન કરે! 🧪' },
+  { f:'H₃PO₂', c:{H:3,P:1,O:2}, name:'હાઇપોફોસ્ફોરસ એસિડ', std:'11-12', cat:'એસિડ', eq:'એકબેઝિક એસિડ (2 P-H બંધ)', desc:'ડાયએઝોનિયમ ક્ષારમાંથી બેન્ઝિન બનાવવા ઉપયોગી! 🧪' },
+  // d-Block & Strong Oxidizers (Std 12 Ch 8)
+  { f:'KMnO₄', c:{K:1,Mn:1,O:4}, name:'પોટેશિયમ પરમેંગેનેટ', std:'11-12', cat:'ક્ષાર', eq:'Mn (+7) ઘેરો જાંબલી સ્ફટિક', desc:'પ્રબળ ઓક્સિડેશનકર્તા, ટાઇટ્રેશન અને પાણી શુદ્ધિકરણમાં! 🟣' },
+  { f:'K₂MnO₄', c:{K:2,Mn:1,O:4}, name:'પોટેશિયમ મેંગેનેટ (લીલો)', std:'11-12', cat:'ક્ષાર', eq:'2MnO₂+4KOH+O₂ → 2K₂MnO₄', desc:'KMnO₄ ના ઉત્પાદનનો ઘેરા લીલા રંગનો મધ્યવર્તી ક્ષાર! 🟢' },
+  { f:'K₂Cr₂O₇', c:{K:2,Cr:2,O:7}, name:'પોટેશિયમ ડાયક્રોમેટ (નારંગી)', std:'11-12', cat:'ક્ષાર', eq:'Cr (+6) પ્રબળ ઓક્સિડેશનકર્તા', desc:'આલ્કોહોલ કસોટી (Breathalyzer) અને ટાઇટ્રેશનમાં! 🟠' },
+  { f:'K₂CrO₄', c:{K:2,Cr:1,O:4}, name:'પોટેશિયમ ક્રોમેટ (પીળો)', std:'11-12', cat:'ક્ષાર', eq:'બેઝિક માધ્યમમાં CrO₄²⁻', desc:'પીળા રંગનું સંયોજન; એસિડમાં નારંગી ડાયક્રોમેટ બને! 🟨' },
+  { f:'CrO₂Cl₂', c:{Cr:1,O:2,Cl:2}, name:'ક્રોમાઇલ ક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'ઇટાર્ડ પ્રક્રિયા (Etard)', desc:'ટોલ્યુઇનમાંથી બેન્ઝાલ્ડિહાઇડ બનાવવા અને Cl⁻ કસોટીમાં! 🔴' },
+  { f:'CrO₃', c:{Cr:1,O:3}, name:'ક્રોમિયમ ટ્રાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'જોન્સ પ્રક્રિયક (Jones Reagent)', desc:'પ્રાથમિક આલ્કોહોલનું આલ્ડિહાઇડમાં ઓક્સિડેશન કરવા! 🔴' },
+  { f:'Cr₂O₃', c:{Cr:2,O:3}, name:'ક્રોમિયમ(III) ઓક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'ઉભયગુણી ઓક્સાઇડ', desc:'લીલા રંગનો રંગદ્રવ્ય (Chrome Green) અને ઉદ્દીપક! 🟢' },
+  { f:'V₂O₅', c:{V:2,O:5}, name:'વેનેડિયમ પેન્ટોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'સંપર્ક વિધિનો મુખ્ય ઉદ્દીપક', desc:'SO₂ માંથી SO₃ બનાવવા માટે વપરાતો મહત્વનો ઉદ્દીપક! ⚙️' },
+  { f:'TiCl₄', c:{Ti:1,Cl:4}, name:'ટાઇટેનિયમ ટેટ્રાક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'ઝિગ્લર-નાટા ઉદ્દીપકનો ઘટક', desc:'ઉચ્ચ ઘનતાવાળું પોલિથીન (HDPE) બનાવવામાં ઉપયોગી! 🛍️' },
+  { f:'TiO₂', c:{Ti:1,O:2}, name:'ટાઇટેનિયમ ડાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'સફેદ રંગદ્રવ્ય (Pigment)', desc:'પેઇન્ટ, સનસ્ક્રીન અને ટૂથપેસ્ટમાં સફેદી માટે! ⚪' },
+  // p-Block, s-Block & Noble Gas Compounds (Std 11-12)
+  { f:'B₂H₆', c:{B:2,H:6}, name:'ડાયબોરેન (Diborane)', std:'11-12', cat:'ખાસ', eq:'3-કેન્દ્રી 2-ઇલેક્ટ્રોન (કેળા બંધ)', desc:'હાઇડ્રોબોરેશન અને રોકેટ ઇંધણમાં વપરાતો વાયુ! 🚀' },
+  { f:'BF₃', c:{B:1,F:3}, name:'બોરોન ટ્રાયફ્લોરાઇડ', std:'11-12', cat:'વાયુ', eq:'ઇલેક્ટ્રોન ઊણપવાળો લુઇસ એસિડ', desc:'NH₃ સાથે સવર્ગ સહસંયોજક બંધ બનાવે છે! 💨' },
+  { f:'B₂O₃', c:{B:2,O:3}, name:'બોરોન ટ્રાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'બોરોસિલિકેટ કાચમાં', desc:'ઉષ્મા-પ્રતિરોધી પાયરેક્સ (Pyrex) કાચ બનાવવામાં! 🧪' },
+  { f:'Na₂B₄O₇', c:{Na:2,B:4,O:7}, name:'બોરેક્સ (ટંકણખાર)', std:'11-12', cat:'ક્ષાર', eq:'બોરેક્સ મણકા કસોટી', desc:'પ્રયોગશાળામાં રંગીન મણકા કસોટી અને કાચ ઉદ્યોગમાં! 💎' },
+  { f:'SiC', c:{Si:1,C:1}, name:'સિલિકોન કાર્બાઇડ (કાર્બોરન્ડમ)', std:'11-12', cat:'ખાસ', eq:'સહસંયોજક જાળીદાર ઘન', desc:'હીરા જેવો અત્યંત કઠણ પદાર્થ; કાપવાના સાધનોમાં! 💎' },
+  { f:'PCl₃', c:{P:1,Cl:3}, name:'ફોસ્ફરસ ટ્રાયક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'3ROH + PCl₃ → 3RCl + H₃PO₃', desc:'આલ્કોહોલમાંથી આલ્કાઇલ હેલાઇડ બનાવવા માટે! 💧' },
+  { f:'PCl₅', c:{P:1,Cl:5}, name:'ફોસ્ફરસ પેન્ટાક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'ત્રિકોણીય દ્વિપિરામિડ આકાર', desc:'ઓર્ગેનિક સંયોજનોમાં -OH સમૂહના સ્થાને -Cl મૂકવા! 🧊' },
+  { f:'PH₃', c:{P:1,H:3}, name:'ફોસ્ફિન (Phosphine)', std:'11-12', cat:'વાયુ', eq:'હોમ્સ સિગ્નલમાં ઉપયોગી', desc:'સડેલી માછલી/લસણ જેવી ગંધવાળો અત્યંત ઝેરી વાયુ! 🚢' },
+  { f:'P₂O₅', c:{P:2,O:5}, name:'ફોસ્ફરસ પેન્ટોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'પ્રબળ નિર્જલીકરણકર્તા', desc:'એમાઇડમાંથી સાયનાઇડ બનાવવા અને ભેજ શોષવા! 🏜️' },
+  { f:'SF₆', c:{S:1,F:6}, name:'સલ્ફર હેક્ઝાફ્લોરાઇડ', std:'11-12', cat:'વાયુ', eq:'અષ્ટફલકીય (sp³d²) નિષ્ક્રિય વાયુ', desc:'અત્યંત ભારે અવાહક વાયુ; હાઇ-વોલ્ટેજ ટ્રાન્સફોર્મરમાં! ⚡' },
+  { f:'SOCl₂', c:{S:1,O:1,Cl:2}, name:'થાયોનિલ ક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'ડાર્ઝન પ્રક્રિયા (શ્રેષ્ઠ વિધિ)', desc:'ROH માંથી શુદ્ધ R-Cl બનાવવા (SO₂, HCl વાયુ ઊડી જાય)! 🧪' },
+  { f:'SCl₂', c:{S:1,Cl:2}, name:'સલ્ફર ડાયક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'લાલ રંગનું પ્રવાહી', desc:'રબરના વલ્કેનાઇઝેશન અને રસાયણ ઉદ્યોગમાં! 🍒' },
+  { f:'XeF₂', c:{Xe:1,F:2}, name:'ઝેનોન ડાયફ્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'રેખીય આકાર (sp³d)', desc:'નિષ્ક્રિય વાયુનું પ્રથમ સ્થાયી ફ્લોરાઇડ સંયોજન! ✨' },
+  { f:'XeF₄', c:{Xe:1,F:4}, name:'ઝેનોન ટેટ્રાફ્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'સમતલીય ચોરસ (sp³d²)', desc:'ઉચ્ચ દબાણે Xe અને F₂ ની પ્રક્રિયાથી બનતો ઘન! ✨' },
+  { f:'XeF₆', c:{Xe:1,F:6}, name:'ઝેનોન હેક્ઝાફ્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'વિકૃત અષ્ટફલકીય (sp³d³)', desc:'જળવિભાજનથી XeO₃ અને XeOF₄ આપે છે! ✨' },
+  { f:'XeO₃', c:{Xe:1,O:3}, name:'ઝેનોન ટ્રાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'પિરામિડલ આકાર (sp³)', desc:'રંગવિહીન વિસ્ફોટક ઘન પદાર્થ! 💥' },
+  { f:'ICl', c:{I:1,Cl:1}, name:'આયોડિન મોનોક્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'આંતરહેલોજન સંયોજન (XX\')', desc:'I₂ કરતાં વધુ સક્રિય લાલ પ્રવાહી! 🩸' },
+  { f:'ClF₃', c:{Cl:1,F:3}, name:'ક્લોરિન ટ્રાયફ્લોરાઇડ', std:'11-12', cat:'વાયુ', eq:'વળેલો T-આકાર (sp³d)', desc:'યુરેનિયમ સંવર્ધનમાં ફ્લોરિનેશનકર્તા તરીકે! ☢️' },
+  { f:'Na₂S₂O₃', c:{Na:2,S:2,O:3}, name:'સોડિયમ થાયોસલ્ફેટ (હાઇપો)', std:'11-12', cat:'ક્ષાર', eq:'ફોટોગ્રાફીમાં ફિક્સર', desc:'નેગેટિવ સાફ કરવા અને આયોડોમેટ્રિક ટાઇટ્રેશનમાં! 🎞️' },
+  { f:'LiAlH₄', c:{Li:1,Al:1,H:4}, name:'લિથિયમ એલ્યુમિનિયમ હાઇડ્રાઇડ', std:'11-12', cat:'ખાસ', eq:'પ્રબળ રિડક્શનકર્તા (LAH)', desc:'કાર્બોક્સિલિક એસિડ, એસ્ટરનું આલ્કોહોલમાં રિડક્શન! ⚡' },
+  { f:'NaBH₄', c:{Na:1,B:1,H:4}, name:'સોડિયમ બોરોહાઇડ્રાઇડ', std:'11-12', cat:'ખાસ', eq:'સૌમ્ય રિડક્શનકર્તા', desc:'આલ્ડિહાઇડ અને કિટોનનું પસંદગીયુક્ત રિડક્શન કરે! ⚡' },
+  { f:'NaH', c:{Na:1,H:1}, name:'સોડિયમ હાઇડ્રાઇડ', std:'11-12', cat:'ખાસ', eq:'આયનીય/ક્ષારીય હાઇડ્રાઇડ', desc:'પ્રબળ બેઇઝ અને રિડક્શનકર્તા! ⚡' },
+  { f:'Na₂O₂', c:{Na:2,O:2}, name:'સોડિયમ પેરોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'સબમરીનમાં ઓક્સિજન સ્રોત', desc:'CO₂ શોષીને O₂ વાયુ મુક્ત કરે છે! 🌊' },
+  { f:'KO₂', c:{K:1,O:2}, name:'પોટેશિયમ સુપરઓક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'અવકાશયાનના શ્વસન માસ્કમાં', desc:'અનુચુંબકીય; CO₂ શોષી O₂ પૂરો પાડે! 👨‍🚀' },
+  { f:'LiOH', c:{Li:1,O:1,H:1}, name:'લિથિયમ હાઇડ્રોક્સાઇડ', std:'11-12', cat:'બેઇઝ', eq:'અવકાશયાનમાં CO₂ શોષક', desc:'સ્પેસક્રાફ્ટ અને સબમરીનની હવા શુદ્ધ કરવા! 🚀' },
+  { f:'Li₂O', c:{Li:2,O:1}, name:'લિથિયમ ઓક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'4Li + O₂ → 2Li₂O', desc:'લિથિયમ-આયન બેટરી અને સિરામિક ગ્લેઝમાં! 🔋' },
+  { f:'Ba(OH)₂', c:{Ba:1,O:2,H:2}, name:'બેરિયમ હાઇડ્રોક્સાઇડ', std:'11-12', cat:'બેઇઝ', eq:'બેરાઇટા વોટર', desc:'નિર્બળ એસિડના ટાઇટ્રેશનમાં પ્રબળ બેઇઝ તરીકે! 💧' },
+  { f:'BaO', c:{Ba:1,O:1}, name:'બેરિયમ ઓક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'ઓપ્ટિકલ કાચ ઉદ્યોગમાં', desc:'કાચનો વક્રીભવનાંક વધારવા માટે વપરાય! 🪟' },
+  { f:'BaS', c:{Ba:1,S:1}, name:'બેરિયમ સલ્ફાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ફોસ્ફોરેસન્ટ પદાર્થ', desc:'અંધારામાં ચમકતા (Luminous) પેઇન્ટમાં! 🌟' },
+  // Metals, Halides, Sulfates, Coordination & Nuclear (Std 11-12)
+  { f:'AlCl₃', c:{Al:1,Cl:3}, name:'નિર્જળ એલ્યુમિનિયમ ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ફ્રિડલ-ક્રાફ્ટ્સ ઉદ્દીપક', desc:'બેન્ઝિનના આલ્કાઇલેશન અને એસાઇલેશનમાં લુઇસ એસિડ! ⚙️' },
+  { f:'FeCl₃', c:{Fe:1,Cl:3}, name:'ફેરિક ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ફિનોલ સાથે જાંબલી રંગ', desc:'ફિનોલની પરખ કસોટી, જળ શુદ્ધિકરણ અને PCB એચિંગમાં! 🟣' },
+  { f:'FeCl₂', c:{Fe:1,Cl:2}, name:'ફેરસ ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'આછા લીલા રંગનો ક્ષાર', desc:'ગંદા પાણીની સારવાર અને રિડક્શન પ્રક્રિયામાં! 🟢' },
+  { f:'CuCl₂', c:{Cu:1,Cl:2}, name:'ક્યુપ્રિક ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ડીકન વિધિનો ઉદ્દીપક', desc:'ફટાકડામાં ભૂરા-લીલા રંગની જ્યોત આપે! 🎆' },
+  { f:'ZnCl₂', c:{Zn:1,Cl:2}, name:'નિર્જળ ઝિંક ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'લુકાસ પ્રક્રિયક (HCl+ZnCl₂)', desc:'1°, 2°, 3° આલ્કોહોલની પરખ (Lucas Test) માટે! 🧪' },
+  { f:'HgCl₂', c:{Hg:1,Cl:2}, name:'મર્ક્યુરિક ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'કોરોઝિવ સબ્લિમેટ', desc:'અત્યંત ઝેરી સંયોજન; પ્રયોગશાળા પ્રક્રિયક! ☠️' },
+  { f:'Hg₂Cl₂', c:{Hg:2,Cl:2}, name:'કેલોમલ (મર્ક્યુરસ ક્લોરાઇડ)', std:'11-12', cat:'ક્ષાર', eq:'સંદર્ભ કેલોમલ ઇલેક્ટ્રોડ', desc:'વિદ્યુતરસાયણશાસ્ત્રમાં સંદર્ભ અર્ધકોષ બનાવવા! 🔋' },
+  { f:'PbCl₂', c:{Pb:1,Cl:2}, name:'લેડ(II) ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'સમૂહ-1 ગુણાત્મક પૃથક્કરણ', desc:'ઠંડા પાણીમાં અદ્રાવ્ય અને ગરમ પાણીમાં દ્રાવ્ય સફેદ અવક્ષેપ! ⚪' },
+  { f:'PbO₂', c:{Pb:1,O:2}, name:'લેડ ડાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'લેડ સંગ્રાહક કોષનો કેથોડ', desc:'વાહનોની લેડ-એસિડ બેટરીમાં મહત્વનો પદાર્થ! 🚗' },
+  { f:'Pb₃O₄', c:{Pb:3,O:4}, name:'રેડ લેડ (સિંદૂર / મિનિયમ)', std:'11-12', cat:'ઓક્સાઇડ', eq:'2PbO · PbO₂', desc:'લોખંડ પર કાટરોધક પ્રાઇમર પેઇન્ટ બનાવવામાં! 🔴' },
+  { f:'SnCl₂', c:{Sn:1,Cl:2}, name:'સ્ટેનસ ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'સ્ટીફન રિડક્શન પ્રક્રિયા', desc:'નાઇટ્રાઇલમાંથી આલ્ડિહાઇડ બનાવવા ઉપયોગી! 🧪' },
+  { f:'CaC₂', c:{Ca:1,C:2}, name:'કેલ્શિયમ કાર્બાઇડ', std:'11-12', cat:'ખાસ', eq:'CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂', desc:'પાણી સાથે એસિટિલીન વાયુ આપે છે! 🥭' },
+  { f:'Ca₃P₂', c:{Ca:3,P:2}, name:'કેલ્શિયમ ફોસ્ફાઇડ', std:'11-12', cat:'ખાસ', eq:'દરિયામાં હોમ્સ સિગ્નલ', desc:'પાણી અડતાં જ ધુમાડા અને આગના સંકેત આપે! 🚢' },
+  { f:'Mg₃N₂', c:{Mg:3,N:2}, name:'મેગ્નેશિયમ નાઇટ્રાઇડ', std:'11-12', cat:'ખાસ', eq:'Mg₃N₂ + 6H₂O → 2NH₃↑', desc:'પાણી સાથે પ્રક્રિયા કરી એમોનિયા વાયુ મુક્ત કરે! 💨' },
+  { f:'AlP', c:{Al:1,P:1}, name:'એલ્યુમિનિયમ ફોસ્ફાઇડ', std:'11-12', cat:'ખાસ', eq:'અનાજ સંગ્રહણ ગોળી', desc:'ભેજ સાથે ફોસ્ફિન વાયુ મુક્ત કરી કીડાઓનો નાશ કરે! 🌾' },
+  { f:'AlN', c:{Al:1,N:1}, name:'એલ્યુમિનિયમ નાઇટ્રાઇડ', std:'11-12', cat:'ખાસ', eq:'સેમિકન્ડક્ટર સિરામિક', desc:'LED અને ઇલેક્ટ્રોનિક હીટ-સિંકમાં ઉપયોગી! 💡' },
+  { f:'UF₆', c:{U:1,F:6}, name:'યુરેનિયમ હેક્ઝાફ્લોરાઇડ', std:'11-12', cat:'ખાસ', eq:'ન્યુક્લિયર ઇંધણ સંવર્ધન', desc:'પરમાણુ રિએક્ટર માટે U-235 અલગ પાડવા વપરાય! ☢️' },
+  { f:'UO₂', c:{U:1,O:2}, name:'યુરેનિયમ ડાયોક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'ન્યુક્લિયર પાવર પ્લાન્ટ ઇંધણ', desc:'પરમાણુ વીજમથકોમાં ઇંધણના સળિયા તરીકે! ⚛️' },
+  { f:'K₄[Fe(CN)₆]', c:{K:4,Fe:1,C:6,N:6}, name:'પોટેશિયમ ફેરોસાયનાઇડ', std:'11-12', cat:'ખાસ', eq:'સવર્ગ સંયોજન (Fe²⁺)', desc:'Fe³⁺ સાથે પ્રુશિયન બ્લુ રંગ આપે; ધોરણ 12 સંકીર્ણ IMP! 🔵' },
+  { f:'K₃[Fe(CN)₆]', c:{K:3,Fe:1,C:6,N:6}, name:'પોટેશિયમ ફેરિસાયનાઇડ', std:'11-12', cat:'ખાસ', eq:'સવર્ગ સંયોજન (Fe³⁺)', desc:'બ્લુપ્રિન્ટ બનાવવા અને Fe²⁺ ની પરખ કસોટીમાં! 🔴' },
+  { f:'NaNO₃', c:{Na:1,N:1,O:3}, name:'સોડિયમ નાઇટ્રેટ (ચિલી સોલ્ટપીટર)', std:'11-12', cat:'ક્ષાર', eq:'નાઇટ્રોજન ખાતર', desc:'ખેતીના ખાતર અને કાચ ઉદ્યોગમાં ઉપયોગી! 🌱' },
+  { f:'NH₄NO₃', c:{N:2,H:4,O:3}, name:'એમોનિયમ નાઇટ્રેટ', std:'11-12', cat:'ક્ષાર', eq:'ઉચ્ચ નાઇટ્રોજન ખાતર', desc:'ખાતર અને ઇન્સ્ટન્ટ કોલ્ડ પેકમાં (ઉષ્માશોષક)! ❄️' },
+  { f:'(NH₄)₂SO₄', c:{N:2,H:8,S:1,O:4}, name:'એમોનિયમ સલ્ફેટ', std:'11-12', cat:'ક્ષાર', eq:'આલ્કલાઇન જમીન માટે ખાતર', desc:'ખેતીમાં સલ્ફર અને નાઇટ્રોજન પૂરું પાડતું ખાતર! 🌾' },
+  { f:'MgSO₄', c:{Mg:1,S:1,O:4}, name:'મેગ્નેશિયમ સલ્ફેટ (એપ્સમ સોલ્ટ)', std:'11-12', cat:'ક્ષાર', eq:'MgSO₄·7H₂O', desc:'સ્નાયુનો દુખાવો મટાડવા અને છોડના વિકાસમાં! 🛀' },
+  { f:'K₂SO₄', c:{K:2,S:1,O:4}, name:'પોટેશિયમ સલ્ફેટ', std:'11-12', cat:'ક્ષાર', eq:'ફટકડીનો ઘટક', desc:'ક્લોરાઇડ-મુક્ત ઉત્તમ પોટાશ ખાતર! 🌾' },
+  { f:'MgCO₃', c:{Mg:1,C:1,O:3}, name:'મેગ્નેશિયમ કાર્બોનેટ', std:'11-12', cat:'ક્ષાર', eq:'જિમનાસ્ટિક ચોક પાવડર', desc:'જિમનાસ્ટ અને વેઇટલિફ્ટર હાથ પર પકડ માટે લગાવે! 🏋️' },
+  { f:'K₂CO₃', c:{K:2,C:1,O:3}, name:'પોટેશિયમ કાર્બોનેટ (પર્લ એશ)', std:'11-12', cat:'ક્ષાર', eq:'નરમ સાબુ અને કાચમાં', desc:'સૌમ્ય ભેજશોષક અને ખાસ કાચ બનાવવા! ⚪' },
+  { f:'NaBr', c:{Na:1,Br:1}, name:'સોડિયમ બ્રોમાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ફોટોગ્રાફી અને દવામાં', desc:'હેલાઇડ ક્ષાર; પાણીની સારવારમાં ઉપયોગી! 💊' },
+  { f:'NaI', c:{Na:1,I:1}, name:'સોડિયમ આયોડાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ફિંકલસ્ટેઇન પ્રક્રિયા', desc:'આલ્કાઇલ આયોડાઇડ બનાવવા (એસિટોનમાં)! 🧪' },
+  { f:'KBr', c:{K:1,Br:1}, name:'પોટેશિયમ બ્રોમાઇડ', std:'11-12', cat:'ક્ષાર', eq:'IR સ્પેક્ટ્રોસ્કોપી પેલેટ', desc:'દવાઓ અને પ્રયોગશાળામાં ઉપયોગી! 💊' },
+  { f:'NaF', c:{Na:1,F:1}, name:'સોડિયમ ફ્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'દાંતનું ઇનેમલ મજબૂત કરે', desc:'દાંતનો સડો અટકાવવા ટૂથપેસ્ટમાં ઉમેરાય છે! 🪥' },
+  { f:'CaF₂', c:{Ca:1,F:2}, name:'કેલ્શિયમ ફ્લોરાઇડ (ફ્લોરસ્પાર)', std:'11-12', cat:'ક્ષાર', eq:'એલ્યુમિનિયમના નિષ્કર્ષણમાં', desc:'એલ્યુમિનાનું ગલનબિંદુ ઘટાડવા ઉમેરાય છે! 💎' },
+  { f:'LiCl', c:{Li:1,Cl:1}, name:'લિથિયમ ક્લોરાઇડ', std:'11-12', cat:'ક્ષાર', eq:'લાલ જ્યોત કસોટી', desc:'ફટાકડામાં ઘેરા લાલ રંગ માટે વપરાય! 🎆' },
+  { f:'Na₂S', c:{Na:2,S:1}, name:'સોડિયમ સલ્ફાઇડ', std:'11-12', cat:'ક્ષાર', eq:'ચામડા અને કાગળ ઉદ્યોગમાં', desc:'ક્રાફ્ટ વિધિમાં કાગળનો માવો બનાવવા! 👞' },
+  { f:'FeS', c:{Fe:1,S:1}, name:'આયર્ન(II) સલ્ફાઇડ', std:'11-12', cat:'ક્ષાર', eq:'કિપ ઉપકરણમાં H₂S બનાવવા', desc:'પ્રયોગશાળામાં H₂S વાયુ ઉત્પન્ન કરવા વપરાય! 🪙' },
+  { f:'CuS', c:{Cu:1,S:1}, name:'કોપર(II) સલ્ફાઇડ', std:'11-12', cat:'ક્ષાર', eq:'કાળો અવક્ષેપ (સમૂહ-2)', desc:'ગુણાત્મક પૃથક્કરણમાં બનતો કાળો અવક્ષેપ! ⚫' },
+  { f:'PbS', c:{Pb:1,S:1}, name:'ગેલેના (લેડ સલ્ફાઇડ)', std:'11-12', cat:'ક્ષાર', eq:'સીસાની મુખ્ય કાચી ધાતુ', desc:'ફીણ પ્લવન વિધિથી સંકેન્દ્રિત થતી કાચી ધાતુ! 🪨' },
+  { f:'Ag₂O', c:{Ag:2,O:1}, name:'સિલ્વર ઓક્સાઇડ', std:'11-12', cat:'ઓક્સાઇડ', eq:'ઘડિયાળના બટન સેલમાં', desc:'ટોલેન્સ પ્રક્રિયક અને બટન બેટરીમાં વપરાય! ⌚' },
+  { f:'N₂H₄', c:{N:2,H:4}, name:'હાઇડ્રેઝિન (Hydrazine)', std:'11-12', cat:'ખાસ', eq:'વોલ્ફ-કિશનર રિડક્શન', desc:'રોકેટ ઇંધણ અને કિટોનનું આલ્કેનમાં રિડક્શન કરવા! 🚀' },
+  { f:'HCN', c:{H:1,C:1,N:1}, name:'હાઇડ્રોજન સાયનાઇડ', std:'11-12', cat:'એસિડ', eq:'સાયનોહાઇડ્રિન નિર્માણ', desc:'અત્યંત ઝેરી; કાર્બોનિલ સમૂહ સાથે કેન્દ્રાનુરાગી યોગશીલ! ☠️' },
+  { f:'COCl₂', c:{C:1,O:1,Cl:2}, name:'ફોસજીન (કાર્બોનિલ ક્લોરાઇડ)', std:'11-12', cat:'વાયુ', eq:'ક્લોરોફોર્મના ઓક્સિડેશનથી', desc:'અત્યંત ઝેરી ગેસ; ક્લોરોફોર્મને રંગીન બોટલમાં રાખવાનું કારણ! ☠️' },
+  { f:'CS₂', c:{C:1,S:2}, name:'કાર્બન ડાયસલ્ફાઇડ', std:'11-12', cat:'ખાસ', eq:'અધ્રુવીય દ્રાવક', desc:'ફિનોલના મોનોબ્રોમિનેશન અને રેયોન ઉદ્યોગમાં! 🧪' },
+  // Organic Chemistry (Std 11 & 12 All Key Chapters)
+  { f:'HCHO', c:{C:1,H:2,O:1}, name:'ફોર્માલ્ડિહાઇડ (મિથેનાલ)', std:'11-12', cat:'કાર્બનિક', eq:'40% દ્રાવણ = ફોર્મેલિન', desc:'બાયોલોજી લેબમાં નમૂના સાચવવા અને બેકેલાઇટ પ્લાસ્ટિકમાં! 🐸' },
+  { f:'CH₃CHO', c:{C:2,H:4,O:1}, name:'એસિટાલ્ડિહાઇડ (ઇથેનાલ)', std:'11-12', cat:'કાર્બનિક', eq:'આલ્ડોલ સંઘનન અને ટોલેન્સ કસોટી', desc:'ચાંદીનો અરીસો (Silver Mirror) કસોટી આપતો આલ્ડિહાઇડ! 🪞' },
+  { f:'CH₃COCH₃', c:{C:3,H:6,O:1}, name:'એસિટોન (પ્રોપેનોન)', std:'11-12', cat:'કાર્બનિક', eq:'પ્રથમ કિટોન (આયોડોફોર્મ કસોટી)', desc:'નેઇલ પોલિશ રિમૂવર અને પ્રયોગશાળાના દ્રાવક તરીકે! 💅' },
+  { f:'C₆H₆', c:{C:6,H:6}, name:'બેન્ઝિન (Benzene)', std:'11-12', cat:'કાર્બનિક', eq:'એરોમેટિક ચક્રીય સંયોજન (હ્યુકેલ)', desc:'એરોમેટિક રસાયણશાસ્ત્રનો આધાર; ષટ્કોણીય વલય! ⬡' },
+  { f:'C₆H₅OH', c:{C:6,H:6,O:1}, name:'ફિનોલ (કાર્બોલિક એસિડ)', std:'11-12', cat:'કાર્બનિક', eq:'કોલ્બે અને રાઇમર-ટિમાન પ્રક્રિયા', desc:'જંતુનાશક, ડેટોલ અને બેકેલાઇટ બનાવવામાં ઉપયોગી! 🧪' },
+  { f:'C₆H₅CH₃', c:{C:7,H:8}, name:'ટોલ્યુઇન (મિથાઇલ બેન્ઝિન)', std:'11-12', cat:'કાર્બનિક', eq:'ફ્રિડલ-ક્રાફ્ટ્સ આલ્કાઇલેશન', desc:'પેઇન્ટ થિનર અને બેન્ઝોઇક એસિડ બનાવવામાં! 🎨' },
+  { f:'C₆H₅NH₂', c:{C:6,H:7,N:1}, name:'એનિલિન (Aniline)', std:'11-12', cat:'કાર્બનિક', eq:'કાર્બાઇલએમાઇન અને ડાયએઝોટાઇઝેશન', desc:'રંગકો (Dyes), દવાઓ અને રબર રસાયણો બનાવવામાં! 🎨' },
+  { f:'C₆H₅CHO', c:{C:7,H:6,O:1}, name:'બેન્ઝાલ્ડિહાઇડ', std:'11-12', cat:'કાર્બનિક', eq:'કેનિઝારો અને ગેટરમેન-કોચ', desc:'કડવી બદામ જેવી સુગંધ; અત્તર અને રંગકોમાં! 🌸' },
+  { f:'C₆H₅COOH', c:{C:7,H:6,O:2}, name:'બેન્ઝોઇક એસિડ', std:'11-12', cat:'કાર્બનિક', eq:'એરોમેટિક કાર્બોક્સિલિક એસિડ', desc:'ખોરાકના પ્રિઝર્વેટિવ (સોડિયમ બેન્ઝોએટ) બનાવવા! 🥫' },
+  { f:'C₆H₅NO₂', c:{C:6,H:5,N:1,O:2}, name:'નાઇટ્રોબેન્ઝિન (મિરબેનનું તેલ)', std:'11-12', cat:'કાર્બનિક', eq:'બેન્ઝિનનું નાઇટ્રેશન (HNO₃+H₂SO₄)', desc:'એનિલિન અને પેરાસિટામોલ દવા બનાવવાનો સ્રોત! 💊' },
+  { f:'C₆H₅Cl', c:{C:6,H:5,Cl:1}, name:'ક્લોરોબેન્ઝિન', std:'11-12', cat:'કાર્બનિક', eq:'સેન્ડમેયર અને ડાઉ વિધિ', desc:'ફિનોલ અને જંતુનાશકો બનાવવામાં વપરાતો હેલોએરિન! 🧪' },
+  { f:'NH₂CONH₂', c:{C:1,H:4,N:2,O:1}, name:'યુરિયા (કાર્બામાઇડ)', std:'11-12', cat:'કાર્બનિક', eq:'વ્હોલરે બનાવેલ પ્રથમ કાર્બનિક સંયોજન', desc:'46% નાઇટ્રોજન ધરાવતું વિશ્વનું સૌથી લોકપ્રિય ખાતર! 🌾' },
+  { f:'CH₃Cl', c:{C:1,H:3,Cl:1}, name:'ક્લોરોમિથેન', std:'11-12', cat:'કાર્બનિક', eq:'CH₄ + Cl₂ → CH₃Cl + HCl', desc:'સિલિકોન પોલિમર અને રેફ્રિજરન્ટમાં ઉપયોગી! ❄️' },
+  { f:'CH₂Cl₂', c:{C:1,H:2,Cl:2}, name:'ડાયક્લોરોમિથેન', std:'11-12', cat:'કાર્બનિક', eq:'મિથિલીન ક્લોરાઇડ', desc:'પેઇન્ટ રિમૂવર અને દવા ઉદ્યોગમાં દ્રાવક તરીકે! 🧪' },
+  { f:'CHCl₃', c:{C:1,H:1,Cl:3}, name:'ક્લોરોફોર્મ (ટ્રાયક્લોરોમિથેન)', std:'11-12', cat:'કાર્બનિક', eq:'નિશ્ચેતક (Anaesthetic)', desc:'અગાઉ શસ્ત્રક્રિયામાં બેભાન કરવા તથા દ્રાવક તરીકે! 😴' },
+  { f:'CHI₃', c:{C:1,H:1,I:3}, name:'આયોડોફોર્મ (પીળો ઘન)', std:'11-12', cat:'કાર્બનિક', eq:'આયોડોફોર્મ કસોટી (CH₃CO-)', desc:'ઘા પર જંતુનાશક (એન્ટિસેપ્ટિક) તરીકે ઉપયોગી! 🟨' },
+  { f:'CCl₄', c:{C:1,Cl:4}, name:'કાર્બન ટેટ્રાક્લોરાઇડ (પાયરિન)', std:'11-12', cat:'કાર્બનિક', eq:'ટેટ્રાક્લોરોમિથેન', desc:'ડ્રાય-ક્લિનિંગ અને વિદ્યુત આગના અગ્નિશામકમાં! 👔' },
+   { f:'C₂H₅Cl', c:{C:2,H:5,Cl:1}, name:'ક્લોરોઇથેન (ઇથાઇલ ક્લોરાઇડ)', std:'11-12', cat:'કાર્બનિક', eq:'વુર્ટ્ઝ પ્રક્રિયામાં ઉપયોગી', desc:'રમતગમતની ઈજામાં સ્થાનિક નિશ્ચેતક સ્પ્રે તરીકે! ⚽' },
+  { f:'CH₃NH₂', c:{C:1,H:5,N:1}, name:'મિથેનેમાઇન (મિથાઇલ એમાઇન)', std:'11-12', cat:'કાર્બનિક', eq:'હોફમેન બ્રોમેમાઇડ વિઘટન', desc:'પ્રથમ પ્રાથમિક એમાઇન; દવા અને રંગકોમાં! 🧪' },
+  { f:'CH₃CN', c:{C:2,H:3,N:1}, name:'એસિટોનાઇટ્રાઇલ (મિથાઇલ સાયનાઇડ)', std:'11-12', cat:'કાર્બનિક', eq:'કાર્બન શૃંખલા વધારવા ઉપયોગી', desc:'HPLC વિશ્લેષણમાં ધ્રુવીય દ્રાવક તરીકે! 🔬' },
+  { f:'C₄H₁₀O', c:{C:4,H:10,O:1}, name:'ડાયઇથાઇલ ઇથર (વિલિયમસન)', std:'11-12', cat:'કાર્બનિક', eq:'C₂H₅-O-C₂H₅', desc:'ગ્રીગ્નાર્ડ પ્રક્રિયક (RMgX) માટે નિર્જળ દ્રાવક! 🧪' },
+  { f:'C₄H₈O₂', c:{C:4,H:8,O:2}, name:'ઇથાઇલ એસિટેટ (એસ્ટર)', std:'11-12', cat:'કાર્બનિક', eq:'CH₃COOC₂H₅ (એસ્ટરીકરણ)', desc:'ફળ જેવી મીઠી સુગંધ; અત્તર અને ફ્લેવરિંગમાં! 🍍' },
+  { f:'H₂C₂O₄', c:{C:2,H:2,O:4}, name:'ઓક્ઝેલિક એસિડ', std:'11-12', cat:'કાર્બનિક', eq:'(COOH)₂ ટાઇટ્રેશન પ્રમાણિત દ્રાવણ', desc:'ટામેટાં અને પાલકમાં; કપડાં પરના કાટના ડાઘ કાઢવા! 🍅' },
+  { f:'C₃H₈O₃', c:{C:3,H:8,O:3}, name:'ગ્લિસરોલ / ગ્લિસરીન', std:'11-12', cat:'કાર્બનિક', eq:'પ્રોપેન-1,2,3-ટ્રાયોલ', desc:'સૌંદર્ય પ્રસાધનો, સાબુ અને નાઇટ્રોગ્લિસરીન બનાવવામાં! 💧' },
+  { f:'C₃H₆O₃', c:{C:3,H:6,O:3}, name:'લેક્ટિક એસિડ', std:'11-12', cat:'કાર્બનિક', eq:'પ્રકાશક્રિયાશીલ (કિરાલ કાર્બન)', desc:'ખાટા દહીંમાં અને વધુ કસરત બાદ સ્નાયુઓમાં બને! 🥛' },
+  { f:'C₇H₆O₃', c:{C:7,H:6,O:3}, name:'સેલિસિલિક એસિડ', std:'11-12', cat:'કાર્બનિક', eq:'કોલ્બે પ્રક્રિયાની નીપજ', desc:'એસ્પિરિન દવા અને ત્વચાના ખીલની ક્રીમમાં! 💊' },
+  { f:'C₉H₈O₄', c:{C:9,H:8,O:4}, name:'એસ્પિરિન (એસિટાઇલ સેલિસિલિક એસિડ)', std:'11-12', cat:'કાર્બનિક', eq:'વેદનાહર અને જ્વરનાશક દવા', desc:'માથાનો દુખાવો, તાવ અને હૃદયરોગમાં વપરાતી દવા! 💊' },
+  { f:'C₆H₈O₇', c:{C:6,H:8,O:7}, name:'સાઇટ્રિક એસિડ', std:'11-12', cat:'કાર્બનિક', eq:'લીંબુ અને નારંગીમાં', desc:'ખાટાં ફળોમાં રહેલો કુદરતી પ્રિઝર્વેટિવ એસિડ! 🍋' }
+];
+
+const ALL_RECIPES = [...RECIPES_9_10, ...RECIPES_11_12];
+const RECIPE_MAP = new Map();
+
+function makeKey(counts) {
+  return Object.keys(counts).filter(k => counts[k] > 0).sort().map(k => `${k}:${counts[k]}`).join('|');
+}
+
+ALL_RECIPES.forEach((r, idx) => {
+  r.id = idx;
+  r.key = makeKey(r.c);
+  RECIPE_MAP.set(r.key, r);
+});
+  // --- 4. GAME STATE & PERSISTENT STORAGE ---
+const MAX_ATOMS = 45;
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const wrapper = document.getElementById('gameWrapper');
+
+let atoms = [];
+let particles = [];
+let bgBubbles = [];
+let score = 0;
+let discoveredIds = new Set();
+let currentMode = 'free'; // 'free' or 'challenge'
+let currentCat = 'popular';
+let addMultiplier = 1;
+let challengeTarget = null;
+let challengeStreak = 0;
+let animFrameId = null;
+let shakeTimer = 0;
+let bookStdFilter = 'all';
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('nj_chem_lab_pro_v1') || '{}');
+    if (typeof saved.score === 'number') score = saved.score;
+    if (Array.isArray(saved.found)) discoveredIds = new Set(saved.found);
+    if (typeof saved.streak === 'number') challengeStreak = saved.streak;
+  } catch (e) {}
+  updateHeaderStats();
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('nj_chem_lab_pro_v1', JSON.stringify({
+      score,
+      found: Array.from(discoveredIds),
+      streak: challengeStreak
+    }));
+  } catch (e) {}
+}
+
+function updateHeaderStats() {
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('discVal').textContent = `${discoveredIds.size}/${ALL_RECIPES.length}`;
+  document.getElementById('atomCountTxt').textContent = `પરમાણુ: ${atoms.length} / ${MAX_ATOMS}`;
+}
+
+// --- 5. ELEMENT DOCK RENDERING ---
+function renderElementDock() {
+  const list = document.getElementById('elementList');
+  list.innerHTML = '';
+  const filtered = ELEMENTS.filter(el => {
+    if (currentCat === 'all') return true;
+    if (currentCat === 'popular') return el.pop;
+    return el.cat === currentCat;
+  });
+
+  filtered.forEach(el => {
+    const btn = document.createElement('div');
+    btn.className = 'elem-btn';
+    btn.style.borderColor = el.color;
+    btn.style.boxShadow = `0 0 8px ${el.color}55`;
+    btn.onclick = () => addElement(el.s, addMultiplier);
+    btn.innerHTML = `
+      <span class="elem-z">${el.z}</span>
+      <span class="elem-sym">${el.s}</span>
+      <span class="elem-name">${el.name}</span>
+    `;
+    list.appendChild(btn);
+  });
+}
+
+// --- 6. ADD / UNDO / REMOVE ATOMS & LIVE TRAY ---
+function getAtomCounts() {
+  const counts = {};
+  atoms.forEach(a => counts[a.type] = (counts[a.type] || 0) + 1);
+  return counts;
+}
+
+function formatFormulaCounts(counts) {
+  return Object.keys(counts).map(sym => `${counts[sym] > 1 ? counts[sym] : ''}${sym}`).join(' + ');
+}
+
+function updateSelectionTray() {
+  const tray = document.getElementById('selectionTray');
+  const actionRow = document.getElementById('actionRow');
+  const counts = getAtomCounts();
+  const keys = Object.keys(counts);
+
+  updateHeaderStats();
+
+  if (keys.length === 0) {
+    tray.style.display = 'none';
+    actionRow.style.display = 'none';
+    return;
+  }
+
+  tray.style.display = 'block';
+  actionRow.style.display = atoms.length >= 2 ? 'flex' : 'flex';
+  document.getElementById('mixBtn').style.display = atoms.length >= 2 ? 'inline-block' : 'none';
+
+  tray.innerHTML = keys.map(sym => `
+    <span class="tray-chip" onclick="removeOneElement('${sym}')" title="એક ${sym} દૂર કરો">
+      ${counts[sym] > 1 ? counts[sym] : ''}${sym} <small>✕</small>
+    </span>
+  `).join('');
+}
+
+function addElement(sym, count = 1) {
+  const el = EL_MAP[sym];
+  if (!el) return;
+  if (atoms.length + count > MAX_ATOMS) {
+    playSound('error');
+    shakeTimer = 14;
+    return;
+  }
+  playSound('pop');
+
+  const safeTop = 100;
+  const w = Math.max(200, canvas.width);
+  for (let i = 0; i < count; i++) {
+    const r = atoms.length > 18 ? Math.max(14, el.r * 0.82) : el.r;
+    atoms.push({
+      type: sym,
+      x: Math.random() * (w - 80) + 40,
+      y: safeTop + Math.random() * 25,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: Math.random() * 2,
+      radius: r,
+      color: el.color
+    });
+  }
+  updateSelectionTray();
+}
+
+function undoAtom() {
+  if (!atoms.length) return;
+  atoms.pop();
+  playSound('pop');
+  updateSelectionTray();
+}
+
+function removeOneElement(sym) {
+  for (let i = atoms.length - 1; i >= 0; i--) {
+    if (atoms[i].type === sym) {
+      atoms.splice(i, 1);
+      playSound('pop');
+      updateSelectionTray();
+      return;
+    }
+  }
+}
+
+function resetLab(withSound = true) {
+  atoms = [];
+  updateSelectionTray();
+  if (withSound) playSound('pop');
+}
+
+// --- 7. PARTICLE CELEBRATION & PHYSICS ENGINE ---
+function spawnBurst(cx, cy, colorList, count = 42) {
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+    const spd = 2.5 + Math.random() * 6.5;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      r: 3 + Math.random() * 4.5,
+      color: colorList[i % colorList.length],
+      life: 1
+    });
+  }
+}
+
+function initBgBubbles() {
+  bgBubbles = [];
+  for (let i = 0; i < 22; i++) {
+    bgBubbles.push({
+      x: Math.random() * (canvas.width || 800),
+      y: Math.random() * (canvas.height || 600),
+      r: 2 + Math.random() * 6,
+      vy: 0.35 + Math.random() * 0.75,
+      alpha: 0.08 + Math.random() * 0.14
+    });
+  }
+}
+
+function getFloorY() {
+  const dock = document.getElementById('dockPanel');
+  const dockH = dock ? dock.offsetHeight : 115;
+  return Math.max(240, canvas.height - dockH - 95);
+}
+
+function animate() {
+  animFrameId = requestAnimationFrame(animate);
+  const W = canvas.width;
+  const H = canvas.height;
+  const floorY = getFloorY();
+  const topY = 92;
+
+  ctx.save();
+  if (shakeTimer > 0) {
+    shakeTimer--;
+    ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
+  }
+  ctx.clearRect(-10, -10, W + 20, H + 20);
+
+  // Subtle Lab Grid + Rising Ambient Bubbles
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
+  ctx.lineWidth = 1;
+  for (let gx = 40; gx < W; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+  for (let gy = 40; gy < H; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+  bgBubbles.forEach(b => {
+    b.y -= b.vy;
+    if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(56, 189, 248, ${b.alpha})`;
+    ctx.fill();
+  });
+
+  // Subtle Glowing Beaker Rim & NJ Classes Watermark
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NJ Classes • Nitesh Jogal • Virtual Chemistry Lab PRO', W / 2, floorY - 12);
+
+  if (atoms.length === 0) {
+    ctx.fillStyle = 'rgba(186, 230, 253, 0.45)';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('👇 નીચેથી તત્વો પસંદ કરો અને નવું રાસાયણિક સૂત્ર બનાવો!', W / 2, (topY + floorY) / 2);
+  }
+
+  // Floor Line
+  ctx.beginPath();
+  ctx.moveTo(20, floorY);
+  ctx.lineTo(W - 20, floorY);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Atom Physics + Soft Separation
+  for (let i = 0; i < atoms.length; i++) {
+    const a = atoms[i];
+    a.vy += 0.24;
+    a.x += a.vx;
+    a.y += a.vy;
+
+    if (a.x + a.radius > W - 8) { a.x = W - 8 - a.radius; a.vx *= -0.78; }
+    if (a.x - a.radius < 8) { a.x = 8 + a.radius; a.vx *= -0.78; }
+    if (a.y + a.radius > floorY) { a.y = floorY - a.radius; a.vy *= -0.55; a.vx *= 0.94; }
+    if (a.y - a.radius < topY) { a.y = topY + a.radius; a.vy *= -0.5; }
+
+    for (let j = i + 1; j < atoms.length; j++) {
+      const b = atoms[j];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const minD = a.radius + b.radius + 1;
+      if (dist < minD) {
+        const overlap = (minD - dist) * 0.5;
+        const nx = dx / dist, ny = dy / dist;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+      }
+    }
+    drawAtomBall(a);
+  }
+
+  // Celebration Particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.1;
+    p.life -= 0.022;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+function drawAtomBall(a) {
+  const g = ctx.createRadialGradient(a.x - a.radius * 0.32, a.y - a.radius * 0.32, a.radius * 0.15, a.x, a.y, a.radius);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.35, a.color);
+  g.addColorStop(1, '#020617');
+
+  ctx.beginPath();
+  ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+  ctx.fillStyle = g;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = a.color;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle = a.color === '#e2e8f0' || a.color === '#facc15' || a.color === '#eab308' ? '#0f172a' : '#ffffff';
+  ctx.font = `bold ${a.radius > 20 ? 15 : 13}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(a.type, a.x, a.y + 1);
+}
+
+// --- 8. MIXING ENGINE ---
+function mixElements() {
+  if (atoms.length < 2) return;
+  const counts = getAtomCounts();
+  const key = makeKey(counts);
+  const found = RECIPE_MAP.get(key);
+  const cx = canvas.width / 2;
+  const cy = getFloorY() - 90;
+
+  if (found) {
+    playSound('success');
+    spawnBurst(cx, cy, ['#38bdf8', '#22c55e', '#facc15', '#ec4899', '#a855f7'], 50);
+
+    const isNew = !discoveredIds.has(found.id);
+    discoveredIds.add(found.id);
+    let pts = isNew ? 30 : 15;
+    let extraMsg = isNew ? '🌟 નવું સૂત્ર શોધ્યું! (+30 પોઇન્ટ)' : '✅ ફરીથી સફળ સંશ્લેષણ! (+15 પોઇન્ટ)';
+
+    if (currentMode === 'challenge' && challengeTarget) {
+      if (found.id === challengeTarget.id) {
+        challengeStreak++;
+        pts += 25;
+        extraMsg = `🏆 મિશન પૂર્ણ! (+${pts} પોઇન્ટ • સ્ટ્રીક ${challengeStreak} 🔥)`;
+      } else {
+        extraMsg = `🧪 આ ${found.f} બન્યું! પણ તમારું મિશન "${challengeTarget.name}" બનાવવાનું છે.`;
+      }
+    }
+
+    score += pts;
+    saveProgress();
+    updateHeaderStats();
+    showResult(true, found, extraMsg);
+    if (currentMode === 'challenge' && challengeTarget && found.id === challengeTarget.id) {
+      setTimeout(nextChallenge, 400);
+    }
+  } else {
+    playSound('error');
+    shakeTimer = 18;
+    spawnBurst(cx, cy, ['#ef4444', '#f97316', '#94a3b8'], 24);
+    if (currentMode === 'challenge') challengeStreak = 0;
+    showResult(false, null, formatFormulaCounts(counts));
+  }
+  resetLab(false);
+}
+// --- 9. RESULT MODAL ---
+function showResult(success, recipe, infoText) {
+  const overlay = document.getElementById('resultOverlay');
+  const box = document.getElementById('resultBox');
+  const title = document.getElementById('resultTitle');
+  const body = document.getElementById('resultBody');
+
+  if (success) {
+    box.style.borderColor = '#22c55e';
+    box.style.boxShadow = '0 0 46px rgba(34, 197, 94, 0.48)';
+    title.style.color = '#4ade80';
+    title.textContent = '🎉 સફળ રાસાયણિક પ્રક્રિયા!';
+    body.innerHTML = `
+      <div class="res-formula">${recipe.f}</div>
+      <div class="res-name">${recipe.name}</div>
+      <div class="res-meta">
+        <span class="res-badge">📘 ધોરણ ${recipe.std}</span>
+        <span class="res-badge">🏷️ ${recipe.cat}</span>
+      </div>
+      <div class="res-eq"><b>સમીકરણ / વિશેષતા:</b> ${recipe.eq}</div>
+      <div class="res-desc">${recipe.desc}</div>
+      <div style="font-size:0.8rem; color:#4ade80; font-weight:800; margin-bottom:12px;">${infoText}</div>
+    `;
+  } else {
+    box.style.borderColor = '#ef4444';
+    box.style.boxShadow = '0 0 46px rgba(239, 68, 68, 0.45)';
+    title.style.color = '#f87171';
+    title.textContent = '💥 કોઈ સ્થાયી સંયોજન ન બન્યું!';
+    body.innerHTML = `
+      <div style="font-size:2.6rem; margin:8px 0;">⚠️</div>
+      <div class="res-eq">તમારું મિશ્રણ: <b>${infoText}</b></div>
+      <div class="res-desc">આ પરમાણુઓની સંખ્યાથી કોઈ માન્ય NCERT સંયોજન બનતું નથી. ઉપર <b>"📖 સૂત્રો"</b> બટનમાંથી સાચું બંધારણ જોઈને ફરી પ્રયત્ન કરો!</div>
+    `;
+  }
+  overlay.classList.add('open');
+}
+
+function closeResult() {
+  document.getElementById('resultOverlay').classList.remove('open');
+}
+
+// --- 10. MISSION CHALLENGE MODE ---
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('modeFreeBtn').classList.toggle('active', mode === 'free');
+  document.getElementById('modeChallengeBtn').classList.toggle('active', mode === 'challenge');
+  document.getElementById('challengeBar').style.display = mode === 'challenge' ? 'flex' : 'none';
+  if (mode === 'challenge' && !challengeTarget) nextChallenge();
+  else if (mode === 'challenge') renderChallengeUI();
+}
+
+function nextChallenge() {
+  // Prioritize approachable formulas (<= 14 atoms) for smooth challenge play
+  const pool = ALL_RECIPES.filter(r => Object.values(r.c).reduce((a, b) => a + b, 0) <= 14);
+  challengeTarget = pool[Math.floor(Math.random() * pool.length)];
+  renderChallengeUI();
+}
+
+function renderChallengeUI() {
+  if (!challengeTarget) return;
+  document.getElementById('chTag').textContent = `🎯 મિશન (ધોરણ ${challengeTarget.std} • ${challengeTarget.cat}) • સ્ટ્રીક: ${challengeStreak} 🔥`;
+  document.getElementById('chTargetName').textContent = `"${challengeTarget.name}" બનાવો!`;
+}
+
+function showChallengeHint() {
+  if (!challengeTarget) return;
+  const total = Object.values(challengeTarget.c).reduce((a, b) => a + b, 0);
+  const syms = Object.keys(challengeTarget.c).join(', ');
+  alert(`💡 હિન્ટ (NJ Classes):\n\nતત્વ સંજ્ઞાઓ: ${syms}\nકુલ પરમાણુઓ: ${total}\nઉપયોગ: ${challengeTarget.desc}`);
+}
+
+// --- 11. RECIPE BOOK / FORMULA ENCYCLOPEDIA (STD 9-12) ---
+function openRecipeBook() {
+  document.getElementById('bookOverlay').classList.add('open');
+  renderRecipeBook();
+}
+
+function closeRecipeBook() {
+  document.getElementById('bookOverlay').classList.remove('open');
+}
+
+function loadRecipeIntoLab(recipeId) {
+  const rec = ALL_RECIPES[recipeId];
+  if (!rec) return;
+  closeRecipeBook();
+  resetLab(false);
+  Object.entries(rec.c).forEach(([sym, cnt]) => addElement(sym, cnt));
+}
+
+function renderRecipeBook() {
+  const q = (document.getElementById('bookSearch').value || '').trim().toLowerCase();
+  const listEl = document.getElementById('bookList');
+
+  const items = ALL_RECIPES.filter(r => {
+    if (bookStdFilter === '9-10' && r.std !== '9-10') return false;
+    if (bookStdFilter === '11-12' && r.std !== '11-12') return false;
+    if (bookStdFilter === 'organic' && r.cat !== 'કાર્બનિક') return false;
+    if (bookStdFilter === 'found' && !discoveredIds.has(r.id)) return false;
+    if (q) {
+      const hay = `${r.f} ${r.name} ${r.desc} ${r.cat} ${Object.keys(r.c).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    }
+    return true;
+  });
+
+  if (!items.length) {
+    listEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:#94a3b8;">કોઈ સૂત્ર મળ્યું નથી. અન્ય શબ્દથી શોધો!</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(r => {
+    const isFound = discoveredIds.has(r.id);
+    const atomTxt = Object.entries(r.c).map(([k, v]) => `${v}${k}`).join(' + ');
+    return `
+      <div class="recipe-card ${isFound ? 'found' : ''}">
+        <div>
+          <div class="rc-top">
+            <span class="rc-f">${r.f} ${isFound ? '✅' : ''}</span>
+            <span class="rc-std">ધોરણ ${r.std} • ${r.cat}</span>
+          </div>
+          <div class="rc-name">${r.name}</div>
+          <div class="rc-desc">${r.desc}</div>
+        </div>
+        <div class="rc-foot">
+          <span class="rc-atoms">⚛️ ${atomTxt}</span>
+          <button class="cat-btn active" onclick="loadRecipeIntoLab(${r.id})">⚡ લોડ કરો</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// --- 12. DOCK TABS, AUDIO, FULLSCREEN & LIFECYCLE ---
+document.querySelectorAll('#catTabs .cat-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#catTabs .cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderElementDock();
+  };
+});
+
+document.querySelectorAll('.mult-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    addMultiplier = parseInt(btn.dataset.m, 10);
+  };
+});
+
+document.querySelectorAll('#bookStdFilter .cat-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#bookStdFilter .cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    bookStdFilter = btn.dataset.std;
+    renderRecipeBook();
+  };
+});
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  else if (el.msRequestFullscreen) el.msRequestFullscreen();
+}
+
+function leaveFullscreen() {
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) enterFullscreen();
+  else leaveFullscreen();
+}
+
+function resizeCanvas() {
+  canvas.width = wrapper.clientWidth || window.innerWidth;
+  canvas.height = wrapper.clientHeight || window.innerHeight;
+  if (!bgBubbles.length) initBgBubbles();
+}
+
+window.addEventListener('resize', resizeCanvas);
+document.addEventListener('fullscreenchange', () => setTimeout(resizeCanvas, 180));
+document.addEventListener('webkitfullscreenchange', () => setTimeout(resizeCanvas, 180));
+
+function startGame() {
+  document.getElementById('introScreen').style.display = 'none';
+  ensureAudio();
+  playSound('pop');
+  enterFullscreen();
+  renderElementDock();
+  setTimeout(resizeCanvas, 200);
+  if (!animFrameId) animate();
+}
+
+function exitGame() {
+  leaveFullscreen();
+  document.getElementById('introScreen').style.display = 'flex';
+  resetLab(false);
+}
+
+// Close modals on backdrop tap
+document.getElementById('resultOverlay').onclick = (e) => { if (e.target.id === 'resultOverlay') closeResult(); };
+document.getElementById('bookOverlay').onclick = (e) => { if (e.target.id === 'bookOverlay') closeRecipeBook(); };
+
+// Init
+loadProgress();
+renderElementDock();
+resizeCanvas();
+</script>
+</body>
+</html>
