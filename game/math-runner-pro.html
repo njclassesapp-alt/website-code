@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes Math Runner PRO — ધોરણ 1 થી 10 NCERT ગણિત માટે 3D નિયોન સ્પીડ ચેલેન્જ ગેમ">
+<title>NJ Classes — ગણિત ચેલેન્જ PRO (Math Runner 3D) | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg: #040714;
+    --surface: rgba(13, 22, 46, 0.88);
+    --surface-solid: #0c142c;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(56, 189, 248, 0.32);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Full-Viewport Game App Container */
+  #gameContainer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 30%, #101b3f 0%, #060b1d 60%, #02040c 100%);
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  #gameContainer:fullscreen,
+  #gameContainer:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  canvas#gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  /* Top Timer Progress Strip */
+  #timerContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 40;
+    display: none;
+  }
+
+  #timerBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+    transition: background 0.2s;
+  }
+
+  /* Top Floating HUD */
+  #topBar {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 100%;
+    z-index: 35;
+    padding: 8px 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(to bottom, rgba(4, 8, 22, 0.9), rgba(4, 8, 22, 0.15));
+    pointer-events: auto;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    background: rgba(15, 23, 42, 0.84);
+    border: 1.5px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .hud-pill.hearts {
+    border-color: rgba(239, 68, 68, 0.55);
+    letter-spacing: 2px;
+  }
+
+  .hud-pill.combo {
+    border-color: rgba(250, 204, 21, 0.65);
+    color: #fde047;
+    display: none;
+  }
+
+  .icon-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.82);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, background 0.18s;
+  }
+  .icon-btn:active { transform: scale(0.9); }
+  .icon-btn.danger { background: rgba(239, 68, 68, 0.85); border-color: #fca5a5; }
+
+  /* Floating Holographic Question Card */
+  #questionWrap {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 92%;
+    max-width: 460px;
+    pointer-events: none;
+  }
+
+  #questionBoxDisplay {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.92));
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 10px 26px;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.45);
+    backdrop-filter: blur(10px);
+    min-width: 220px;
+    animation: qPop 0.25s ease-out;
+  }
+
+  @keyframes qPop {
+    from { transform: scale(0.88); opacity: 0.4; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  #statusChip {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.2);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    display: none;
+  }
+
+  /* Power-Ups Floating Strip */
+  #powerupBar {
+    position: absolute;
+    bottom: 128px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 34;
+    display: none;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .pu-btn {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s, opacity 0.2s, border-color 0.2s;
+  }
+  .pu-btn:active { transform: scale(0.92); }
+  .pu-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pu-btn.active-glow {
+    border-color: #facc15;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
+    background: rgba(234, 179, 8, 0.25);
+  }
+  .pu-cnt {
+    background: var(--accent);
+    color: #0f172a;
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 0.68rem;
+    font-weight: 900;
+  }
+  /* Bottom Interactive Gate Choice Controls */
+  #gameUI {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 33;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 14px 16px;
+    background: linear-gradient(to top, rgba(3, 6, 18, 0.94) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .click-hint {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #fde047;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px #000;
+    animation: blinkHint 1.4s infinite;
+  }
+  @keyframes blinkHint { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  #controls {
+    width: 100%;
+    max-width: 680px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    pointer-events: auto;
+  }
+
+  .choice-btn {
+    position: relative;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.84));
+    border: 2.5px solid var(--accent);
+    color: #fff;
+    padding: 16px 12px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 1.7rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.2), 0 8px 22px rgba(0, 0, 0, 0.5);
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+  }
+  .choice-btn small {
+    font-size: 0.66rem;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+  .choice-btn:hover { border-color: #facc15; }
+  .choice-btn:active { transform: scale(0.95); background: rgba(56, 189, 248, 0.3); }
+
+  /* Fullscreen Overlays (Intro, Menu, Pause, Game Over) */
+  .screen-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: radial-gradient(circle at 50% 22%, rgba(30, 58, 138, 0.94) 0%, rgba(7, 13, 30, 0.98) 58%, #02050f 100%);
+    backdrop-filter: blur(10px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .screen-overlay.open { display: flex; }
+
+  .glass-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(13, 21, 44, 0.86);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 24px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    margin: auto;
+  }
+
+  .brand-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .nj-pill {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .author-pill {
+    background: rgba(250, 204, 21, 0.18);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  /* Animated SVG Emblem on Intro */
+  .hero-emblem {
+    width: 84px;
+    height: 84px;
+    margin: 4px auto 10px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #0ea5e9, #4f46e5, #9333ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    box-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+    animation: floatEmblem 2.4s ease-in-out infinite;
+  }
+  @keyframes floatEmblem {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .game-title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #38bdf8;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    line-height: 1.25;
+  }
+  .game-sub {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin: 6px 0 14px;
+    line-height: 1.5;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .f-item {
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    padding: 9px 6px;
+  }
+  .f-item strong { display: block; font-size: 1rem; color: #facc15; }
+  .f-item span { font-size: 0.69rem; color: #cbd5e1; font-weight: 700; }
+
+  .best-strip {
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86efac;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  /* Primary & Secondary CTA Buttons */
+  .btn-glow {
+    width: 100%;
+    background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+    border: 1.5px solid rgba(186, 230, 253, 0.65);
+    padding: 13px 26px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.12rem;
+    font-weight: 900;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(37, 99, 235, 0.55);
+    transition: transform 0.14s, filter 0.2s;
+  }
+  .btn-glow:active { transform: scale(0.96); }
+  .btn-glow.amber {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: #fde68a;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+  }
+  .btn-secondary {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  /* Menu Grade Cards Grid */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+    text-align: left;
+  }
+  .grade-card {
+    background: rgba(30, 41, 59, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 9px 10px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .grade-card:hover { border-color: var(--accent); }
+  .grade-card.selected {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(124, 58, 237, 0.35));
+    border-color: #38bdf8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  }
+  .gc-title { font-size: 0.84rem; font-weight: 800; color: #fff; }
+  .gc-sub { font-size: 0.69rem; color: #94a3b8; margin-top: 2px; }
+
+  /* Track Theme Selector Pills */
+  .theme-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 14px;
+  }
+  .theme-chip {
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.8);
+    color: #e2e8f0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .theme-chip.active { border-color: #facc15; background: rgba(250, 204, 21, 0.2); color: #fef08a; }
+
+  /* Game Over Stats & Mistake Review */
+  .go-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .go-box {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .go-box span { display: block; font-size: 0.7rem; color: #94a3b8; font-weight: 700; }
+  .go-box strong { font-size: 1.15rem; font-weight: 900; color: #38bdf8; }
+
+  .rank-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #f59e0b, #eab308);
+    color: #0f172a;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    margin: 4px 0 10px;
+  }
+
+  .mistake-box {
+    text-align: left;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 12px;
+    padding: 9px 11px;
+    max-height: 125px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+  }
+  .mistake-box h4 { color: #fca5a5; margin-bottom: 5px; font-size: 0.8rem; }
+  .mistake-item { padding: 3px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); color: #e2e8f0; }
+
+  .playstore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .playstore-link:hover { text-decoration: underline; }
+
+  @media (max-width: 540px) {
+    #topBar { padding: 6px 8px; }
+    .hud-pill { padding: 4px 8px; font-size: 0.72rem; }
+    #questionBoxDisplay { font-size: 1.38rem; padding: 8px 18px; }
+    .choice-btn { font-size: 1.42rem; padding: 13px 8px; }
+    #powerupBar { bottom: 112px; gap: 6px; }
+    .pu-btn { padding: 5px 9px; font-size: 0.7rem; }
+    .glass-card { padding: 18px 14px; }
+    .game-title { font-size: 1.38rem; }
+    .grade-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="gameContainer">
+  <!-- Top Timer Strip -->
+  <div id="timerContainer"><div id="timerBar"></div></div>
+
+  <!-- Live 3D Cyber Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Top HUD -->
+  <div id="topBar">
+    <div class="hud-group">
+      <span class="hud-pill">⭐ <b id="scoreVal">0</b></span>
+      <span class="hud-pill">🚀 Lvl <b id="levelVal">1</b></span>
+      <span class="hud-pill hearts" id="heartsVal">❤️❤️❤️</span>
+      <span class="hud-pill combo" id="comboVal">🔥 2x</span>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="અવાજ ચાલુ/બંધ">🔊</button>
+      <button class="icon-btn" id="pauseBtn" onclick="togglePause()" title="પોઝ કરો">⏸</button>
+      <button class="icon-btn" id="fsBtn" onclick="toggleFullscreen()" title="ફુલસ્ક્રીન">⛶</button>
+      <button class="icon-btn danger" onclick="goHome()" title="બહાર નીકળો">✕</button>
+    </div>
+  </div>
+
+  <!-- Holographic Question Pill -->
+  <div id="questionWrap">
+    <div id="questionBoxDisplay">12 + 8 = ?</div>
+    <div id="statusChip">❄️ ટાઇમ ફ્રીઝ ચાલુ!</div>
+  </div>
+
+  <!-- Power-Ups Floating Bar -->
+  <div id="powerupBar">
+    <button class="pu-btn" id="puFreeze" onclick="usePowerup('freeze')">❄️ ફ્રીઝ <span class="pu-cnt" id="cntFreeze">2</span></button>
+    <button class="pu-btn" id="puShield" onclick="usePowerup('shield')">🛡️ શિલ્ડ <span class="pu-cnt" id="cntShield">2</span></button>
+    <button class="pu-btn" id="puSkip" onclick="usePowerup('skip')">⏩ સ્કિપ <span class="pu-cnt" id="cntSkip">1</span></button>
+  </div>
+
+  <!-- Bottom Interactive Gate Choice Controls -->
+  <div id="gameUI">
+    <div class="click-hint">👆 સાચા દરવાજા પર ટચ કરો / સ્વાઇપ કરો (PC: ← / →)</div>
+    <div id="controls">
+      <button class="choice-btn" id="btnLeft" onclick="chooseSide('left')">
+        <span id="btnLeftTxt">20</span>
+        <small>⬅️ ડાબો દરવાજો</small>
+      </button>
+      <button class="choice-btn" id="btnRight" onclick="chooseSide('right')">
+        <span id="btnRightTxt">22</span>
+        <small>જમણો દરવાજો ➡️</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. PREMIUM INTRO SPLASH SCREEN -->
+  <div id="introScreen" class="screen-overlay open">
+    <div class="glass-card">
+      <div class="brand-badges">
+        <a class="nj-pill" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+        <span class="author-pill">👨‍🏫 By Nitesh Jogal</span>
+      </div>
+
+      <div class="hero-emblem">🔢</div>
+      <h1 class="game-title">ગણિત ચેલેન્જ PRO 3D</h1>
+      <p class="game-sub">
+        સાયબર 3D ટ્રેક પર દોડો, ઝડપથી દાખલા ગણો અને સાચા દરવાજામાંથી પસાર થઈ <b>ગણિત સમ્રાટ</b> બનો!
+      </p>
+
+      <div class="feature-grid">
+        <div class="f-item"><strong>ધો. 1 થી 10</strong><span>૬ બોર્ડ લેવલ</span></div>
+        <div class="f-item"><strong>૩ પાવર-અપ</strong><span>ફ્રીઝ • શિલ્ડ • સ્કિપ</span></div>
+        <div class="f-item"><strong>કોમ્બો 5x</strong><span>ફીવર મોડ 🔥</span></div>
+      </div>
+
+      <div class="best-strip" id="introBestStrip">🏆 તમારો શ્રેષ્ઠ સ્કોર: 0 પોઇન્ટ</div>
+
+      <button class="btn-glow" onclick="openMenu()">PLAY NOW ▶️</button>
+      <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+        📲 Google Play Store પર NJ Classes App ડાઉનલોડ કરો ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. GRADE & THEME SELECTOR MENU -->
+  <div id="menuScreen" class="screen-overlay">
+    <div class="glass-card">
+      <div class="brand-badges">
+        <span class="nj-pill">🎮 NJ Classes Arena</span>
+        <span class="author-pill">Nitesh Jogal</span>
+      </div>
+      <h2 style="font-size:1.25rem; font-weight:900; color:#38bdf8;">ધોરણ અને ટ્રેક થીમ પસંદ કરો</h2>
+
+      <div class="grade-grid" id="gradeGrid">
+        <div class="grade-card selected" data-g="1">
+          <div class="gc-title">🌟 ધોરણ 1-2 (પ્રાથમિક)</div>
+          <div class="gc-sub">સરળ સરવાળા (1 થી 20)</div>
+        </div>
+        <div class="grade-card" data-g="2">
+          <div class="gc-title">📘 ધોરણ 3-4 (ફાઉન્ડેશન)</div>
+          <div class="gc-sub">સરવાળા અને બાદબાકી</div>
+        </div>
+        <div class="grade-card" data-g="3">
+          <div class="gc-title">📗 ધોરણ 5-6 (સ્પીડ ટેબલ)</div>
+          <div class="gc-sub">ગુણાકાર અને ભાગાકાર</div>
+        </div>
+        <div class="grade-card" data-g="4">
+          <div class="gc-title">📙 ધોરણ 7-8 (મિડલ પ્રો)</div>
+          <div class="gc-sub">પૂર્ણાંક, વર્ગ, વર્ગમૂળ, ટકા</div>
+        </div>
+        <div class="grade-card" data-g="5">
+          <div class="gc-title">🏆 ધોરણ 9-10 (બોર્ડ IMP)</div>
+          <div class="gc-sub">BODMAS, સમીકરણ, ઘાત, ત્રિકોણમિતિ</div>
+        </div>
+        <div class="grade-card" data-g="6">
+          <div class="gc-title">🔥 માસ્ટર મિક્સ (ચેલેન્જ)</div>
+          <div class="gc-sub">બધા ધોરણના મિશ્ર દાખલા</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.78rem; color:#94a3b8; font-weight:800;">🎨 3D સાયબર ટ્રેક થીમ:</div>
+      <div class="theme-row" id="themeRow">
+        <button class="theme-chip active" data-th="cyber">🔵 સાયબર બ્લુ</button>
+        <button class="theme-chip" data-th="gold">🟡 સોલાર ગોલ્ડ</button>
+        <button class="theme-chip" data-th="emerald">🟢 મેટ્રિક્સ ગ્રીન</button>
+        <button class="theme-chip" data-th="rose">🩷 પ્લાઝમા રોઝ</button>
+      </div>
+
+      <button class="btn-glow amber" onclick="startGame()">START RACE 🚀</button>
+      <button class="btn-secondary" onclick="goHome()">⬅️ પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- 3. PAUSE MODAL -->
+  <div id="pauseScreen" class="screen-overlay">
+    <div class="glass-card" style="max-width:380px;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">⏸️</div>
+      <h2 style="font-size:1.45rem; color:#38bdf8; margin-bottom:14px;">ગેમ પોઝ કરી છે</h2>
+      <button class="btn-glow" onclick="togglePause()">ચાલુ રાખો ▶️</button>
+      <button class="btn-secondary" onclick="openMenu()">🔄 લેવલ બદલો</button>
+      <button class="btn-secondary" onclick="goHome()">🏠 મુખ્ય સ્ક્રીન</button>
+    </div>
+  </div>
+
+  <!-- 4. GAME OVER & ANALYTICS SCREEN -->
+  <div id="gameOverScreen" class="screen-overlay">
+    <div class="glass-card">
+      <div style="font-size:2.4rem;">🏁</div>
+      <h2 style="font-size:1.55rem; font-weight:900; color:#f87171;">રેસ પૂર્ણ થઈ!</h2>
+      <div class="rank-badge" id="rankBadge">🏅 ગણિત યોદ્ધા</div>
+
+      <div class="go-stats">
+        <div class="go-box"><span>તમારો સ્કોર</span><strong id="finalScore" style="color:#facc15;">0</strong></div>
+        <div class="go-box"><span>શ્રેષ્ઠ સ્કોર (Best)</span><strong id="bestScoreVal" style="color:#4ade80;">0</strong></div>
+        <div class="go-box"><span>ચોકસાઈ (Accuracy)</span><strong id="accVal">0%</strong></div>
+        <div class="go-box"><span>મહત્તમ કોમ્બો 🔥</span><strong id="maxComboVal">0x</strong></div>
+      </div>
+
+      <div class="mistake-box" id="mistakeBox" style="display:none;">
+        <h4>📝 ભૂલ સુધારણા (સાચા જવાબ યાદ રાખો):</h4>
+        <div id="mistakeList"></div>
+      </div>
+
+      <button class="btn-glow amber" onclick="startGame()">ફરીથી રમો 🔄</button>
+      <button class="btn-secondary" onclick="openMenu()">🎯 બીજું ધોરણ પસંદ કરો</button>
+      <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+        📲 NJ Classes App — By Nitesh Jogal ↗
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const container = document.getElementById('gameContainer');
+
+// --- 1. 4 PREMIUM NEON TRACK THEMES ---
+const THEMES = {
+  cyber:   { sky1:'#040717', sky2:'#162357', floor:'#040814', grid:'#38bdf8', gate:'#22c55e', gateBg:'rgba(34,197,94,0.2)', ball1:'#e0f2fe', ball2:'#38bdf8', ball3:'#1d4ed8', accent:'#38bdf8' },
+  gold:    { sky1:'#120902', sky2:'#422006', floor:'#0d0702', grid:'#facc15', gate:'#38bdf8', gateBg:'rgba(56,189,248,0.2)', ball1:'#fef9c3', ball2:'#facc15', ball3:'#b45309', accent:'#facc15' },
+  emerald: { sky1:'#02140a', sky2:'#064e3b', floor:'#020f08', grid:'#22c55e', gate:'#38bdf8', gateBg:'rgba(56,189,248,0.2)', ball1:'#dcfce7', ball2:'#22c55e', ball3:'#15803d', accent:'#22c55e' },
+  rose:    { sky1:'#160414', sky2:'#4c0519', floor:'#100310', grid:'#f43f5e', gate:'#38bdf8', gateBg:'rgba(56,189,248,0.2)', ball1:'#ffe4e6', ball2:'#fb7185', ball3:'#be123c', accent:'#fb7185' }
+};
+
+// --- 2. GLOBAL GAME STATE ---
+const game = {
+  state: 'INTRO', // INTRO, MENU, RUNNING, STOPPED, ANIMATING, PAUSED, GAMEOVER
+  prevState: 'RUNNING',
+  grade: 1,
+  themeKey: 'cyber',
+  score: 0,
+  bestScore: 0,
+  level: 1,
+  lives: 3,
+  combo: 0,
+  maxCombo: 0,
+  correctCount: 0,
+  totalAttempted: 0,
+  mistakes: [],
+  baseSpeed: 420,
+  currentSpeed: 420,
+  timeLeft: 100,
+  freezeTimer: 0,
+  shieldActive: false,
+  powerups: { freeze: 2, shield: 2, skip: 1 },
+  soundOn: true,
+  shake: 0,
+  flashColor: null,
+  flashAlpha: 0,
+  gridPhase: 0,
+  lastTs: 0,
+  pendingChoiceCorrect: false,
+  animTimer: 0
+};
+
+const ball = { x: 0, y: 0, radius: 24, targetX: 0, rotation: 0, trail: [] };
+const gate = { z: 1600 };
+let problem = { text: '5 + 3', ans: '8', wrong: '9', leftIsCorrect: true };
+
+let stars = [];
+let particles = [];
+let floatTexts = [];
+
+// --- 3. PERSISTENT HIGH SCORE STORAGE ---
+function loadBestScore() {
+  try {
+    const val = parseInt(localStorage.getItem('nj_math_runner_best_v2') || '0', 10);
+    if (!isNaN(val)) game.bestScore = val;
+  } catch (e) {}
+  document.getElementById('introBestStrip').textContent = `🏆 તમારો શ્રેષ્ઠ સ્કોર: ${game.bestScore} પોઇન્ટ`;
+}
+
+function saveBestScore() {
+  if (game.score > game.bestScore) {
+    game.bestScore = game.score;
+    try { localStorage.setItem('nj_math_runner_best_v2', String(game.bestScore)); } catch (e) {}
+  }
+}
+
+// --- 4. WEB AUDIO SYNTH SOUND ENGINE ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function playSound(type) {
+  if (!game.soundOn) return;
+  try {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'whoosh') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.005, now + 0.11);
+      osc.start(now); osc.stop(now + 0.12);
+    } else if (type === 'success') {
+      const notes = game.combo >= 3 ? [523, 659, 784, 1046] : [440, 660, 880];
+      notes.forEach((f, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, now + idx * 0.06);
+        g.gain.setValueAtTime(0.18, now + idx * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.28);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + idx * 0.06); o.stop(now + idx * 0.06 + 0.3);
+      });
+    } else if (type === 'powerup') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.linearRampToValueAtTime(1180, now + 0.22);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'error') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.linearRampToValueAtTime(55, now + 0.34);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.35);
+      osc.start(now); osc.stop(now + 0.36);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  game.soundOn = !game.soundOn;
+  document.getElementById('soundBtn').textContent = game.soundOn ? '🔊' : '🔇';
+}
+
+// --- 5. VISUAL FX: STARS, PARTICLES & FLOATING TEXT ---
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 65; i++) {
+    stars.push({
+      x: Math.random() * (canvas.width || 800),
+      y: Math.random() * ((canvas.height || 600) * 0.44),
+      r: 0.8 + Math.random() * 1.9,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function spawnBurst(x, y, colors, count = 32) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 120 + Math.random() * 280;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      r: 2.5 + Math.random() * 4.5,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+}
+
+function addFloatText(text, x, y, color = '#4ade80') {
+  floatTexts.push({ text, x, y, color, life: 1 });
+}
+
+// --- 6. RESIZE & FULLSCREEN MANAGEMENT ---
+function resizeCanvas() {
+  canvas.width = container.clientWidth || window.innerWidth;
+  canvas.height = container.clientHeight || window.innerHeight;
+  ball.radius = Math.max(19, Math.min(28, canvas.width * 0.042));
+  ball.y = canvas.height - 175;
+  if (game.state !== 'ANIMATING') {
+    ball.x = canvas.width / 2;
+    ball.targetX = canvas.width / 2;
+  }
+  initStars();
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function exitFullscreenNative() {
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) enterFullscreen();
+  else exitFullscreenNative();
+}
+// --- 7. SMART MATH PROBLEM GENERATOR (STD 1 TO STD 10 NCERT) ---
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function makeNumericDistractor(ans, spread = 5) {
+  const offsets = [-10, -4, -3, -2, -1, 1, 2, 3, 4, 10].filter(o => Math.abs(o) <= Math.max(3, spread));
+  let delta = offsets[randInt(0, offsets.length - 1)];
+  let wrong = ans + delta;
+  if (wrong === ans) wrong = ans + 2;
+  // For small grades keep non-negative answers
+  if (game.grade <= 3 && wrong < 0) wrong = Math.abs(ans) + randInt(1, 3);
+  return String(wrong);
+}
+
+function generateProblem() {
+  let g = game.grade;
+  if (g === 6) g = randInt(1, 5); // Master Mix picks across all standards
+
+  const lv = game.level;
+  let text = '', ans = '', wrong = '';
+
+  if (g === 1) {
+    // Std 1-2: Addition
+    const cap = Math.min(45, 9 + lv * 3);
+    const a = randInt(1, cap);
+    const b = randInt(1, cap);
+    const res = a + b;
+    text = `${a} + ${b}`;
+    ans = String(res);
+    wrong = makeNumericDistractor(res, 4);
+
+  } else if (g === 2) {
+    // Std 3-4: Addition & Subtraction
+    const cap = Math.min(90, 22 + lv * 6);
+    let a = randInt(4, cap), b = randInt(2, cap);
+    if (Math.random() < 0.5) {
+      const res = a + b;
+      text = `${a} + ${b}`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    } else {
+      if (a < b) [a, b] = [b, a];
+      const res = a - b;
+      text = `${a} − ${b}`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    }
+
+  } else if (g === 3) {
+    // Std 5-6: Multiplication & Exact Division
+    if (Math.random() < 0.65) {
+      const a = randInt(2, Math.min(20, 10 + lv));
+      const b = randInt(2, Math.min(15, 9 + Math.floor(lv / 2)));
+      const res = a * b;
+      text = `${a} × ${b}`;
+      ans = String(res);
+      const wrongPool = [res + a, res - a, res + b, res + 2, res - 2].filter(v => v > 0 && v !== res);
+      wrong = String(wrongPool[randInt(0, wrongPool.length - 1)]);
+    } else {
+      const divisor = randInt(2, Math.min(14, 8 + lv));
+      const quot = randInt(2, Math.min(18, 10 + lv));
+      const dividend = divisor * quot;
+      text = `${dividend} ÷ ${divisor}`;
+      ans = String(quot);
+      wrong = makeNumericDistractor(quot, 3);
+    }
+
+  } else if (g === 4) {
+    // Std 7-8: Integers, Squares, Square Roots, Cubes & Percentages
+    const kind = randInt(1, 5);
+    if (kind === 1) {
+      // Squares
+      const n = randInt(3, Math.min(25, 13 + lv * 2));
+      const res = n * n;
+      text = `${n}²`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    } else if (kind === 2) {
+      // Square Roots
+      const n = randInt(3, Math.min(25, 14 + lv));
+      text = `√${n * n}`;
+      ans = String(n);
+      wrong = makeNumericDistractor(n, 3);
+    } else if (kind === 3) {
+      // Integers
+      const a = randInt(-18, 18);
+      const b = randInt(-15, 15);
+      const res = a + b;
+      text = `(${a}) + (${b})`;
+      ans = String(res);
+      wrong = Math.random() < 0.4 && res !== 0 ? String(-res) : makeNumericDistractor(res, 4);
+    } else if (kind === 4) {
+      // Cubes
+      const n = randInt(2, 10);
+      const res = n * n * n;
+      text = `${n}³`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    } else {
+      // Simple Percentages
+      const pcts = [10, 20, 25, 50];
+      const p = pcts[randInt(0, pcts.length - 1)];
+      const base = randInt(2, 15) * (p === 25 ? 4 : 10);
+      const res = (p * base) / 100;
+      text = `${base} ના ${p}%`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    }
+
+  } else {
+    // Std 9-10 NCERT Board Mix: BODMAS, Linear Equations, Exponents, Trigonometry & Discriminant
+    const kind = randInt(1, 5);
+    if (kind === 1) {
+      // BODMAS
+      const a = randInt(2, 12), b = randInt(2, 9), c = randInt(2, 9);
+      const res = a + b * c;
+      text = `${a} + ${b} × ${c}`;
+      ans = String(res);
+      const trap = (a + b) * c; // Common student mistake!
+      wrong = String(trap !== res ? trap : res + 4);
+    } else if (kind === 2) {
+      // Solve Linear Equation ax + b = c
+      const x = randInt(2, 12);
+      const a = randInt(2, 7);
+      const b = randInt(1, 15);
+      const rhs = a * x + b;
+      text = `${a}x + ${b} = ${rhs}, x = ?`;
+      ans = String(x);
+      wrong = makeNumericDistractor(x, 3);
+    } else if (kind === 3) {
+      // Trigonometry Standard Table (Std 10 Ch 8)
+      const trigBank = [
+        { q: 'sin 30°', a: '1/2', w: '√3/2' },
+        { q: 'cos 60°', a: '1/2', w: '1/√2' },
+        { q: 'tan 45°', a: '1', w: '0' },
+        { q: 'sin 90°', a: '1', w: '0' },
+        { q: 'cos 0°', a: '1', w: '0' },
+        { q: 'sin 0°', a: '0', w: '1' },
+        { q: 'tan 60°', a: '√3', w: '1/√3' },
+        { q: 'tan 30°', a: '1/√3', w: '√3' },
+        { q: 'sec 60°', a: '2', w: '1/2' },
+        { q: 'cosec 30°', a: '2', w: '√2' },
+        { q: 'sin²θ + cos²θ', a: '1', w: '0' },
+        { q: 'sec²θ − tan²θ', a: '1', w: '−1' }
+      ];
+      const pick = trigBank[randInt(0, trigBank.length - 1)];
+      text = pick.q;
+      ans = pick.a;
+      wrong = pick.w;
+    } else if (kind === 4) {
+      // Identities & Exponents
+      const a = randInt(3, 12), b = randInt(1, a - 1);
+      const res = a * a - b * b;
+      text = `${a}² − ${b}²`;
+      ans = String(res);
+      wrong = makeNumericDistractor(res, 10);
+    } else {
+      // Quadratic Discriminant D = b² - 4ac
+      const a = randInt(1, 3), c = randInt(1, 4), b = randInt(2, 8);
+      const D = b * b - 4 * a * c;
+      text = `${a}x²+${b}x+${c}=0 માં D`;
+      ans = String(D);
+      wrong = makeNumericDistractor(D, 4);
+    }
+  }
+
+  problem = {
+    text,
+    ans,
+    wrong,
+    leftIsCorrect: Math.random() < 0.5
+  };
+}
+// --- 8. 3D PERSPECTIVE CYBER-HIGHWAY RENDERER ---
+function drawScene(dt, nowMs) {
+  const th = THEMES[game.themeKey];
+  const W = canvas.width;
+  const H = canvas.height;
+  const horizon = H * 0.43;
+  const center = W / 2;
+
+  ctx.save();
+  if (game.shake > 0) {
+    const mag = game.shake * 0.6;
+    ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+  }
+
+  // 1. Cyber Sky Gradient
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+  skyGrad.addColorStop(0, th.sky1);
+  skyGrad.addColorStop(1, th.sky2);
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(-10, -10, W + 20, horizon + 12);
+
+  // 2. Twinkling Starfield
+  stars.forEach(st => {
+    const a = 0.35 + 0.55 * Math.abs(Math.sin(nowMs * 0.002 + st.tw));
+    ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 3. Synthwave Horizon Sun & Glow
+  const sunR = Math.min(95, W * 0.14);
+  const sunGrad = ctx.createRadialGradient(center, horizon, 6, center, horizon, sunR * 1.6);
+  sunGrad.addColorStop(0, th.accent + 'cc');
+  sunGrad.addColorStop(0.55, th.accent + '33');
+  sunGrad.addColorStop(1, 'transparent');
+  ctx.fillStyle = sunGrad;
+  ctx.beginPath();
+  ctx.arc(center, horizon, sunR * 1.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 4. Dark Highway Floor
+  ctx.fillStyle = th.floor;
+  ctx.fillRect(-10, horizon, W + 20, H - horizon + 20);
+
+  // 5. Perspective Neon Highway Grid
+  ctx.save();
+  ctx.strokeStyle = th.grid;
+  ctx.lineWidth = 1.8;
+  ctx.shadowColor = th.grid;
+  ctx.shadowBlur = 10;
+  ctx.globalAlpha = 0.55;
+  ctx.beginPath();
+
+  // Radial Perspective Lines
+  for (let i = -5; i <= 5; i++) {
+    const xSpread = i * (W * 0.14);
+    ctx.moveTo(center + xSpread * 0.06, horizon);
+    ctx.lineTo(center + xSpread * 2.4, H);
+  }
+
+  // Horizontal Moving Perspective Lines
+  const numRows = 14;
+  for (let i = 0; i < numRows; i++) {
+    const t = ((i + game.gridPhase) / numRows);
+    const y = horizon + Math.pow(t, 2.35) * (H - horizon);
+    if (y >= horizon && y <= H) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+    }
+  }
+  ctx.stroke();
+
+  // Glowing Horizon Line
+  ctx.globalAlpha = 0.9;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(0, horizon);
+  ctx.lineTo(W, horizon);
+  ctx.stroke();
+  ctx.restore();
+
+  // 6. Combo Fever Speed Lines
+  if (game.combo >= 3 && (game.state === 'RUNNING' || game.state === 'ANIMATING')) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.28)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + nowMs * 0.004;
+      const r1 = 90 + (nowMs * 0.25 + i * 40) % 180;
+      ctx.beginPath();
+      ctx.moveTo(center + Math.cos(ang) * r1, horizon + Math.sin(ang) * r1 * 0.5);
+      ctx.lineTo(center + Math.cos(ang) * (r1 + 45), horizon + Math.sin(ang) * (r1 + 45) * 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Subtle NJ Classes Watermark on Horizon
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NJ Classes • Nitesh Jogal • Math Runner PRO', center, horizon - 10);
+
+  // 7. Draw 3D Glowing Answer Gates
+  if (game.state === 'RUNNING' || game.state === 'STOPPED' || game.state === 'ANIMATING' || game.state === 'PAUSED') {
+    const scale = 270 / (270 + gate.z);
+    if (gate.z > -180 && scale < 4.5) {
+      const roadW = Math.min(W * 0.96, W * 1.45 * scale);
+      const gateH = Math.min(H * 0.56, H * 0.72 * scale);
+      const pillarW = roadW * 0.42;
+      const lx = center - roadW / 2;
+      const rx = center + roadW / 2 - pillarW;
+      const gateY = horizon - gateH * 0.46;
+
+      ctx.save();
+      ctx.shadowColor = th.gate;
+      ctx.shadowBlur = 22 * scale;
+      ctx.strokeStyle = th.gate;
+      ctx.lineWidth = Math.max(2, 4.5 * scale);
+      ctx.fillStyle = th.gateBg;
+
+      // Left & Right Holographic Gate Portals
+      roundRectPath(lx, gateY, pillarW, gateH, 14 * scale);
+      ctx.fill(); ctx.stroke();
+
+      roundRectPath(rx, gateY, pillarW, gateH, 14 * scale);
+      ctx.fill(); ctx.stroke();
+
+      // Gate Answer Labels
+      if (gate.z < 1250) {
+        const leftVal = problem.leftIsCorrect ? problem.ans : problem.wrong;
+        const rightVal = problem.leftIsCorrect ? problem.wrong : problem.ans;
+        const fSize = Math.max(14, Math.min(54, 46 * scale));
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${fSize}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = '#000';
+        ctx.shadowBlur = 10;
+        ctx.fillText(leftVal, lx + pillarW / 2, gateY + gateH * 0.5);
+        ctx.fillText(rightVal, rx + pillarW / 2, gateY + gateH * 0.5);
+      }
+      ctx.restore();
+    }
+
+    // 8. Ball Motion Trail
+    for (let i = 0; i < ball.trail.length; i++) {
+      const tr = ball.trail[i];
+      const ratio = (i + 1) / ball.trail.length;
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, ball.radius * ratio * 0.72, 0, Math.PI * 2);
+      ctx.fillStyle = game.combo >= 3
+        ? `rgba(250, 204, 21, ${(ratio * 0.25).toFixed(2)})`
+        : `${th.accent}33`;
+      ctx.fill();
+    }
+
+    // 9. Rolling 3D Neon Energy Ball
+    const bounce = Math.sin(nowMs * 0.008) * 6;
+    const by = ball.y + bounce;
+
+    // Ground Shadow
+    ctx.fillStyle = `${th.accent}44`;
+    ctx.beginPath();
+    ctx.ellipse(ball.x, ball.y + ball.radius + 10, ball.radius * 1.35, ball.radius * 0.35, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Shield Aura if active
+    if (game.shieldActive) {
+      ctx.save();
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.arc(ball.x, by, ball.radius + 10 + Math.sin(nowMs * 0.01) * 2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(ball.x, by);
+    ctx.rotate(ball.rotation);
+
+    const bGrad = ctx.createRadialGradient(-6, -8, 3, 0, 0, ball.radius);
+    bGrad.addColorStop(0, th.ball1);
+    bGrad.addColorStop(0.38, game.combo >= 3 ? '#facc15' : th.ball2);
+    bGrad.addColorStop(1, th.ball3);
+
+    ctx.fillStyle = bGrad;
+    ctx.shadowColor = game.combo >= 3 ? '#facc15' : th.accent;
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Spinning Energy Stripes
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, ball.radius - 6, 0.4, 2.3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, ball.radius - 6, 3.5, 5.4);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 10. Particles & Floating Score Popups
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 320 * dt;
+    p.life -= dt * 1.6;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (let i = floatTexts.length - 1; i >= 0; i--) {
+    const ft = floatTexts[i];
+    ft.y -= 58 * dt;
+    ft.life -= dt * 1.1;
+    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = ft.life;
+    ctx.fillStyle = ft.color;
+    ctx.font = '900 22px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.shadowColor = '#000';
+    ctx.shadowBlur = 8;
+    ctx.fillText(ft.text, ft.x, ft.y);
+  }
+  ctx.globalAlpha = 1;
+
+  // Screen Impact Flash
+  if (game.flashAlpha > 0 && game.flashColor) {
+    ctx.fillStyle = game.flashColor;
+    ctx.globalAlpha = game.flashAlpha;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.restore();
+}
+
+function roundRectPath(x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+// --- 9. UI & HUD SYNC ---
+function setGameplayChromeVisible(show) {
+  document.getElementById('topBar').style.display = show ? 'flex' : 'none';
+  document.getElementById('timerContainer').style.display = show ? 'block' : 'none';
+  document.getElementById('questionWrap').style.display = show ? 'flex' : 'none';
+  document.getElementById('powerupBar').style.display = show ? 'flex' : 'none';
+}
+
+function updateHUD() {
+  document.getElementById('scoreVal').textContent = game.score;
+  document.getElementById('levelVal').textContent = game.level;
+  document.getElementById('heartsVal').textContent = '❤️'.repeat(game.lives) + '🖤'.repeat(Math.max(0, 3 - game.lives));
+
+  const comboEl = document.getElementById('comboVal');
+  if (game.combo >= 2) {
+    comboEl.style.display = 'inline-flex';
+    const mult = game.combo >= 5 ? 5 : (game.combo >= 3 ? 3 : 2);
+    comboEl.textContent = `🔥 ${game.combo} (${mult}x)`;
+  } else {
+    comboEl.style.display = 'none';
+  }
+
+  document.getElementById('cntFreeze').textContent = game.powerups.freeze;
+  document.getElementById('cntShield').textContent = game.powerups.shield;
+  document.getElementById('cntSkip').textContent = game.powerups.skip;
+
+  document.getElementById('puFreeze').disabled = game.powerups.freeze <= 0 || game.freezeTimer > 0;
+  document.getElementById('puShield').disabled = game.powerups.shield <= 0 || game.shieldActive;
+  document.getElementById('puSkip').disabled = game.powerups.skip <= 0 || (game.state !== 'STOPPED' && game.state !== 'RUNNING');
+
+  document.getElementById('puFreeze').classList.toggle('active-glow', game.freezeTimer > 0);
+  document.getElementById('puShield').classList.toggle('active-glow', game.shieldActive);
+
+  const chip = document.getElementById('statusChip');
+  if (game.freezeTimer > 0) {
+    chip.style.display = 'inline-block';
+    chip.textContent = `❄️ ટાઇમ ફ્રીઝ: ${game.freezeTimer.toFixed(1)}s`;
+  } else if (game.shieldActive) {
+    chip.style.display = 'inline-block';
+    chip.textContent = '🛡️ શિલ્ડ સક્રિય (૧ ભૂલ માફ)';
+  } else {
+    chip.style.display = 'none';
+  }
+}
+
+// --- 10. NAVIGATION & GAME FLOW ---
+function closeAllScreens() {
+  ['introScreen', 'menuScreen', 'pauseScreen', 'gameOverScreen'].forEach(id => {
+    document.getElementById(id).classList.remove('open');
+  });
+}
+
+function openMenu() {
+  ensureAudio();
+  enterFullscreen();
+  closeAllScreens();
+  setGameplayChromeVisible(false);
+  document.getElementById('gameUI').style.display = 'none';
+  document.getElementById('menuScreen').classList.add('open');
+  game.state = 'MENU';
+  setTimeout(resizeCanvas, 150);
+}
+
+function goHome() {
+  exitFullscreenNative();
+  closeAllScreens();
+  setGameplayChromeVisible(false);
+  document.getElementById('gameUI').style.display = 'none';
+  loadBestScore();
+  document.getElementById('introScreen').classList.add('open');
+  game.state = 'INTRO';
+  setTimeout(resizeCanvas, 150);
+}
+
+function startGame() {
+  ensureAudio();
+  enterFullscreen();
+  closeAllScreens();
+  setGameplayChromeVisible(true);
+
+  game.score = 0;
+  game.level = 1;
+  game.lives = 3;
+  game.combo = 0;
+  game.maxCombo = 0;
+  game.correctCount = 0;
+  game.totalAttempted = 0;
+  game.mistakes = [];
+  game.freezeTimer = 0;
+  game.shieldActive = false;
+  game.powerups = { freeze: 2, shield: 2, skip: 1 };
+  game.baseSpeed = 380 + game.grade * 35;
+
+  particles = [];
+  floatTexts = [];
+  resizeCanvas();
+  startNextRound();
+}
+
+function startNextRound() {
+  ball.x = canvas.width / 2;
+  ball.targetX = canvas.width / 2;
+  ball.trail = [];
+  gate.z = 1550;
+  game.timeLeft = 100;
+  game.level = Math.floor(game.correctCount / 5) + 1;
+  game.currentSpeed = Math.min(980, game.baseSpeed + (game.level - 1) * 45);
+
+  generateProblem();
+  const qEl = document.getElementById('questionBoxDisplay');
+  qEl.textContent = problem.text.includes('=') ? problem.text : `${problem.text} = ?`;
+  qEl.style.animation = 'none';
+  void qEl.offsetWidth;
+  qEl.style.animation = 'qPop 0.25s ease-out';
+
+  document.getElementById('btnLeftTxt').textContent = problem.leftIsCorrect ? problem.ans : problem.wrong;
+  document.getElementById('btnRightTxt').textContent = problem.leftIsCorrect ? problem.wrong : problem.ans;
+  document.getElementById('gameUI').style.display = 'flex';
+  document.getElementById('timerBar').style.width = '100%';
+  document.getElementById('timerBar').style.background = 'linear-gradient(90deg, #22c55e, #38bdf8)';
+
+  game.state = 'RUNNING';
+  updateHUD();
+}
+
+function chooseSide(side) {
+  if (game.state !== 'STOPPED' && game.state !== 'RUNNING') return;
+  playSound('whoosh');
+
+  const choseLeft = side === 'left';
+  game.pendingChoiceCorrect = (choseLeft === problem.leftIsCorrect);
+  ball.targetX = choseLeft ? canvas.width * 0.27 : canvas.width * 0.73;
+  game.state = 'ANIMATING';
+  game.animTimer = 0.42;
+  document.getElementById('gameUI').style.display = 'none';
+}
+
+function resolveRoundOutcome(timedOut = false) {
+  game.totalAttempted++;
+
+  if (!timedOut && game.pendingChoiceCorrect) {
+    game.correctCount++;
+    game.combo++;
+    if (game.combo > game.maxCombo) game.maxCombo = game.combo;
+
+    const mult = game.combo >= 5 ? 5 : (game.combo >= 3 ? 3 : (game.combo >= 2 ? 2 : 1));
+    const earned = 10 * mult;
+    game.score += earned;
+
+    // Bonus Power-up on every 7-streak!
+    if (game.combo > 0 && game.combo % 7 === 0) {
+      game.powerups.shield++;
+      addFloatText('🎁 +1 શિલ્ડ બોનસ!', canvas.width / 2, ball.y - 75, '#facc15');
+    }
+
+    playSound('success');
+    spawnBurst(ball.x, ball.y - 20, ['#22c55e', '#38bdf8', '#facc15', '#ffffff'], 34);
+    addFloatText(`+${earned} ✔`, ball.x, ball.y - 40, '#4ade80');
+    game.flashColor = '#22c55e';
+    game.flashAlpha = 0.16;
+    startNextRound();
+
+  } else {
+    // Wrong answer or Time Out
+    game.mistakes.push({ q: problem.text, a: problem.ans });
+
+    if (game.shieldActive && !timedOut) {
+      game.shieldActive = false;
+      playSound('powerup');
+      spawnBurst(ball.x, ball.y, ['#facc15', '#38bdf8'], 24);
+      addFloatText('🛡️ શિલ્ડે બચાવી લીધા!', canvas.width / 2, ball.y - 45, '#facc15');
+      startNextRound();
+      return;
+    }
+
+    game.combo = 0;
+    game.lives--;
+    game.shake = 18;
+    game.flashColor = '#ef4444';
+    game.flashAlpha = 0.3;
+    playSound('error');
+    spawnBurst(ball.x, ball.y, ['#ef4444', '#f97316', '#fca5a5'], 30);
+    addFloatText(timedOut ? '⏰ સમય પૂરો!' : `❌ સાચો જવાબ: ${problem.ans}`, canvas.width / 2, ball.y - 45, '#f87171');
+    updateHUD();
+
+    if (game.lives <= 0) {
+      triggerGameOver();
+    } else {
+      startNextRound();
+    }
+  }
+}
+
+function usePowerup(type) {
+  if (game.state !== 'RUNNING' && game.state !== 'STOPPED') return;
+  if (game.powerups[type] <= 0) return;
+
+  if (type === 'freeze' && game.freezeTimer <= 0) {
+    game.powerups.freeze--;
+    game.freezeTimer = 5.5;
+    game.timeLeft = Math.min(100, game.timeLeft + 25);
+    playSound('powerup');
+    addFloatText('❄️ 5.5s ટાઇમ ફ્રીઝ!', canvas.width / 2, ball.y - 50, '#38bdf8');
+    updateHUD();
+  } else if (type === 'shield' && !game.shieldActive) {
+    game.powerups.shield--;
+    game.shieldActive = true;
+    playSound('powerup');
+    addFloatText('🛡️ શિલ્ડ ચાલુ!', canvas.width / 2, ball.y - 50, '#facc15');
+    updateHUD();
+  } else if (type === 'skip') {
+    game.powerups.skip--;
+    playSound('powerup');
+    addFloatText('⏩ ઓટો-સોલ્વ!', canvas.width / 2, ball.y - 50, '#a855f7');
+    chooseSide(problem.leftIsCorrect ? 'left' : 'right');
+    updateHUD();
+  }
+}
+
+function togglePause() {
+  if (game.state === 'RUNNING' || game.state === 'STOPPED') {
+    game.prevState = game.state;
+    game.state = 'PAUSED';
+    document.getElementById('pauseScreen').classList.add('open');
+  } else if (game.state === 'PAUSED') {
+    game.state = game.prevState;
+    document.getElementById('pauseScreen').classList.remove('open');
+    game.lastTs = performance.now();
+  }
+}
+
+function triggerGameOver() {
+  game.state = 'GAMEOVER';
+  saveBestScore();
+  setGameplayChromeVisible(false);
+  document.getElementById('gameUI').style.display = 'none';
+
+  const acc = game.totalAttempted > 0 ? Math.round((game.correctCount / game.totalAttempted) * 100) : 0;
+  let rank = '🌱 ગણિત શિખાઉ';
+  if (game.score >= 400) rank = '👑 ગણિત સમ્રાટ (Legend)';
+  else if (game.score >= 220) rank = '🏆 સુપર જીનિયસ';
+  else if (game.score >= 100) rank = '⚡ સ્પીડ માસ્ટર';
+  else if (game.score >= 40) rank = '🎯 ગણિત યોદ્ધા';
+
+  document.getElementById('rankBadge').textContent = rank;
+  document.getElementById('finalScore').textContent = game.score;
+  document.getElementById('bestScoreVal').textContent = game.bestScore;
+  document.getElementById('accVal').textContent = `${acc}%`;
+  document.getElementById('maxComboVal').textContent = `${game.maxCombo}x`;
+
+  const mBox = document.getElementById('mistakeBox');
+  const mList = document.getElementById('mistakeList');
+  if (game.mistakes.length > 0) {
+    mBox.style.display = 'block';
+    mList.innerHTML = game.mistakes.map(m => `<div class="mistake-item">• <b>${m.q}</b> ⇒ સાચો જવાબ: <b style="color:#4ade80;">${m.a}</b></div>`).join('');
+  } else {
+    mBox.style.display = 'none';
+  }
+
+  document.getElementById('gameOverScreen').classList.add('open');
+}
+
+// --- 11. SINGLE DELTA-TIME NORMALIZED GAME LOOP (60Hz / 120Hz SAFE!) ---
+function mainLoop(nowMs) {
+  requestAnimationFrame(mainLoop);
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (game.lastTs || nowMs)) / 1000));
+  game.lastTs = nowMs;
+
+  if (game.shake > 0) game.shake = Math.max(0, game.shake - 45 * dt);
+  if (game.flashAlpha > 0) game.flashAlpha = Math.max(0, game.flashAlpha - 1.1 * dt);
+
+  if (game.state === 'RUNNING') {
+    game.gridPhase = (game.gridPhase + dt * (game.currentSpeed / 190)) % 1;
+    gate.z -= game.currentSpeed * dt;
+    ball.rotation -= dt * 7;
+    ball.trail.push({ x: ball.x, y: ball.y });
+    if (ball.trail.length > 12) ball.trail.shift();
+
+    if (gate.z <= 260) {
+      gate.z = 260;
+      game.state = 'STOPPED';
+    }
+  } else if (game.state === 'STOPPED') {
+    game.gridPhase = (game.gridPhase + dt * 0.4) % 1;
+    ball.rotation -= dt * 2.5;
+
+    if (game.freezeTimer > 0) {
+      game.freezeTimer = Math.max(0, game.freezeTimer - dt);
+      updateHUD();
+    } else {
+      const drainRate = Math.min(28, 12 + game.level * 1.6);
+      game.timeLeft -= drainRate * dt;
+      const bar = document.getElementById('timerBar');
+      bar.style.width = `${Math.max(0, game.timeLeft)}%`;
+      if (game.timeLeft < 32) {
+        bar.style.background = 'linear-gradient(90deg, #ef4444, #f97316)';
+      }
+      if (game.timeLeft <= 0) {
+        resolveRoundOutcome(true);
+      }
+    }
+  } else if (game.state === 'ANIMATING') {
+    game.gridPhase = (game.gridPhase + dt * 4.5) % 1;
+    ball.x += (ball.targetX - ball.x) * Math.min(1, dt * 14);
+    gate.z -= 1100 * dt;
+    ball.rotation -= dt * 16;
+    ball.trail.push({ x: ball.x, y: ball.y });
+    if (ball.trail.length > 14) ball.trail.shift();
+
+    game.animTimer -= dt;
+    if (game.animTimer <= 0) {
+      resolveRoundOutcome(false);
+    }
+  } else if (game.state === 'INTRO' || game.state === 'MENU') {
+    // Living animated 3D background even on menus
+    game.gridPhase = (game.gridPhase + dt * 1.1) % 1;
+  }
+
+  drawScene(dt, nowMs);
+}
+
+// --- 12. INPUT LISTENERS (TOUCH, SWIPE, MOUSE, KEYBOARD, MENU) ---
+let touchStartX = null;
+
+canvas.addEventListener('mousedown', (e) => {
+  if (game.state !== 'STOPPED' && game.state !== 'RUNNING') return;
+  const rect = canvas.getBoundingClientRect();
+  chooseSide((e.clientX - rect.left) < rect.width / 2 ? 'left' : 'right');
+});
+
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length) touchStartX = e.touches[0].clientX;
+}, { passive: true });
+
+canvas.addEventListener('touchend', (e) => {
+  if (game.state !== 'STOPPED' && game.state !== 'RUNNING') return;
+  if (!e.changedTouches.length) return;
+  const endX = e.changedTouches[0].clientX;
+  if (touchStartX !== null && Math.abs(endX - touchStartX) > 35) {
+    chooseSide(endX < touchStartX ? 'left' : 'right');
+  } else {
+    const rect = canvas.getBoundingClientRect();
+    chooseSide((endX - rect.left) < rect.width / 2 ? 'left' : 'right');
+  }
+  touchStartX = null;
+}, { passive: true });
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') chooseSide('left');
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') chooseSide('right');
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+    if (game.state === 'RUNNING' || game.state === 'STOPPED' || game.state === 'PAUSED') togglePause();
+  }
+});
+
+document.querySelectorAll('#gradeGrid .grade-card').forEach(card => {
+  card.onclick = () => {
+    document.querySelectorAll('#gradeGrid .grade-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    game.grade = parseInt(card.dataset.g, 10);
+  };
+});
+
+document.querySelectorAll('#themeRow .theme-chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('#themeRow .theme-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    game.themeKey = chip.dataset.th;
+  };
+});
+
+// Init
+loadBestScore();
+resizeCanvas();
+requestAnimationFrame(mainLoop);
+</script>
+</body>
+</html>
