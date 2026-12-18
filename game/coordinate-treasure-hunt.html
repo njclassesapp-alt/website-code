@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes યામ ભૂમિતિ ટ્રેઝર હન્ટ PRO — ધોરણ 9 અને 10 NCERT (x, y) યામ, ચરણ, અંતરસૂત્ર, મધ્યબિંદુ અને વિભાજન સૂત્ર લાઇવ ગેમ">
+<title>NJ Classes — યામ ભૂમિતિ ટ્રેઝર હન્ટ PRO | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg: #06101f;
+    --surface: #0e1c36;
+    --surface-2: #182b4d;
+    --canvas-frame: #040b18;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(56, 189, 248, 0.24);
+    --accent: #38bdf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  }
+
+  body.theme-radar {
+    --bg: #030712;
+    --surface: #0c1224;
+    --surface-2: #16203a;
+    --canvas-frame: #02050d;
+    --border: rgba(34, 211, 238, 0.3);
+    --accent: #22d3ee;
+  }
+
+  body.theme-parchment {
+    --bg: #f3ead8;
+    --surface: #fffaf0;
+    --surface-2: #ede0c8;
+    --canvas-frame: #f7eedc;
+    --text: #271c12;
+    --text-muted: #6b533b;
+    --border: rgba(146, 64, 14, 0.24);
+    --accent: #b45309;
+    --shadow: 0 8px 22px rgba(69, 39, 12, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 28px;
+    line-height: 1.45;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0b1630 0%, #1d4ed8 48%, #7c3aed 100%);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.42);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+
+  .nj-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+  }
+  .nj-badge:hover { background: rgba(255, 255, 255, 0.3); }
+
+  .creator-pill {
+    font-size: 0.73rem;
+    font-weight: 800;
+    background: rgba(250, 204, 21, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.6);
+    color: #fef08a;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .brand h1 { font-size: 1.24rem; font-weight: 800; }
+  .brand p { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.13s, filter 0.18s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.94); }
+  .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.32); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.26); }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; }
+  .btn-emerald { background: linear-gradient(135deg, #10b981, #22c55e); color: #052e16; }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+  .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+
+  /* Container */
+  .container {
+    max-width: 1440px;
+    margin: 13px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  /* 4 Mode Selector Cards */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+
+  .mode-tab {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  }
+  .mode-tab:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .mode-tab.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(37, 99, 235, 0.24));
+    border-color: #facc15;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+  }
+  body.theme-parchment .mode-tab.active {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-color: #b45309;
+  }
+
+  .mode-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .mode-title { font-size: 0.9rem; font-weight: 800; line-height: 1.2; }
+  .mode-sub { font-size: 0.71rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Live HUD Strip */
+  .hud-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    box-shadow: var(--shadow);
+  }
+
+  .hud-left, .hud-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .stat-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Main Workspace Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 375px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  /* Treasure Map Stage Card */
+  .stage-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .stage-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .coord-live-pill {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.2));
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  body.theme-parchment .coord-live-pill { color: #92400e; }
+
+  .stage-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .mini-btn {
+    background: var(--surface-2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-btn:hover { border-color: var(--accent); }
+  .mini-btn.active { background: var(--accent); color: #0f172a; border-color: transparent; }
+
+  .canvas-shell {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    background: var(--canvas-frame);
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+    touch-action: none;
+  }
+
+  canvas#mapCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  /* Right Side Interactive Panel */
+  .side-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  /* Mission Clue Banner */
+  .mission-card {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(37, 99, 235, 0.18));
+    border: 1.5px solid rgba(250, 204, 21, 0.52);
+    border-radius: 14px;
+    padding: 12px 13px;
+    text-align: center;
+  }
+  .mission-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.24);
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+  body.theme-parchment .mission-tag { color: #92400e; background: rgba(180, 83, 9, 0.15); }
+
+  .mission-target {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .mission-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* Feedback / Sonar Message Box */
+  .sonar-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .sonar-box.ok { border-color: #22c55e; background: rgba(34, 197, 94, 0.13); color: #4ade80; }
+  .sonar-box.hot { border-color: #f59e0b; background: rgba(245, 158, 11, 0.13); color: #fbbf24; }
+  .sonar-box.cold { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+  body.theme-parchment .sonar-box.ok { color: #15803d; }
+  body.theme-parchment .sonar-box.hot { color: #b45309; }
+  body.theme-parchment .sonar-box.cold { color: #0369a1; }
+
+  /* Mobile-Friendly Precision D-Pad & Dig Control */
+  .dpad-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .dpad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .dpad-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(3, 34px);
+    gap: 4px;
+  }
+  .dp-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 9px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dp-btn:active { transform: scale(0.9); background: var(--accent); color: #0f172a; }
+  .dp-center {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: rgba(250, 204, 21, 0.55);
+    font-size: 0.7rem;
+    color: var(--gold);
+  }
+  body.theme-parchment .dp-center { color: #92400e; }
+
+  .dig-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .dig-main-btn {
+    width: 100%;
+    padding: 12px 10px;
+    border-radius: 13px;
+    border: none;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(234, 88, 12, 0.42);
+  }
+  .dig-main-btn:active { transform: scale(0.95); }
+
+  .pu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  /* Quadrant & Multiple Choice Options Grid */
+  .quiz-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .q-opt-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .q-opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .q-opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #4ade80; }
+  .q-opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #f87171; }
+  body.theme-parchment .q-opt-btn.correct { color: #15803d; }
+  body.theme-parchment .q-opt-btn.wrong { color: #b91c1c; }
+
+  /* Std 10 Formula Lab Panel */
+  .lab-subtabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .math-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-radius: 13px;
+    padding: 10px 11px;
+    font-size: 0.79rem;
+    line-height: 1.55;
+  }
+  .math-box h4 { color: var(--accent); font-size: 0.83rem; margin-bottom: 5px; }
+  .ratio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 7px;
+    background: var(--surface);
+    padding: 7px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .ratio-row input[type="range"] { width: 95px; accent-color: #facc15; }
+
+  /* 4 Bottom Concept Cards */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid #38bdf8;
+  }
+  .res-card.c2 { border-left-color: #22c55e; }
+  .res-card.c3 { border-left-color: #f59e0b; }
+  .res-card.c4 { border-left-color: #ec4899; }
+  .res-label { font-size: 0.73rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+  .res-value { font-size: 0.96rem; font-weight: 800; }
+
+  /* NJ Classes Footer Brand Card */
+  .nj-footer-card {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), rgba(109, 40, 217, 0.2));
+    border: 1.5px solid rgba(56, 189, 248, 0.36);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nj-footer-info h3 { font-size: 0.96rem; font-weight: 800; color: var(--accent); }
+  .nj-footer-info p { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+
+  .playstore-cta {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 820px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .modal-head {
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    color: #fff;
+    padding: 13px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .modal-head h2 { font-size: 1.04rem; font-weight: 800; }
+  .close-btn {
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .modal-body { padding: 16px; }
+
+  .quad-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .quad-table th, .quad-table td { border: 1px solid var(--border); padding: 8px 6px; }
+  .quad-table th { background: var(--surface-2); font-weight: 800; }
+
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .f-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.81rem;
+  }
+  .f-card strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .mode-grid { grid-template-columns: repeat(2, 1fr); }
+    .workspace { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    header { padding: 10px 12px; position: static; }
+    .brand h1 { font-size: 1.04rem; }
+    .brand p { font-size: 0.72rem; }
+    .header-actions { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .header-actions .btn { padding: 6px 4px; font-size: 0.69rem; }
+    .container { padding: 0 8px; gap: 9px; }
+    .mode-tab { padding: 8px 9px; gap: 7px; }
+    .mode-ico { width: 32px; height: 32px; font-size: 1.05rem; }
+    .mode-title { font-size: 0.82rem; }
+    .stage-card { padding: 9px; }
+    .result-grid { grid-template-columns: 1fr; gap: 8px; }
+    .nj-footer-card { flex-direction: column; text-align: center; }
+    .playstore-cta { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-top">
+        <a class="nj-badge" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+        <span class="creator-pill">👨‍🏫 By Nitesh Jogal</span>
+      </div>
+      <h1>🗺️ યામ ભૂમિતિ ટ્રેઝર હન્ટ PRO (Coordinate Geometry Game)</h1>
+      <p>કાર્તેઝિયન યામ સમતલ પર (x, y) બિંદુ શોધી ખજાનો ખોલો — ચરણ, અંતરસૂત્ર, મધ્યબિંદુ અને વિભાજન સૂત્ર (ધોરણ 9-10 NCERT)</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-amber" id="formulaModalBtn">📐 સૂત્રો</button>
+      <button class="btn btn-glass" id="themeCycleBtn">🌊 થીમ</button>
+      <button class="btn btn-glass" id="soundBtn">🔊 અવાજ</button>
+      <button class="btn btn-glass" id="fullscreenBtn">⛶ ફુલસ્ક્રીન</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 4 Interactive Modes -->
+  <div class="mode-grid" id="modeTabs">
+    <button class="mode-tab active" data-mode="hunt">
+      <div class="mode-ico">🏴‍☠️</div>
+      <div>
+        <div class="mode-title">૧. ખજાનો શોધો</div>
+        <div class="mode-sub">(x, y) યામ પર ક્લિક કરી ખોદો</div>
+      </div>
+    </button>
+
+    <button class="mode-tab" data-mode="quadrant">
+      <div class="mode-ico">🧭</div>
+      <div>
+        <div class="mode-title">૨. ચરણ &amp; યામ ક્વિઝ</div>
+        <div class="mode-sub">ચરણ I-IV, X/Y-અક્ષ, x &amp; y યામ</div>
+      </div>
+    </button>
+
+    <button class="mode-tab" data-mode="std10">
+      <div class="mode-ico">📏</div>
+      <div>
+        <div class="mode-title">૩. અંતર &amp; મધ્યબિંદુ</div>
+        <div class="mode-sub">ધો. 10 અંતર, મધ્યબિંદુ, વિભાજન</div>
+      </div>
+    </button>
+
+    <button class="mode-tab" data-mode="blitz">
+      <div class="mode-ico">⏱️</div>
+      <div>
+        <div class="mode-title">૪. 60s બોર્ડ ચેલેન્જ</div>
+        <div class="mode-sub">ઝડપી ટ્રેઝર હન્ટ &amp; હાઈ-સ્કોર</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Live HUD Bar -->
+  <div class="hud-strip">
+    <div class="hud-left">
+      <span class="stat-pill">💰 સોનાના સિક્કા: <b id="scoreVal" style="color:#facc15;">0</b></span>
+      <span class="stat-pill">🏆 ખજાના: <b id="chestVal" style="color:#22c55e;">0</b></span>
+      <span class="stat-pill">🔥 સ્ટ્રીક: <b id="streakVal" style="color:#fb923c;">0</b></span>
+      <span class="stat-pill">⭐ શ્રેષ્ઠ: <b id="bestVal" style="color:#38bdf8;">0</b></span>
+    </div>
+    <div class="hud-right">
+      <span class="stat-pill" id="livesPill">❤️❤️❤️</span>
+      <span class="stat-pill" id="timerPill" style="display:none; border-color:#facc15; color:#facc15;">⏱️ <b id="timerVal">60s</b></span>
+      <button class="mini-btn" id="newRoundBtn">🔄 નવો પ્રશ્ન</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left: Interactive Cartesian Treasure Map Canvas -->
+    <div class="stage-card">
+      <div class="stage-topbar">
+        <div class="coord-live-pill" id="cursorCoordPill">🎯 કર્સર: (0, 0) • ઉગમબિંદુ O</div>
+        <div class="stage-tools">
+          <button class="mini-btn active" id="tapDigToggle" title="એક ટચમાં સીધું ખોદાય કે પહેલા નિશાન બતાવે">⚡ ૧-ટચ ખોદો: ON</button>
+          <button class="mini-btn active" id="showQuadsToggle">🧭 ચરણ નામ</button>
+          <button class="mini-btn" id="downloadPngBtn">📥 PNG સેવ</button>
+        </div>
+      </div>
+
+      <div class="canvas-shell">
+        <canvas id="mapCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Right: Mission, Precision D-Pad, Quiz & Std 10 Formula Lab -->
+    <div class="side-panel">
+      <!-- Mission / Question Header Card -->
+      <div class="mission-card">
+        <div class="mission-tag" id="missionTag">🏴‍☠️ મિશન #1 • ચરણ I-IV</div>
+        <div class="mission-target" id="missionTarget">બિંદુ P(3, 4) પર ખજાનો શોધો!</div>
+        <div class="mission-sub" id="missionSub">નકશા પર x = 3 અને y = 4 જ્યાં મળે ત્યાં ટચ કરો</div>
+      </div>
+
+      <!-- Hot/Cold Sonar Feedback -->
+      <div class="sonar-box" id="sonarBox">
+        🧭 <b>ટ્રેઝર ગાઇડ:</b> પહેલા X-અક્ષ (આડી લાઇન) પર ડાબે/જમણે જાઓ અને પછી Y-અક્ષ (ઊભી લાઇન) પર ઉપર/નીચે જાઓ!
+      </div>
+
+      <!-- Hunt / Blitz Precision D-Pad & Power-Ups -->
+      <div class="dpad-card" id="dpadPanel">
+        <div class="dpad-head">
+          <span>🎮 ચોક્કસ નિશાન (D-Pad / કીબોર્ડ)</span>
+          <span id="dpadPosTxt" style="color:var(--accent);">(0, 0)</span>
+        </div>
+        <div class="dpad-layout">
+          <div class="dpad-grid">
+            <div></div>
+            <button class="dp-btn" onclick="moveCursor(0, 1)" aria-label="ઉપર">⬆</button>
+            <div></div>
+            <button class="dp-btn" onclick="moveCursor(-1, 0)" aria-label="ડાબે">⬅</button>
+            <button class="dp-btn dp-center" onclick="resetCursorOrigin()" title="ઉગમબિંદુ (0,0)">0,0</button>
+            <button class="dp-btn" onclick="moveCursor(1, 0)" aria-label="જમણે">➡</button>
+            <div></div>
+            <button class="dp-btn" onclick="moveCursor(0, -1)" aria-label="નીચે">⬇</button>
+            <div></div>
+          </div>
+          <div class="dig-col">
+            <button class="dig-main-btn" id="digNowBtn">⛏️ અહીં ખોદો!</button>
+            <div class="pu-row">
+              <button class="mini-btn" id="compassHintBtn">🧭 હિન્ટ (<span id="hintCnt">3</span>)</button>
+              <button class="mini-btn" id="radarScanBtn">📡 રડાર (<span id="radarCnt">2</span>)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quadrant / Distance Quiz Choice Panel -->
+      <div id="quizPanel" style="display:none; flex-direction:column; gap:8px;">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--text-muted);">👇 સાચો વિકલ્પ પસંદ કરો:</div>
+        <div class="quiz-options-grid" id="quizOptions"></div>
+      </div>
+
+      <!-- Std 10 Distance, Midpoint & Section Lab Panel -->
+      <div id="std10Panel" style="display:none; flex-direction:column; gap:9px;">
+        <div class="lab-subtabs">
+          <button class="mini-btn active" id="subLabBtn">🔬 ફ્રી લેબ (A &amp; B ખસેડો)</button>
+          <button class="mini-btn" id="subMissionBtn">🎯 ધો. 10 મિશન રમો</button>
+        </div>
+
+        <div id="labControlsWrap" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:0.76rem; color:var(--text-muted); background:var(--bg); padding:7px 9px; border-radius:9px; border:1px dashed var(--border);">
+            👆 <b>ઇન્ટરેક્ટિવ લેબ:</b> નકશા પર લાલ બિંદુ <b>A</b> અથવા લીલા બિંદુ <b>B</b> ને આંગળી/માઉસ વડે ખસેડીને લાઇવ સૂત્રો સમજો!
+          </div>
+
+          <div class="math-box" id="labMathOutput"></div>
+
+          <div class="ratio-row">
+            <span style="font-size:0.76rem; font-weight:800;">✂️ વિભાજન ગુણોત્તર (m₁ : m₂)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input type="range" id="ratioM1" min="1" max="4" value="1">
+              <b id="ratioBadge" style="font-size:0.8rem; color:var(--gold);">1 : 1</b>
+              <input type="range" id="ratioM2" min="1" max="4" value="1">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Live Coordinate Concept Cards -->
+  <div class="result-grid">
+    <div class="res-card">
+      <div class="res-label">૧. વર્તમાન સ્થાન (x, y)</div>
+      <div class="res-value" id="cardCoord">(0, 0)</div>
+    </div>
+    <div class="res-card c2">
+      <div class="res-label">૨. ચરણ / અક્ષ (Position)</div>
+      <div class="res-value" id="cardQuad">ઉગમબિંદુ O</div>
+    </div>
+    <div class="res-card c3">
+      <div class="res-label">૩. ઉગમબિંદુથી અંતર √(x²+y²)</div>
+      <div class="res-value" id="cardOriginDist">0.00 એકમ</div>
+    </div>
+    <div class="res-card c4">
+      <div class="res-label">૪. પ્રતિબિંબ બિંદુ (X &amp; Y અક્ષ પર)</div>
+      <div class="res-value" id="cardReflect">X: (0, 0) | Y: (0, 0)</div>
+    </div>
+  </div>
+
+  <!-- NJ Classes Official Credit Footer -->
+  <div class="nj-footer-card">
+    <div class="nj-footer-info">
+      <h3>🌟 Created &amp; Developed by Nitesh Jogal — NJ Classes</h3>
+      <p>ધોરણ ૯ (પ્રકરણ ૩) અને ધોરણ ૧૦ (પ્રકરણ ૭) ગણિત: યામ ભૂમિતિ • NCERT ગુજરાતી માધ્યમ • ૧૦૦% ઓફલાઇન</p>
+    </div>
+    <a class="playstore-cta" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+      📲 NJ Classes App ડાઉનલોડ કરો
+    </a>
+  </div>
+</div>
+
+<!-- NCERT Formulas & Quadrant Rules Modal -->
+<div class="modal-backdrop" id="formulaModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📐 યામ ભૂમિતિ — ધોરણ 9 અને 10 NCERT સંપૂર્ણ સૂત્રો (NJ Classes)</h2>
+      <button class="close-btn" id="closeFormulaModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3 style="font-size:0.93rem; color:var(--accent); margin-bottom:8px;">૧. ચાર ચરણો અને સંજ્ઞા કોષ્ટક (ધોરણ 9 IMP):</h3>
+      <table class="quad-table">
+        <thead>
+          <tr><th>સ્થાન / ચરણ</th><th>x-યામ સંજ્ઞા</th><th>y-યામ સંજ્ઞા</th><th>ઉદાહરણ બિંદુ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>પ્રથમ ચરણ (I)</b></td><td>ધન (+)</td><td>ધન (+)</td><td>(3, 5)</td></tr>
+          <tr><td><b>દ્વિતીય ચરણ (II)</b></td><td>ઋણ (−)</td><td>ધન (+)</td><td>(−4, 2)</td></tr>
+          <tr><td><b>તૃતીય ચરણ (III)</b></td><td>ઋણ (−)</td><td>ઋણ (−)</td><td>(−3, −6)</td></tr>
+          <tr><td><b>ચતુર્થ ચરણ (IV)</b></td><td>ધન (+)</td><td>ઋણ (−)</td><td>(5, −2)</td></tr>
+          <tr><td><b>X-અક્ષ પર બિંદુ</b></td><td>કોઈપણ (x)</td><td>શૂન્ય (0)</td><td>(4, 0), (−5, 0)</td></tr>
+          <tr><td><b>Y-અક્ષ પર બિંદુ</b></td><td>શૂન્ય (0)</td><td>કોઈપણ (y)</td><td>(0, 6), (0, −3)</td></tr>
+          <tr><td><b>ઉગમબિંદુ (Origin O)</b></td><td>0</td><td>0</td><td>(0, 0)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.93rem; color:var(--accent); margin-bottom:8px;">૨. ધોરણ 10 બોર્ડ પરીક્ષાના તમામ IMP સૂત્રો:</h3>
+      <div class="f-grid">
+        <div class="f-card"><strong>અંતરસૂત્ર (Distance Formula)</strong>AB = √[(x₂ − x₁)² + (y₂ − y₁)²]</div>
+        <div class="f-card"><strong>ઉગમબિંદુ (0,0) થી અંતર</strong>OP = √(x² + y²)</div>
+        <div class="f-card"><strong>મધ્યબિંદુ સૂત્ર (Midpoint)</strong>M = ( (x₁ + x₂)/2 , (y₁ + y₂)/2 )</div>
+        <div class="f-card"><strong>વિભાજન સૂત્ર (m₁ : m₂)</strong>P = ( (m₁x₂+m₂x₁)/(m₁+m₂) , (m₁y₂+m₂y₁)/(m₁+m₂) )</div>
+        <div class="f-card"><strong>X-અક્ષથી લંબ અંતર</strong>|y| (હંમેશા ધન મૂલ્ય લેવું)</div>
+        <div class="f-card"><strong>Y-અક્ષથી લંબ અંતર</strong>|x| (હંમેશા ધન મૂલ્ય લેવું)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Blitz / Round Summary Result Modal -->
+<div class="modal-backdrop" id="resultModal">
+  <div class="modal" style="max-width:460px; text-align:center;">
+    <div class="modal-head">
+      <h2 id="resModalTitle">🏆 60-સેકન્ડ બોર્ડ ચેલેન્જ પૂર્ણ!</h2>
+      <button class="close-btn" id="closeResultModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="resEmoji" style="font-size:3rem; margin-bottom:4px;">🏴‍☠️</div>
+      <h3 id="resRankTitle" style="font-size:1.3rem; color:var(--gold); margin-bottom:6px;">👑 યામ ભૂમિતિ સમ્રાટ</h3>
+      <p id="resSummary" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;"></p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-amber" id="resPlayAgainBtn">🔄 ફરીથી રમો</button>
+        <button class="btn btn-primary" id="resBackHuntBtn">🏴‍☠️ ટ્રેઝર હન્ટ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// --- 1. AUDIO SYNTH ENGINE ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function playSound(type) {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+
+    if (type === 'step') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(560, now + 0.05);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.06);
+      osc.start(now); osc.stop(now + 0.06);
+    } else if (type === 'treasure') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now + i * 0.065);
+        gn.gain.setValueAtTime(0.18, now + i * 0.065);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.38);
+        o.connect(gn); gn.connect(audioCtx.destination);
+        o.start(now + i * 0.065); o.stop(now + i * 0.065 + 0.4);
+      });
+    } else if (type === 'radar') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(680, now);
+      osc.frequency.exponentialRampToValueAtTime(1250, now + 0.22);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'miss') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.linearRampToValueAtTime(95, now + 0.2);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.22);
+      osc.start(now); osc.stop(now + 0.22);
+    }
+  } catch (e) {}
+}
+
+// --- 2. VISUAL MAP THEMES ---
+const MAP_THEMES = [
+  {
+    key: 'ocean', label: '🌊 સમુદ્રી મેપ', bodyCls: '',
+    bg1: '#071b34', bg2: '#040d1d', grid: 'rgba(56,189,248,0.16)', axis: '#38bdf8',
+    axisTxt: '#e0f2fe', quadTxt: 'rgba(250,204,21,0.13)', wave: 'rgba(56,189,248,0.08)',
+    shipAccent: '#facc15', route: '#facc15'
+  },
+  {
+    key: 'radar', label: '🌌 સાયબર રડાર', bodyCls: 'theme-radar',
+    bg1: '#050b18', bg2: '#02040a', grid: 'rgba(34,211,238,0.18)', axis: '#22d3ee',
+    axisTxt: '#cffafe', quadTxt: 'rgba(34,211,238,0.13)', wave: 'rgba(168,85,247,0.07)',
+    shipAccent: '#22d3ee', route: '#a855f7'
+  },
+  {
+    key: 'parchment', label: '📜 પ્રાચીન નકશો', bodyCls: 'theme-parchment',
+    bg1: '#f8efdc', bg2: '#ead8b8', grid: 'rgba(120,53,15,0.16)', axis: '#78350f',
+    axisTxt: '#451a03', quadTxt: 'rgba(146,64,14,0.13)', wave: 'rgba(180,83,9,0.07)',
+    shipAccent: '#b45309', route: '#dc2626'
+  }
+];
+
+// --- 3. GLOBAL GAME STATE ---
+const GRID_MAX = 7; // Coordinates from -7 to +7
+const state = {
+  mode: 'hunt',        // 'hunt', 'quadrant', 'std10', 'blitz'
+  std10Sub: 'lab',     // 'lab' or 'mission'
+  themeIdx: 0,
+  soundOn: true,
+  oneTapDig: true,
+  showQuads: true,
+
+  score: 0,
+  bestScore: 0,
+  chestsFound: 0,
+  streak: 0,
+  lives: 3,
+  hintsLeft: 3,
+  radarsLeft: 2,
+  roundNum: 1,
+
+  // Cursor & Ship Position in Grid Coordinates
+  cursor: { x: 0, y: 0 },
+  ship: { x: 0, y: 0, targetX: 0, targetY: 0 },
+
+  // Active Mission / Target
+  target: { x: 3, y: 4, kind: 'plot', label: '', sub: '', extraA: null, extraB: null },
+  revealedChests: [],  // Recently opened chests [{x, y, life}]
+  wrongDigs: [],       // Miss markers [{x, y}]
+  hintActive: false,
+  radarActive: false,
+
+  // Quadrant Quiz State
+  quizItem: null,
+  quizLocked: false,
+
+  // Std 10 Free Lab Points A, B & Section Ratio m1:m2
+  labA: { x: -3, y: -2 },
+  labB: { x: 5, y: 4 },
+  draggingLabPt: null,
+  m1: 1,
+  m2: 1,
+
+  // Blitz 60s Mode
+  blitzTimer: null,
+  blitzLeft: 60,
+  blitzFound: 0
+};
+
+let particles = [];
+let ripples = [];
+let floatTexts = [];
+let lastAnimTime = 0;
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('nj_coord_treasure_v1') || '{}');
+    if (typeof saved.best === 'number') state.bestScore = saved.best;
+    if (typeof saved.chests === 'number') state.chestsFound = saved.chests;
+  } catch (e) {}
+}
+
+function saveProgress() {
+  if (state.score > state.bestScore) state.bestScore = state.score;
+  try {
+    localStorage.setItem('nj_coord_treasure_v1', JSON.stringify({
+      best: state.bestScore,
+      chests: state.chestsFound
+    }));
+  } catch (e) {}
+}
+
+// --- 4. COORDINATE MATH HELPERS ---
+function classifyPointGu(x, y) {
+  if (x === 0 && y === 0) return 'ઉગમબિંદુ O (Origin)';
+  if (y === 0) return x > 0 ? 'ધન X-અક્ષ પર' : 'ઋણ X-અક્ષ પર';
+  if (x === 0) return y > 0 ? 'ધન Y-અક્ષ પર' : 'ઋણ Y-અક્ષ પર';
+  if (x > 0 && y > 0) return 'પ્રથમ ચરણ (I) (+, +)';
+  if (x < 0 && y > 0) return 'દ્વિતીય ચરણ (II) (−, +)';
+  if (x < 0 && y < 0) return 'તૃતીય ચરણ (III) (−, −)';
+  return 'ચતુર્થ ચરણ (IV) (+, −)';
+}
+
+function shortQuadKey(x, y) {
+  if (x === 0 && y === 0) return 'ઉગમબિંદુ';
+  if (y === 0) return 'X-અક્ષ';
+  if (x === 0) return 'Y-અક્ષ';
+  if (x > 0 && y > 0) return 'ચરણ I';
+  if (x < 0 && y > 0) return 'ચરણ II';
+  if (x < 0 && y < 0) return 'ચરણ III';
+  return 'ચરણ IV';
+}
+
+function spawnCoins(gx, gy, colors = ['#facc15', '#fbbf24', '#38bdf8', '#22c55e'], count = 34) {
+  const pt = gridToPx(gx, gy);
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 75 + Math.random() * 210;
+    particles.push({
+      x: pt.x, y: pt.y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 40,
+      r: 3 + Math.random() * 4,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+}
+
+function spawnRipple(gx, gy, color = '#38bdf8') {
+  const pt = gridToPx(gx, gy);
+  ripples.push({ x: pt.x, y: pt.y, r: 8, maxR: 78, color, life: 1 });
+}
+
+function addFloatMsg(text, gx, gy, color = '#facc15') {
+  const pt = gridToPx(gx, gy);
+  floatTexts.push({ text, x: pt.x, y: pt.y - 18, color, life: 1 });
+}
+// --- 5. SMART MISSION & QUIZ GENERATORS (STD 9 & 10 NCERT) ---
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateHuntMission() {
+  state.wrongDigs = [];
+  state.hintActive = false;
+  state.radarActive = false;
+
+  // Progressive difficulty across rounds
+  let tx, ty, title, sub, tag;
+  const r = state.roundNum;
+
+  if (r <= 2) {
+    // Round 1-2: Quadrant I warm-up
+    tx = randInt(1, 6);
+    ty = randInt(1, 6);
+    tag = `🏴‍☠️ મિશન #${r} • પ્રથમ ચરણ (+, +)`;
+    title = `બિંદુ P(${tx}, ${ty}) પર ખજાનો શોધો!`;
+    sub = `X-અક્ષ પર ${tx} જમણે અને Y-અક્ષ પર ${ty} ઉપર જાઓ.`;
+  } else if (r % 5 === 0) {
+    // Every 5th round: Special Axis or Origin point (NCERT Exam Favourite!)
+    const axisType = randInt(1, 3);
+    if (axisType === 1) {
+      tx = randInt(-6, 6) || 4; ty = 0;
+      tag = `🌟 ખાસ બોર્ડ મિશન #${r} • X-અક્ષ`;
+      title = `બિંદુ (${tx}, 0) પર ખજાનો ખોદો!`;
+      sub = `યાદ રાખો: y-યામ = 0 હોય તો બિંદુ હંમેશા X-અક્ષ પર હોય છે.`;
+    } else if (axisType === 2) {
+      tx = 0; ty = randInt(-6, 6) || -4;
+      tag = `🌟 ખાસ બોર્ડ મિશન #${r} • Y-અક્ષ`;
+      title = `બિંદુ (0, ${ty}) પર ખજાનો ખોદો!`;
+      sub = `યાદ રાખો: x-યામ = 0 હોય તો બિંદુ હંમેશા Y-અક્ષ પર હોય છે.`;
+    } else {
+      tx = 0; ty = 0;
+      tag = `🌟 ખાસ બોર્ડ મિશન #${r} • ઉગમબિંદુ`;
+      title = `ઉગમબિંદુ O(0, 0) પર છુપાયેલો ખજાનો શોધો!`;
+      sub = `જ્યાં X-અક્ષ અને Y-અક્ષ એકબીજાને છેદે છે.`;
+    }
+  } else {
+    // All 4 Quadrants!
+    tx = randInt(-6, 6);
+    ty = randInt(-6, 6);
+    if (tx === 0 && ty === 0) tx = -4;
+    const style = randInt(1, 3);
+    tag = `🏴‍☠️ મિશન #${r} • ચારેય ચરણ`;
+    if (style === 1) {
+      title = `બિંદુ P(${tx}, ${ty}) પર ખજાનો ખોલો!`;
+      sub = `x-યામ = ${tx} અને y-યામ = ${ty} ના છેદબિંદુ પર ટચ કરો.`;
+    } else if (style === 2) {
+      title = `x = ${tx} અને y = ${ty} વાળું ટાપુ શોધો!`;
+      sub = `આ બિંદુ (${tx}, ${ty}) કયા ચરણમાં છે તે નક્કી કરી ખોદો.`;
+    } else {
+      const qx = tx >= 0 ? `જમણે ${tx}` : `ડાબે ${Math.abs(tx)}`;
+      const qy = ty >= 0 ? `ઉપર ${ty}` : `નીચે ${Math.abs(ty)}`;
+      title = `યામ (${tx}, ${ty}) — ગુપ્ત ખજાનો!`;
+      sub = `ઉગમબિંદુથી ${qx} અને ${qy} એકમ ખસીને ખોદો.`;
+    }
+  }
+
+  state.target = { x: tx, y: ty, kind: 'plot', label: title, sub, tag, extraA: null, extraB: null };
+  updateMissionUI(tag, title, sub);
+  setSonarMsg('🧭 <b>નવું મિશન તૈયાર!</b> નકશા પર સાચા બિંદુ પર ટચ કરો અથવા નીચે D-Pad થી નિશાન સાધી "⛏️ અહીં ખોદો!" દબાવો.', '');
+}
+
+function generateQuadrantQuiz() {
+  state.quizLocked = false;
+  state.wrongDigs = [];
+  const qKind = randInt(1, 3);
+  let px = randInt(-6, 6), py = randInt(-6, 6);
+
+  if (qKind === 1) {
+    // Identify Quadrant or Axis of a given point (shown on map or hidden)
+    const showOnMap = Math.random() < 0.45;
+    if (Math.random() < 0.25) {
+      if (Math.random() < 0.5) py = 0; else px = 0;
+    } else {
+      if (px === 0) px = -3;
+      if (py === 0) py = 4;
+    }
+    const correctAns = shortQuadKey(px, py);
+    const pool = ['ચરણ I', 'ચરણ II', 'ચરણ III', 'ચરણ IV', 'X-અક્ષ', 'Y-અક્ષ', 'ઉગમબિંદુ'];
+    const opts = [correctAns];
+    while (opts.length < 4) {
+      const pick = pool[randInt(0, pool.length - 1)];
+      if (!opts.includes(pick)) opts.push(pick);
+    }
+    shuffleArr(opts);
+
+    state.quizItem = {
+      px, py, showOnMap, correctAns, opts,
+      exp: `બિંદુ (${px}, ${py}) માં x = ${px} અને y = ${py} હોવાથી તે <b>${classifyPointGu(px, py)}</b> માં આવેલું છે.`
+    };
+    state.target = { x: px, y: py, kind: showOnMap ? 'show_pt' : 'hidden', extraA: null, extraB: null };
+    updateMissionUI('🧭 ચરણ ઓળખો ક્વિઝ', `બિંદુ (${px}, ${py}) ક્યાં આવેલું છે?`, showOnMap ? 'નકશા પર ચમકતું બિંદુ જુઓ અને સાચું ચરણ/અક્ષ પસંદ કરો.' : 'સંજ્ઞાઓ (+ / −) પરથી ચરણ અથવા અક્ષ ઓળખો.');
+
+  } else if (qKind === 2) {
+    // Read Coordinates of a glowing Treasure Chest on the map!
+    if (px === 0 && py === 0) { px = -5; py = 3; }
+    const correctAns = `(${px}, ${py})`;
+    const distractors = [`(${py}, ${px})`, `(${-px}, ${py})`, `(${px}, ${-py})`, `(${-px}, ${-py})`, `(${px + 1}, ${py - 1})`];
+    const opts = [correctAns];
+    for (const d of distractors) {
+      if (opts.length < 4 && !opts.includes(d)) opts.push(d);
+    }
+    shuffleArr(opts);
+
+    state.quizItem = {
+      px, py, showOnMap: true, correctAns, opts,
+      exp: `આ ખજાનાની X-અક્ષ પર સ્થિતિ <b>${px}</b> અને Y-અક્ષ પર સ્થિતિ <b>${py}</b> છે ⇒ યામ = <b>(${px}, ${py})</b>.`
+    };
+    state.target = { x: px, y: py, kind: 'show_pt', extraA: null, extraB: null };
+    updateMissionUI('🗺️ નકશા પરથી યામ વાંચો', 'ચમકતા ખજાના (💎) ના સાચા યામ કયા છે?', 'પહેલા X-યામ અને પછી Y-યામ વાંચી સાચો વિકલ્પ પસંદ કરો.');
+
+  } else {
+    // Board IMP: Perpendicular distance from X-axis / Y-axis!
+    if (px === 0) px = -4;
+    if (py === 0) py = -5;
+    const askXAxis = Math.random() < 0.5;
+    const ansVal = askXAxis ? Math.abs(py) : Math.abs(px);
+    const correctAns = `${ansVal} એકમ`;
+    const otherVals = [askXAxis ? Math.abs(px) : Math.abs(py), -ansVal, Math.abs(px) + Math.abs(py), ansVal + 1, ansVal + 2];
+    const opts = [correctAns];
+    for (const v of otherVals) {
+      const s = `${v} એકમ`;
+      if (opts.length < 4 && !opts.includes(s)) opts.push(s);
+    }
+    shuffleArr(opts);
+
+    state.quizItem = {
+      px, py, showOnMap: true, correctAns, opts,
+      exp: askXAxis
+        ? `બિંદુ (${px}, ${py}) નું <b>X-અક્ષથી લંબ અંતર = |y| = |${py}| = ${ansVal} એકમ</b> (અંતર ક્યારેય ઋણ ન હોય!).`
+        : `બિંદુ (${px}, ${py}) નું <b>Y-અક્ષથી લંબ અંતર = |x| = |${px}| = ${ansVal} એકમ</b> (અંતર ક્યારેય ઋણ ન હોય!).`
+    };
+    state.target = { x: px, y: py, kind: 'show_pt', extraA: null, extraB: null };
+    updateMissionUI('🏆 ધોરણ 10 બોર્ડ IMP પ્રશ્ન', `બિંદુ (${px}, ${py}) નું ${askXAxis ? 'X-અક્ષથી' : 'Y-અક્ષથી'} લંબ અંતર?`, 'બોર્ડ પરીક્ષાનો સૌથી વધુ પૂછાતો ૧-માર્કનો પ્રશ્ન!');
+  }
+
+  renderQuizOptions();
+  setSonarMsg('🧠 વિચારીને નીચેના ૪ વિકલ્પોમાંથી સાચો જવાબ પસંદ કરો!', '');
+}
+
+function generateStd10Mission() {
+  state.wrongDigs = [];
+  state.hintActive = false;
+  state.radarActive = false;
+  state.quizLocked = false;
+
+  const mType = randInt(1, 3);
+  if (mType === 1) {
+    // Midpoint Treasure Hunt (Click the Midpoint M on the Map!)
+    const mx = randInt(-4, 4), my = randInt(-4, 4);
+    const dx = randInt(1, 3) * (Math.random() < 0.5 ? 1 : -1);
+    const dy = randInt(1, 3) * (Math.random() < 0.5 ? 1 : -1);
+    const ax = mx - dx, ay = my - dy;
+    const bx = mx + dx, by = my + dy;
+
+    state.target = {
+      x: mx, y: my, kind: 'midpoint',
+      extraA: { x: ax, y: ay }, extraB: { x: bx, y: by }
+    };
+    document.getElementById('dpadPanel').style.display = 'block';
+    document.getElementById('quizPanel').style.display = 'none';
+    updateMissionUI('📏 ધો. 10 મધ્યબિંદુ મિશન', `A(${ax},${ay}) અને B(${bx},${by}) ના મધ્યબિંદુ M પર ખોદો!`, 'સૂત્ર: M = ((x₁+x₂)/2 , (y₁+y₂)/2) ગણીને નકશા પર ટચ કરો.');
+    setSonarMsg('🎯 ટાપુ A અને B ની બરાબર વચ્ચે મધ્યબિંદુ M પર ખજાનો દટાયેલો છે!', '');
+
+  } else if (mType === 2) {
+    // Reflection across X-axis or Y-axis (Click the Reflected Point!)
+    let ax = randInt(-6, 6) || 4;
+    let ay = randInt(-6, 6) || 3;
+    const acrossX = Math.random() < 0.5;
+    const rx = acrossX ? ax : -ax;
+    const ry = acrossX ? -ay : ay;
+
+    state.target = {
+      x: rx, y: ry, kind: 'reflect',
+      extraA: { x: ax, y: ay }, extraB: null
+    };
+    document.getElementById('dpadPanel').style.display = 'block';
+    document.getElementById('quizPanel').style.display = 'none';
+    updateMissionUI('🪞 પ્રતિબિંબ બિંદુ મિશન', `A(${ax}, ${ay}) નું ${acrossX ? 'X-અક્ષ' : 'Y-અક્ષ'} પર પ્રતિબિંબ શોધો!`, acrossX ? 'X-અક્ષ અરીસા તરીકે: x સમાન રહે, y ની સંજ્ઞા બદલાય.' : 'Y-અક્ષ અરીસા તરીકે: y સમાન રહે, x ની સંજ્ઞા બદલાય.');
+    setSonarMsg(`🪞 નકશા પર A(${ax}, ${ay}) નું અરીસા-પ્રતિબિંબ શોધીને ત્યાં ખોદો!`, '');
+
+  } else {
+    // Distance Formula Challenge (Pythagorean Triples for clean mental calculation!)
+    const triples = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [0, 5, 5], [6, 0, 6], [5, 0, 5], [0, 7, 7]];
+    const tr = triples[randInt(0, triples.length - 1)];
+    const ax = randInt(-5, 1), ay = randInt(-5, 1);
+    const bx = Math.min(7, ax + tr[0]), by = Math.min(7, ay + tr[1]);
+    const exactDist = Math.hypot(bx - ax, by - ay);
+    const ansStr = Number.isInteger(exactDist) ? `${exactDist} એકમ` : `√${(bx - ax) ** 2 + (by - ay) ** 2}`;
+
+    const opts = [ansStr];
+    const pool = [`${Math.round(exactDist) + 1} એકમ`, `${Math.max(1, Math.round(exactDist) - 1)} એકમ`, `${Math.abs(bx - ax) + Math.abs(by - ay)} એકમ`, `${Math.round(exactDist) + 2} એકમ`];
+    for (const p of pool) if (opts.length < 4 && !opts.includes(p)) opts.push(p);
+    shuffleArr(opts);
+
+    state.target = { x: bx, y: by, kind: 'dist_quiz', extraA: { x: ax, y: ay }, extraB: { x: bx, y: by } };
+    state.quizItem = {
+      px: bx, py: by, showOnMap: true, correctAns: ansStr, opts,
+      exp: `અંતરસૂત્ર: AB = √[(${bx}−(${ax}))² + (${by}−(${ay}))²] = √[${(bx - ax) ** 2} + ${(by - ay) ** 2}] = <b>${ansStr}</b>.`
+    };
+    document.getElementById('dpadPanel').style.display = 'none';
+    document.getElementById('quizPanel').style.display = 'flex';
+    updateMissionUI('📐 ધો. 10 અંતરસૂત્ર ચેલેન્જ', `A(${ax}, ${ay}) અને B(${bx}, ${by}) વચ્ચેનું અંતર કેટલું?`, 'પાયથાગોરસ ત્રિકોણ જોઈને AB = √[(x₂−x₁)² + (y₂−y₁)²] ગણો.');
+    renderQuizOptions();
+    setSonarMsg('📏 નકશા પરના બે ટાપુ A અને B વચ્ચેનું સીધું અંતર શોધી સાચો વિકલ્પ પસંદ કરો!', '');
+  }
+}
+
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+// --- 6. HIGH-DPI INTERACTIVE CARTESIAN TREASURE MAP RENDERER ---
+const canvas = document.getElementById('mapCanvas');
+const ctx = canvas.getContext('2d');
+const LOGICAL_SIZE = 720;
+const PAD = 50;
+
+function setupCanvasResolution() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = LOGICAL_SIZE * dpr;
+  canvas.height = LOGICAL_SIZE * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function gridToPx(gx, gy) {
+  const plotW = LOGICAL_SIZE - PAD * 2;
+  const step = plotW / (GRID_MAX * 2);
+  const cx = LOGICAL_SIZE / 2;
+  const cy = LOGICAL_SIZE / 2;
+  return { x: cx + gx * step, y: cy - gy * step, step };
+}
+
+function pxToGrid(px, py) {
+  const plotW = LOGICAL_SIZE - PAD * 2;
+  const step = plotW / (GRID_MAX * 2);
+  const cx = LOGICAL_SIZE / 2;
+  const cy = LOGICAL_SIZE / 2;
+  const gx = Math.max(-GRID_MAX, Math.min(GRID_MAX, Math.round((px - cx) / step)));
+  const gy = Math.max(-GRID_MAX, Math.min(GRID_MAX, Math.round((cy - py) / step)));
+  return { x: gx, y: gy };
+}
+
+function drawPirateShip(px, py, accentCol, nowMs) {
+  const bob = Math.sin(nowMs * 0.005) * 2.5;
+  ctx.save();
+  ctx.translate(px, py + bob);
+
+  // Subtle Water Ripple Ring under Ship
+  ctx.strokeStyle = accentCol + '66';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(0, 12, 18, 6, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Ship Hull
+  ctx.fillStyle = '#92400e';
+  ctx.strokeStyle = '#fde68a';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-16, 4);
+  ctx.lineTo(16, 4);
+  ctx.lineTo(10, 13);
+  ctx.lineTo(-10, 13);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Mast & Glowing Sail
+  ctx.strokeStyle = '#fef3c7';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(0, 4); ctx.lineTo(0, -17); ctx.stroke();
+
+  ctx.fillStyle = accentCol;
+  ctx.beginPath();
+  ctx.moveTo(1, -15);
+  ctx.quadraticCurveTo(15, -7, 1, 1);
+  ctx.closePath();
+  ctx.fill();
+
+  // Red Pennant Flag
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(-9, -14); ctx.lineTo(0, -11); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawTreasureChest(px, py, opened, nowMs) {
+  const pulse = 1 + Math.sin(nowMs * 0.007) * 0.08;
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.scale(pulse, pulse);
+
+  // Golden Glow Aura
+  const g = ctx.createRadialGradient(0, 0, 3, 0, 0, 26);
+  g.addColorStop(0, opened ? 'rgba(250,204,21,0.85)' : 'rgba(56,189,248,0.7)');
+  g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+
+  // Chest Box
+  ctx.fillStyle = '#b45309';
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(-14, -8, 28, 20, 4);
+  ctx.fill(); ctx.stroke();
+
+  // Lid
+  ctx.fillStyle = opened ? '#facc15' : '#92400e';
+  ctx.beginPath();
+  ctx.roundRect(-15, opened ? -16 : -11, 30, 8, 4);
+  ctx.fill(); ctx.stroke();
+
+  // Lock Gem
+  ctx.fillStyle = '#fef08a';
+  ctx.fillRect(-3, -3, 6, 7);
+  ctx.restore();
+}
+
+function drawCompassRose(cx, cy, r, col) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = col;
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI / 2);
+    ctx.beginPath(); ctx.moveTo(0, -r + 2); ctx.lineTo(4, -5); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill();
+  }
+  ctx.font = 'bold 10px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', 0, -r - 4);
+  ctx.restore();
+}
+
+function renderMapFrame(nowMs) {
+  requestAnimationFrame(renderMapFrame);
+  const dt = Math.min(0.05, (nowMs - (lastAnimTime || nowMs)) / 1000);
+  lastAnimTime = nowMs;
+
+  // Smooth Ship Sailing Interpolation
+  state.ship.x += (state.ship.targetX - state.ship.x) * Math.min(1, dt * 8);
+  state.ship.y += (state.ship.targetY - state.ship.y) * Math.min(1, dt * 8);
+
+  const th = MAP_THEMES[state.themeIdx];
+  const W = LOGICAL_SIZE, H = LOGICAL_SIZE;
+  const origin = gridToPx(0, 0);
+  const step = origin.step;
+
+  // 1. Background Ocean / Radar / Parchment Gradient
+  const bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.72);
+  bg.addColorStop(0, th.bg1);
+  bg.addColorStop(1, th.bg2);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle Animated Waves
+  ctx.strokeStyle = th.wave;
+  ctx.lineWidth = 2;
+  for (let wy = 70; wy < H - 40; wy += 95) {
+    ctx.beginPath();
+    for (let wx = 20; wx < W - 20; wx += 30) {
+      const yOff = Math.sin(wx * 0.03 + nowMs * 0.002 + wy) * 5;
+      if (wx === 20) ctx.moveTo(wx, wy + yOff);
+      else ctx.lineTo(wx, wy + yOff);
+    }
+    ctx.stroke();
+  }
+
+  // 2. Quadrant Watermark Labels
+  if (state.showQuads) {
+    ctx.fillStyle = th.quadTxt;
+    ctx.font = '900 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const qOff = step * 3.6;
+    ctx.fillText('ચરણ I (+, +)', origin.x + qOff, origin.y - qOff);
+    ctx.fillText('ચરણ II (−, +)', origin.x - qOff, origin.y - qOff);
+    ctx.fillText('ચરણ III (−, −)', origin.x - qOff, origin.y + qOff);
+    ctx.fillText('ચરણ IV (+, −)', origin.x + qOff, origin.y + qOff);
+  }
+
+  // 3. Grid Lines (-7 to +7)
+  ctx.strokeStyle = th.grid;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  for (let i = -GRID_MAX; i <= GRID_MAX; i++) {
+    const p = gridToPx(i, i);
+    ctx.moveTo(p.x, PAD); ctx.lineTo(p.x, H - PAD);
+    ctx.moveTo(PAD, p.y); ctx.lineTo(W - PAD, p.y);
+  }
+  ctx.stroke();
+
+  // 4. Glowing X & Y Axes with Arrows & Numbers
+  ctx.save();
+  ctx.strokeStyle = th.axis;
+  ctx.lineWidth = 3;
+  ctx.shadowColor = th.axis;
+  ctx.shadowBlur = 8;
+  ctx.beginPath();
+  ctx.moveTo(PAD - 16, origin.y); ctx.lineTo(W - PAD + 16, origin.y);
+  ctx.moveTo(origin.x, PAD - 16); ctx.lineTo(origin.x, H - PAD + 16);
+  ctx.stroke();
+  ctx.restore();
+
+  // Axis Arrowheads & Labels
+  ctx.fillStyle = th.axis;
+  ctx.font = '900 16px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText("X", W - PAD + 26, origin.y + 5);
+  ctx.fillText("X'", PAD - 26, origin.y + 5);
+  ctx.fillText("Y", origin.x, PAD - 24);
+  ctx.fillText("Y'", origin.x, H - PAD + 30);
+
+  // Integer Tick Numbers
+  ctx.fillStyle = th.axisTxt;
+  ctx.font = 'bold 12px sans-serif';
+  for (let i = -GRID_MAX; i <= GRID_MAX; i++) {
+    if (i === 0) continue;
+    const px = gridToPx(i, 0).x;
+    const py = gridToPx(0, i).y;
+    ctx.textAlign = 'center';
+    ctx.fillText(String(i), px, origin.y + 17);
+    ctx.textAlign = 'right';
+    ctx.fillText(String(i), origin.x - 9, py + 4);
+  }
+  ctx.textAlign = 'right';
+  ctx.fillText('O(0,0)', origin.x - 8, origin.y + 16);
+
+  // Compass Rose & NJ Classes Watermark
+  drawCompassRose(W - 44, 48, 22, th.axis);
+  ctx.fillStyle = th.axisTxt;
+  ctx.globalAlpha = 0.42;
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('NJ Classes • Nitesh Jogal', W - 16, H - 14);
+  ctx.globalAlpha = 1;
+
+  // 5. Compass Hint & Radar Scan Overlays
+  if (state.hintActive && (state.mode === 'hunt' || state.mode === 'blitz' || (state.mode === 'std10' && state.std10Sub === 'mission'))) {
+    const tp = gridToPx(state.target.x, state.target.y);
+    ctx.save();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(tp.x, PAD); ctx.lineTo(tp.x, H - PAD);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (state.radarActive) {
+    const tp = gridToPx(state.target.x, state.target.y);
+    const pulseR = step * 1.15 + Math.sin(nowMs * 0.008) * 6;
+    ctx.save();
+    ctx.strokeStyle = '#22c55e';
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.arc(tp.x, tp.y, pulseR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 6. Mode-Specific Points (Std 10 Free Lab OR Mission Islands A & B)
+  if (state.mode === 'std10' && state.std10Sub === 'lab') {
+    drawStd10LabGeometry(state.labA, state.labB, true, th);
+  } else if (state.mode === 'std10' && state.std10Sub === 'mission' && state.target.extraA) {
+    if (state.target.extraB) {
+      drawStd10LabGeometry(state.target.extraA, state.target.extraB, false, th);
+    } else {
+      const pa = gridToPx(state.target.extraA.x, state.target.extraA.y);
+      drawIslandMarker(pa.x, pa.y, `A(${state.target.extraA.x},${state.target.extraA.y})`, '#ef4444');
+    }
+  }
+
+  // 7. Quiz Target Point (When visible on Map)
+  if (state.mode === 'quadrant' && state.quizItem && state.quizItem.showOnMap) {
+    const qp = gridToPx(state.quizItem.px, state.quizItem.py);
+    // Dashed projections to X and Y axes
+    ctx.save();
+    ctx.strokeStyle = '#facc15';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(qp.x, origin.y); ctx.lineTo(qp.x, qp.y); ctx.lineTo(origin.x, qp.y);
+    ctx.stroke();
+    ctx.restore();
+    drawTreasureChest(qp.x, qp.y, false, nowMs);
+  }
+
+  // 8. Wrong Dig Marks (Red X)
+  state.wrongDigs.forEach(w => {
+    const wp = gridToPx(w.x, w.y);
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(wp.x - 8, wp.y - 8); ctx.lineTo(wp.x + 8, wp.y + 8);
+    ctx.moveTo(wp.x + 8, wp.y - 8); ctx.lineTo(wp.x - 8, wp.y + 8);
+    ctx.stroke();
+  });
+
+  // 9. Revealed Treasure Chests
+  for (let i = state.revealedChests.length - 1; i >= 0; i--) {
+    const rc = state.revealedChests[i];
+    rc.life -= dt * 0.45;
+    if (rc.life <= 0) { state.revealedChests.splice(i, 1); continue; }
+    const cp = gridToPx(rc.x, rc.y);
+    ctx.globalAlpha = Math.min(1, rc.life * 1.5);
+    drawTreasureChest(cp.x, cp.y, true, nowMs);
+    ctx.globalAlpha = 1;
+  }
+
+  // 10. Interactive Cursor Crosshair & Sailing Ship (Hunt / Blitz / Std10 Mission)
+  const showInteractiveCursor = state.mode === 'hunt' || state.mode === 'blitz' || (state.mode === 'std10' && state.std10Sub === 'mission' && state.target.kind !== 'dist_quiz');
+  if (showInteractiveCursor) {
+    const cp = gridToPx(state.cursor.x, state.cursor.y);
+    ctx.save();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cp.x, origin.y); ctx.lineTo(cp.x, cp.y); ctx.lineTo(origin.x, cp.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(cp.x, cp.y, 13, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    const sp = gridToPx(state.ship.x, state.ship.y);
+    drawPirateShip(sp.x, sp.y, th.shipAccent, nowMs);
+  }
+
+  // 11. Sonar Ripples, Gold Coins & Floating Popups
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i];
+    rp.r += 110 * dt;
+    rp.life -= dt * 1.4;
+    if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = rp.life;
+    ctx.strokeStyle = rp.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt * 1.3;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (let i = floatTexts.length - 1; i >= 0; i--) {
+    const ft = floatTexts[i];
+    ft.y -= 45 * dt; ft.life -= dt * 0.9;
+    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = ft.life;
+    ctx.fillStyle = ft.color;
+    ctx.font = '900 18px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(ft.text, ft.x, ft.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawIslandMarker(px, py, label, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.roundRect(px - 36, py - 34, 72, 20, 6); ctx.fill();
+  ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 11.5px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, px, py - 20);
+  ctx.restore();
+}
+
+function drawStd10LabGeometry(ptA, ptB, showCalculatedPts, th) {
+  const pA = gridToPx(ptA.x, ptA.y);
+  const pB = gridToPx(ptB.x, ptB.y);
+  const pCorner = gridToPx(ptB.x, ptA.y);
+
+  // Right-Angled Pythagoras Triangle Legs (dx & dy)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+  ctx.setLineDash([6, 5]);
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(pA.x, pA.y); ctx.lineTo(pCorner.x, pCorner.y); ctx.lineTo(pB.x, pB.y);
+  ctx.stroke();
+
+  // Main Nautical Segment AB
+  ctx.setLineDash([]);
+  ctx.strokeStyle = th.route;
+  ctx.lineWidth = 3.8;
+  ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+  ctx.restore();
+
+  if (showCalculatedPts) {
+    // Midpoint M
+    const mx = (ptA.x + ptB.x) / 2, my = (ptA.y + ptB.y) / 2;
+    const pM = gridToPx(mx, my);
+    drawIslandMarker(pM.x, pM.y, `M(${mx.toFixed(1)},${my.toFixed(1)})`, '#38bdf8');
+
+    // Section Point P (m1:m2) if different from Midpoint
+    if (state.m1 !== state.m2) {
+      const sx = (state.m1 * ptB.x + state.m2 * ptA.x) / (state.m1 + state.m2);
+      const sy = (state.m1 * ptB.y + state.m2 * ptA.y) / (state.m1 + state.m2);
+      const pS = gridToPx(sx, sy);
+      drawIslandMarker(pS.x, pS.y + 2, `P(${sx.toFixed(1)},${sy.toFixed(1)})`, '#a855f7');
+    }
+  }
+
+  drawIslandMarker(pA.x, pA.y, `A(${ptA.x},${ptA.y})`, '#ef4444');
+  drawIslandMarker(pB.x, pB.y, `B(${ptB.x},${ptB.y})`, '#22c55e');
+}
+// --- 7. DIGGING LOGIC, SONAR DISTANCE & POWER-UPS ---
+function attemptDig(gx, gy) {
+  state.cursor = { x: gx, y: gy };
+  state.ship.targetX = gx;
+  state.ship.targetY = gy;
+  updateCoordinateCards(gx, gy);
+
+  if (state.mode === 'quadrant' || (state.mode === 'std10' && (state.std10Sub === 'lab' || state.target.kind === 'dist_quiz'))) {
+    return;
+  }
+
+  const tx = state.target.x;
+  const ty = state.target.y;
+
+  if (gx === tx && gy === ty) {
+    // TREASURE FOUND!
+    playSound('treasure');
+    spawnCoins(gx, gy);
+    spawnRipple(gx, gy, '#facc15');
+    state.revealedChests.push({ x: gx, y: gy, life: 1.4 });
+
+    state.streak++;
+    state.chestsFound++;
+    if (state.mode === 'blitz') state.blitzFound++;
+    const bonus = 20 + Math.min(30, (state.streak - 1) * 5);
+    state.score += bonus;
+    saveProgress();
+
+    addFloatMsg(`💰 +${bonus} ખજાનો મળ્યો!`, gx, gy, '#4ade80');
+    setSonarMsg(`🎉 <b>શાબાશ! સાચું બિંદુ (${tx}, ${ty}) શોધી લીધું!</b> સ્થાન: ${classifyPointGu(tx, ty)} (+${bonus} સિક્કા)`, 'ok');
+    updateHUD();
+
+    state.roundNum++;
+    setTimeout(() => {
+      if (state.mode === 'hunt' || state.mode === 'blitz') generateHuntMission();
+      else if (state.mode === 'std10' && state.std10Sub === 'mission') generateStd10Mission();
+    }, 950);
+
+  } else {
+    // MISS — Show Exact Mathematical Distance using Distance Formula!
+    playSound('miss');
+    spawnRipple(gx, gy, '#ef4444');
+    state.wrongDigs.push({ x: gx, y: gy });
+    state.streak = 0;
+
+    const dist = Math.hypot(tx - gx, ty - gy);
+    const dirX = tx > gx ? 'જમણે (→)' : (tx < gx ? 'ડાબે (←)' : '');
+    const dirY = ty > gy ? 'ઉપર (↑)' : (ty < gy ? 'નીચે (↓)' : '');
+    const hintDir = [dirX, dirY].filter(Boolean).join(' અને ');
+
+    if (dist <= 2.3) {
+      addFloatMsg(`🔥 ખૂબ નજીક (${dist.toFixed(1)})`, gx, gy, '#facc15');
+      setSonarMsg(`🔥 <b>ખૂબ નજીક છો!</b> તમે (${gx}, ${gy}) પર ખોદ્યું. ખજાનો <b>${dist.toFixed(1)} એકમ</b> દૂર — ${hintDir} તરફ છે!`, 'hot');
+    } else {
+      addFloatMsg(`🌊 દૂર (${dist.toFixed(1)})`, gx, gy, '#38bdf8');
+      setSonarMsg(`🌊 <b>ખજાનો અહીં નથી!</b> તમે (${gx}, ${gy}) પર ખોદ્યું. સાચો ખજાનો <b>${dist.toFixed(1)} એકમ</b> દૂર — ${hintDir} તરફ છે.`, 'cold');
+    }
+
+    if (state.mode === 'blitz') {
+      state.lives--;
+      if (state.lives <= 0) endBlitzChallenge();
+    }
+    updateHUD();
+  }
+}
+
+// --- 8. QUADRANT & DISTANCE QUIZ VERIFICATION ---
+function renderQuizOptions() {
+  const box = document.getElementById('quizOptions');
+  box.innerHTML = '';
+  if (!state.quizItem) return;
+
+  state.quizItem.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (state.quizLocked) return;
+      state.quizLocked = true;
+      state.quizItem.showOnMap = true; // Reveal point on map!
+      updateCoordinateCards(state.quizItem.px, state.quizItem.py);
+
+      document.querySelectorAll('.q-opt-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === state.quizItem.correctAns) b.classList.add('correct');
+      });
+
+      if (opt === state.quizItem.correctAns) {
+        playSound('treasure');
+        spawnCoins(state.quizItem.px, state.quizItem.py);
+        state.streak++;
+        state.chestsFound++;
+        const pts = 20 + Math.min(20, (state.streak - 1) * 5);
+        state.score += pts;
+        saveProgress();
+        setSonarMsg(`✅ <b>એકદમ સાચો જવાબ! (+${pts})</b> ${state.quizItem.exp}`, 'ok');
+      } else {
+        btn.classList.add('wrong');
+        playSound('miss');
+        state.streak = 0;
+        setSonarMsg(`❌ <b>ખોટો જવાબ.</b> ${state.quizItem.exp}`, 'hot');
+      }
+      updateHUD();
+
+      setTimeout(() => {
+        if (state.mode === 'quadrant') generateQuadrantQuiz();
+        else if (state.mode === 'std10' && state.std10Sub === 'mission') generateStd10Mission();
+      }, 1700);
+    };
+    box.appendChild(btn);
+  });
+}
+
+// --- 9. STD 10 LIVE FORMULA LAB CALCULATOR ---
+function updateStd10LabMath() {
+  const A = state.labA, B = state.labB;
+  const dx = B.x - A.x, dy = B.y - A.y;
+  const dSq = dx * dx + dy * dy;
+  const dist = Math.sqrt(dSq);
+  const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+  const m1 = state.m1, m2 = state.m2;
+  const sx = (m1 * B.x + m2 * A.x) / (m1 + m2);
+  const sy = (m1 * B.y + m2 * A.y) / (m1 + m2);
+
+  document.getElementById('ratioBadge').textContent = `${m1} : ${m2}`;
+  document.getElementById('labMathOutput').innerHTML = `
+    <h4>📐 લાઇવ સ્ટેપ-બાય-સ્ટેપ ગણતરી: A(${A.x}, ${A.y}) અને B(${B.x}, ${B.y})</h4>
+    <div><b>૧. અંતરસૂત્ર:</b> AB = √[(${B.x}−(${A.x}))² + (${B.y}−(${A.y}))²]</div>
+    <div>⇒ AB = √[(${dx})² + (${dy})²] = √(${dx * dx} + ${dy * dy}) = <b>√${dSq} ≈ ${dist.toFixed(2)} એકમ</b></div>
+    <div style="margin-top:4px;"><b>૨. મધ્યબિંદુ:</b> M = ((${A.x}+${B.x})/2 , (${A.y}+${B.y})/2) = <b style="color:#38bdf8;">(${mx.toFixed(1)}, ${my.toFixed(1)})</b></div>
+    <div style="margin-top:4px;"><b>૩. વિભાજન (${m1}:${m2}):</b> P = <b style="color:#c084fc;">(${sx.toFixed(2)}, ${sy.toFixed(2)})</b></div>
+  `;
+  updateCoordinateCards(B.x, B.y);
+}
+
+// --- 10. UI & HUD HELPERS ---
+function updateMissionUI(tag, targetTxt, subTxt) {
+  document.getElementById('missionTag').textContent = tag;
+  document.getElementById('missionTarget').textContent = targetTxt;
+  document.getElementById('missionSub').textContent = subTxt;
+}
+
+function setSonarMsg(html, cls) {
+  const el = document.getElementById('sonarBox');
+  el.className = `sonar-box ${cls}`;
+  el.innerHTML = html;
+}
+
+function updateCoordinateCards(x, y) {
+  const qName = classifyPointGu(x, y);
+  const dOrig = Math.hypot(x, y);
+  document.getElementById('cursorCoordPill').textContent = `🎯 કર્સર: (${x}, ${y}) • ${shortQuadKey(x, y)}`;
+  document.getElementById('dpadPosTxt').textContent = `(${x}, ${y})`;
+  document.getElementById('cardCoord').textContent = `(${x}, ${y})  [x=${x}, y=${y}]`;
+  document.getElementById('cardQuad').textContent = qName;
+  document.getElementById('cardOriginDist').textContent = `${dOrig.toFixed(2)} એકમ (√${x * x + y * y})`;
+  document.getElementById('cardReflect').textContent = `X: (${x}, ${-y || 0}) | Y: (${-x || 0}, ${y})`;
+}
+
+function updateHUD() {
+  document.getElementById('scoreVal').textContent = state.score;
+  document.getElementById('chestVal').textContent = state.chestsFound;
+  document.getElementById('streakVal').textContent = state.streak;
+  document.getElementById('bestVal').textContent = state.bestScore;
+  document.getElementById('hintCnt').textContent = state.hintsLeft;
+  document.getElementById('radarCnt').textContent = state.radarsLeft;
+  document.getElementById('livesPill').textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, 3 - state.lives));
+  document.getElementById('timerVal').textContent = `${state.blitzLeft}s`;
+}
+
+// --- 11. 60-SECOND BOARD BLITZ ENGINE ---
+function stopBlitzTimer() {
+  if (state.blitzTimer) {
+    clearInterval(state.blitzTimer);
+    state.blitzTimer = null;
+  }
+}
+
+function startBlitzChallenge() {
+  stopBlitzTimer();
+  state.blitzLeft = 60;
+  state.blitzFound = 0;
+  state.lives = 3;
+  state.hintsLeft = 2;
+  state.radarsLeft = 1;
+  state.roundNum = 3;
+  updateHUD();
+  generateHuntMission();
+
+  state.blitzTimer = setInterval(() => {
+    state.blitzLeft--;
+    updateHUD();
+    if (state.blitzLeft <= 0) endBlitzChallenge();
+  }, 1000);
+}
+
+function endBlitzChallenge() {
+  stopBlitzTimer();
+  saveProgress();
+  let rank = '🌱 યામ શિખાઉ';
+  if (state.blitzFound >= 12) rank = '👑 યામ ભૂમિતિ સમ્રાટ';
+  else if (state.blitzFound >= 8) rank = '🏆 સુપર ટ્રેઝર માસ્ટર';
+  else if (state.blitzFound >= 4) rank = '⚡ ગણિત યોદ્ધા';
+
+  document.getElementById('resRankTitle').textContent = rank;
+  document.getElementById('resSummary').innerHTML = `તમે 60 સેકન્ડમાં કુલ <b>${state.blitzFound} ખજાના</b> શોધ્યા!<br>તમારો કુલ સ્કોર: <b>${state.score}</b> | શ્રેષ્ઠ સ્કોર: <b>${state.bestScore}</b>`;
+  document.getElementById('resultModal').classList.add('open');
+}
+// --- 12. POINTER, TOUCH, DRAG & KEYBOARD CONTROLS ---
+function getEventLogicalPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: ((clientX - rect.left) / rect.width) * LOGICAL_SIZE,
+    y: ((clientY - rect.top) / rect.height) * LOGICAL_SIZE
+  };
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  const pos = getEventLogicalPos(e);
+  const g = pxToGrid(pos.x, pos.y);
+
+  // Std 10 Free Lab: Pick Point A or B to Drag!
+  if (state.mode === 'std10' && state.std10Sub === 'lab') {
+    const pA = gridToPx(state.labA.x, state.labA.y);
+    const pB = gridToPx(state.labB.x, state.labB.y);
+    const dA = Math.hypot(pos.x - pA.x, pos.y - pA.y);
+    const dB = Math.hypot(pos.x - pB.x, pos.y - pB.y);
+    if (dA < 32) { state.draggingLabPt = 'A'; return; }
+    if (dB < 32) { state.draggingLabPt = 'B'; return; }
+    // Tap elsewhere moves nearest point!
+    if (dA <= dB) state.labA = g; else state.labB = g;
+    playSound('step');
+    updateStd10LabMath();
+    return;
+  }
+
+  // Hunt / Blitz / Std 10 Mission: Move cursor & optionally 1-tap dig!
+  state.cursor = g;
+  state.ship.targetX = g.x;
+  state.ship.targetY = g.y;
+  updateCoordinateCards(g.x, g.y);
+
+  if (state.oneTapDig) {
+    attemptDig(g.x, g.y);
+  } else {
+    playSound('step');
+  }
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  const pos = getEventLogicalPos(e);
+  const g = pxToGrid(pos.x, pos.y);
+
+  if (state.mode === 'std10' && state.std10Sub === 'lab' && state.draggingLabPt) {
+    e.preventDefault();
+    if (state.draggingLabPt === 'A') state.labA = g;
+    else state.labB = g;
+    updateStd10LabMath();
+    return;
+  }
+
+  if (e.pointerType === 'mouse' && (state.mode === 'hunt' || state.mode === 'blitz')) {
+    if (g.x !== state.cursor.x || g.y !== state.cursor.y) {
+      state.cursor = g;
+      updateCoordinateCards(g.x, g.y);
+    }
+  }
+});
+
+window.addEventListener('pointerup', () => { state.draggingLabPt = null; });
+window.addEventListener('pointercancel', () => { state.draggingLabPt = null; });
+
+// Precision D-Pad & Keyboard Navigation
+function moveCursor(dx, dy) {
+  state.cursor.x = Math.max(-GRID_MAX, Math.min(GRID_MAX, state.cursor.x + dx));
+  state.cursor.y = Math.max(-GRID_MAX, Math.min(GRID_MAX, state.cursor.y + dy));
+  state.ship.targetX = state.cursor.x;
+  state.ship.targetY = state.cursor.y;
+  playSound('step');
+  updateCoordinateCards(state.cursor.x, state.cursor.y);
+}
+
+function resetCursorOrigin() {
+  state.cursor = { x: 0, y: 0 };
+  state.ship.targetX = 0; state.ship.targetY = 0;
+  playSound('step');
+  updateCoordinateCards(0, 0);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+  if (e.key === 'ArrowUp') moveCursor(0, 1);
+  else if (e.key === 'ArrowDown') moveCursor(0, -1);
+  else if (e.key === 'ArrowLeft') moveCursor(-1, 0);
+  else if (e.key === 'ArrowRight') moveCursor(1, 0);
+  else if (e.key === 'Enter' || e.key === ' ') attemptDig(state.cursor.x, state.cursor.y);
+});
+
+document.getElementById('digNowBtn').onclick = () => attemptDig(state.cursor.x, state.cursor.y);
+
+// Power-up Buttons: Compass Hint & Radar Scan
+document.getElementById('compassHintBtn').onclick = () => {
+  if (state.hintsLeft <= 0 || state.hintActive) return;
+  state.hintsLeft--;
+  state.hintActive = true;
+  playSound('radar');
+  setSonarMsg(`🧭 <b>કંપાસ હિન્ટ:</b> ખજાનો <b>${classifyPointGu(state.target.x, state.target.y)}</b> માં પીળી તૂટક રેખા (x = ${state.target.x}) પર છે!`, 'hot');
+  updateHUD();
+};
+
+document.getElementById('radarScanBtn').onclick = () => {
+  if (state.radarsLeft <= 0 || state.radarActive) return;
+  state.radarsLeft--;
+  state.radarActive = true;
+  playSound('radar');
+  spawnRipple(state.target.x, state.target.y, '#22c55e');
+  setSonarMsg('📡 <b>સોનાર સ્કેન પૂર્ણ!</b> લીલા ચમકતા વર્તુળના બરાબર કેન્દ્રમાં ખજાનો છે!', 'ok');
+  updateHUD();
+};
+
+// --- 13. MODE SWITCHING & STD 10 SUB-TABS ---
+function setMode(mode) {
+  stopBlitzTimer();
+  state.mode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+
+  document.getElementById('timerPill').style.display = mode === 'blitz' ? 'inline-flex' : 'none';
+  document.getElementById('livesPill').style.display = mode === 'blitz' ? 'inline-flex' : 'none';
+
+  document.getElementById('dpadPanel').style.display = (mode === 'hunt' || mode === 'blitz') ? 'block' : 'none';
+  document.getElementById('quizPanel').style.display = mode === 'quadrant' ? 'flex' : 'none';
+  document.getElementById('std10Panel').style.display = mode === 'std10' ? 'flex' : 'none';
+
+  if (mode === 'hunt') {
+    state.hintsLeft = 3; state.radarsLeft = 2;
+    generateHuntMission();
+  } else if (mode === 'quadrant') {
+    generateQuadrantQuiz();
+  } else if (mode === 'std10') {
+    setStd10Sub(state.std10Sub);
+  } else if (mode === 'blitz') {
+    startBlitzChallenge();
+  }
+  updateHUD();
+}
+
+function setStd10Sub(sub) {
+  state.std10Sub = sub;
+  document.getElementById('subLabBtn').classList.toggle('active', sub === 'lab');
+  document.getElementById('subMissionBtn').classList.toggle('active', sub === 'mission');
+  document.getElementById('labControlsWrap').style.display = sub === 'lab' ? 'flex' : 'none';
+
+  if (sub === 'lab') {
+    document.getElementById('dpadPanel').style.display = 'none';
+    document.getElementById('quizPanel').style.display = 'none';
+    updateMissionUI('🔬 ધોરણ 10 ઇન્ટરેક્ટિવ લેબ', 'અંતર, મધ્યબિંદુ અને વિભાજન સૂત્ર', 'નકશા પર લાલ બિંદુ A અને લીલું બિંદુ B ખસેડીને લાઇવ ગણતરી જુઓ!');
+    setSonarMsg('📏 બિંદુ A અને B ને નકશા પર કોઈપણ યામ પર ખેંચો અથવા ટચ કરો.', '');
+    updateStd10LabMath();
+  } else {
+    generateStd10Mission();
+  }
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.onclick = () => setMode(tab.dataset.mode);
+});
+document.getElementById('subLabBtn').onclick = () => setStd10Sub('lab');
+document.getElementById('subMissionBtn').onclick = () => setStd10Sub('mission');
+
+document.getElementById('ratioM1').oninput = (e) => { state.m1 = parseInt(e.target.value, 10); updateStd10LabMath(); };
+document.getElementById('ratioM2').oninput = (e) => { state.m2 = parseInt(e.target.value, 10); updateStd10LabMath(); };
+
+document.getElementById('newRoundBtn').onclick = () => {
+  if (state.mode === 'hunt') generateHuntMission();
+  else if (state.mode === 'quadrant') generateQuadrantQuiz();
+  else if (state.mode === 'std10') {
+    if (state.std10Sub === 'mission') generateStd10Mission();
+    else { state.labA = { x: -3, y: -2 }; state.labB = { x: 5, y: 4 }; updateStd10LabMath(); }
+  } else if (state.mode === 'blitz') startBlitzChallenge();
+};
+
+// Stage Toggles, Theme Cycle, Sound, Fullscreen & PNG Export
+document.getElementById('tapDigToggle').onclick = (e) => {
+  state.oneTapDig = !state.oneTapDig;
+  e.target.classList.toggle('active', state.oneTapDig);
+  e.target.textContent = state.oneTapDig ? '⚡ ૧-ટચ ખોદો: ON' : '🎯 પહેલા નિશાન: ON';
+};
+
+document.getElementById('showQuadsToggle').onclick = (e) => {
+  state.showQuads = !state.showQuads;
+  e.target.classList.toggle('active', state.showQuads);
+};
+
+document.getElementById('themeCycleBtn').onclick = () => {
+  state.themeIdx = (state.themeIdx + 1) % MAP_THEMES.length;
+  const th = MAP_THEMES[state.themeIdx];
+  document.body.className = th.bodyCls;
+  document.getElementById('themeCycleBtn').textContent = th.label;
+};
+
+document.getElementById('soundBtn').onclick = () => {
+  state.soundOn = !state.soundOn;
+  document.getElementById('soundBtn').textContent = state.soundOn ? '🔊 અવાજ' : '🔇 મ્યૂટ';
+};
+
+document.getElementById('fullscreenBtn').onclick = () => {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+};
+
+document.getElementById('downloadPngBtn').onclick = () => {
+  try {
+    const a = document.createElement('a');
+    a.download = `NJ_Classes_Coordinate_Map_${state.mode}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch (e) {
+    alert('તમારા બ્રાઉઝરમાં PNG ડાઉનલોડ સપોર્ટ નથી. તમે સ્ક્રીનશોટ લઈ શકો છો.');
+  }
+};
+
+// Modals Listeners
+const formulaModal = document.getElementById('formulaModal');
+document.getElementById('formulaModalBtn').onclick = () => formulaModal.classList.add('open');
+document.getElementById('closeFormulaModal').onclick = () => formulaModal.classList.remove('open');
+formulaModal.onclick = (e) => { if (e.target === formulaModal) formulaModal.classList.remove('open'); };
+
+const resultModal = document.getElementById('resultModal');
+document.getElementById('closeResultModal').onclick = () => resultModal.classList.remove('open');
+document.getElementById('resPlayAgainBtn').onclick = () => { resultModal.classList.remove('open'); startBlitzChallenge(); };
+document.getElementById('resBackHuntBtn').onclick = () => { resultModal.classList.remove('open'); setMode('hunt'); };
+
+// Init
+loadProgress();
+setupCanvasResolution();
+updateCoordinateCards(0, 0);
+setMode('hunt');
+requestAnimationFrame(renderMapFrame);
+</script>
+</body>
+</html>
