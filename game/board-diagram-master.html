@@ -803,3 +803,1071 @@ const DIAG_DIGESTIVE = {
     { x: 615, y: 540, tx: 412, ty: 542, t: 'મળદ્વાર' }
   ]
 };
+// --- 4C. DIAGRAM 3: માનવ ઉત્સર્જનતંત્ર (EXCRETORY SYSTEM — 800×600) ---
+const DIAG_EXCRETORY = {
+  id: 'excretory', icon: '🫘', name: 'માનવ ઉત્સર્જનતંત્ર', ch: 'પ્રકરણ 6',
+  anchors: [{x:400,y:90,t:'મહાધમની/શિરા'}, {x:265,y:235,t:'જમણું મૂત્રપિંડ'}, {x:535,y:215,t:'ડાબું મૂત્રપિંડ'}, {x:400,y:485,t:'મૂત્રાશય'}],
+  strokes: [
+    { name: 'મહાધમની અને મહાશિરા', d: 'M 376 78 L 376 375 M 396 78 L 396 375 M 408 78 L 408 375 M 428 78 L 428 375' },
+    { name: 'જમણું મૂત્રપિંડ (વાલ આકાર)', d: 'M 314 185 C 258 152, 224 208, 235 264 C 244 312, 286 322, 314 286 C 326 268, 314 250, 314 234 C 314 218, 326 198, 314 185 Z' },
+    { name: 'ડાબું મૂત્રપિંડ (સહેજ ઊંચું)', d: 'M 486 168 C 542 135, 576 192, 565 248 C 556 294, 514 304, 486 268 C 474 250, 486 232, 486 216 C 486 200, 474 180, 486 168 Z' },
+    { name: 'મૂત્રપિંડ ધમની અને શિરા', d: 'M 316 222 L 376 222 M 316 244 L 408 244 M 396 204 L 484 204 M 428 226 L 484 226' },
+    { name: 'બંને મૂત્રવાહિનીઓ', d: 'M 316 260 C 334 338, 366 392, 380 456 M 484 242 C 466 328, 434 392, 420 456' },
+    { name: 'મૂત્રાશય અને મૂત્રમાર્ગ', d: 'M 358 462 C 356 426, 444 426, 442 462 C 440 506, 418 518, 408 524 L 408 558 M 358 462 C 360 506, 382 518, 392 524 L 392 558' }
+  ],
+  labels: [
+    { x: 155, y: 120, tx: 376, ty: 120, t: 'મહાધમની' },
+    { x: 155, y: 245, tx: 255, ty: 245, t: 'જમણું મૂત્રપિંડ' },
+    { x: 155, y: 368, tx: 348, ty: 365, t: 'મૂત્રવાહિની' },
+    { x: 645, y: 120, tx: 428, ty: 120, t: 'મહાશિરા' },
+    { x: 645, y: 220, tx: 545, ty: 220, t: 'ડાબું મૂત્રપિંડ' },
+    { x: 645, y: 472, tx: 438, ty: 472, t: 'મૂત્રાશય' },
+    { x: 645, y: 542, tx: 408, ty: 542, t: 'મૂત્રમાર્ગ' }
+  ]
+};
+
+// --- 4D. DIAGRAM 4: ચેતાકોષ (NEURON — 800×600) ---
+const DIAG_NEURON = {
+  id: 'neuron', icon: '⚡', name: 'ચેતાકોષ (Neuron)', ch: 'પ્રકરણ 7',
+  anchors: [{x:220,y:295,t:'કોષકાય કેન્દ્ર'}, {x:405,y:295,t:'અક્ષતંતુ મધ્ય'}, {x:640,y:295,t:'ચેતાંત'}],
+  strokes: [
+    { name: 'કોષકાય (તારા આકાર)', d: 'M 185 215 Q 222 252 268 232 Q 252 276 286 286 L 286 306 Q 252 316 268 360 Q 222 340 185 376 Q 198 326 155 296 Q 198 266 185 215 Z' },
+    { name: 'કોષકેન્દ્ર (Nucleus)', d: 'M 222 270 A 26 26 0 1 0 222.1 270 Z' },
+    { name: 'શિખાતંતુઓ (Dendrites)', d: 'M 185 215 L 146 168 M 162 188 L 128 196 M 185 215 L 192 152 M 155 296 L 96 296 M 126 296 L 106 266 M 126 296 L 106 326 M 185 376 L 146 426 M 164 402 L 128 398 M 185 376 L 196 442 M 268 232 L 296 186 M 268 360 L 296 408' },
+    { name: 'લાંબો અક્ષતંતુ (Axon)', d: 'M 286 288 L 592 288 M 286 304 L 592 304' },
+    { name: 'માયેલિન આવરણ (૩ ખંડો)', d: 'M 318 266 L 386 266 Q 396 296 386 326 L 318 326 Q 308 296 318 266 Z M 412 266 L 480 266 Q 490 296 480 326 L 412 326 Q 402 296 412 266 Z M 506 266 L 574 266 Q 584 296 574 326 L 506 326 Q 496 296 506 266 Z' },
+    { name: 'ચેતાંત શાખાઓ (Nerve Endings)', d: 'M 592 292 L 664 226 M 632 256 L 676 258 M 592 296 L 686 296 M 592 300 L 664 366 M 632 336 L 676 334' }
+  ],
+  labels: [
+    { x: 118, y: 138, tx: 152, ty: 175, t: 'શિખાતંતુ' },
+    { x: 245, y: 145, tx: 225, ty: 270, t: 'કોષકેન્દ્ર' },
+    { x: 248, y: 462, tx: 225, ty: 342, t: 'કોષકાય' },
+    { x: 446, y: 215, tx: 446, ty: 266, t: 'માયેલિન આવરણ' },
+    { x: 446, y: 382, tx: 493, ty: 304, t: 'અક્ષતંતુ' },
+    { x: 668, y: 185, tx: 658, ty: 232, t: 'ચેતાંત' }
+  ]
+};
+
+// --- 4E. DIAGRAM 5: માનવ મગજ (HUMAN BRAIN — 800×600) ---
+const DIAG_BRAIN = {
+  id: 'brain', icon: '🧠', name: 'માનવ મગજ', ch: 'પ્રકરણ 7',
+  anchors: [{x:420,y:105,t:'ખોપરી ટોચ'}, {x:250,y:285,t:'અગ્રમગજ'}, {x:535,y:395,t:'અનુમસ્તિષ્ક'}, {x:435,y:545,t:'કરોડરજ્જુ'}],
+  strokes: [
+    { name: 'ખોપરી (મસ્તિષ્કપેટી)', d: 'M 220 345 C 202 162, 312 76, 442 84 C 572 92, 622 204, 598 345 C 586 416, 534 452, 488 456' },
+    { name: 'બૃહદમસ્તિષ્ક (અગ્રમગજ)', d: 'M 250 326 C 234 192, 324 110, 438 114 C 546 118, 586 212, 566 320 C 548 360, 496 356, 454 338 C 406 318, 330 360, 250 326 Z' },
+    { name: 'બૃહદમસ્તિષ્કની ગડીઓ', d: 'M 294 226 Q 344 174 402 204 Q 460 162 516 206 M 282 276 Q 338 242 390 266 Q 450 232 534 268 M 342 148 Q 396 172 452 144' },
+    { name: 'મધ્યમગજ, હાઇપોથેલેમસ અને પિટ્યુટરી', d: 'M 332 288 C 350 240, 454 240, 474 288 M 372 322 L 352 356 A 14 14 0 1 0 352.1 356' },
+    { name: 'પોન્સ, લંબમજ્જા અને કરોડરજ્જુ', d: 'M 402 325 C 378 355, 382 396, 408 408 L 418 552 M 444 330 L 444 415 L 452 552' },
+    { name: 'અનુમસ્તિષ્ક (પશ્ચમગજ)', d: 'M 454 358 C 528 338, 582 388, 548 446 C 516 482, 454 462, 446 408 M 464 402 L 520 386 M 484 396 L 516 426' }
+  ],
+  labels: [
+    { x: 140, y: 135, tx: 255, ty: 178, t: 'ખોપરી' },
+    { x: 135, y: 240, tx: 325, ty: 215, t: 'બૃહદમસ્તિષ્ક' },
+    { x: 145, y: 382, tx: 348, ty: 365, t: 'પિટ્યુટરી ગ્રંથિ' },
+    { x: 145, y: 465, tx: 394, ty: 382, t: 'પોન્સ (સેતુ)' },
+    { x: 665, y: 225, tx: 425, ty: 322, t: 'મધ્યમગજ' },
+    { x: 668, y: 385, tx: 530, ty: 405, t: 'અનુમસ્તિષ્ક' },
+    { x: 665, y: 468, tx: 444, ty: 446, t: 'લંબમજ્જા' },
+    { x: 665, y: 538, tx: 448, ty: 532, t: 'કરોડરજ્જુ' }
+  ]
+};
+// --- 4F. DIAGRAM 6: માનવ શ્વસનતંત્ર (RESPIRATORY SYSTEM — 800×600) ---
+const DIAG_RESPIRATORY = {
+  id: 'respiratory', icon: '🫁', name: 'માનવ શ્વસનતંત્ર', ch: 'પ્રકરણ 6',
+  anchors: [{x:400,y:105,t:'નાસિકા/કંઠનળી'}, {x:400,y:285,t:'શ્વાસનળી વિભાજન'}, {x:265,y:405,t:'જમણું ફેફસું'}, {x:535,y:405,t:'ડાબું ફેફસું'}],
+  strokes: [
+    { name: 'નાસિકા કોટર અને કંઠનળી', d: 'M 332 104 C 352 78, 418 82, 418 120 L 418 175 M 332 124 L 382 126 L 382 175' },
+    { name: 'શ્વાસનળી અને કાસ્થિની વલયો', d: 'M 382 175 L 382 292 M 418 175 L 418 292 M 382 198 L 418 198 M 382 218 L 418 218 M 382 238 L 418 238 M 382 258 L 418 258 M 382 278 L 418 278' },
+    { name: 'જમણું અને ડાબું ફેફસું', d: 'M 374 260 C 300 240, 232 315, 228 428 C 226 488, 272 502, 360 484 C 376 480, 378 355, 374 260 Z M 426 260 C 500 240, 568 315, 572 428 C 574 488, 528 502, 440 484 C 424 480, 422 355, 426 260 Z' },
+    { name: 'શ્વાસવાહિની અને શ્વાસવાહિકા', d: 'M 392 292 L 315 352 M 315 352 L 268 386 M 315 352 L 295 436 M 315 352 L 342 425 M 408 292 L 485 352 M 485 352 L 532 386 M 485 352 L 505 436 M 485 352 L 458 425' },
+    { name: 'વાયુકોષ્ઠો (Alveoli)', d: 'M 264 388 A 9 9 0 1 0 264.1 388 M 295 442 A 9 9 0 1 0 295.1 442 M 536 388 A 9 9 0 1 0 536.1 388 M 505 442 A 9 9 0 1 0 505.1 442' },
+    { name: 'ઉરોદરપટલ (Diaphragm)', d: 'M 218 532 Q 400 472 582 532 M 218 552 Q 400 494 582 552' }
+  ],
+  labels: [
+    { x: 165, y: 108, tx: 345, ty: 108, t: 'નાસિકા કોટર' },
+    { x: 155, y: 235, tx: 382, ty: 235, t: 'શ્વાસનળી' },
+    { x: 145, y: 388, tx: 264, ty: 388, t: 'વાયુકોષ્ઠો' },
+    { x: 145, y: 532, tx: 268, ty: 522, t: 'ઉરોદરપટલ' },
+    { x: 645, y: 152, tx: 418, ty: 152, t: 'કંઠનળી' },
+    { x: 645, y: 325, tx: 462, ty: 334, t: 'શ્વાસવાહિની' },
+    { x: 655, y: 425, tx: 558, ty: 425, t: 'ફેફસાં' }
+  ]
+};
+
+// --- 4G. DIAGRAM 7: પુષ્પનો આયામ છેદ (L.S. OF FLOWER — 800×600) ---
+const DIAG_FLOWER = {
+  id: 'flower', icon: '🌸', name: 'પુષ્પનો આયામ છેદ', ch: 'પ્રકરણ 8',
+  anchors: [{x:400,y:135,t:'પરાગાસન'}, {x:235,y:255,t:'ડાબું દલપત્ર'}, {x:565,y:255,t:'જમણું દલપત્ર'}, {x:400,y:445,t:'અંડાશય'}],
+  strokes: [
+    { name: 'પુષ્પદંડ અને પુષ્પાસન', d: 'M 382 562 L 382 474 C 350 470, 342 442, 355 424 M 418 562 L 418 474 C 450 470, 458 442, 445 424' },
+    { name: 'વજ્રપત્રો (Sepals)', d: 'M 355 432 C 296 424, 265 446, 250 472 C 292 478, 336 462, 376 466 M 445 432 C 504 424, 535 446, 550 472 C 508 478, 464 462, 424 466' },
+    { name: 'દલપત્રો (Petals)', d: 'M 355 424 C 242 385, 198 258, 258 158 C 308 118, 358 182, 376 286 M 445 424 C 558 385, 602 258, 542 158 C 492 118, 442 182, 424 286 M 298 152 C 335 76, 465 76, 502 152' },
+    { name: 'સ્ત્રીકેસર (અંડાશય, પરાગવાહિની, પરાગાસન)', d: 'M 386 154 C 370 132, 430 132, 414 154 L 414 338 C 454 358, 454 446, 400 452 C 346 446, 346 358, 386 338 L 386 154 Z' },
+    { name: 'અંડક (Ovule inside Ovary)', d: 'M 400 375 C 422 382, 422 426, 400 434 C 378 426, 378 382, 400 375 Z' },
+    { name: 'પુંકેસર (તંતુ અને પરાગાશય)', d: 'M 366 408 C 318 330, 304 260, 314 196 M 298 184 C 296 168, 326 168, 328 184 C 328 202, 298 202, 298 184 Z M 434 408 C 482 330, 496 260, 486 196 M 472 184 C 470 168, 500 168, 502 184 C 502 202, 472 202, 472 184 Z' }
+  ],
+  labels: [
+    { x: 165, y: 155, tx: 300, ty: 184, t: 'પરાગાશય' },
+    { x: 150, y: 270, tx: 235, ty: 270, t: 'દલપત્ર' },
+    { x: 165, y: 345, tx: 318, ty: 322, t: 'તંતુ' },
+    { x: 160, y: 458, tx: 280, ty: 455, t: 'વજ્રપત્ર' },
+    { x: 635, y: 140, tx: 416, ty: 142, t: 'પરાગાસન' },
+    { x: 640, y: 245, tx: 414, ty: 245, t: 'પરાગવાહિની' },
+    { x: 635, y: 405, tx: 442, ty: 405, t: 'અંડાશય' },
+    { x: 635, y: 472, tx: 416, ty: 415, t: 'અંડક' }
+  ]
+};
+
+// --- 4H. DIAGRAM 8: માનવ આંખ (HUMAN EYE — 800×600) ---
+const DIAG_EYE = {
+  id: 'eye', icon: '👁️', name: 'માનવ આંખ', ch: 'પ્રકરણ 11',
+  anchors: [{x:195,y:300,t:'પારદર્શક પટલ'}, {x:285,y:300,t:'નેત્રમણિ'}, {x:565,y:300,t:'નેત્રપટલ'}, {x:645,y:325,t:'દ્રષ્ટિચેતા'}],
+  strokes: [
+    { name: 'બાહ્ય આંખનો ગોળો (Sclera)', d: 'M 255 186 C 325 102, 545 105, 578 268 L 656 286 M 255 414 C 325 498, 545 495, 578 362 L 656 350' },
+    { name: 'પારદર્શક પટલ (Cornea)', d: 'M 255 186 C 172 225, 172 375, 255 414' },
+    { name: 'આંતરિક નેત્રપટલ (Retina)', d: 'M 275 198 C 342 126, 532 132, 558 278 L 652 298 M 275 402 C 342 474, 532 468, 558 352 L 652 338' },
+    { name: 'કનીનિકા (Iris) અને કીકી (Pupil)', d: 'M 256 188 L 266 258 M 268 194 L 278 258 M 256 412 L 266 342 M 268 406 L 278 342' },
+    { name: 'નેત્રમણિ (Crystalline Lens)', d: 'M 294 226 C 330 264, 330 336, 294 374 C 266 336, 266 264, 294 226 Z' },
+    { name: 'સિલિયરી સ્નાયુઓ', d: 'M 284 196 L 294 226 M 304 194 L 294 226 M 284 404 L 294 374 M 304 406 L 294 374' }
+  ],
+  labels: [
+    { x: 112, y: 215, tx: 196, ty: 256, t: 'પારદર્શક પટલ' },
+    { x: 112, y: 300, tx: 266, ty: 300, t: 'કીકી' },
+    { x: 112, y: 392, tx: 264, ty: 374, t: 'કનીનિકા' },
+    { x: 350, y: 88,  tx: 296, ty: 208, t: 'સિલિયરી સ્નાયુ' },
+    { x: 350, y: 520, tx: 294, ty: 360, t: 'નેત્રમણિ (લેન્સ)' },
+    { x: 645, y: 155, tx: 522, ty: 198, t: 'નેત્રપટલ (Retina)' },
+    { x: 678, y: 320, tx: 635, ty: 318, t: 'દ્રષ્ટિચેતા' }
+  ]
+};
+
+const DIAGRAMS = [
+  DIAG_HEART, DIAG_DIGESTIVE, DIAG_EXCRETORY, DIAG_NEURON,
+  DIAG_BRAIN, DIAG_RESPIRATORY, DIAG_FLOWER, DIAG_EYE
+];
+// --- 5. STUDIO STATE & CAMERA TRANSFORM ---
+const LOG_W = 800, LOG_H = 600;
+const PALETTE_DARK  = ['#ffffff', '#38bdf8', '#ef4444', '#3b82f6', '#22c55e', '#facc15', '#ec4899', '#f97316'];
+const PALETTE_PAPER = ['#0f172a', '#2563eb', '#dc2626', '#0284c7', '#16a34a', '#d97706', '#db2777', '#7c3aed'];
+
+const state = {
+  diagId: 'heart',
+  level: 1,
+  tool: 'pen', // 'pen', 'eraser', 'pan'
+  color: '#ffffff',
+  size: 4.5,
+  paperMode: false,
+  showLabels: false,
+  compareMode: false,
+  peekUntil: 0,
+
+  // Smooth Camera Zoom & Pan (applied to 800x600 logical board)
+  cam: { scale: 1, tx: 0, ty: 0, baseScale: 1, baseTx: 0, baseTy: 0 },
+
+  // Drawing History (Logical 800x600 Strokes)
+  strokes: [],
+  redoStack: [],
+
+  // Sampled Reference Geometry for Current Diagram
+  refCache: null,
+
+  // Step-by-Step Animated Pencil Demo
+  demo: { active: false, strokeIdx: 0, ptIdx: 0, lastMs: 0 }
+};
+
+function getCurrentDiagram() {
+  return DIAGRAMS.find(d => d.id === state.diagId) || DIAGRAMS[0];
+}
+
+function getCurrentLevelObj() {
+  return LEVELS[state.level - 1] || LEVELS[0];
+}
+
+// --- 6. EXACT SVG PATH SAMPLER (WORKS 100% OFFLINE IN ALL BROWSERS) ---
+function buildDiagramReferenceCache(diag) {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const sampledStrokes = [];
+  const allEvalPts = [];
+
+  diag.strokes.forEach(st => {
+    const pathEl = document.createElementNS(SVG_NS, 'path');
+    pathEl.setAttribute('d', st.d);
+    const totalLen = pathEl.getTotalLength();
+    const stepPx = 6; // High-resolution sampling for smooth demo & accurate grading
+    const pts = [];
+
+    for (let dist = 0; dist <= totalLen; dist += stepPx) {
+      const p = pathEl.getPointAtLength(dist);
+      pts.push({ x: p.x, y: p.y, dist });
+    }
+    const endP = pathEl.getPointAtLength(totalLen);
+    pts.push({ x: endP.x, y: endP.y, dist: totalLen });
+
+    // Split subpaths on large jumps (e.g., M commands inside a single stroke string)
+    const segments = [];
+    let curSeg = [];
+    for (let i = 0; i < pts.length; i++) {
+      if (i > 0 && Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y) > 22) {
+        if (curSeg.length > 1) segments.push(curSeg);
+        curSeg = [pts[i]];
+      } else {
+        curSeg.push(pts[i]);
+      }
+      if (i % 2 === 0) allEvalPts.push({ x: pts[i].x, y: pts[i].y });
+    }
+    if (curSeg.length > 1) segments.push(curSeg);
+
+    sampledStrokes.push({
+      name: st.name,
+      path2d: new Path2D(st.d),
+      totalLen,
+      pts,
+      segments
+    });
+  });
+
+  return { sampledStrokes, allEvalPts };
+}
+
+// --- 7. STEP-BY-STEP LIVE ANIMATED PENCIL DEMO ---
+function startStepDemo() {
+  stopStepDemo();
+  state.demo = { active: true, strokeIdx: 0, ptIdx: 0, lastMs: performance.now() };
+  document.getElementById('demoBanner').style.display = 'inline-flex';
+  const curStroke = state.refCache.sampledStrokes[0];
+  if (curStroke) document.getElementById('demoStepName').textContent = `1/${state.refCache.sampledStrokes.length}: ${curStroke.name}`;
+  playTone('click');
+}
+
+function stopStepDemo() {
+  state.demo.active = false;
+  document.getElementById('demoBanner').style.display = 'none';
+}
+
+function advanceDemo(nowMs) {
+  if (!state.demo.active || !state.refCache) return;
+  const strokes = state.refCache.sampledStrokes;
+  const dt = Math.min(0.05, (nowMs - state.demo.lastMs) / 1000);
+  state.demo.lastMs = nowMs;
+
+  // Smooth pencil drawing speed (~45 sample points per second)
+  state.demo.ptIdx += dt * 45;
+  const cur = strokes[state.demo.strokeIdx];
+  if (!cur) { stopStepDemo(); return; }
+
+  if (state.demo.ptIdx >= cur.pts.length) {
+    state.demo.strokeIdx++;
+    state.demo.ptIdx = 0;
+    if (state.demo.strokeIdx >= strokes.length) {
+      // Hold finished demo briefly then stop cleanly
+      setTimeout(() => { if (state.demo.active) stopStepDemo(); }, 1000);
+      state.demo.strokeIdx = strokes.length - 1;
+      state.demo.ptIdx = cur.pts.length - 1;
+      return;
+    }
+    const nxt = strokes[state.demo.strokeIdx];
+    document.getElementById('demoStepName').textContent = `${state.demo.strokeIdx + 1}/${strokes.length}: ${nxt.name}`;
+  }
+}
+// --- 8. DUAL-CANVAS ARCHITECTURE (CRISP DISPLAY + INDEPENDENT USER DRAWING LAYER) ---
+const mainCanvas = document.getElementById('mainCanvas');
+const mainCtx = mainCanvas.getContext('2d');
+const stageEl = document.getElementById('canvasStage');
+
+// Dedicated 800x600 logical offscreen canvas for User's Pen & Eraser (never damages guide!)
+const userCanvas = document.createElement('canvas');
+userCanvas.width = LOG_W;
+userCanvas.height = LOG_H;
+const userCtx = userCanvas.getContext('2d');
+
+function fitCameraToStage() {
+  const rect = stageEl.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  mainCanvas.width = Math.max(300, Math.round(rect.width * dpr));
+  mainCanvas.height = Math.max(240, Math.round(rect.height * dpr));
+
+  const pad = 16;
+  const scaleX = (rect.width - pad * 2) / LOG_W;
+  const scaleY = (rect.height - pad * 2) / LOG_H;
+  const baseScale = Math.min(scaleX, scaleY);
+  const baseTx = (rect.width - LOG_W * baseScale) / 2;
+  const baseTy = (rect.height - LOG_H * baseScale) / 2;
+
+  state.cam.baseScale = baseScale;
+  state.cam.baseTx = baseTx;
+  state.cam.baseTy = baseTy;
+  resetCameraZoom();
+}
+
+function resetCameraZoom() {
+  state.cam.scale = state.cam.baseScale;
+  state.cam.tx = state.cam.baseTx;
+  state.cam.ty = state.cam.baseTy;
+  updateZoomBadge();
+}
+
+function zoomAtPoint(factor, screenX, screenY) {
+  const minS = state.cam.baseScale * 0.75;
+  const maxS = state.cam.baseScale * 4.2;
+  const newScale = Math.max(minS, Math.min(maxS, state.cam.scale * factor));
+  const ratio = newScale / state.cam.scale;
+  state.cam.tx = screenX - (screenX - state.cam.tx) * ratio;
+  state.cam.ty = screenY - (screenY - state.cam.ty) * ratio;
+  state.cam.scale = newScale;
+  updateZoomBadge();
+}
+
+function screenToLogical(clientX, clientY) {
+  const rect = mainCanvas.getBoundingClientRect();
+  const sx = clientX - rect.left;
+  const sy = clientY - rect.top;
+  return {
+    x: (sx - state.cam.tx) / state.cam.scale,
+    y: (sy - state.cam.ty) / state.cam.scale,
+    sx, sy
+  };
+}
+
+function updateZoomBadge() {
+  const pct = Math.round((state.cam.scale / (state.cam.baseScale || 1)) * 100);
+  const toolTxt = state.tool === 'pan' ? '🖐️ ખસેડો મોડ' : (state.tool === 'eraser' ? '🧹 ઇરેઝર' : '✏️ પેન');
+  document.getElementById('zoomBadge').textContent = `🔍 ${pct}% • ${toolTxt}`;
+}
+
+// Replay all logical strokes smoothly onto offscreen userCanvas
+function rebuildUserLayer() {
+  userCtx.clearRect(0, 0, LOG_W, LOG_H);
+  state.strokes.forEach(st => drawStrokeOnCtx(userCtx, st));
+}
+
+function drawStrokeOnCtx(c, st) {
+  if (!st.pts.length) return;
+  c.save();
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  if (st.tool === 'eraser') {
+    c.globalCompositeOperation = 'destination-out';
+    c.strokeStyle = 'rgba(0,0,0,1)';
+    c.lineWidth = st.size * 3.2;
+  } else {
+    c.globalCompositeOperation = 'source-over';
+    c.strokeStyle = st.color;
+    c.lineWidth = st.size;
+  }
+
+  c.beginPath();
+  c.moveTo(st.pts[0].x, st.pts[0].y);
+  if (st.pts.length === 1) {
+    c.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
+  } else {
+    for (let i = 1; i < st.pts.length - 1; i++) {
+      const mx = (st.pts[i].x + st.pts[i + 1].x) / 2;
+      const my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+      c.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+    }
+    const last = st.pts[st.pts.length - 1];
+    c.lineTo(last.x, last.y);
+  }
+  c.stroke();
+  c.restore();
+}
+
+// --- 9. PROGRESSIVE 6-LEVEL GUIDE RENDERING ---
+function renderProgressiveGuide(c, diag, mode, nowMs) {
+  const cs = getComputedStyle(document.body);
+  const guideCol = cs.getPropertyValue('--guide-col').trim() || '#38bdf8';
+  const ref = state.refCache;
+  if (!ref) return;
+
+  c.save();
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+
+  const forceFullSolid = nowMs < state.peekUntil || state.compareMode;
+  const activeMode = forceFullSolid ? 'solid' : mode;
+
+  if (activeMode === 'solid' || activeMode === 'dash_long' || activeMode === 'dash_short') {
+    c.strokeStyle = state.compareMode ? '#22c55e' : guideCol;
+    c.globalAlpha = state.compareMode ? 0.85 : (nowMs < state.peekUntil ? 0.65 : 0.44);
+    c.lineWidth = state.compareMode ? 3.2 : 3.4;
+
+    if (activeMode === 'dash_long') c.setLineDash([28, 18]);
+    else if (activeMode === 'dash_short') c.setLineDash([10, 16]);
+    else c.setLineDash([]);
+
+    ref.sampledStrokes.forEach(st => c.stroke(st.path2d));
+    c.setLineDash([]);
+  } else if (activeMode === 'dots_dense' || activeMode === 'dots_sparse') {
+    const stride = activeMode === 'dots_dense' ? 3 : 8; // 18px vs 48px spacing!
+    const dotR = activeMode === 'dots_dense' ? 2.8 : 3.4;
+    c.fillStyle = guideCol;
+    c.globalAlpha = 0.65;
+
+    ref.sampledStrokes.forEach(st => {
+      st.segments.forEach(seg => {
+        for (let i = 0; i < seg.length; i += stride) {
+          c.beginPath();
+          c.arc(seg[i].x, seg[i].y, dotR, 0, Math.PI * 2);
+          c.fill();
+        }
+        const last = seg[seg.length - 1];
+        c.beginPath();
+        c.arc(last.x, last.y, dotR, 0, Math.PI * 2);
+        c.fill();
+      });
+    });
+  } else if (activeMode === 'anchors_only') {
+    // Level 6: Only 3-4 key reference dots + faint bounding frame for true Board Freehand!
+    c.strokeStyle = guideCol;
+    c.globalAlpha = 0.2;
+    c.setLineDash([8, 8]);
+    c.lineWidth = 1.5;
+    c.strokeRect(175, 70, 450, 490);
+    c.setLineDash([]);
+
+    c.globalAlpha = 0.88;
+    diag.anchors.forEach((a, idx) => {
+      c.fillStyle = '#f59e0b';
+      c.beginPath(); c.arc(a.x, a.y, 6, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = state.paperMode ? '#475569' : '#94a3b8';
+      c.font = 'bold 11px sans-serif';
+      c.textAlign = 'center';
+      c.fillText(`${idx + 1}. ${a.t}`, a.x, a.y - 11);
+    });
+  }
+
+  c.restore();
+}
+
+function renderDiagramLabels(c, diag) {
+  if (!state.showLabels) return;
+  c.save();
+  diag.labels.forEach(lb => {
+    c.strokeStyle = state.paperMode ? 'rgba(37,99,235,0.65)' : 'rgba(250,204,21,0.75)';
+    c.lineWidth = 1.5;
+    c.setLineDash([4, 3]);
+    c.beginPath(); c.moveTo(lb.x, lb.y); c.lineTo(lb.tx, lb.ty); c.stroke();
+    c.setLineDash([]);
+
+    c.fillStyle = state.paperMode ? '#2563eb' : '#facc15';
+    c.beginPath(); c.arc(lb.tx, lb.ty, 3.5, 0, Math.PI * 2); c.fill();
+
+    c.font = 'bold 12.5px sans-serif';
+    const tw = c.measureText(lb.t).width + 14;
+    c.fillStyle = state.paperMode ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.88)';
+    c.strokeStyle = state.paperMode ? '#2563eb' : '#38bdf8';
+    c.lineWidth = 1.2;
+    c.beginPath(); c.roundRect(lb.x - tw / 2, lb.y - 11, tw, 22, 7); c.fill(); c.stroke();
+
+    c.fillStyle = state.paperMode ? '#0f172a' : '#f8fafc';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(lb.t, lb.x, lb.y + 1);
+  });
+  c.restore();
+}
+
+function renderAnimatedStepDemo(c) {
+  if (!state.demo.active || !state.refCache) return;
+  const strokes = state.refCache.sampledStrokes;
+  c.save();
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+
+  // Completed demo strokes
+  for (let i = 0; i < state.demo.strokeIdx; i++) {
+    c.strokeStyle = '#facc15';
+    c.lineWidth = 3.5;
+    c.stroke(strokes[i].path2d);
+  }
+
+  // Currently animating stroke + glowing pencil tip!
+  const cur = strokes[state.demo.strokeIdx];
+  if (cur && cur.pts.length) {
+    const endIdx = Math.min(cur.pts.length - 1, Math.floor(state.demo.ptIdx));
+    c.strokeStyle = '#22c55e';
+    c.lineWidth = 4.2;
+    c.beginPath();
+    c.moveTo(cur.pts[0].x, cur.pts[0].y);
+    for (let j = 1; j <= endIdx; j++) {
+      if (Math.hypot(cur.pts[j].x - cur.pts[j - 1].x, cur.pts[j].y - cur.pts[j - 1].y) > 22) {
+        c.moveTo(cur.pts[j].x, cur.pts[j].y);
+      } else {
+        c.lineTo(cur.pts[j].x, cur.pts[j].y);
+      }
+    }
+    c.stroke();
+
+    const tip = cur.pts[endIdx];
+    c.fillStyle = '#facc15';
+    c.shadowColor = '#facc15';
+    c.shadowBlur = 14;
+    c.beginPath(); c.arc(tip.x, tip.y, 7, 0, Math.PI * 2); c.fill();
+    c.shadowBlur = 0;
+    c.font = '20px sans-serif';
+    c.fillText('✏️', tip.x + 8, tip.y - 6);
+  }
+  c.restore();
+}
+
+// Main 60FPS Render Loop
+function renderLoop(nowMs) {
+  requestAnimationFrame(renderLoop);
+  advanceDemo(nowMs);
+
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = mainCanvas.width / dpr;
+  const h = mainCanvas.height / dpr;
+  const cs = getComputedStyle(document.body);
+  const bgCol = cs.getPropertyValue('--canvas-bg').trim() || '#070e20';
+  const gridCol = cs.getPropertyValue('--grid-col').trim() || 'rgba(56,189,248,0.08)';
+  const diag = getCurrentDiagram();
+  const lvl = getCurrentLevelObj();
+
+  mainCtx.save();
+  mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  mainCtx.fillStyle = bgCol;
+  mainCtx.fillRect(0, 0, w, h);
+
+  // Apply Camera Zoom & Pan Transform
+  mainCtx.translate(state.cam.tx, state.cam.ty);
+  mainCtx.scale(state.cam.scale, state.cam.scale);
+
+  // Logical Drawing Sheet Card Frame (800 x 600)
+  mainCtx.fillStyle = state.paperMode ? '#ffffff' : '#091229';
+  mainCtx.strokeStyle = state.paperMode ? 'rgba(15,23,42,0.18)' : 'rgba(56,189,248,0.28)';
+  mainCtx.lineWidth = 2;
+  mainCtx.beginPath(); mainCtx.roundRect(0, 0, LOG_W, LOG_H, 16); mainCtx.fill(); mainCtx.stroke();
+
+  // Subtle Graph / Exam Sheet Grid
+  mainCtx.strokeStyle = gridCol;
+  mainCtx.lineWidth = 1;
+  mainCtx.beginPath();
+  for (let gx = 40; gx < LOG_W; gx += 40) { mainCtx.moveTo(gx, 0); mainCtx.lineTo(gx, LOG_H); }
+  for (let gy = 40; gy < LOG_H; gy += 40) { mainCtx.moveTo(0, gy); mainCtx.lineTo(LOG_W, gy); }
+  mainCtx.stroke();
+
+  // Sheet Title & NJ Classes Watermark
+  mainCtx.fillStyle = state.paperMode ? 'rgba(15,23,42,0.48)' : 'rgba(148,163,184,0.48)';
+  mainCtx.font = 'bold 14px sans-serif';
+  mainCtx.textAlign = 'left';
+  mainCtx.fillText(`${diag.icon} ${diag.name} (${diag.ch}) — લેવલ ${state.level}/6`, 18, 28);
+  mainCtx.textAlign = 'right';
+  mainCtx.font = 'bold 12px sans-serif';
+  mainCtx.fillText('NJ Classes • Nitesh Jogal', LOG_W - 18, LOG_H - 14);
+
+  // 1. Progressive Level Guide (Solid / Dashes / Dots / Anchors)
+  renderProgressiveGuide(mainCtx, diag, lvl.mode, nowMs);
+
+  // 2. User's Smooth Drawn Layer
+  mainCtx.drawImage(userCanvas, 0, 0);
+
+  // 3. Optional Step Demo Overlay
+  renderAnimatedStepDemo(mainCtx);
+
+  // 4. Optional Board Labels
+  renderDiagramLabels(mainCtx, diag);
+
+  mainCtx.restore();
+}
+// --- 10. MULTI-TOUCH POINTER DRAWING + PINCH-TO-ZOOM + 2-FINGER PAN ---
+const activePointers = new Map();
+let isDrawing = false;
+let currentStroke = null;
+let panLast = null;
+let pinchPrev = null;
+
+function getPinchMetrics() {
+  const pts = Array.from(activePointers.values());
+  const dx = pts[1].x - pts[0].x;
+  const dy = pts[1].y - pts[0].y;
+  return {
+    dist: Math.hypot(dx, dy) || 1,
+    cx: (pts[0].x + pts[1].x) / 2,
+    cy: (pts[0].y + pts[1].y) / 2
+  };
+}
+
+mainCanvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  mainCanvas.setPointerCapture(e.pointerId);
+  const rect = mainCanvas.getBoundingClientRect();
+  activePointers.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top });
+
+  if (activePointers.size === 2) {
+    // Switched to 2-finger Pinch-Zoom & Pan: cancel accidental dot stroke!
+    if (isDrawing && currentStroke && currentStroke.pts.length <= 4) {
+      state.strokes.pop();
+      rebuildUserLayer();
+    }
+    isDrawing = false;
+    currentStroke = null;
+    panLast = null;
+    pinchPrev = getPinchMetrics();
+    return;
+  }
+
+  if (activePointers.size === 1) {
+    stopStepDemo();
+    if (state.tool === 'pan') {
+      panLast = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    const lp = screenToLogical(e.clientX, e.clientY);
+    if (lp.x < -10 || lp.x > LOG_W + 10 || lp.y < -10 || lp.y > LOG_H + 10) return;
+
+    isDrawing = true;
+    state.redoStack = [];
+    currentStroke = {
+      tool: state.tool,
+      color: state.color,
+      size: state.size,
+      pts: [{ x: lp.x, y: lp.y }]
+    };
+    state.strokes.push(currentStroke);
+    drawStrokeOnCtx(userCtx, currentStroke);
+    syncUndoRedoButtons();
+  }
+});
+
+mainCanvas.addEventListener('pointermove', (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  const rect = mainCanvas.getBoundingClientRect();
+  activePointers.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top });
+
+  if (activePointers.size === 2 && pinchPrev) {
+    e.preventDefault();
+    const nowPinch = getPinchMetrics();
+    const zoomFactor = nowPinch.dist / pinchPrev.dist;
+    state.cam.tx += (nowPinch.cx - pinchPrev.cx);
+    state.cam.ty += (nowPinch.cy - pinchPrev.cy);
+    zoomAtPoint(zoomFactor, nowPinch.cx, nowPinch.cy);
+    pinchPrev = nowPinch;
+    return;
+  }
+
+  if (activePointers.size === 1 && panLast && state.tool === 'pan') {
+    e.preventDefault();
+    state.cam.tx += (e.clientX - panLast.x);
+    state.cam.ty += (e.clientY - panLast.y);
+    panLast = { x: e.clientX, y: e.clientY };
+    return;
+  }
+
+  if (isDrawing && currentStroke) {
+    e.preventDefault();
+    const lp = screenToLogical(e.clientX, e.clientY);
+    const prev = currentStroke.pts[currentStroke.pts.length - 1];
+    if (Math.hypot(lp.x - prev.x, lp.y - prev.y) >= 2.2) {
+      currentStroke.pts.push({ x: lp.x, y: lp.y });
+      // Incrementally redraw latest stroke cleanly
+      rebuildUserLayer();
+    }
+  }
+});
+
+function releasePointer(e) {
+  activePointers.delete(e.pointerId);
+  if (activePointers.size < 2) pinchPrev = null;
+  if (activePointers.size === 0) {
+    isDrawing = false;
+    currentStroke = null;
+    panLast = null;
+  }
+}
+mainCanvas.addEventListener('pointerup', releasePointer);
+mainCanvas.addEventListener('pointercancel', releasePointer);
+
+// PC Mouse Wheel Zoom around Cursor!
+mainCanvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = mainCanvas.getBoundingClientRect();
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  zoomAtPoint(factor, e.clientX - rect.left, e.clientY - rect.top);
+}, { passive: false });
+
+// --- 11. FAST ERASER-AWARE MATHEMATICAL ACCURACY GRADER ---
+function evaluateUserDrawing() {
+  if (!state.refCache) return;
+  const imgData = userCtx.getImageData(0, 0, LOG_W, LOG_H).data;
+  const lvl = getCurrentLevelObj();
+  const tol = lvl.tol;
+  const refPts = state.refCache.allEvalPts;
+
+  // Step 1: Build 4px-binned grid of User's Drawn Pixels (200 x 150)
+  const CELL = 4;
+  const GW = LOG_W / CELL; // 200
+  const GH = LOG_H / CELL; // 150
+  const userGrid = new Uint8Array(GW * GH);
+  let totalUserCells = 0;
+
+  for (let gy = 0; gy < GH; gy++) {
+    for (let gx = 0; gx < GW; gx++) {
+      const px = gx * CELL + 2;
+      const py = gy * CELL + 2;
+      const alpha = imgData[(py * LOG_W + px) * 4 + 3];
+      if (alpha > 30) {
+        userGrid[gy * GW + gx] = 1;
+        totalUserCells++;
+      }
+    }
+  }
+
+  if (totalUserCells < 25) {
+    playTone('fail');
+    alert('પહેલાં કેનવાસ પર આકૃતિ દોરો, પછી "✅ ચકાસો" બટન દબાવો!');
+    return;
+  }
+
+  // Step 2: Coverage % (How many reference points have user ink within tolerance radius?)
+  const radCells = Math.ceil(tol / CELL);
+  let coveredCount = 0;
+
+  // Also build Reference Tolerance Mask simultaneously for Precision %!
+  const refMask = new Uint8Array(GW * GH);
+  const precRad = Math.ceil((tol * 1.35) / CELL);
+
+  refPts.forEach(pt => {
+    const cgx = Math.floor(pt.x / CELL);
+    const cgy = Math.floor(pt.y / CELL);
+    let hit = false;
+
+    for (let dy = -precRad; dy <= precRad; dy++) {
+      const ny = cgy + dy;
+      if (ny < 0 || ny >= GH) continue;
+      for (let dx = -precRad; dx <= precRad; dx++) {
+        const nx = cgx + dx;
+        if (nx < 0 || nx >= GW) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= precRad * precRad) {
+          refMask[ny * GW + nx] = 1;
+          if (!hit && d2 <= radCells * radCells && userGrid[ny * GW + nx]) {
+            hit = true;
+          }
+        }
+      }
+    }
+    if (hit) coveredCount++;
+  });
+
+  // Step 3: Precision % (How many of User's drawn pixels stayed accurately on/near the diagram?)
+  let onTrackCells = 0;
+  for (let i = 0; i < userGrid.length; i++) {
+    if (userGrid[i] && refMask[i]) onTrackCells++;
+  }
+
+  const coveragePct = Math.round((coveredCount / Math.max(1, refPts.length)) * 100);
+  const precisionPct = Math.round((onTrackCells / Math.max(1, totalUserCells)) * 100);
+  const finalScore = Math.round(coveragePct * 0.62 + precisionPct * 0.38);
+
+  const passed = finalScore >= lvl.passPct && coveragePct >= 45;
+  let stars = 0;
+  if (passed) {
+    stars = finalScore >= 82 ? 3 : (finalScore >= 68 ? 2 : 1);
+    playTone('pass');
+    const prog = getDiagProg(state.diagId);
+    prog.stars[state.level] = Math.max(prog.stars[state.level] || 0, stars);
+    if (state.level < 6 && prog.unlocked <= state.level) {
+      prog.unlocked = state.level + 1;
+    }
+    saveProgress();
+    renderLevelPills();
+  } else {
+    playTone('fail');
+  }
+
+  // Show Evaluation Result Modal
+  document.getElementById('evalStars').textContent = passed ? ('⭐'.repeat(stars) + '☆'.repeat(3 - stars)) : '💪';
+  document.getElementById('evalTitle').style.color = passed ? '#4ade80' : '#f87171';
+  document.getElementById('evalTitle').textContent = passed
+    ? (state.level === 6 ? '🏆 બોર્ડ આકૃતિ માસ્ટર બની ગયા!' : `🎉 લેવલ ${state.level} સફળતાપૂર્વક પાર!`)
+    : 'થોડી વધુ પ્રેક્ટિસની જરૂર છે!';
+  document.getElementById('evalSub').textContent = passed
+    ? (state.level < 6 ? `લેવલ ${state.level + 1} અનલોક થઈ ગયું છે! હવે ઓછા ગાઇડ સાથે પ્રયત્ન કરો.` : 'અભિનંદન! તમે આ આકૃતિ જાતે બોર્ડ પરીક્ષામાં પરફેક્ટ દોરી શકો છો.')
+    : `પાસ થવા માટે ઓછામાં ઓછા ${lvl.passPct}% જરૂરી છે. "🔍 તુલના જુઓ" પર ક્લિક કરી કયા ભાગ બાકી રહ્યા તે જુઓ.`;
+
+  document.getElementById('evalTotal').textContent = `${finalScore}%`;
+  document.getElementById('evalCov').textContent = `${coveragePct}%`;
+  document.getElementById('evalPrec').textContent = `${precisionPct}%`;
+
+  const nextBtn = document.getElementById('evalNextLvlBtn');
+  if (passed && state.level < 6) {
+    nextBtn.style.display = 'block';
+    nextBtn.textContent = `લેવલ ${state.level + 1} શરૂ કરો ➔`;
+  } else {
+    nextBtn.style.display = 'none';
+  }
+  document.getElementById('evalOverlay').classList.add('open');
+}
+// --- 12. UI CONTROLLERS, GALLERY & TOOLKIT BINDINGS ---
+function renderLevelPills() {
+  const wrap = document.getElementById('levelPills');
+  const prog = getDiagProg(state.diagId);
+  wrap.innerHTML = '';
+
+  LEVELS.forEach(lv => {
+    const unlocked = lv.num <= prog.unlocked;
+    const st = prog.stars[lv.num] || 0;
+    const btn = document.createElement('button');
+    btn.className = `lvl-pill ${state.level === lv.num ? 'active' : ''} ${!unlocked ? 'locked' : ''} ${st > 0 ? 'cleared' : ''}`;
+    btn.innerHTML = `${unlocked ? lv.short : '🔒 ' + lv.short}${st > 0 ? ' ' + '⭐'.repeat(st) : ''}`;
+    btn.onclick = () => {
+      if (!unlocked) {
+        playTone('fail');
+        alert(`લેવલ ${lv.num} ખોલવા માટે પહેલાં લેવલ ${lv.num - 1} પૂર્ણ કરો!`);
+        return;
+      }
+      playTone('click');
+      loadDiagramAndLevel(state.diagId, lv.num);
+    };
+    wrap.appendChild(btn);
+  });
+  document.getElementById('levelDescChip').textContent = getCurrentLevelObj().desc;
+}
+
+function renderGalleryModal() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = DIAGRAMS.map(d => {
+    const p = getDiagProg(d.id);
+    const totalSt = Object.values(p.stars).reduce((a, b) => a + b, 0);
+    return `
+      <div class="gal-card ${d.id === state.diagId ? 'active' : ''}" data-did="${d.id}">
+        <div class="gal-top">
+          <span class="gal-ico">${d.icon}</span>
+          <span class="gal-ch">${d.ch}</span>
+        </div>
+        <div class="gal-name">${d.name}</div>
+        <div class="gal-prog">લેવલ ${p.unlocked}/6 • ⭐ ${totalSt}/18</div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.gal-card').forEach(c => {
+    c.onclick = () => {
+      playTone('click');
+      const did = c.dataset.did;
+      const p = getDiagProg(did);
+      document.getElementById('galleryOverlay').classList.remove('open');
+      loadDiagramAndLevel(did, p.unlocked);
+    };
+  });
+}
+
+function renderColorPalette() {
+  const list = state.paperMode ? PALETTE_PAPER : PALETTE_DARK;
+  if (!list.includes(state.color)) state.color = list[0];
+  const wrap = document.getElementById('colorSwatches');
+  wrap.innerHTML = list.map(col => `
+    <button class="swatch ${state.color === col ? 'active' : ''}" data-col="${col}" style="background:${col};"></button>
+  `).join('');
+
+  wrap.querySelectorAll('.swatch').forEach(s => {
+    s.onclick = () => {
+      state.color = s.dataset.col;
+      setActiveTool('pen');
+      renderColorPalette();
+    };
+  });
+}
+
+function setActiveTool(t) {
+  state.tool = t;
+  document.getElementById('toolPenBtn').classList.toggle('active', t === 'pen');
+  document.getElementById('toolEraserBtn').classList.toggle('active', t === 'eraser');
+  document.getElementById('panModeBtn').classList.toggle('active', t === 'pan');
+  stageEl.classList.toggle('pan-cursor', t === 'pan');
+  updateZoomBadge();
+}
+
+function syncUndoRedoButtons() {
+  document.getElementById('undoBtn').disabled = state.strokes.length === 0;
+  document.getElementById('redoBtn').disabled = state.redoStack.length === 0;
+}
+
+function loadDiagramAndLevel(diagId, lvlNum) {
+  stopStepDemo();
+  state.diagId = diagId;
+  state.level = lvlNum;
+  state.strokes = [];
+  state.redoStack = [];
+  state.compareMode = false;
+  document.getElementById('toggleCompareBtn').classList.remove('active');
+
+  const diag = getCurrentDiagram();
+  state.refCache = buildDiagramReferenceCache(diag);
+  document.getElementById('curDiagTitle').textContent = `${diag.icon} ${diag.name}`;
+
+  rebuildUserLayer();
+  syncUndoRedoButtons();
+  renderLevelPills();
+  resetCameraZoom();
+}
+
+// --- 13. ALL BUTTON EVENT LISTENERS ---
+function enterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) enterFullscreen();
+  else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+}
+
+document.getElementById('startStudioBtn').onclick = () => {
+  playTone('click');
+  document.getElementById('introOverlay').classList.remove('open');
+  enterFullscreen();
+  setTimeout(fitCameraToStage, 180);
+};
+
+document.getElementById('introGalleryBtn').onclick = () => {
+  document.getElementById('introOverlay').classList.remove('open');
+  enterFullscreen();
+  renderGalleryModal();
+  document.getElementById('galleryOverlay').classList.add('open');
+  setTimeout(fitCameraToStage, 180);
+};
+
+document.getElementById('openGalleryBtn').onclick = () => {
+  renderGalleryModal();
+  document.getElementById('galleryOverlay').classList.add('open');
+};
+document.getElementById('closeGalleryBtn').onclick = () => document.getElementById('galleryOverlay').classList.remove('open');
+
+document.getElementById('stepDemoBtn').onclick = startStepDemo;
+document.getElementById('stopDemoBtn').onclick = stopStepDemo;
+
+document.getElementById('toggleLabelsBtn').onclick = (e) => {
+  state.showLabels = !state.showLabels;
+  e.target.classList.toggle('active', state.showLabels);
+};
+
+document.getElementById('toggleCompareBtn').onclick = (e) => {
+  state.compareMode = !state.compareMode;
+  e.target.classList.toggle('active', state.compareMode);
+};
+
+document.getElementById('paperModeBtn').onclick = (e) => {
+  state.paperMode = !state.paperMode;
+  document.body.classList.toggle('paper-mode', state.paperMode);
+  e.target.textContent = state.paperMode ? '🌙 ડાર્ક' : '📄 પેપર';
+  // Auto-swap black/white strokes so drawings stay visible when switching themes!
+  state.strokes.forEach(st => {
+    if (st.tool === 'pen') {
+      if (state.paperMode && st.color === '#ffffff') st.color = '#0f172a';
+      else if (!state.paperMode && st.color === '#0f172a') st.color = '#ffffff';
+    }
+  });
+  renderColorPalette();
+  rebuildUserLayer();
+};
+
+document.getElementById('fsBtn').onclick = toggleFullscreen;
+
+// Zoom & Pan Floating Controls
+document.getElementById('zoomInBtn').onclick = () => {
+  const r = mainCanvas.getBoundingClientRect();
+  zoomAtPoint(1.25, r.width / 2, r.height / 2);
+};
+document.getElementById('zoomOutBtn').onclick = () => {
+  const r = mainCanvas.getBoundingClientRect();
+  zoomAtPoint(0.8, r.width / 2, r.height / 2);
+};
+document.getElementById('zoomResetBtn').onclick = resetCameraZoom;
+document.getElementById('panModeBtn').onclick = () => setActiveTool(state.tool === 'pan' ? 'pen' : 'pan');
+document.getElementById('peekGuideBtn').onclick = () => {
+  state.peekUntil = performance.now() + 2000;
+  playTone('click');
+};
+
+// Drawing Dock Controls
+document.getElementById('toolPenBtn').onclick = () => setActiveTool('pen');
+document.getElementById('toolEraserBtn').onclick = () => setActiveTool('eraser');
+
+document.getElementById('undoBtn').onclick = () => {
+  if (!state.strokes.length) return;
+  state.redoStack.push(state.strokes.pop());
+  rebuildUserLayer();
+  syncUndoRedoButtons();
+};
+document.getElementById('redoBtn').onclick = () => {
+  if (!state.redoStack.length) return;
+  state.strokes.push(state.redoStack.pop());
+  rebuildUserLayer();
+  syncUndoRedoButtons();
+};
+document.getElementById('clearBtn').onclick = () => {
+  if (!state.strokes.length) return;
+  state.strokes = [];
+  state.redoStack = [];
+  rebuildUserLayer();
+  syncUndoRedoButtons();
+};
+
+document.querySelectorAll('#sizeButtons .size-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#sizeButtons .size-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.size = parseFloat(b.dataset.sz);
+  };
+});
+
+document.getElementById('checkDrawBtn').onclick = evaluateUserDrawing;
+
+// Evaluation Modal Buttons
+document.getElementById('evalNextLvlBtn').onclick = () => {
+  document.getElementById('evalOverlay').classList.remove('open');
+  if (state.level < 6) loadDiagramAndLevel(state.diagId, state.level + 1);
+};
+document.getElementById('evalCompareBtn').onclick = () => {
+  document.getElementById('evalOverlay').classList.remove('open');
+  state.compareMode = true;
+  document.getElementById('toggleCompareBtn').classList.add('active');
+};
+document.getElementById('evalRetryBtn').onclick = () => {
+  document.getElementById('evalOverlay').classList.remove('open');
+  loadDiagramAndLevel(state.diagId, state.level);
+};
+
+// Export Clean High-Res PNG of Student's Drawing
+document.getElementById('savePngBtn').onclick = () => {
+  try {
+    const outC = document.createElement('canvas');
+    outC.width = LOG_W; outC.height = LOG_H;
+    const oc = outC.getContext('2d');
+    oc.fillStyle = state.paperMode ? '#ffffff' : '#091229';
+    oc.fillRect(0, 0, LOG_W, LOG_H);
+    const diag = getCurrentDiagram();
+    if (state.compareMode) renderProgressiveGuide(oc, diag, 'solid', 0);
+    oc.drawImage(userCanvas, 0, 0);
+    if (state.showLabels) renderDiagramLabels(oc, diag);
+    oc.fillStyle = state.paperMode ? '#475569' : '#94a3b8';
+    oc.font = 'bold 13px sans-serif';
+    oc.fillText(`NJ Classes • ${diag.name} (લેવલ ${state.level}) — Nitesh Jogal`, 18, LOG_H - 16);
+
+    const a = document.createElement('a');
+    a.download = `NJ_Classes_Drawing_${state.diagId}_L${state.level}.png`;
+    a.href = outC.toDataURL('image/png');
+    a.click();
+  } catch (e) {
+    alert('તમારા બ્રાઉઝરમાં PNG ડાઉનલોડ સપોર્ટ નથી. તમે સ્ક્રીનશોટ લઈ શકો છો.');
+  }
+};
+
+window.addEventListener('resize', fitCameraToStage);
+document.addEventListener('fullscreenchange', () => setTimeout(fitCameraToStage, 180));
+document.addEventListener('webkitfullscreenchange', () => setTimeout(fitCameraToStage, 180));
+
+// --- 14. INITIALIZE STUDIO ---
+loadProgress();
+renderColorPalette();
+loadDiagramAndLevel('heart', getDiagProg('heart').unlocked);
+fitCameraToStage();
+requestAnimationFrame(renderLoop);
+</script>
+</body>
+</html>
