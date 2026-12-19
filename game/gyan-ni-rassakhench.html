@@ -180,24 +180,83 @@
     line-height: 1.5;
   }
 
-  /* --- Hero Animated Preview Card --- */
+  /* --- Hero Live Stadium Canvas Preview --- */
   .hero-arena-preview {
     width: 100%;
-    max-width: 520px;
-    background: radial-gradient(circle at 50% 40%, rgba(0, 229, 255, 0.14), rgba(255, 61, 104, 0.1), rgba(10, 16, 36, 0.85));
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    max-width: 560px;
+    height: 152px;
+    background: #070d1f;
+    border: 1.5px solid rgba(0, 229, 255, 0.32);
     border-radius: 22px;
-    padding: 12px 14px;
+    overflow: hidden;
     margin-bottom: 18px;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 24px rgba(0, 229, 255, 0.16);
+  }
+  canvas#heroTugCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
-  @keyframes heroPullL { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(-14deg) translateX(-2px); } }
-  @keyframes heroPullR { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(14deg) translateX(2px); } }
-  @keyframes heroWave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
-  .hero-blue { transform-origin: 95px 96px; animation: heroPullL 0.72s ease-in-out infinite; }
-  .hero-red { transform-origin: 325px 96px; animation: heroPullR 0.72s ease-in-out infinite 0.35s; }
-  .hero-flag { transform-origin: 210px 64px; animation: heroWave 0.6s ease-in-out infinite; }
+  /* --- Premium Victory Card (Dynamic Blue / Red / Green Themes) --- */
+  .win-card {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(155deg, rgba(16, 26, 56, 0.96), rgba(8, 13, 30, 0.98));
+    border: 2px solid var(--gold);
+    border-radius: 26px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 209, 102, 0.28);
+    animation: screenPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .win-card.theme-blue {
+    border-color: var(--blue-main);
+    background: linear-gradient(155deg, rgba(0, 96, 185, 0.38), rgba(8, 14, 34, 0.96));
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 44px rgba(0, 229, 255, 0.42);
+  }
+  .win-card.theme-red {
+    border-color: var(--red-main);
+    background: linear-gradient(155deg, rgba(190, 20, 68, 0.38), rgba(14, 10, 28, 0.96));
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 44px rgba(255, 61, 104, 0.44);
+  }
+  .win-card.theme-green {
+    border-color: var(--green);
+    background: linear-gradient(155deg, rgba(6, 155, 118, 0.36), rgba(8, 16, 34, 0.96));
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 44px rgba(6, 214, 160, 0.4);
+  }
+  .win-trophy {
+    font-size: 3.4rem;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.6));
+  }
+  .win-headline {
+    font-size: clamp(1.55rem, 4.5vw, 2.2rem);
+    font-weight: 900;
+    margin: 6px 0 8px;
+    line-height: 1.3;
+    color: var(--gold);
+  }
+  .win-card.theme-blue .win-headline { color: var(--blue-main); text-shadow: 0 0 18px rgba(0, 229, 255, 0.52); }
+  .win-card.theme-red .win-headline { color: #ff5c82; text-shadow: 0 0 18px rgba(255, 61, 104, 0.55); }
+  .win-card.theme-green .win-headline { color: #34f5c5; text-shadow: 0 0 18px rgba(6, 214, 160, 0.52); }
+  .win-score-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .win-score-box {
+    background: rgba(6, 10, 23, 0.72);
+    border: 1.5px solid rgba(0, 229, 255, 0.45);
+    border-radius: 14px;
+    padding: 10px 8px;
+  }
+  .win-score-box.red { border-color: rgba(255, 61, 104, 0.52); }
+  .win-score-box small { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .win-score-box strong { font-size: 1.45rem; font-weight: 900; color: #fff; }
 
   /* --- Mode Cards & Buttons --- */
   .mode-cards-row {
@@ -389,10 +448,10 @@
     box-shadow: 0 4px 14px rgba(0, 229, 255, 0.35);
   }
 
-  /* --- Online Lobby Card & Custom Points Stake --- */
+  /* --- Online Lobby Card & Clean Spacious Stake UI --- */
   .lobby-box {
     width: 100%;
-    max-width: 600px;
+    max-width: 580px;
     background: var(--surface);
     border: 1.5px solid rgba(255, 209, 102, 0.42);
     border-radius: 22px;
@@ -413,74 +472,98 @@
     gap: 8px;
   }
 
-  .stake-row {
+  .stake-card {
+    background: rgba(6, 10, 23, 0.68);
+    border: 1.5px solid rgba(255, 209, 102, 0.36);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 14px;
     display: flex;
-    gap: 7px;
-    justify-content: center;
-    margin: 8px 0 10px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 10px;
   }
+
+  .custom-stake-bar {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stake-step-btn {
+    height: 44px;
+    border: 1.5px solid rgba(255, 209, 102, 0.55);
+    background: rgba(255, 209, 102, 0.14);
+    color: var(--gold);
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.38rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .stake-step-btn:active { transform: scale(0.92); background: var(--gold); color: #0f172a; }
+
+  .custom-stake-input {
+    width: 100%;
+    height: 44px;
+    background: rgba(15, 24, 52, 0.9);
+    border: 1.5px solid rgba(0, 229, 255, 0.32);
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-align: center;
+    outline: none;
+  }
+  .custom-stake-input:focus { border-color: var(--gold); }
+
+  .stake-info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    padding: 2px 4px;
+  }
+
+  .stake-prize-pill {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--green);
+    background: rgba(6, 214, 160, 0.15);
+    border: 1px solid rgba(6, 214, 160, 0.45);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .stake-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
   .stake-chip {
-    padding: 7px 13px;
-    border-radius: 11px;
-    border: 1.5px solid rgba(255, 209, 102, 0.35);
+    padding: 7px 4px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 209, 102, 0.3);
     background: rgba(255, 209, 102, 0.08);
     color: var(--gold);
     font-weight: 800;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     cursor: pointer;
-    transition: 0.16s;
+    text-align: center;
+    transition: 0.15s;
   }
   .stake-chip.active {
     background: var(--gold);
     color: #0f172a;
     border-color: #fff;
-    box-shadow: 0 0 14px rgba(255, 209, 102, 0.55);
-  }
-
-  /* Custom Points Stake Input Bar */
-  .custom-stake-bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(6, 10, 23, 0.72);
-    border: 1.5px solid rgba(255, 209, 102, 0.45);
-    border-radius: 14px;
-    padding: 7px 10px;
-    margin-bottom: 12px;
-  }
-  .stake-step-btn {
-    border: 1px solid rgba(255, 209, 102, 0.45);
-    background: rgba(255, 209, 102, 0.14);
-    color: var(--gold);
-    padding: 6px 11px;
-    border-radius: 10px;
-    font-weight: 900;
-    font-size: 0.85rem;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .stake-step-btn:active { transform: scale(0.93); }
-  .custom-stake-input {
-    flex: 1;
-    min-width: 60px;
-    background: transparent;
-    border: none;
-    color: var(--gold);
-    font-size: 1.15rem;
-    font-weight: 900;
-    text-align: center;
-    outline: none;
-  }
-  .stake-prize-pill {
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--green);
-    background: rgba(6, 214, 160, 0.14);
-    border: 1px solid rgba(6, 214, 160, 0.4);
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
   }
 
   /* Online Chapter Multi-Select Box */
@@ -553,7 +636,6 @@
   }
   #game-area.active { display: flex; }
 
-  /* Top 60FPS Animated Stadium Stage */
   #tug-stage {
     position: relative;
     width: 100%;
@@ -575,7 +657,6 @@
     z-index: 2;
   }
 
-  /* Clean Floating HUD over Stadium */
   .arena-hud {
     position: relative;
     z-index: 15;
@@ -599,6 +680,13 @@
     font-size: 0.85rem;
     backdrop-filter: blur(8px);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    max-width: 34vw;
+  }
+  .hud-player span:first-child,
+  .hud-player span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .hud-player.p2 {
     border-color: rgba(255, 61, 104, 0.6);
@@ -610,12 +698,14 @@
     border-radius: 8px;
     font-weight: 900;
     font-size: 0.84rem;
+    flex-shrink: 0;
   }
   .hud-streak {
     font-size: 0.74rem;
     color: #fb923c;
     font-weight: 900;
     display: none;
+    flex-shrink: 0;
   }
 
   .hud-center-info {
@@ -627,13 +717,12 @@
     font-weight: 800;
     color: var(--gold);
     white-space: nowrap;
-    max-width: 44vw;
+    max-width: 38vw;
     overflow: hidden;
     text-overflow: ellipsis;
     backdrop-filter: blur(8px);
   }
 
-  /* Sleek Rope Tug Progress Bar along Stage Bottom */
   .tug-meter-rail {
     position: absolute;
     bottom: 0;
@@ -833,7 +922,7 @@
   }
   #toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* Mobile & Tablet Clean Responsive Tuning */
+  /* Mobile & Tablet Responsive */
   @media (max-width: 720px) {
     .split-players:not(.single-online) {
       grid-template-columns: 1fr;
@@ -855,6 +944,7 @@
     .player-panel { padding: 10px; gap: 8px; }
     .lobby-box { padding: 14px; }
     .grid-container { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .hero-arena-preview { height: 136px; }
   }
 </style>
 </head>
@@ -878,45 +968,9 @@
     <h1 class="title-neon">જ્ઞાનની રસ્સાખેંચ PRO MAX</h1>
     <p class="subtitle">સાચા જવાબ આપો, દોરડું ખેંચો અને વિજેતા બનો! ધોરણ 1 થી 12 ના તમામ વિષય અને પ્રકરણ મુજબના MCQ ડેટાબેઝ સાથે કનેક્ટેડ.</p>
 
-    <!-- Animated Hero Tug-of-War Preview -->
+    <!-- Live Stadium Canvas Preview (Exact Same Athletic Pullers & Red Cloth as In-Game) -->
     <div class="hero-arena-preview">
-      <svg viewBox="0 0 420 112" width="100%" height="96">
-        <defs>
-          <linearGradient id="ropeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffd166"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#ffd166"/>
-          </linearGradient>
-        </defs>
-        <line x1="210" y1="8" x2="210" y2="104" stroke="rgba(255,209,102,0.5)" stroke-width="2" stroke-dasharray="5,5"/>
-        <line x1="18" y1="98" x2="402" y2="98" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
-        <line x1="65" y1="64" x2="355" y2="64" stroke="url(#ropeGrad)" stroke-width="7.5" stroke-linecap="round"/>
-        <line x1="65" y1="64" x2="355" y2="64" stroke="#78350f" stroke-width="7.5" stroke-dasharray="6,8" stroke-linecap="round"/>
-        <g class="hero-flag">
-          <circle cx="210" cy="64" r="6" fill="#fff"/>
-          <polygon points="210,64 225,79 210,92" fill="#ff3d68"/>
-        </g>
-        <!-- Blue Team -->
-        <g class="hero-blue">
-          <circle cx="88" cy="30" r="13" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
-          <path d="M78 24 Q88 15 99 24" fill="#0284c7"/>
-          <line x1="88" y1="43" x2="78" y2="71" stroke="#00e5ff" stroke-width="9" stroke-linecap="round"/>
-          <line x1="78" y1="71" x2="62" y2="96" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
-          <line x1="78" y1="71" x2="94" y2="96" stroke="#00e5ff" stroke-width="7" stroke-linecap="round"/>
-          <line x1="85" y1="51" x2="114" y2="64" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="114" cy="64" r="5" fill="#fde68a"/>
-        </g>
-        <!-- Red Team -->
-        <g class="hero-red">
-          <circle cx="332" cy="30" r="13" fill="#fb7185" stroke="#fff" stroke-width="2"/>
-          <path d="M321 24 Q332 15 342 24" fill="#e11d48"/>
-          <line x1="332" y1="43" x2="342" y2="71" stroke="#ff3d68" stroke-width="9" stroke-linecap="round"/>
-          <line x1="342" y1="71" x2="358" y2="96" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
-          <line x1="342" y1="71" x2="326" y2="96" stroke="#ff3d68" stroke-width="7" stroke-linecap="round"/>
-          <line x1="335" y1="51" x2="306" y2="64" stroke="#fda4af" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="306" cy="64" r="5" fill="#fde68a"/>
-        </g>
-      </svg>
+      <canvas id="heroTugCanvas"></canvas>
     </div>
 
     <div class="mode-cards-row">
@@ -931,7 +985,7 @@
       <div class="mode-card online" onclick="playClick(); openOnlineLobby()">
         <div class="mode-card-title">
           <span>🌐 ઓનલાઇન મિત્ર સાથે રમો</span>
-          <span style="font-size:0.78rem; color:var(--gold);">🪙 કસ્ટમ Pts</span>
+          <span style="font-size:0.78rem; color:var(--gold);">🪙 10+ Pts</span>
         </div>
         <div class="mode-card-desc">રૂમ કોડ/લિંક શેર કરો! ધોરણ, વિષય, પ્રકરણ અને મનપસંદ પોઈન્ટ્સ લગાવી 1v1 રમો અને બમણા પોઈન્ટ જીતો!</div>
       </div>
@@ -986,10 +1040,10 @@
     <button class="btn btn-secondary" onclick="playClick(); showScreen('std-mode-select')">← પાછા જાઓ</button>
   </div>
 
-  <!-- 5. CHAPTER SELECT (Supports Single OR Multiple Chapter Selection!) -->
+  <!-- 5. CHAPTER SELECT (Single or Multi-Chapter Selection) -->
   <div id="chapter-select" class="screen">
     <h1 class="title-neon" id="selected-sub-title">પ્રકરણ પસંદ કરો</h1>
-    <p class="subtitle">એક પ્રકરણ પર ક્લિક કરો, અથવા એક કરતાં વધુ પ્રકરણ પસંદ કરી "પસંદ કરેલા પ્રકરણ રમો" દબાવો</p>
+    <p class="subtitle">એક પ્રકરણ પર ક્લિક કરો, અથવા એક કરતાં વધુ પ્રકરણ પસંદ કરી "પસંદ કરેલા રમો" દબાવો</p>
 
     <div class="chapter-action-bar">
       <div style="font-size:0.86rem; font-weight:800; color:var(--gold);" id="local-ch-summary">બધા પ્રકરણ તૈયાર</div>
@@ -1025,7 +1079,6 @@
     <h1 class="title-neon">🌐 ઓનલાઇન 1v1 ચેલેન્જ</h1>
     <p class="subtitle">મિત્ર સાથે લિંક/કોડ શેર કરો • મનપસંદ પોઈન્ટ્સ, ધોરણ, વિષય અને પ્રકરણ પસંદ કરી લાઇવ રમો!</p>
 
-    <!-- Create vs Join Tabs -->
     <div class="stream-tabs">
       <button class="stream-tab active" id="tab-create-room" onclick="switchLobbyTab('create')">➕ નવો રૂમ બનાવો</button>
       <button class="stream-tab" id="tab-join-room" onclick="switchLobbyTab('join')">🔑 કોડથી જોડાઓ</button>
@@ -1034,25 +1087,30 @@
     <!-- Create Room Panel -->
     <div class="lobby-box" id="lobby-create-panel">
       <div class="section-lbl">
-        <span>૧. એન્ટ્રી પોઈન્ટ્સ પસંદ કરો અથવા જાતે લખો (Stake):</span>
+        <span>૧. એન્ટ્રી પોઈન્ટ્સ (ઓછામાં ઓછા 5):</span>
         <span style="color:var(--gold); font-size:0.78rem;">બેલેન્સ: <b id="lobby-bal">50</b> Pts</span>
       </div>
 
-      <div class="stake-row">
-        <button class="stake-chip active" data-stake="5" onclick="selectStake(5, this)">🪙 5</button>
-        <button class="stake-chip" data-stake="10" onclick="selectStake(10, this)">🪙 10</button>
-        <button class="stake-chip" data-stake="20" onclick="selectStake(20, this)">🪙 20</button>
-        <button class="stake-chip" data-stake="50" onclick="selectStake(50, this)">🪙 50</button>
-        <button class="stake-chip" data-stake="100" onclick="selectStake(100, this)">🪙 100</button>
-      </div>
+      <!-- Clean Spacious Stake Selector (Default 10, +1/-1, Min 5) -->
+      <div class="stake-card">
+        <div class="custom-stake-bar">
+          <button type="button" class="stake-step-btn" onclick="stepCustomStake(-1)" aria-label="1 પોઈન્ટ ઘટાડો">−</button>
+          <input type="number" id="custom-stake-input" class="custom-stake-input" min="5" step="1" value="10" oninput="onCustomStakeInput()" onblur="finalizeStakeInput()">
+          <button type="button" class="stake-step-btn" onclick="stepCustomStake(1)" aria-label="1 પોઈન્ટ વધારો">+</button>
+        </div>
 
-      <!-- Custom Stake Points Input (Any Amount!) -->
-      <div class="custom-stake-bar">
-        <button class="stake-step-btn" onclick="stepCustomStake(-5)">−5</button>
-        <input type="number" id="custom-stake-input" class="custom-stake-input" min="1" step="1" value="5" oninput="onCustomStakeInput()">
-        <button class="stake-step-btn" onclick="stepCustomStake(5)">+5</button>
-        <button class="stake-step-btn" onclick="setMaxStake()">MAX</button>
-        <span class="stake-prize-pill" id="stake-prize-pill">🏆 જીત: 10 Pts</span>
+        <div class="stake-info-bar">
+          <span>ઓછામાં ઓછા: <b>5 Pts</b></span>
+          <span class="stake-prize-pill" id="stake-prize-pill">🏆 જીત પર: 20 Pts</span>
+        </div>
+
+        <div class="stake-row">
+          <button type="button" class="stake-chip" data-stake="5" onclick="selectStake(5)">5</button>
+          <button type="button" class="stake-chip active" data-stake="10" onclick="selectStake(10)">10</button>
+          <button type="button" class="stake-chip" data-stake="25" onclick="selectStake(25)">25</button>
+          <button type="button" class="stake-chip" data-stake="50" onclick="selectStake(50)">50</button>
+          <button type="button" class="stake-chip" onclick="setMaxStake()">MAX</button>
+        </div>
       </div>
 
       <div class="section-lbl"><span>૨. ધોરણ અને વિષય પસંદ કરો:</span></div>
@@ -1063,7 +1121,7 @@
         </select>
       </div>
 
-      <!-- Live Chapter Selector for Online Room! -->
+      <!-- Live Chapter Selector for Online Room -->
       <div class="online-chapter-box" id="online-chapter-box" style="display:none;">
         <div class="section-lbl" style="margin:0 0 6px;">
           <span>૩. પ્રકરણ પસંદ કરો (૧ કે વધુ):</span>
@@ -1073,7 +1131,7 @@
       </div>
 
       <div id="create-room-action" style="text-align:center; margin-top:8px;">
-        <button class="btn btn-gold" id="btn-create-room-go" onclick="playClick(); createOnlineRoom()" style="width:100%;">🚀 રૂમ બનાવો અને 5 પોઈન્ટ લગાવો (જીત: 10 Pts)</button>
+        <button class="btn btn-gold" id="btn-create-room-go" onclick="playClick(); createOnlineRoom()" style="width:100%;">🚀 રૂમ બનાવો (10 Pts • જીત: 20 Pts)</button>
       </div>
 
       <!-- Waiting for Friend Box -->
@@ -1116,10 +1174,8 @@
   <!-- 9. ULTRA-CLEAN LIVE TUG-OF-WAR GAME ARENA -->
   <div id="game-area" class="screen">
     <div id="tug-stage">
-      <!-- 60FPS Live Tug-of-War Stadium Canvas -->
       <canvas id="tugCanvas"></canvas>
 
-      <!-- Clean Minimal HUD -->
       <div class="arena-hud">
         <div class="hud-player p1">
           <span id="p1-name">🔵 Blue</span>
@@ -1134,21 +1190,19 @@
         </div>
       </div>
 
-      <!-- Bottom Live Tug Territory Bar -->
       <div class="tug-meter-rail">
         <div id="tug-meter-blue"></div>
         <div id="tug-meter-red"></div>
       </div>
     </div>
 
-    <!-- Clean Battle Questions & Options Deck -->
     <div id="battle-deck">
       <div id="qbox-center">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
 
       <div class="split-players" id="split-players-container">
         <div class="player-panel p1" id="player1-side">
           <div class="panel-header-tag">
-            <span>🔵 BLUE TEAM</span>
+            <span id="p1-panel-lbl">🔵 BLUE TEAM</span>
             <span id="p1-q-meta">સાચો વિકલ્પ પસંદ કરો</span>
           </div>
           <div class="panel-q" id="qbox-p1">🔵 Blue પ્રશ્ન...</div>
@@ -1157,7 +1211,7 @@
 
         <div class="player-panel p2" id="player2-side">
           <div class="panel-header-tag">
-            <span>🔴 RED TEAM</span>
+            <span id="p2-panel-lbl">🔴 RED TEAM</span>
             <span id="p2-q-meta">સાચો વિકલ્પ પસંદ કરો</span>
           </div>
           <div class="panel-q" id="qbox-p2">🔴 Red પ્રશ્ન...</div>
@@ -1167,13 +1221,29 @@
     </div>
   </div>
 
-  <!-- 10. WINNER SCREEN -->
+  <!-- 10. WINNER SCREEN (Dynamic Team Color & Email Name Support) -->
   <div id="win-screen" class="screen" style="justify-content:center; text-align:center;">
-    <div class="hero-badge" id="win-reward-badge">🏆 VICTORY</div>
-    <h1 class="title-neon" id="win-text" style="font-size:clamp(2rem, 5vw, 3.1rem);">વિજેતા!</h1>
-    <p class="subtitle" id="win-subtext">શાનદાર પ્રદર્શન!</p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-      <button class="btn" onclick="playClick(); returnToMainMenu()">🏠 મુખ્ય મેનુ</button>
+    <div class="win-card" id="win-card-box">
+      <div class="win-trophy" id="win-trophy-icon">🏆</div>
+      <div class="hero-badge" id="win-reward-badge">🏆 VICTORY</div>
+      <h1 class="win-headline" id="win-text">વિજેતા!</h1>
+      <p class="subtitle" id="win-subtext" style="margin-bottom:10px;">શાનદાર પ્રદર્શન!</p>
+
+      <div class="win-score-row" id="win-score-row">
+        <div class="win-score-box">
+          <small id="win-p1-lbl">🔵 Blue ટીમ</small>
+          <strong id="win-p1-val">0</strong>
+        </div>
+        <div class="win-score-box red">
+          <small id="win-p2-lbl">🔴 Red ટીમ</small>
+          <strong id="win-p2-val">0</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+        <button class="btn btn-gold" id="win-rematch-btn" onclick="playClick(); replayLastLocalMatch()">🔄 ફરી રમો</button>
+        <button class="btn" onclick="playClick(); returnToMainMenu()">🏠 મુખ્ય મેનુ</button>
+      </div>
     </div>
   </div>
 
@@ -1189,11 +1259,25 @@ const CDN_DATA_BASE = "https://cdn.jsdelivr.net/gh/njclassesapp-alt/nj-classes-d
 const CDN_AI_BASE = "https://cdn.jsdelivr.net/gh/njclassesapp-alt/NJClassesAIData@main/";
 const CDN_PAPER_BASE = "https://cdn.jsdelivr.net/gh/njclassesapp-alt/nj-Paper-data@main/";
 
+function getNameFromEmailOrFallback(email, fallbackName = "વિદ્યાર્થી") {
+  const src = (email && String(email).includes("@"))
+    ? String(email)
+    : (fallbackName && String(fallbackName).includes("@") ? String(fallbackName) : "");
+  if (src) {
+    const clean = src.split("@")[0].replace(/[._-]+/g, " ").trim();
+    if (clean) return clean.replace(/\b\w/g, c => c.toUpperCase());
+  }
+  return String(fallbackName || "વિદ્યાર્થી").trim() || "વિદ્યાર્થી";
+}
+
 const params = new URLSearchParams(window.location.search);
+const rawUserEmail = (window.NJ_USER && window.NJ_USER.email) || params.get("email") || "";
+const rawUserName = (window.NJ_USER && window.NJ_USER.name) || params.get("name") || "વિદ્યાર્થી";
+
 let currentUser = {
   uid: (window.NJ_USER && window.NJ_USER.uid) || params.get("uid") || localStorage.getItem("nj_guest_uid") || ("guest_" + Math.random().toString(36).slice(2, 9)),
-  name: (window.NJ_USER && window.NJ_USER.name) || params.get("name") || "વિદ્યાર્થી",
-  email: (window.NJ_USER && window.NJ_USER.email) || params.get("email") || "",
+  name: getNameFromEmailOrFallback(rawUserEmail, rawUserName),
+  email: rawUserEmail,
   points: Number((window.NJ_USER && window.NJ_USER.points) || params.get("points") || localStorage.getItem("nj_game_points") || 50)
 };
 localStorage.setItem("nj_guest_uid", currentUser.uid);
@@ -1232,7 +1316,7 @@ function showToast(msg) {
 }
 
 // ============================================================================
-// 2. SOUND EFFECTS (Enhanced Web Audio Synthesizer)
+// 2. SOUND EFFECTS (Web Audio API)
 // ============================================================================
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playTone(freq, type, duration, vol = 0.08) {
@@ -1263,7 +1347,7 @@ function playWin() {
 }
 
 // ============================================================================
-// 3. CURRICULUM & MCQ CATALOG (Standards 1 to 12 Preserved + Live Firebase Sync)
+// 3. CURRICULUM & MCQ CATALOG (Standards 1 to 12 + Live Firebase Sync)
 // ============================================================================
 const BUILTIN_MCQ_CATALOG = {
   8: [
@@ -1372,7 +1456,6 @@ function normalizeQuestionsArray(raw) {
 
   function pushItem(item, fallbackCh = "1", fallbackChName = "") {
     if (!item || typeof item !== "object") return;
-    // Handle nested chapter wrapper: { chapter: 1, title: "...", questions: [...] }
     const nestedArr = item.questions || item.mcqs || item.items || item.qa_list;
     if (Array.isArray(nestedArr)) {
       const chId = item.chapter ?? item.ch ?? item.id ?? item.no ?? fallbackCh;
@@ -1384,7 +1467,12 @@ function normalizeQuestionsArray(raw) {
     const qText = item.q || item.question || item.que || item.text;
     let opts = item.options || item.opts || item.choices;
     if (!Array.isArray(opts) && (item.a || item.optA || item.optionA)) {
-      opts = [item.a || item.optA || item.optionA, item.b || item.optB || item.optionB, item.c || item.optC || item.optionC, item.d || item.optD || item.optionD].filter(Boolean);
+      opts = [
+        item.a || item.optA || item.optionA,
+        item.b || item.optB || item.optionB,
+        item.c || item.optC || item.optionC,
+        item.d || item.optD || item.optionD
+      ].filter(Boolean);
     }
     if (!qText || !Array.isArray(opts) || opts.length < 2) return;
 
@@ -1402,11 +1490,8 @@ function normalizeQuestionsArray(raw) {
     raw.forEach(item => pushItem(item, "1"));
   } else if (raw && typeof raw === "object") {
     Object.entries(raw).forEach(([key, val]) => {
-      if (Array.isArray(val)) {
-        val.forEach(item => pushItem(item, key));
-      } else if (val && typeof val === "object") {
-        pushItem(val, key);
-      }
+      if (Array.isArray(val)) val.forEach(item => pushItem(item, key));
+      else if (val && typeof val === "object") pushItem(val, key);
     });
   }
   return list;
@@ -1421,25 +1506,21 @@ async function fetchQuestionsFromUrl(url) {
   const rawText = await res.text();
   let parsedData = null;
 
-  // 1) Try Direct JSON
-  try {
-    parsedData = JSON.parse(rawText);
-  } catch (_) {}
+  try { parsedData = JSON.parse(rawText); } catch (_) {}
 
-  // 2) Try Known JS Variable Names or Any Declared Variable
   if (!parsedData) {
     const varMatch = rawText.match(/(?:const|let|var)\s+([a-zA-Z0-9_$]+)\s*=/);
     const detectedVar = varMatch ? varMatch[1] : null;
     try {
-      const retExpr = detectedVar
-        ? `(typeof ${detectedVar} !== 'undefined' ? ${detectedVar} : null)`
-        : `null`;
-      const fn = new Function(rawText + `; return (typeof njQuestionsDatabase !== 'undefined' ? njQuestionsDatabase : (typeof mcqDatabase !== 'undefined' ? mcqDatabase : (typeof qa_list !== 'undefined' ? qa_list : (window.njQuestionsDatabase || ${retExpr}))));`);
+      const retExpr = detectedVar ? `(typeof ${detectedVar} !== 'undefined' ? ${detectedVar} : null)` : `null`;
+      const fn = new Function(
+        rawText +
+        `; return (typeof njQuestionsDatabase !== 'undefined' ? njQuestionsDatabase : (typeof mcqDatabase !== 'undefined' ? mcqDatabase : (typeof qa_list !== 'undefined' ? qa_list : (window.njQuestionsDatabase || ${retExpr}))));`
+      );
       parsedData = fn();
     } catch (_) {}
   }
 
-  // 3) Fallback Bracket Extraction
   if (!parsedData) {
     const match = rawText.match(/=\s*(\[[\s\S]*\]|\{[\s\S]*\})\s*;?\s*$/);
     if (match) {
@@ -1467,14 +1548,13 @@ function getUniqueChaptersList(questions) {
     return a.key.localeCompare(b.key);
   });
 }
-
 // ============================================================================
 // 5. NAVIGATION & STANDARD / SUBJECT / MULTI-CHAPTER SELECTION (LOCAL)
 // ============================================================================
 let selectedStd = 10;
 let selectedStream = "science";
 let selectedSubjectObj = null;
-let currentGameMode = "dynamic"; // 'dynamic' | 'database'
+let currentGameMode = "dynamic";
 let currentDBQuestions = [];
 let allSubjectQuestions = [];
 let localSelectedChapters = new Set();
@@ -1483,9 +1563,7 @@ function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.getElementById("quit-match-btn").style.display = (id === "game-area") ? "inline-flex" : "none";
-  if (id === "game-area") {
-    setTimeout(resizeTugCanvas, 60);
-  }
+  if (id === "game-area") setTimeout(resizeTugCanvas, 60);
 }
 
 function toggleFullscreen() {
@@ -1603,7 +1681,6 @@ function buildChapterMenu(subTitle, questions) {
   const grid = document.getElementById("chapter-grid");
   grid.innerHTML = "";
 
-  // Quick "All Chapters Mix" button
   const mixBtn = document.createElement("button");
   mixBtn.className = "grid-btn";
   mixBtn.style.borderColor = "var(--gold)";
@@ -1665,18 +1742,14 @@ function clearLocalChapters() {
 }
 
 function startSelectedChaptersLocal() {
-  if (localSelectedChapters.size === 0) {
-    currentDBQuestions = [...allSubjectQuestions];
-  } else {
-    currentDBQuestions = allSubjectQuestions.filter(q => localSelectedChapters.has(String(q.chapter)));
-  }
+  if (localSelectedChapters.size === 0) currentDBQuestions = [...allSubjectQuestions];
+  else currentDBQuestions = allSubjectQuestions.filter(q => localSelectedChapters.has(String(q.chapter)));
+
   if (!currentDBQuestions.length) {
     showToast("પસંદ કરેલા પ્રકરણમાં પ્રશ્નો મળ્યા નથી!");
     return;
   }
-  const chListTxt = localSelectedChapters.size === 0
-    ? "બધા પ્રકરણ"
-    : `પ્રકરણ ${Array.from(localSelectedChapters).join(", ")}`;
+  const chListTxt = localSelectedChapters.size === 0 ? "બધા પ્રકરણ" : `પ્રકરણ ${Array.from(localSelectedChapters).join(", ")}`;
   currentGameMode = "database";
   document.getElementById("q-mode-subtitle").textContent =
     `ધોરણ ${selectedStd} • ${selectedSubjectObj?.title || ""} (${chListTxt} • ${currentDBQuestions.length} MCQ)`;
@@ -1690,10 +1763,7 @@ async function loadAllSubjectsMix() {
   showScreen("loading-screen");
   let merged = [];
   await Promise.all(subs.map(async s => {
-    try {
-      const qs = await fetchQuestionsFromUrl(s.url);
-      merged = merged.concat(qs);
-    } catch (_) {}
+    try { merged = merged.concat(await fetchQuestionsFromUrl(s.url)); } catch (_) {}
   }));
   if (!merged.length) {
     showToast("પ્રશ્નો લોડ થઈ શક્યા નથી!");
@@ -1705,6 +1775,7 @@ async function loadAllSubjectsMix() {
   document.getElementById("q-mode-subtitle").textContent = `ધોરણ ${selectedStd} • બધા વિષય મિક્સ (${merged.length} MCQ)`;
   showScreen("q-mode-select");
 }
+
 // ============================================================================
 // 6. SMART DYNAMIC MATH ENGINE (Grades 1 to 12)
 // ============================================================================
@@ -1747,19 +1818,20 @@ function generateMathQuestion(std) {
   opts.sort(() => Math.random() - 0.5);
   return { q, options: opts, ans: String(ans) };
 }
-
 // ============================================================================
-// 7. ONLINE LOBBY: CUSTOM STAKE POINTS + SUBJECT & LIVE CHAPTER SELECTION
+// 7. ONLINE LOBBY: DEFAULT 10 / +1-1 / MIN 5 STAKE + LIVE CHAPTER SELECTOR
 // ============================================================================
-let selectedStake = 5;
+const MIN_STAKE = 5;
+let selectedStake = 10;
 let activeRoomCode = null;
 let onlineRole = null; // 'p1' | 'p2'
 let onlinePollTimer = null;
 let isOnlineMatch = false;
 let matchRewardClaimed = false;
+let latestOnlineRoom = null;
 
 let onlineSubjectQuestions = [];
-let onlineSelectedChapters = new Set(); // empty = ALL chapters
+let onlineSelectedChapters = new Set();
 
 function openOnlineLobby() {
   updateWalletUI();
@@ -1827,10 +1899,8 @@ function renderOnlineChapterChips() {
   const chipsWrap = document.getElementById("online-ch-chips");
   const statusEl = document.getElementById("online-ch-status");
   const chapters = getUniqueChaptersList(onlineSubjectQuestions);
-
   chipsWrap.innerHTML = "";
 
-  // "All Chapters" chip
   const allBtn = document.createElement("button");
   allBtn.type = "button";
   allBtn.className = `och-chip ${onlineSelectedChapters.size === 0 ? "active" : ""}`;
@@ -1873,7 +1943,7 @@ function switchLobbyTab(tab) {
 }
 
 function updateStakeUI(val) {
-  const cleanVal = Math.max(1, Math.floor(Number(val) || 1));
+  const cleanVal = Math.max(MIN_STAKE, Math.floor(Number(val) || 10));
   selectedStake = cleanVal;
   const inp = document.getElementById("custom-stake-input");
   if (inp && Number(inp.value) !== cleanVal) inp.value = cleanVal;
@@ -1883,10 +1953,10 @@ function updateStakeUI(val) {
   });
 
   const prizeEl = document.getElementById("stake-prize-pill");
-  if (prizeEl) prizeEl.textContent = `🏆 જીત: ${cleanVal * 2} Pts`;
+  if (prizeEl) prizeEl.textContent = `🏆 જીત પર: ${cleanVal * 2} Pts`;
 
   const goBtn = document.getElementById("btn-create-room-go");
-  if (goBtn) goBtn.textContent = `🚀 રૂમ બનાવો અને ${cleanVal} પોઈન્ટ લગાવો (જીત: ${cleanVal * 2} Pts)`;
+  if (goBtn) goBtn.textContent = `🚀 રૂમ બનાવો (${cleanVal} Pts • જીત: ${cleanVal * 2} Pts)`;
 }
 
 function selectStake(pts) {
@@ -1897,27 +1967,52 @@ function selectStake(pts) {
 function onCustomStakeInput() {
   const raw = document.getElementById("custom-stake-input").value;
   if (raw === "") return;
-  updateStakeUI(parseInt(raw, 10));
+  const num = parseInt(raw, 10);
+  if (!isNaN(num) && num >= MIN_STAKE) {
+    selectedStake = num;
+    document.querySelectorAll(".stake-chip").forEach(c => {
+      c.classList.toggle("active", Number(c.dataset.stake) === num);
+    });
+    document.getElementById("stake-prize-pill").textContent = `🏆 જીત પર: ${num * 2} Pts`;
+    document.getElementById("btn-create-room-go").textContent = `🚀 રૂમ બનાવો (${num} Pts • જીત: ${num * 2} Pts)`;
+  }
+}
+
+function finalizeStakeInput() {
+  const raw = parseInt(document.getElementById("custom-stake-input").value, 10);
+  if (isNaN(raw) || raw < MIN_STAKE) {
+    showToast("ઓછામાં ઓછા 5 પોઈન્ટ રાખવા જરૂરી છે!");
+    updateStakeUI(MIN_STAKE);
+  } else {
+    updateStakeUI(raw);
+  }
 }
 
 function stepCustomStake(delta) {
   playClick();
-  updateStakeUI(Math.max(1, selectedStake + delta));
+  const next = selectedStake + delta;
+  if (next < MIN_STAKE) {
+    showToast("5 થી ઓછા પોઈન્ટ ન થઈ શકે!");
+    updateStakeUI(MIN_STAKE);
+    return;
+  }
+  updateStakeUI(next);
 }
 
 function setMaxStake() {
   playClick();
-  updateStakeUI(Math.max(1, currentUser.points));
+  updateStakeUI(Math.max(MIN_STAKE, currentUser.points));
 }
 // ============================================================================
-// 8. ONLINE 1v1 MULTIPLAYER ENGINE (Exact Share/Bridge + Chapter & Custom Stake)
+// 8. ONLINE 1v1 MULTIPLAYER ENGINE (Exact Share/Bridge + Chapters + Email Name)
 // ============================================================================
 async function createOnlineRoom() {
   const customVal = parseInt(document.getElementById("custom-stake-input").value, 10);
-  if (!isNaN(customVal) && customVal >= 1) selectedStake = customVal;
+  if (!isNaN(customVal)) selectedStake = customVal;
 
-  if (selectedStake < 1) {
-    showToast("ઓછામાં ઓછા 1 પોઈન્ટ લગાવવા જરૂરી છે!");
+  if (selectedStake < MIN_STAKE) {
+    updateStakeUI(MIN_STAKE);
+    showToast("ઓછામાં ઓછા 5 પોઈન્ટ લગાવવા જરૂરી છે!");
     return;
   }
   if (currentUser.points < selectedStake) {
@@ -1947,12 +2042,12 @@ async function createOnlineRoom() {
     std,
     subUrl: subVal,
     subTitle,
-    chapters: chaptersArr, // [] means All Chapters
+    chapters: chaptersArr,
     chapterLabel: chapterMetaTxt,
     stake: selectedStake,
     prizePool: selectedStake * 2,
     ropePosition: 50,
-    p1: { uid: currentUser.uid, name: currentUser.name, score: 0 },
+    p1: { uid: currentUser.uid, name: currentUser.name, email: currentUser.email, score: 0 },
     p2: null,
     winner: null,
     createdAt: Date.now()
@@ -2047,7 +2142,7 @@ async function joinOnlineRoom() {
       showToast("આ રૂમ કોડ મળ્યો નથી અથવા મેચ શરૂ થઈ ગઈ છે!");
       return;
     }
-    const stake = Number(room.stake || 5);
+    const stake = Number(room.stake || 10);
     if (currentUser.points < stake) {
       showToast(`જોડાવા માટે ${stake} પોઈન્ટ જરૂરી છે! (બેલેન્સ: ${currentUser.points})`);
       return;
@@ -2061,7 +2156,7 @@ async function joinOnlineRoom() {
 
     const updated = {
       status: "playing",
-      p2: { uid: currentUser.uid, name: currentUser.name, score: 0 }
+      p2: { uid: currentUser.uid, name: currentUser.name, email: currentUser.email, score: 0 }
     };
     await fetch(`${RTDB_URL}/online_tug_rooms/${code}.json`, {
       method: "PATCH",
@@ -2077,10 +2172,11 @@ async function joinOnlineRoom() {
 }
 
 async function startOnlineBattle(room) {
+  latestOnlineRoom = room;
   isOnlineMatch = true;
   matchRewardClaimed = false;
   selectedStd = Number(room.std || 10);
-  selectedStake = Number(room.stake || 5);
+  selectedStake = Number(room.stake || 10);
 
   document.getElementById("loading-title").textContent = "ઓનલાઇન મેચ તૈયાર થઈ રહી છે...";
   showScreen("loading-screen");
@@ -2088,7 +2184,6 @@ async function startOnlineBattle(room) {
   if (room.subUrl && room.subUrl !== "math_auto") {
     try {
       let qs = await fetchQuestionsFromUrl(room.subUrl);
-      // Filter by exact chapter(s) selected by Room Creator!
       if (Array.isArray(room.chapters) && room.chapters.length > 0) {
         const chSet = new Set(room.chapters.map(c => String(c)));
         const filtered = qs.filter(q => chSet.has(String(q.chapter)));
@@ -2107,15 +2202,17 @@ async function startOnlineBattle(room) {
     currentGameMode = "dynamic";
   }
 
+  const p1Disp = getNameFromEmailOrFallback(room.p1?.email, room.p1?.name || "Player 1");
+  const p2Disp = getNameFromEmailOrFallback(room.p2?.email, room.p2?.name || "Player 2");
   const chTag = room.chapterLabel ? ` • ${room.chapterLabel}` : "";
+
   initArena({
     online: true,
-    p1Name: `🔵 ${room.p1?.name || "Player 1"}`,
-    p2Name: `🔴 ${room.p2?.name || "Player 2"}`,
+    p1Name: `🔵 ${p1Disp}`,
+    p2Name: `🔴 ${p2Disp}`,
     badge: `🏆 ${room.prizePool || selectedStake * 2} Pts${chTag}`
   });
 
-  // Reset waiting box for future games
   document.getElementById("create-room-action").style.display = "block";
   document.getElementById("waiting-room-box").style.display = "none";
 
@@ -2126,6 +2223,7 @@ async function startOnlineBattle(room) {
       const r = await fetch(`${RTDB_URL}/online_tug_rooms/${activeRoomCode}.json`);
       const latest = await r.json();
       if (!latest) return;
+      latestOnlineRoom = latest;
 
       const newPos = Number(latest.ropePosition ?? 50);
       if (newPos !== ropePosition) {
@@ -2146,13 +2244,13 @@ async function startOnlineBattle(room) {
   }, 850);
 }
 // ============================================================================
-// 9. ULTRA-ATTRACTIVE 60FPS STADIUM TUG-OF-WAR CANVAS ANIMATION ENGINE
+// 9. 60FPS STADIUM TUG-OF-WAR CANVAS + STRAIGHT RED RIBBON + LIVE HOME PREVIEW
 // ============================================================================
 const tugCanvas = document.getElementById("tugCanvas");
 const tugCtx = tugCanvas.getContext("2d");
 
 const anim = {
-  visualRopePos: 50,   // Smoothly spring-interpolated toward ropePosition (10..90)
+  visualRopePos: 50,
   ropeVel: 0,
   ropeWaveAmp: 0,
   shake: 0,
@@ -2183,18 +2281,17 @@ function triggerPullFX(playerNum, isCorrect) {
   const ropeY = anim.h * 0.67;
 
   if (isCorrect) {
-    anim.ropeWaveAmp = 10;
+    anim.ropeWaveAmp = 9;
     anim.shake = 7;
     if (playerNum === 1) anim.pullBoostLeft = 1.0;
     else anim.pullBoostRight = 1.0;
 
-    // Sparks at rope center knot
     const sparkCols = playerNum === 1
       ? ["#00e5ff", "#7dd3fc", "#ffd166", "#ffffff"]
       : ["#ff3d68", "#fda4af", "#ffd166", "#ffffff"];
     for (let i = 0; i < 18; i++) {
       const a = Math.random() * Math.PI * 2;
-      const spd = 60 + Math.random() * 190;
+      const spd = 60 + Math.random() * 185;
       anim.particles.push({
         x: knotX, y: ropeY,
         vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 40,
@@ -2203,7 +2300,6 @@ function triggerPullFX(playerNum, isCorrect) {
       });
     }
 
-    // Turf Dust under pulling team's boots
     const dustX = knotX + (playerNum === 1 ? -95 : 95);
     for (let i = 0; i < 10; i++) {
       anim.particles.push({
@@ -2235,99 +2331,164 @@ function triggerPullFX(playerNum, isCorrect) {
   }
 }
 
+function drawStraightRedRibbon(ctx, x, y) {
+  ctx.save();
+  // Crisp straight vertical red cloth handkerchief strip (લાલ રૂમાલ)
+  ctx.shadowColor = "rgba(239, 35, 60, 0.72)";
+  ctx.shadowBlur = 12;
+  ctx.fillStyle = "#ef233c";
+  ctx.strokeStyle = "#ffe4e6";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(x - 6.5, y + 2, 13, 33, 3);
+  ctx.fill();
+  ctx.stroke();
+
+  // Sharp white center alignment stripe down the red cloth
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x - 1.3, y + 6, 2.6, 24);
+
+  // Horizontal red knot band wrapped straight around the rope
+  ctx.fillStyle = "#d90429";
+  ctx.strokeStyle = "#ffd166";
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(x - 8, y - 6, 16, 12, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawAthleticPuller(ctx, x, groundY, dir, teamColor, accentColor, headColor, strain, nowMs, phaseOff) {
-  // dir = -1 for Blue (faces right, leans left), dir = +1 for Red (faces left, leans right)
-  const bob = Math.sin(nowMs * 0.011 + phaseOff) * 2.2;
+  const bob = Math.sin(nowMs * 0.011 + phaseOff) * 2.1;
   const leanDeg = (18 + strain * 14 + Math.sin(nowMs * 0.012 + phaseOff) * 4) * dir;
   const leanRad = (leanDeg * Math.PI) / 180;
 
   ctx.save();
   ctx.translate(x, groundY);
 
-  // Ground Shadow
   ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 22, 5.5, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 0, 22, 5.5, 0, 0, Math.PI * 2); ctx.fill();
 
-  // Rear Braced Leg
   ctx.strokeStyle = accentColor;
-  ctx.lineWidth = 7;
-  ctx.lineCap = "round";
+  ctx.lineWidth = 7; ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(dir * 6, -24 + bob);
-  ctx.lineTo(dir * 18, -11);
-  ctx.lineTo(dir * 22, -2);
+  ctx.moveTo(dir * 6, -24 + bob); ctx.lineTo(dir * 18, -11); ctx.lineTo(dir * 22, -2);
   ctx.stroke();
 
-  // Front Braced Leg (Digging into Turf!)
   ctx.strokeStyle = teamColor;
   ctx.beginPath();
-  ctx.moveTo(dir * 2, -24 + bob);
-  ctx.lineTo(-dir * 12, -10);
-  ctx.lineTo(-dir * 16, -2);
+  ctx.moveTo(dir * 2, -24 + bob); ctx.lineTo(-dir * 12, -10); ctx.lineTo(-dir * 16, -2);
   ctx.stroke();
 
-  // Glowing Boots
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.ellipse(dir * 22, -2, 6, 3.2, 0, 0, Math.PI * 2);
   ctx.ellipse(-dir * 16, -2, 6, 3.2, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Leaning Torso + Head + Pulling Arms
   ctx.save();
   ctx.translate(dir * 3, -24 + bob);
   ctx.rotate(leanRad);
 
-  // Jersey Torso
-  ctx.fillStyle = teamColor;
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.roundRect(-8, -28, 16, 28, 7);
-  ctx.fill();
-  ctx.stroke();
+  ctx.fillStyle = teamColor; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(-8, -28, 16, 28, 7); ctx.fill(); ctx.stroke();
 
-  // Head + Flowing Headband
   ctx.fillStyle = "#fde68a";
-  ctx.beginPath();
-  ctx.arc(0, -39, 10.5, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -39, 10.5, 0, Math.PI * 2); ctx.fill();
 
-  // Glowing Sports Headband
   ctx.fillStyle = headColor;
   ctx.fillRect(-10.5, -44, 21, 5);
-  // Headband fluttering tail
   const tailWave = Math.sin(nowMs * 0.018 + phaseOff) * 4;
-  ctx.strokeStyle = headColor;
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = headColor; ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(dir * 10, -41.5);
   ctx.quadraticCurveTo(dir * 18, -44 + tailWave, dir * 24, -39 + tailWave);
   ctx.stroke();
 
-  // Determined Eyes
   ctx.fillStyle = "#0f172a";
-  ctx.beginPath();
-  ctx.arc(-dir * 4, -39, 1.8, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(-dir * 4, -39, 1.8, 0, Math.PI * 2); ctx.fill();
 
-  // Pulling Arms gripping forward toward rope
-  ctx.strokeStyle = accentColor;
-  ctx.lineWidth = 5.5;
-  ctx.beginPath();
-  ctx.moveTo(-dir * 3, -21);
-  ctx.lineTo(-dir * 26, -12);
-  ctx.stroke();
+  ctx.strokeStyle = accentColor; ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(-dir * 3, -21); ctx.lineTo(-dir * 26, -12); ctx.stroke();
 
   ctx.fillStyle = "#fde68a";
-  ctx.beginPath();
-  ctx.arc(-dir * 27, -12, 4.2, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(-dir * 27, -12, 4.2, 0, Math.PI * 2); ctx.fill();
 
   ctx.restore();
   ctx.restore();
+}
+
+function drawHeroPreviewFrame(nowMs) {
+  const hc = document.getElementById("heroTugCanvas");
+  if (!hc) return;
+  const rect = hc.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+  if (hc.width !== targetW || hc.height !== targetH) {
+    hc.width = targetW;
+    hc.height = targetH;
+  }
+  const c = hc.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const W = rect.width, H = rect.height;
+  const groundY = H - 14;
+  const ropeY = H * 0.64;
+  const sway = Math.sin(nowMs * 0.0024) * (W * 0.075);
+  const knotX = W / 2 + sway;
+
+  const sky = c.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#050a18");
+  sky.addColorStop(1, "#0f1c3d");
+  c.fillStyle = sky;
+  c.fillRect(0, 0, W, H);
+
+  const bL = c.createLinearGradient(0, 0, W * 0.45, H);
+  bL.addColorStop(0, "rgba(0,229,255,0.22)"); bL.addColorStop(1, "transparent");
+  c.fillStyle = bL; c.fillRect(0, 0, W * 0.5, H);
+
+  const bR = c.createLinearGradient(W, 0, W * 0.55, H);
+  bR.addColorStop(0, "rgba(255,61,104,0.22)"); bR.addColorStop(1, "transparent");
+  c.fillStyle = bR; c.fillRect(W * 0.5, 0, W * 0.5, H);
+
+  c.save();
+  c.strokeStyle = "rgba(255,209,102,0.55)";
+  c.setLineDash([5, 5]); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(W / 2, 10); c.lineTo(W / 2, groundY); c.stroke();
+  c.restore();
+
+  c.fillStyle = "#0e172a";
+  c.fillRect(0, groundY - 2, W, H - groundY + 4);
+  const tl = c.createLinearGradient(0, 0, W, 0);
+  tl.addColorStop(0, "#00e5ff"); tl.addColorStop(0.5, "#ffd166"); tl.addColorStop(1, "#ff3d68");
+  c.strokeStyle = tl; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(0, groundY - 2); c.lineTo(W, groundY - 2); c.stroke();
+
+  const span = Math.min(132, W * 0.29);
+  c.save();
+  c.lineCap = "round";
+  c.strokeStyle = "#f59e0b"; c.lineWidth = 6.5;
+  c.beginPath(); c.moveTo(knotX - span, ropeY); c.lineTo(knotX + span, ropeY); c.stroke();
+  c.strokeStyle = "#78350f"; c.lineWidth = 5.5; c.setLineDash([5, 7]);
+  c.beginPath(); c.moveTo(knotX - span, ropeY); c.lineTo(knotX + span, ropeY); c.stroke();
+  c.restore();
+
+  const near = Math.min(64, W * 0.14);
+  const far = Math.min(110, W * 0.24);
+  const lStrain = sway < 0 ? 0.85 : 0.2;
+  const rStrain = sway > 0 ? 0.85 : 0.2;
+
+  drawAthleticPuller(c, knotX - far, groundY, -1, "#0284c7", "#38bdf8", "#00e5ff", lStrain, nowMs, 0.4);
+  drawAthleticPuller(c, knotX - near, groundY, -1, "#00e5ff", "#7dd3fc", "#ffd166", lStrain, nowMs, 0);
+  drawAthleticPuller(c, knotX + near, groundY, 1, "#ff3d68", "#fda4af", "#ffd166", rStrain, nowMs, 0.2);
+  drawAthleticPuller(c, knotX + far, groundY, 1, "#e11d48", "#fb7185", "#ff3d68", rStrain, nowMs, 0.7);
+
+  drawStraightRedRibbon(c, knotX, ropeY);
 }
 
 function drawTugArenaLoop(nowMs) {
@@ -2335,9 +2496,12 @@ function drawTugArenaLoop(nowMs) {
   const dt = Math.min(0.05, Math.max(0.001, (nowMs - (anim.lastTs || nowMs)) / 1000));
   anim.lastTs = nowMs;
 
+  if (document.getElementById("main-menu").classList.contains("active")) {
+    drawHeroPreviewFrame(nowMs);
+    return;
+  }
   if (!document.getElementById("game-area").classList.contains("active")) return;
 
-  // Spring Physics for Rope Position (Super snappy & organic feel!)
   const diff = ropePosition - anim.visualRopePos;
   anim.ropeVel += diff * 46 * dt;
   anim.ropeVel *= Math.pow(0.08, dt);
@@ -2359,7 +2523,6 @@ function drawTugArenaLoop(nowMs) {
     ctx.translate((Math.random() - 0.5) * anim.shake, (Math.random() - 0.5) * anim.shake);
   }
 
-  // 1. Deep Stadium Sky Backdrop
   const sky = ctx.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0, "#050a18");
   sky.addColorStop(0.65, "#0d1a38");
@@ -2367,63 +2530,44 @@ function drawTugArenaLoop(nowMs) {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Animated Volumetric Stadium Floodlight Beams
   const beamSway = Math.sin(nowMs * 0.0018) * 35;
   ctx.save();
   const blueBeam = ctx.createLinearGradient(0, 0, W * 0.42, H);
-  blueBeam.addColorStop(0, "rgba(0, 229, 255, 0.2)");
-  blueBeam.addColorStop(1, "rgba(0, 229, 255, 0)");
+  blueBeam.addColorStop(0, "rgba(0, 229, 255, 0.2)"); blueBeam.addColorStop(1, "rgba(0, 229, 255, 0)");
   ctx.fillStyle = blueBeam;
-  ctx.beginPath();
-  ctx.moveTo(W * 0.08, 0); ctx.lineTo(W * 0.36 + beamSway, H); ctx.lineTo(-20, H); ctx.closePath();
-  ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W * 0.08, 0); ctx.lineTo(W * 0.36 + beamSway, H); ctx.lineTo(-20, H); ctx.closePath(); ctx.fill();
 
   const redBeam = ctx.createLinearGradient(W, 0, W * 0.58, H);
-  redBeam.addColorStop(0, "rgba(255, 61, 104, 0.2)");
-  redBeam.addColorStop(1, "rgba(255, 61, 104, 0)");
+  redBeam.addColorStop(0, "rgba(255, 61, 104, 0.2)"); redBeam.addColorStop(1, "rgba(255, 61, 104, 0)");
   ctx.fillStyle = redBeam;
-  ctx.beginPath();
-  ctx.moveTo(W * 0.92, 0); ctx.lineTo(W * 0.64 - beamSway, H); ctx.lineTo(W + 20, H); ctx.closePath();
-  ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W * 0.92, 0); ctx.lineTo(W * 0.64 - beamSway, H); ctx.lineTo(W + 20, H); ctx.closePath(); ctx.fill();
   ctx.restore();
 
-  // 3. Left & Right Win Zones (10% and 90% Danger Laser Lines)
   const leftZoneX = W * 0.10;
   const rightZoneX = W * 0.90;
-  ctx.fillStyle = "rgba(0, 229, 255, 0.14)";
-  ctx.fillRect(0, 0, leftZoneX, H);
-  ctx.fillStyle = "rgba(255, 61, 104, 0.14)";
-  ctx.fillRect(rightZoneX, 0, W - rightZoneX, H);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.14)"; ctx.fillRect(0, 0, leftZoneX, H);
+  ctx.fillStyle = "rgba(255, 61, 104, 0.14)"; ctx.fillRect(rightZoneX, 0, W - rightZoneX, H);
 
   ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(leftZoneX, 0); ctx.lineTo(leftZoneX, groundY); ctx.stroke();
   ctx.strokeStyle = "#ff3d68";
   ctx.beginPath(); ctx.moveTo(rightZoneX, 0); ctx.lineTo(rightZoneX, groundY); ctx.stroke();
 
-  // Center Gold Dashed Marker
   ctx.save();
   ctx.strokeStyle = "rgba(255, 209, 102, 0.55)";
-  ctx.setLineDash([6, 6]);
-  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(W / 2, 34); ctx.lineTo(W / 2, groundY); ctx.stroke();
   ctx.restore();
 
-  // 4. Perspective Turf Floor Track
   const turf = ctx.createLinearGradient(0, groundY - 6, 0, H);
-  turf.addColorStop(0, "rgba(15, 23, 42, 0.95)");
-  turf.addColorStop(1, "rgba(30, 41, 59, 0.98)");
-  ctx.fillStyle = turf;
-  ctx.fillRect(0, groundY - 3, W, H - groundY + 4);
+  turf.addColorStop(0, "rgba(15, 23, 42, 0.95)"); turf.addColorStop(1, "rgba(30, 41, 59, 0.98)");
+  ctx.fillStyle = turf; ctx.fillRect(0, groundY - 3, W, H - groundY + 4);
 
   const trackLine = ctx.createLinearGradient(0, 0, W, 0);
-  trackLine.addColorStop(0, "#00e5ff");
-  trackLine.addColorStop(0.5, "rgba(255,209,102,0.5)");
-  trackLine.addColorStop(1, "#ff3d68");
-  ctx.strokeStyle = trackLine;
-  ctx.lineWidth = 2.5;
+  trackLine.addColorStop(0, "#00e5ff"); trackLine.addColorStop(0.5, "rgba(255,209,102,0.5)"); trackLine.addColorStop(1, "#ff3d68");
+  ctx.strokeStyle = trackLine; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(0, groundY - 3); ctx.lineTo(W, groundY - 3); ctx.stroke();
 
-  // 5. Braided Tension Rope with Dynamic Vibration Wave
   const teamSpan = Math.min(138, W * 0.25);
   const ropeL = knotX - teamSpan - 26;
   const ropeR = knotX + teamSpan + 26;
@@ -2431,58 +2575,27 @@ function drawTugArenaLoop(nowMs) {
 
   ctx.save();
   ctx.lineCap = "round";
-  ctx.strokeStyle = "#f59e0b";
-  ctx.lineWidth = 7.5;
-  ctx.shadowColor = "rgba(255, 209, 102, 0.45)";
-  ctx.shadowBlur = 10;
-  ctx.beginPath();
-  ctx.moveTo(ropeL, ropeY);
-  ctx.quadraticCurveTo(knotX, ropeY + sag, ropeR, ropeY);
-  ctx.stroke();
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 7.5;
+  ctx.shadowColor = "rgba(255, 209, 102, 0.45)"; ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.moveTo(ropeL, ropeY); ctx.quadraticCurveTo(knotX, ropeY + sag, ropeR, ropeY); ctx.stroke();
 
-  // Braided rope texture dashes
   ctx.shadowBlur = 0;
-  ctx.strokeStyle = "#78350f";
-  ctx.lineWidth = 6.5;
-  ctx.setLineDash([5, 7]);
-  ctx.beginPath();
-  ctx.moveTo(ropeL, ropeY);
-  ctx.quadraticCurveTo(knotX, ropeY + sag, ropeR, ropeY);
-  ctx.stroke();
+  ctx.strokeStyle = "#78350f"; ctx.lineWidth = 6.5; ctx.setLineDash([5, 7]);
+  ctx.beginPath(); ctx.moveTo(ropeL, ropeY); ctx.quadraticCurveTo(knotX, ropeY + sag, ropeR, ropeY); ctx.stroke();
   ctx.setLineDash([]);
   ctx.restore();
 
-  // 6. Athletic Blue Team (2 Pullers on Left) & Red Team (2 Pullers on Right)
   const closeOff = Math.min(72, W * 0.13);
   const farOff = Math.min(122, W * 0.22);
 
   drawAthleticPuller(ctx, knotX - farOff, groundY, -1, "#0284c7", "#38bdf8", "#00e5ff", anim.pullBoostLeft, nowMs, 0.4);
   drawAthleticPuller(ctx, knotX - closeOff, groundY, -1, "#00e5ff", "#7dd3fc", "#ffd166", anim.pullBoostLeft, nowMs, 0);
-
   drawAthleticPuller(ctx, knotX + closeOff, groundY, 1, "#ff3d68", "#fda4af", "#ffd166", anim.pullBoostRight, nowMs, 0.2);
   drawAthleticPuller(ctx, knotX + farOff, groundY, 1, "#e11d48", "#fb7185", "#ff3d68", anim.pullBoostRight, nowMs, 0.7);
 
-  // 7. Glowing Center Ribbon & Animated Flag on Rope Knot
-  const flagY = ropeY + sag * 0.5;
-  const flutter = Math.sin(nowMs * 0.016) * 6;
-  ctx.save();
-  ctx.fillStyle = "#ff3d68";
-  ctx.shadowColor = "#ff3d68";
-  ctx.shadowBlur = 14;
-  ctx.beginPath();
-  ctx.moveTo(knotX, flagY);
-  ctx.lineTo(knotX + 16, flagY + 14 + flutter * 0.4);
-  ctx.lineTo(knotX - 4, flagY + 26 + flutter * 0.3);
-  ctx.closePath();
-  ctx.fill();
+  // Straight Red Cloth Handkerchief at Exact Rope Center
+  drawStraightRedRibbon(ctx, knotX, ropeY + sag * 0.5);
 
-  ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#ffd166";
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(knotX, flagY, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.restore();
-
-  // 8. Live Sparks, Turf Dust & Floating Pull Labels
   for (let i = anim.particles.length - 1; i >= 0; i--) {
     const p = anim.particles[i];
     p.x += p.vx * dt; p.y += p.vy * dt;
@@ -2513,7 +2626,7 @@ function drawTugArenaLoop(nowMs) {
   ctx.restore();
 }
 // ============================================================================
-// 10. CORE TUG-OF-WAR BATTLE ENGINE (Local & Online 1v1)
+// 10. CORE TUG-OF-WAR BATTLE ENGINE & DYNAMIC VICTORY SCREEN
 // ============================================================================
 let gameActive = false;
 let ropePosition = 50; // 10 = P1 wins, 90 = P2 wins
@@ -2549,6 +2662,8 @@ function initArena({ online, p1Name, p2Name, badge }) {
 
   document.getElementById("p1-name").textContent = p1Name;
   document.getElementById("p2-name").textContent = p2Name;
+  document.getElementById("p1-panel-lbl").textContent = p1Name;
+  document.getElementById("p2-panel-lbl").textContent = p2Name;
   document.getElementById("p1-score").textContent = "0";
   document.getElementById("p2-score").textContent = "0";
   document.getElementById("arena-match-badge").textContent = badge;
@@ -2661,7 +2776,6 @@ function updateStreakBadges() {
 function updateRopeVisual() {
   const blueBar = document.getElementById("tug-meter-blue");
   if (blueBar) {
-    // When ropePosition goes toward 10, Blue dominates (bar widens!)
     const bluePct = Math.max(8, Math.min(92, 100 - ropePosition));
     blueBar.style.width = `${bluePct}%`;
   }
@@ -2707,7 +2821,6 @@ async function handleAnswer(playerNum, selectedOpt) {
   updateStreakBadges();
   updateRopeVisual();
 
-  // Delta-Safe Online Sync to Firebase RTDB
   if (isOnlineMatch && activeRoomCode) {
     try {
       const latestRes = await fetch(`${RTDB_URL}/online_tug_rooms/${activeRoomCode}/ropePosition.json`);
@@ -2743,13 +2856,13 @@ async function handleAnswer(playerNum, selectedOpt) {
     return;
   }
 
-  // Local Mode Win Check
+  // Local Mode Win Check (Explicit Winner Side)
   if (ropePosition <= 10) {
-    endLocalMatch("🔵 Blue ટીમ વિજેતા બની! 🎉", `અંતિમ સ્કોર: Blue ${p1Score} - ${p2Score} Red`);
+    endLocalMatch("blue");
     return;
   }
   if (ropePosition >= 90) {
-    endLocalMatch("🔴 Red ટીમ વિજેતા બની! 🎉", `અંતિમ સ્કોર: Blue ${p1Score} - ${p2Score} Red`);
+    endLocalMatch("red");
     return;
   }
 
@@ -2757,13 +2870,30 @@ async function handleAnswer(playerNum, selectedOpt) {
   else loadSinglePanelQuestion(playerNum);
 }
 
-function endLocalMatch(title, sub) {
+function endLocalMatch(winnerSide) {
   gameActive = false;
   playWin();
-  document.getElementById("win-reward-badge").textContent = "🏆 LOCAL VICTORY";
-  document.getElementById("win-text").textContent = title;
-  document.getElementById("win-subtext").textContent = sub;
+
+  const isBlueWin = (winnerSide === "blue");
+  const card = document.getElementById("win-card-box");
+  card.className = `win-card ${isBlueWin ? "theme-blue" : "theme-red"}`;
+
+  document.getElementById("win-trophy-icon").textContent = isBlueWin ? "🏆🔵" : "🏆🔴";
+  document.getElementById("win-reward-badge").textContent = isBlueWin ? "🔵 BLUE TEAM VICTORY" : "🔴 RED TEAM VICTORY";
+  document.getElementById("win-text").textContent = isBlueWin ? "Blue ટીમ વિજેતા બની!" : "Red ટીમ વિજેતા બની!";
+  document.getElementById("win-subtext").textContent = "શાનદાર રમત! દોરડું પૂરેપૂરું ખેંચી લીધું!";
+
+  document.getElementById("win-p1-lbl").textContent = "🔵 Blue ટીમ";
+  document.getElementById("win-p2-lbl").textContent = "🔴 Red ટીમ";
+  document.getElementById("win-p1-val").textContent = p1Score;
+  document.getElementById("win-p2-val").textContent = p2Score;
+  document.getElementById("win-rematch-btn").style.display = "inline-flex";
+
   showScreen("win-screen");
+}
+
+function replayLastLocalMatch() {
+  launchLocalBattle(questionStyle);
 }
 
 async function finishOnlineMatch(winSide) {
@@ -2771,21 +2901,39 @@ async function finishOnlineMatch(winSide) {
   matchRewardClaimed = true;
   gameActive = false;
   clearInterval(onlinePollTimer);
+
   const iWon = (winSide === onlineRole);
   const prize = selectedStake * 2;
+  const p1Obj = latestOnlineRoom?.p1 || {};
+  const p2Obj = latestOnlineRoom?.p2 || {};
+  const p1Display = getNameFromEmailOrFallback(p1Obj.email, p1Obj.name || "Player 1");
+  const p2Display = getNameFromEmailOrFallback(p2Obj.email, p2Obj.name || "Player 2");
+  const winnerDisplayName = (winSide === "p1") ? p1Display : p2Display;
+
+  const card = document.getElementById("win-card-box");
+  card.className = `win-card ${iWon ? "theme-green" : "theme-red"}`;
+
+  document.getElementById("win-p1-lbl").textContent = p1Display;
+  document.getElementById("win-p2-lbl").textContent = p2Display;
+  document.getElementById("win-p1-val").textContent = p1Score;
+  document.getElementById("win-p2-val").textContent = p2Score;
+  document.getElementById("win-rematch-btn").style.display = "none";
 
   if (iWon) {
     playWin();
     await syncPointsWithServer(prize);
+    document.getElementById("win-trophy-icon").textContent = "👑";
     document.getElementById("win-reward-badge").textContent = `🪙 +${prize} POINTS WON!`;
-    document.getElementById("win-text").textContent = "🎉 તમે જીતી ગયા!";
-    document.getElementById("win-subtext").textContent = `તમારા ખાતામાં ${prize} પોઈન્ટ્સ જમા થઈ ગયા છે!`;
+    document.getElementById("win-text").textContent = `${winnerDisplayName} વિજેતા બન્યા!`;
+    document.getElementById("win-subtext").textContent = `અભિનંદન! તમારા ખાતામાં ${prize} પોઈન્ટ્સ જમા થઈ ગયા છે.`;
   } else {
     playWrong();
-    document.getElementById("win-reward-badge").textContent = "⚔️ MATCH OVER";
-    document.getElementById("win-text").textContent = "મિત્ર જીતી ગયો!";
-    document.getElementById("win-subtext").textContent = "ફરી ચેલેન્જ આપીને બદલો લો!";
+    document.getElementById("win-trophy-icon").textContent = "🏅";
+    document.getElementById("win-reward-badge").textContent = "⚔️ LIVE MATCH OVER";
+    document.getElementById("win-text").textContent = `${winnerDisplayName} વિજેતા બન્યા!`;
+    document.getElementById("win-subtext").textContent = "ફરી ચેલેન્જ આપીને જીત મેળવો!";
   }
+
   activeRoomCode = null;
   showScreen("win-screen");
 }
@@ -2803,6 +2951,7 @@ function returnToMainMenu() {
   clearInterval(onlinePollTimer);
   showScreen("main-menu");
 }
+
 // ============================================================================
 // 11. KEYBOARD CONTROLS, SHARED INVITE AUTO-JOIN & INITIALIZATION
 // ============================================================================
@@ -2820,7 +2969,6 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// Exact Preserved Shared Room Invite Bridge (?room=NJXXXX)
 window._autoRoomSubmitted = false;
 
 window.openSharedGameRoom = function(roomCode) {
