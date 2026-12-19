@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="author" content="Nitesh Jogal - NJ Classes">
+<meta name="description" content="NJ Classes ધોરણ 10 વિજ્ઞાન બોર્ડ IMP આકૃતિ ડ્રોઇંગ માસ્ટર PRO — 6 ક્રમિક લેવલ્સ, ઝૂમ-પેન અને સચોટતા ચકાસણી">
+<title>NJ Classes — બોર્ડ આકૃતિ ડ્રોઇંગ માસ્ટર PRO | Nitesh Jogal</title>
+<style>
+  :root {
+    --bg: #050a18;
+    --surface: rgba(13, 22, 46, 0.92);
+    --surface-solid: #0f1b38;
+    --surface-2: #1c2c52;
+    --canvas-bg: #070e20;
+    --grid-col: rgba(56, 189, 248, 0.08);
+    --guide-col: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: rgba(56, 189, 248, 0.28);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  body.paper-mode {
+    --bg: #e2e8f0;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-solid: #ffffff;
+    --surface-2: #f1f5f9;
+    --canvas-bg: #fffdf7;
+    --grid-col: rgba(15, 23, 42, 0.07);
+    --guide-col: #2563eb;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --border: rgba(15, 23, 42, 0.16);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Full-Viewport Drawing Studio Shell */
+  #studioShell {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  #studioShell:fullscreen,
+  #studioShell:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* Top Compact Studio Header */
+  #topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 11px;
+    background: linear-gradient(135deg, #0b1530 0%, #1d4ed8 52%, #6d28d9 100%);
+    color: #fff;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  .top-left, .top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .diag-picker-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(6px);
+  }
+  .diag-picker-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .nj-chip {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.22);
+    border: 1px solid rgba(250, 204, 21, 0.6);
+    color: #fef08a;
+    text-decoration: none;
+  }
+
+  .top-btn {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .top-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .top-btn:active { transform: scale(0.93); }
+  .top-btn.active { background: #facc15; color: #0f172a; border-color: transparent; }
+  .top-btn.green { background: linear-gradient(135deg, #10b981, #22c55e); color: #052e16; border-color: transparent; }
+  .top-btn.amber { background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; border-color: transparent; }
+
+  /* 6-Level Progressive Difficulty Bar */
+  #levelStrip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: 35;
+    flex-shrink: 0;
+  }
+
+  .lvl-pills {
+    display: inline-flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .lvl-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .lvl-pill.active {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+  .lvl-pill.locked { opacity: 0.42; cursor: not-allowed; }
+  .lvl-pill.cleared { border-color: #22c55e; }
+
+  .lvl-desc-chip {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Main Interactive Canvas Viewport */
+  #canvasStage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--canvas-bg);
+    touch-action: none;
+  }
+
+  canvas#mainCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  #canvasStage.pan-cursor canvas#mainCanvas { cursor: grab; }
+  #canvasStage.pan-cursor:active canvas#mainCanvas { cursor: grabbing; }
+
+  /* Floating Zoom & Quick Overlay Controls on Stage */
+  .zoom-float {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .z-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .z-btn:active { transform: scale(0.9); }
+  .z-btn.active { background: var(--accent); color: #050a18; border-color: transparent; }
+
+  .zoom-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 25;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--muted);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+
+  /* Live Step Demo Banner */
+  #demoBanner {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    z-index: 28;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid #facc15;
+    color: #fef08a;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+  }
+  /* Bottom Premium Drawing Toolkit Dock */
+  #bottomDock {
+    background: var(--surface);
+    border-top: 1.5px solid var(--border);
+    padding: 7px 10px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 40;
+    flex-shrink: 0;
+    backdrop-filter: blur(12px);
+  }
+
+  .dock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tool-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .t-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.1s, border-color 0.15s, background 0.15s;
+  }
+  .t-btn:active { transform: scale(0.93); }
+  .t-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border-color: #7dd3fc;
+  }
+  .t-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .check-cta {
+    border: none;
+    background: linear-gradient(135deg, #10b981, #22c55e);
+    color: #052e16;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.42);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .check-cta:active { transform: scale(0.94); }
+
+  /* Color Swatches & Brush Sizes */
+  .swatch-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.15s;
+    flex-shrink: 0;
+  }
+  body.paper-mode .swatch { border-color: rgba(15, 23, 42, 0.25); }
+  .swatch.active {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 2.5px var(--gold);
+  }
+
+  .size-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .size-btn.active { border-color: var(--gold); background: rgba(250, 204, 21, 0.2); }
+  .size-dot { border-radius: 50%; background: var(--text); }
+
+  /* Fullscreen Glassmorphic Overlays & Modals */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at 50% 22%, rgba(23, 37, 84, 0.94), rgba(4, 8, 22, 0.98) 65%);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 540px;
+    background: #0f1b38;
+    color: #f8fafc;
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    margin: auto;
+    animation: popModal 0.22s ease-out;
+  }
+  @keyframes popModal { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .modal-card.wide { max-width: 820px; text-align: left; }
+
+  .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .nj-pill {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .author-pill {
+    background: rgba(250, 204, 21, 0.18);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #fef08a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .hero-ico { font-size: 3.1rem; margin-bottom: 6px; filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.6)); }
+  .modal-title { font-size: 1.52rem; font-weight: 900; color: #38bdf8; line-height: 1.25; }
+  .modal-sub { font-size: 0.85rem; color: #cbd5e1; margin: 7px 0 14px; line-height: 1.5; }
+
+  .steps-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .sp-box {
+    background: rgba(30, 41, 59, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 8px 6px;
+  }
+  .sp-box strong { display: block; font-size: 0.86rem; color: #facc15; }
+  .sp-box span { font-size: 0.67rem; color: #cbd5e1; font-weight: 700; }
+
+  .btn-main {
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.06rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.5);
+  }
+  .btn-main.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 8px 22px rgba(234, 88, 12, 0.45); }
+  .btn-main.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45); }
+
+  .btn-sec {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    background: rgba(30, 41, 59, 0.85);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Diagram Gallery Grid */
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    max-height: 64dvh;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .gal-card {
+    background: #172442;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+    padding: 11px;
+    cursor: pointer;
+    transition: transform 0.14s, border-color 0.16s;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .gal-card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+  .gal-card.active { border-color: #facc15; background: linear-gradient(145deg, #1a2d55, #2b1d52); }
+  .gal-top { display: flex; justify-content: space-between; align-items: center; }
+  .gal-ico { font-size: 1.5rem; }
+  .gal-ch { font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+  .gal-name { font-size: 0.9rem; font-weight: 900; color: #fff; }
+  .gal-prog { font-size: 0.72rem; color: #facc15; font-weight: 800; }
+
+  /* Evaluation Result Stats */
+  .eval-stars { font-size: 2.3rem; letter-spacing: 6px; margin: 6px 0; }
+  .eval-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .ev-box { background: #0a1226; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 9px 6px; }
+  .ev-box span { display: block; font-size: 0.68rem; color: #94a3b8; font-weight: 700; }
+  .ev-box strong { font-size: 1.15rem; font-weight: 900; color: #38bdf8; }
+
+  .playstore-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  @media (max-width: 560px) {
+    #topBar { padding: 6px 8px; }
+    .diag-picker-btn { font-size: 0.74rem; padding: 4px 9px; }
+    .top-btn { padding: 4px 8px; font-size: 0.69rem; }
+    .nj-chip { display: none; }
+    .t-btn { padding: 5px 8px; font-size: 0.72rem; }
+    .check-cta { padding: 6px 12px; font-size: 0.78rem; }
+    .z-btn { width: 34px; height: 34px; font-size: 0.84rem; }
+    .modal-card { padding: 18px 14px; }
+    .modal-title { font-size: 1.28rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="studioShell">
+  <!-- Compact Top Studio Header -->
+  <div id="topBar">
+    <div class="top-left">
+      <button class="diag-picker-btn" id="openGalleryBtn">📚 <span id="curDiagTitle">માનવ હૃદય</span> ▾</button>
+      <a class="nj-chip" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">NJ Classes • Nitesh Jogal</a>
+    </div>
+    <div class="top-right">
+      <button class="top-btn amber" id="stepDemoBtn">▶ સ્ટેપ ડેમો</button>
+      <button class="top-btn" id="toggleLabelsBtn">🏷️ નામ</button>
+      <button class="top-btn" id="toggleCompareBtn" title="તમારા ડ્રોઇંગ પર મૂળ આકૃતિની તુલના જુઓ">🔍 તુલના</button>
+      <button class="top-btn" id="paperModeBtn">📄 પેપર</button>
+      <button class="top-btn" id="fsBtn">⛶ ફુલસ્ક્રીન</button>
+    </div>
+  </div>
+
+  <!-- 6-Level Progressive Mastery Strip -->
+  <div id="levelStrip">
+    <div class="lvl-pills" id="levelPills"></div>
+    <div class="lvl-desc-chip" id="levelDescChip">લેવલ 1: સંપૂર્ણ ગાઇડ પર ટ્રેસિંગ</div>
+  </div>
+
+  <!-- Main Zoomable & Pannable Fullscreen Drawing Stage -->
+  <div id="canvasStage">
+    <canvas id="mainCanvas"></canvas>
+
+    <div class="zoom-badge" id="zoomBadge">🔍 100% • આંગળી/માઉસથી દોરો</div>
+
+    <div id="demoBanner">
+      <span>✏️ સ્ટેપ ડેમો ચાલુ છે: <b id="demoStepName">ભાગ 1</b></span>
+      <button class="top-btn" id="stopDemoBtn" style="padding:2px 8px; font-size:0.68rem;">⏹ રોકો</button>
+    </div>
+
+    <!-- Floating Zoom & Pan Precision Controls -->
+    <div class="zoom-float">
+      <button class="z-btn" id="zoomInBtn" title="ઝૂમ ઇન">+</button>
+      <button class="z-btn" id="zoomOutBtn" title="ઝૂમ આઉટ">−</button>
+      <button class="z-btn" id="zoomResetBtn" title="100% ફિટ કરો" style="font-size:0.7rem;">100%</button>
+      <button class="z-btn" id="panModeBtn" title="ઝૂમ કરેલી આકૃતિ ખસેડો (Pan)">🖐️</button>
+      <button class="z-btn" id="peekGuideBtn" title="૨ સેકન્ડ માટે આખી આકૃતિ જુઓ">👁️</button>
+    </div>
+  </div>
+
+  <!-- Bottom Premium Drawing Toolkit Dock -->
+  <div id="bottomDock">
+    <!-- Row 1: Primary Tools, Undo/Redo, Save & Check Accuracy -->
+    <div class="dock-row">
+      <div class="tool-group">
+        <button class="t-btn active" id="toolPenBtn">✏️ પેન</button>
+        <button class="t-btn" id="toolEraserBtn">🧹 ઇરેઝર</button>
+        <button class="t-btn" id="undoBtn" disabled>↩️ Undo</button>
+        <button class="t-btn" id="redoBtn" disabled>↪️ Redo</button>
+        <button class="t-btn" id="clearBtn">🗑️ સાફ</button>
+        <button class="t-btn" id="savePngBtn">📥 PNG</button>
+      </div>
+      <button class="check-cta" id="checkDrawBtn">✅ ચકાસો (%)</button>
+    </div>
+
+    <!-- Row 2: Color Swatches & Brush Sizes -->
+    <div class="dock-row">
+      <div class="swatch-row" id="colorSwatches"></div>
+      <div class="tool-group" id="sizeButtons">
+        <button class="size-btn" data-sz="2.5" title="પાતળી પેન્સિલ"><span class="size-dot" style="width:5px;height:5px;"></span></button>
+        <button class="size-btn active" data-sz="4.5" title="મધ્યમ પેન"><span class="size-dot" style="width:9px;height:9px;"></span></button>
+        <button class="size-btn" data-sz="7.5" title="જાડી પેન"><span class="size-dot" style="width:14px;height:14px;"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. PREMIUM INTRO SPLASH OVERLAY -->
+<div class="overlay open" id="introOverlay">
+  <div class="modal-card">
+    <div class="badge-row">
+      <a class="nj-pill" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
+      <span class="author-pill">👨‍🏫 By Nitesh Jogal</span>
+    </div>
+    <div class="hero-ico">✍️</div>
+    <h1 class="modal-title">બોર્ડ આકૃતિ ડ્રોઇંગ માસ્ટર PRO</h1>
+    <p class="modal-sub">
+      ધોરણ ૧૦ વિજ્ઞાનની <b>૮ મોસ્ટ IMP બોર્ડ આકૃતિઓ</b> પહેલા આખી આકૃતિ પર ટ્રેસિંગથી શરૂ કરી, ધીમે-ધીમે ટુકડા અને ટપકાં દ્વારા <b>જાતે પરફેક્ટ દોરતાં શીખો!</b>
+    </p>
+    <div class="steps-preview">
+      <div class="sp-box"><strong>લેવલ 1 → 3</strong><span>આખી ➔ લાંબા ➔ નાના ટુકડા</span></div>
+      <div class="sp-box"><strong>લેવલ 4 → 6</strong><span>નજીક ➔ દૂર ટપકા ➔ ફ્રી-હેન્ડ</span></div>
+      <div class="sp-box"><strong>ઝૂમ &amp; ચેક</strong><span>પિંચ ઝૂમ + સચોટતા %</span></div>
+    </div>
+    <button class="btn-main amber" id="startStudioBtn">ફુલસ્ક્રીનમાં ડ્રોઇંગ શરૂ કરો ▶️</button>
+    <button class="btn-sec" id="introGalleryBtn">📚 ૮ બોર્ડ આકૃતિઓમાંથી પસંદ કરો</button>
+    <a class="playstore-link" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
+      📲 Google Play Store પર NJ Classes App ડાઉનલોડ કરો ↗
+    </a>
+  </div>
+</div>
+
+<!-- 2. 8 BOARD DIAGRAMS GALLERY PICKER MODAL -->
+<div class="overlay" id="galleryOverlay">
+  <div class="modal-card wide">
+    <div class="gallery-head">
+      <div>
+        <h2 style="font-size:1.18rem; color:#38bdf8;">📚 ધોરણ ૧૦ વિજ્ઞાન — ૮ બોર્ડ IMP આકૃતિઓ</h2>
+        <span style="font-size:0.75rem; color:#94a3b8;">દરેક આકૃતિમાં ૬ ક્રમિક લેવલ્સ છે — તમારી પ્રગતિ કેશમાં સેવ રહેશે</span>
+      </div>
+      <button class="top-btn" id="closeGalleryBtn" style="background:#ef4444; border:none;">✕ બંધ</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- 3. ACCURACY EVALUATION & LEVEL UNLOCK MODAL -->
+<div class="overlay" id="evalOverlay">
+  <div class="modal-card">
+    <div class="eval-stars" id="evalStars">⭐⭐⭐</div>
+    <h2 class="modal-title" id="evalTitle" style="color:#4ade80;">શાનદાર ડ્રોઇંગ!</h2>
+    <p class="modal-sub" id="evalSub">તમારી આકૃતિ એકદમ સચોટ છે! આગળનું લેવલ અનલોક થઈ ગયું છે.</p>
+
+    <div class="eval-grid">
+      <div class="ev-box"><span>કુલ સચોટતા</span><strong id="evalTotal" style="color:#facc15;">88%</strong></div>
+      <div class="ev-box"><span>આકૃતિ કવરેજ</span><strong id="evalCov" style="color:#4ade80;">92%</strong></div>
+      <div class="ev-box"><span>લાઇન ચોકસાઈ</span><strong id="evalPrec" style="color:#38bdf8;">84%</strong></div>
+    </div>
+
+    <button class="btn-main green" id="evalNextLvlBtn">આગળનું લેવલ શરૂ કરો ➔</button>
+    <button class="btn-sec" id="evalCompareBtn">🔍 મૂળ આકૃતિ સાથે તુલના જુઓ</button>
+    <button class="btn-sec" id="evalRetryBtn">🔄 આ લેવલ ફરીથી દોરો</button>
+  </div>
+</div>
+<script>
+// --- 1. AUDIO SYNTHESIS ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  try {
+    if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    if (type === 'click') {
+      o.type = 'sine'; o.frequency.setValueAtTime(520, now);
+      o.frequency.exponentialRampToValueAtTime(680, now + 0.05);
+      g.gain.setValueAtTime(0.1, now); g.gain.linearRampToValueAtTime(0, now + 0.06);
+      o.start(now); o.stop(now + 0.06);
+    } else if (type === 'pass') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now + i * 0.065);
+        gn.gain.setValueAtTime(0.16, now + i * 0.065);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.35);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.36);
+      });
+    } else if (type === 'fail') {
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(190, now);
+      o.frequency.linearRampToValueAtTime(85, now + 0.25);
+      g.gain.setValueAtTime(0.15, now); g.gain.linearRampToValueAtTime(0, now + 0.26);
+      o.start(now); o.stop(now + 0.27);
+    }
+  } catch (e) {}
+}
+
+// --- 2. 6 PROGRESSIVE SCAFFOLDING LEVELS DEFINITION ---
+const LEVELS = [
+  { num: 1, short: 'L1 આખી',     desc: 'લેવલ 1: સંપૂર્ણ દોરેલી આકૃતિ પર સીધું ટ્રેસિંગ કરો',        mode: 'solid',       tol: 18, passPct: 58 },
+  { num: 2, short: 'L2 મોટા ટુકડા', desc: 'લેવલ 2: આકૃતિના મોટા ટુકડા જોડીને સંપૂર્ણ કરો',            mode: 'dash_long',   tol: 20, passPct: 56 },
+  { num: 3, short: 'L3 નાના ટુકડા', desc: 'લેવલ 3: નાના-નાના ટુકડાઓ પરથી આકૃતિ દોરો',                  mode: 'dash_short',  tol: 22, passPct: 54 },
+  { num: 4, short: 'L4 ટપકાં',    desc: 'લેવલ 4: નજીકના ટપકાં (Dots) જોડી આકૃતિ બનાવો',              mode: 'dots_dense',  tol: 24, passPct: 52 },
+  { num: 5, short: 'L5 દૂર ટપકાં', desc: 'લેવલ 5: દૂરના મુખ્ય ટપકાં પરથી જાતે આકાર આપો',              mode: 'dots_sparse', tol: 27, passPct: 48 },
+  { num: 6, short: 'L6 બોર્ડ ટેસ્ટ',desc: 'લેવલ 6: માત્ર ૨-૪ સંદર્ભ ટપકાં પર આખી આકૃતિ જાતે દોરો!',    mode: 'anchors_only',tol: 32, passPct: 44 }
+];
+
+// --- 3. PERSISTENT CACHE (UNLOCKED LEVELS & STARS PER DIAGRAM) ---
+const CACHE_KEY = 'nj_board_diagram_master_v1';
+let progress = {}; // { heart: { unlocked: 1, stars: { 1: 3 } }, ... }
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) progress = JSON.parse(raw) || {};
+  } catch (e) {}
+}
+function saveProgress() {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(progress)); } catch (e) {}
+}
+function getDiagProg(id) {
+  if (!progress[id]) progress[id] = { unlocked: 1, stars: {} };
+  return progress[id];
+}
+
+// --- 4A. DIAGRAM 1: માનવ હૃદય (HUMAN HEART — 800×600 EXACT VECTOR PATHS) ---
+const DIAG_HEART = {
+  id: 'heart', icon: '❤️', name: 'માનવ હૃદય', ch: 'પ્રકરણ 6',
+  anchors: [{x:400,y:105,t:'મહાધમની ટોચ'}, {x:265,y:310,t:'જમણી બાજુ'}, {x:535,y:310,t:'ડાબી બાજુ'}, {x:420,y:505,t:'હૃદયની અણી'}],
+  strokes: [
+    { name: 'બાહ્ય હૃદયનો આકાર', d: 'M 325 190 C 245 215, 240 355, 315 445 C 365 505, 415 515, 445 508 C 515 490, 562 405, 558 300 C 554 225, 512 192, 468 188' },
+    { name: 'વિભાજક પટલ (Septum)', d: 'M 392 225 C 392 315, 396 410, 410 492 M 418 225 C 418 315, 422 410, 434 490' },
+    { name: 'અગ્ર અને પશ્ચ મહાશિરા', d: 'M 305 88 L 305 205 M 345 88 L 345 196 M 310 442 L 310 535 M 348 470 L 348 535' },
+    { name: 'મહાધમની (Aorta Arch)', d: 'M 392 225 C 385 110, 498 92, 504 198 M 426 225 C 424 148, 468 142, 468 194 M 412 126 L 412 88 M 442 118 L 442 82 M 472 126 L 472 90' },
+    { name: 'ફુપ્ફુસીય ધમની', d: 'M 375 315 L 375 182 C 375 152, 455 150, 558 158 M 410 245 L 410 192 C 410 182, 470 180, 558 188 M 375 166 L 265 156 M 375 194 L 265 186' },
+    { name: 'ફુપ્ફુસીય શિરાઓ', d: 'M 545 232 L 615 220 M 552 256 L 615 248 M 556 276 L 615 276 M 556 300 L 615 302' },
+    { name: 'જમણાં અને ડાબાં કર્ણક-ક્ષેપક વાલ્વ', d: 'M 280 315 L 335 335 L 392 315 M 418 315 L 482 335 L 542 315' }
+  ],
+  labels: [
+    { x: 165, y: 120, tx: 305, ty: 125, t: 'અગ્ર મહાશિરા' },
+    { x: 155, y: 185, tx: 270, ty: 172, t: 'ફુપ્ફુસીય ધમની' },
+    { x: 155, y: 275, tx: 315, ty: 268, t: 'જમણું કર્ણક' },
+    { x: 155, y: 395, tx: 335, ty: 395, t: 'જમણું ક્ષેપક' },
+    { x: 645, y: 105, tx: 460, ty: 125, t: 'મહાધમની' },
+    { x: 655, y: 260, tx: 600, ty: 262, t: 'ફુપ્ફુસીય શિરા' },
+    { x: 650, y: 335, tx: 500, ty: 280, t: 'ડાબું કર્ણક' },
+    { x: 650, y: 425, tx: 492, ty: 400, t: 'ડાબું ક્ષેપક' },
+    { x: 635, y: 505, tx: 416, ty: 455, t: 'વિભાજક પટલ' }
+  ]
+};
+
+// --- 4B. DIAGRAM 2: માનવ પાચનતંત્ર (DIGESTIVE SYSTEM — 800×600) ---
+const DIAG_DIGESTIVE = {
+  id: 'digestive', icon: '🍽️', name: 'માનવ પાચનતંત્ર', ch: 'પ્રકરણ 6',
+  anchors: [{x:385,y:100,t:'મુખ'}, {x:395,y:255,t:'અન્નનળી અંત'}, {x:475,y:310,t:'જઠર'}, {x:400,y:535,t:'મળદ્વાર'}],
+  strokes: [
+    { name: 'મુખ અને અન્નનળી', d: 'M 335 98 C 365 86, 405 92, 405 118 L 405 256 M 335 122 C 365 126, 385 128, 385 144 L 385 262' },
+    { name: 'યકૃત (લિવર) અને પિત્તાશય', d: 'M 282 288 C 284 226, 365 216, 385 245 C 370 282, 330 302, 282 288 Z M 332 294 C 322 310, 348 318, 354 300' },
+    { name: 'જઠર (J-આકાર)', d: 'M 405 256 C 468 238, 522 278, 502 338 C 484 382, 412 385, 388 348 C 378 326, 396 296, 385 262' },
+    { name: 'સ્વાદુપિંડ (પાન જેવો આકાર)', d: 'M 392 368 Q 452 356 498 375 Q 452 396 392 382' },
+    { name: 'મોટું આંતરડું (બહારની ફ્રેમ)', d: 'M 318 502 L 310 408 C 310 388, 345 385, 402 386 C 465 386, 495 390, 495 415 L 492 496 C 492 518, 432 515, 412 528 L 412 556 M 338 498 L 332 414 C 332 406, 365 406, 402 406 C 446 406, 472 408, 472 422 L 470 486 C 470 498, 412 498, 392 515 L 392 556' },
+    { name: 'નાનું આંતરડું (ગૂંચળાકાર)', d: 'M 392 375 C 350 408, 456 410, 452 432 C 448 452, 352 436, 354 456 C 356 476, 456 462, 452 482 C 448 498, 362 490, 342 496' }
+  ],
+  labels: [
+    { x: 185, y: 108, tx: 338, ty: 108, t: 'મુખ' },
+    { x: 185, y: 182, tx: 385, ty: 185, t: 'અન્નનળી' },
+    { x: 175, y: 262, tx: 315, ty: 260, t: 'યકૃત' },
+    { x: 175, y: 325, tx: 338, ty: 306, t: 'પિત્તાશય' },
+    { x: 175, y: 455, tx: 380, ty: 458, t: 'નાનું આંતરડું' },
+    { x: 625, y: 298, tx: 495, ty: 305, t: 'જઠર' },
+    { x: 625, y: 374, tx: 486, ty: 375, t: 'સ્વાદુપિંડ' },
+    { x: 630, y: 450, tx: 492, ty: 452, t: 'મોટું આંતરડું' },
+    { x: 615, y: 540, tx: 412, ty: 542, t: 'મળદ્વાર' }
+  ]
+};
