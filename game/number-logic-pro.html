@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>નંબર લોજિક માસ્ટર PRO — Infinite Levels</title>
+<style>
+  :root {
+    --bg-1: #040817;
+    --bg-2: #11224e;
+    --surface: rgba(13, 23, 50, 0.9);
+    --surface-solid: #0f1b3c;
+    --surface-2: rgba(28, 45, 88, 0.84);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: rgba(56, 189, 248, 0.32);
+    --glow: 0 0 26px rgba(56, 189, 248, 0.34);
+  }
+
+  body.th-gold {
+    --bg-1: #120903;
+    --bg-2: #3b1c06;
+    --surface: rgba(34, 18, 8, 0.92);
+    --surface-solid: #261408;
+    --surface-2: rgba(68, 36, 14, 0.84);
+    --accent: #facc15;
+    --accent-2: #f97316;
+    --border: rgba(250, 204, 21, 0.38);
+    --glow: 0 0 26px rgba(250, 204, 21, 0.32);
+  }
+
+  body.th-emerald {
+    --bg-1: #02120c;
+    --bg-2: #063827;
+    --surface: rgba(8, 32, 23, 0.92);
+    --surface-solid: #07261b;
+    --surface-2: rgba(14, 60, 44, 0.84);
+    --accent: #34d399;
+    --accent-2: #2dd4bf;
+    --border: rgba(52, 211, 153, 0.36);
+    --glow: 0 0 26px rgba(52, 211, 153, 0.32);
+  }
+
+  body.th-galaxy {
+    --bg-1: #0c041c;
+    --bg-2: #2e105b;
+    --surface: rgba(25, 11, 52, 0.92);
+    --surface-solid: #1c0c3b;
+    --surface-2: rgba(52, 22, 98, 0.84);
+    --accent: #e879f9;
+    --accent-2: #a855f7;
+    --border: rgba(232, 121, 249, 0.36);
+    --glow: 0 0 26px rgba(232, 121, 249, 0.34);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-1);
+    color: var(--text);
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Full-Viewport App Shell */
+  #appShell {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 18%, var(--bg-2) 0%, var(--bg-1) 72%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: background 0.35s ease;
+  }
+
+  #appShell:fullscreen,
+  #appShell:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* 60FPS Particle & Confetti Canvas */
+  canvas#fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 85;
+  }
+
+  /* Top Timer Progress Strip */
+  #timerWrap {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  #timerBar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #a855f7);
+    box-shadow: 0 0 14px var(--accent);
+    transition: width 0.2s linear, background 0.25s;
+  }
+
+  /* Sleek Top HUD Bar */
+  #topHud {
+    position: relative;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 8px 12px;
+    background: linear-gradient(to bottom, rgba(4, 8, 22, 0.9), rgba(4, 8, 22, 0.38));
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    flex-shrink: 0;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+  .hud-pill.lvl { border-color: var(--accent); color: var(--accent); cursor: pointer; }
+  .hud-pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.5); }
+  .hud-pill.lives { border-color: rgba(239, 68, 68, 0.45); letter-spacing: 1px; }
+  .hud-pill.combo { color: #fb923c; border-color: rgba(251, 146, 60, 0.65); display: none; }
+  .hud-pill.boss-time { color: #f87171; border-color: rgba(239, 68, 68, 0.65); display: none; }
+
+  .icon-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    height: 32px;
+    min-width: 32px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.12s, border-color 0.16s;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.danger { background: rgba(239, 68, 68, 0.85); border-color: #fca5a5; color: #fff; }
+  /* Center Main Gameplay Arena */
+  #arena {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 10px 14px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  /* Tier & Boss Status Pill */
+  #tierBanner {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    padding: 5px 15px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    box-shadow: var(--glow);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  #tierBanner.boss {
+    border-color: #ef4444;
+    background: rgba(127, 29, 29, 0.75);
+    color: #fecaca;
+  }
+
+  /* Question Progress Stepper Dots */
+  #qDotsWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .q-dot {
+    width: 26px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.25s ease;
+  }
+  .q-dot.active {
+    width: 38px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    box-shadow: 0 0 10px var(--accent);
+    border-color: transparent;
+  }
+  .q-dot.ok { background: #22c55e; border-color: #86efac; }
+  .q-dot.bad { background: #ef4444; border-color: #fca5a5; }
+
+  /* Holographic Sequence Display Card */
+  .seq-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1.8px solid var(--border);
+    border-radius: 22px;
+    padding: 18px 12px 16px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), var(--glow);
+    backdrop-filter: blur(12px);
+    position: relative;
+  }
+
+  .seq-prompt {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+  }
+
+  /* 3D Number Tiles Row */
+  #seqTiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .num-tile {
+    min-width: 62px;
+    height: 62px;
+    padding: 0 10px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, var(--surface-2), var(--surface-solid));
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.42), 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.48rem;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px) scale(0.85);
+    animation: tilePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes tilePop {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .num-arrow {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 900;
+    opacity: 0.65;
+  }
+
+  .num-tile.mystery {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.28), rgba(37, 99, 235, 0.34));
+    border: 2.5px dashed var(--gold);
+    color: var(--gold);
+    font-size: 1.75rem;
+    box-shadow: 0 6px 0 rgba(146, 64, 14, 0.55), 0 0 22px rgba(250, 204, 21, 0.45);
+    animation: tilePop 0.3s forwards, pulseMystery 1.4s ease-in-out infinite 0.3s;
+  }
+  @keyframes pulseMystery {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  .num-tile.solved-ok {
+    background: linear-gradient(145deg, #16a34a, #15803d);
+    border: 2.5px solid #86efac;
+    color: #fff;
+    box-shadow: 0 6px 0 #14532d, 0 0 24px rgba(34, 197, 94, 0.7);
+    animation: none;
+  }
+
+  .num-tile.solved-bad {
+    background: linear-gradient(145deg, #dc2626, #991b1b);
+    border: 2.5px solid #fca5a5;
+    color: #fff;
+    animation: shakeTile 0.35s ease;
+  }
+  @keyframes shakeTile {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+  }
+
+  /* Live Logic Explanation / Hint Box */
+  #logicBox {
+    margin-top: 13px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(5, 10, 24, 0.58);
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  #logicBox.ok { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); color: #86efac; }
+  #logicBox.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+  #logicBox.hint { border-color: #facc15; background: rgba(250, 204, 21, 0.16); color: #fef08a; }
+
+  /* 4 Tactile 3D Option Cards */
+  #optionsGrid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  .opt-btn {
+    position: relative;
+    background: linear-gradient(155deg, var(--surface-2), var(--surface-solid));
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.45rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.42), 0 8px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.1s, border-color 0.15s, background 0.15s, opacity 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+  .opt-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+
+  .opt-key {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt-btn.correct {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border-color: #bbf7d0;
+    box-shadow: 0 5px 0 #14532d, 0 0 22px rgba(34, 197, 94, 0.65);
+  }
+  .opt-btn.wrong {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    border-color: #fecaca;
+    box-shadow: 0 5px 0 #7f1d1d, 0 0 18px rgba(239, 68, 68, 0.6);
+  }
+  .opt-btn.eliminated {
+    opacity: 0.18;
+    pointer-events: none;
+    transform: scale(0.94);
+  }
+
+  /* Bottom Power-Up Dock */
+  #bottomDock {
+    position: relative;
+    z-index: 35;
+    padding: 6px 10px 10px;
+    background: linear-gradient(to top, rgba(4, 8, 22, 0.94), transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .powerup-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pu-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s, border-color 0.16s, opacity 0.2s;
+  }
+  .pu-btn:hover:not(:disabled) { border-color: var(--gold); }
+  .pu-btn:active:not(:disabled) { transform: scale(0.93); }
+  .pu-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pu-badge {
+    background: var(--accent);
+    color: #050a18;
+    font-size: 0.67rem;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .progress-mini { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  /* Fullscreen Glassmorphic Overlays */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at 50% 22%, rgba(22, 36, 84, 0.93), rgba(4, 8, 22, 0.98) 65%);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+
+  .glass-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.65), var(--glow);
+    animation: popCard 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    margin: auto;
+  }
+  .glass-card.wide { max-width: 580px; }
+
+  @keyframes popCard {
+    from { transform: scale(0.88) translateY(14px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  /* Animated Floating Sequence Emblem on Intro */
+  .hero-seq {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .h-tile {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #2563eb, #1e1b4b);
+    border: 2px solid #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.35);
+    animation: bobHero 2.2s ease-in-out infinite;
+  }
+  .h-tile:nth-child(2) { animation-delay: 0.2s; }
+  .h-tile:nth-child(3) { animation-delay: 0.4s; }
+  .h-tile.q {
+    background: linear-gradient(145deg, #f59e0b, #ea580c);
+    border-color: #fef08a;
+    color: #fff;
+    animation-delay: 0.6s;
+  }
+  @keyframes bobHero {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .card-title {
+    font-size: 1.62rem;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.42);
+    line-height: 1.25;
+  }
+
+  .card-sub {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin: 7px 0 15px;
+    line-height: 1.5;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  .st-box {
+    background: rgba(5, 10, 24, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 6px;
+  }
+  .st-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+  .st-box strong { font-size: 1.06rem; font-weight: 900; color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.06rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(37, 99, 235, 0.48);
+    transition: transform 0.13s, filter 0.18s;
+  }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-primary:active { transform: scale(0.96); }
+  .btn-primary.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 8px 24px rgba(234, 88, 12, 0.45); }
+  .btn-primary.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45); }
+
+  .btn-ghost {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .star-showcase {
+    font-size: 2.3rem;
+    letter-spacing: 8px;
+    margin: 4px 0 8px;
+    filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.65));
+  }
+
+  /* Infinite Level Selector Map Grid */
+  .lvl-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 12px;
+    background: rgba(5, 10, 24, 0.62);
+    padding: 7px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .lvl-cell {
+    background: var(--surface-2);
+    border: 1.8px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 4px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.13s, border-color 0.15s;
+  }
+  .lvl-cell:hover:not(.locked) { transform: translateY(-2px); border-color: var(--gold); }
+  .lvl-cell.current {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.28), rgba(56, 189, 248, 0.25));
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+  }
+  .lvl-cell.boss { border-color: rgba(239, 68, 68, 0.65); }
+  .lvl-cell.cleared { border-color: rgba(34, 197, 94, 0.68); }
+  .lvl-cell.locked { opacity: 0.35; cursor: not-allowed; }
+  .lvl-num { font-size: 0.96rem; font-weight: 900; color: var(--text); }
+  .lvl-stars { font-size: 0.62rem; color: var(--gold); }
+  .lvl-tag { font-size: 0.55rem; color: var(--muted); font-weight: 700; }
+
+  /* Theme Picker Grid */
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0 14px;
+  }
+  .pick-card {
+    background: rgba(5, 10, 24, 0.72);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-family: inherit;
+  }
+  .pick-card.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
+  .pick-dot { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; }
+  .pick-name { font-size: 0.82rem; font-weight: 800; }
+  .pick-sub { font-size: 0.66rem; color: var(--muted); }
+
+  @media (max-width: 520px) {
+    #topHud { padding: 6px 8px; gap: 5px; }
+    .hud-pill { padding: 3px 8px; font-size: 0.7rem; }
+    .icon-btn { height: 29px; min-width: 29px; font-size: 0.72rem; padding: 0 7px; }
+    #arena { padding: 8px 10px 4px; gap: 10px; }
+    .seq-card { padding: 14px 8px 12px; }
+    .num-tile { min-width: 48px; height: 50px; font-size: 1.18rem; border-radius: 13px; padding: 0 7px; }
+    .num-tile.mystery { font-size: 1.42rem; }
+    .opt-btn { padding: 13px 10px; font-size: 1.24rem; border-radius: 15px; }
+    .pu-btn { padding: 5px 9px; font-size: 0.71rem; }
+    .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .glass-card { padding: 18px 14px; }
+    .card-title { font-size: 1.36rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="appShell">
+  <!-- 60fps Particle & Confetti FX Overlay -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Top Boss / Progress Timer Strip -->
+  <div id="timerWrap"><div id="timerBar"></div></div>
+
+  <!-- Top Glass HUD -->
+  <div id="topHud">
+    <div class="hud-group">
+      <button class="hud-pill lvl" id="btnLevels" title="લેવલ મેપ ખોલો">🗺️ Lvl <b id="hudLevel">1</b> ▾</button>
+      <span class="hud-pill gold">🪙 <b id="hudCoins">60</b></span>
+      <span class="hud-pill">⭐ <b id="hudScore">0</b></span>
+      <span class="hud-pill lives" id="hudLives">❤️❤️❤️</span>
+      <span class="hud-pill combo" id="hudCombo">🔥 2x</span>
+      <span class="hud-pill boss-time" id="hudTimePill">⏱️ <b id="hudTime">45s</b></span>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="btnRestartCur" title="આ લેવલ ફરી શરૂ કરો">↺</button>
+      <button class="icon-btn" id="btnThemes" title="થીમ બદલો">🎨</button>
+      <button class="icon-btn" id="btnSound" title="અવાજ ચાલુ/બંધ">🔊</button>
+      <button class="icon-btn" id="btnFs" title="ફુલસ્ક્રીન">⛶</button>
+      <button class="icon-btn danger" id="btnHome" title="મુખ્ય સ્ક્રીન">🏠</button>
+    </div>
+  </div>
+
+  <!-- Main Gameplay Arena -->
+  <div id="arena">
+    <div id="tierBanner">⚡ લેવલ 1 • શિખાઉ શ્રેણી</div>
+
+    <!-- Stepper Dots for Questions in Current Level -->
+    <div id="qDotsWrap"></div>
+
+    <!-- 3D Holographic Sequence Card -->
+    <div class="seq-card">
+      <div class="seq-prompt" id="seqPrompt">🔍 નીચેની સંખ્યા શ્રેણીમાં ખૂટતી સંખ્યા (?) શોધો:</div>
+      <div id="seqTiles"></div>
+      <div id="logicBox">💡 પેટર્ન ઓળખો અને નીચેના ૪ વિકલ્પોમાંથી સાચો જવાબ પસંદ કરો!</div>
+    </div>
+
+    <!-- 4 Tactile 3D Answer Cards -->
+    <div id="optionsGrid"></div>
+  </div>
+
+  <!-- Bottom Power-Up Dock -->
+  <div id="bottomDock">
+    <div class="powerup-row">
+      <button class="pu-btn" id="puFifty" title="૨ ખોટા વિકલ્પો દૂર કરો (15 🪙)">
+        ✂️ 50-50 <span class="pu-badge" id="cntFifty">2</span>
+      </button>
+      <button class="pu-btn" id="puHint" title="શ્રેણીનો નિયમ (હિન્ટ) જાણો + બોસમાં +10s (10 🪙)">
+        💡 હિન્ટ <span class="pu-badge" id="cntHint">3</span>
+      </button>
+      <button class="pu-btn" id="puSkip" title="આ પ્રશ્ન આપમેળે ઉકેલો (25 🪙)">
+        ⏩ ઓટો-સોલ્વ <span class="pu-badge" id="cntSkip">1</span>
+      </button>
+    </div>
+    <div class="progress-mini" id="progressMini">પ્રશ્ન: 1 / 5  •  🏆 શ્રેષ્ઠ સ્કોર: 0</div>
+  </div>
+</div>
+
+<!-- 1. PREMIUM INTRO SPLASH OVERLAY -->
+<div class="overlay open" id="introOverlay">
+  <div class="glass-card">
+    <div class="hero-seq">
+      <div class="h-tile">2</div>
+      <div class="h-tile">4</div>
+      <div class="h-tile">8</div>
+      <div class="h-tile q">?</div>
+    </div>
+    <h1 class="card-title">નંબર લોજિક માસ્ટર PRO</h1>
+    <p class="card-sub">
+      ખૂટતી સંખ્યા શોધો અને મગજને સુપરફાસ્ટ બનાવો! અનંત ઓટો-લેવલ્સ, ૧૮+ ગાણિતિક પેટર્ન અને દર ૫મા લેવલે 👑 બોસ ટાઇમ ચેલેન્જ.
+    </p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>અનલોક લેવલ</span><strong id="introMaxLvl">1</strong></div>
+      <div class="st-box"><span>કુલ સ્ટાર</span><strong id="introStars" style="color:#facc15;">0 ⭐</strong></div>
+      <div class="st-box"><span>શ્રેષ્ઠ સ્કોર</span><strong id="introBest" style="color:#4ade80;">0</strong></div>
+    </div>
+
+    <button class="btn-primary amber" id="btnPlayContinue">લેવલ 1 શરૂ કરો ▶️</button>
+    <button class="btn-ghost" id="btnOpenLevelsIntro">🗺️ અનંત લેવલ મેપ (1 થી ∞)</button>
+    <button class="btn-ghost" id="btnOpenThemesIntro">🎨 3D થીમ પસંદ કરો</button>
+  </div>
+</div>
+
+<!-- 2. INFINITE LEVEL MAP OVERLAY -->
+<div class="overlay" id="levelOverlay">
+  <div class="glass-card wide">
+    <h2 class="card-title" style="font-size:1.36rem;">🗺️ અનંત લેવલ મેપ (ઓટો-જનરેટેડ)</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">દરેક લેવલ લોકલ સ્ટોરેજમાં સેવ રહે છે • આગળ વધતાં પેટર્ન આપમેળે અઘરી બનશે!</p>
+
+    <div class="lvl-nav-bar">
+      <button class="icon-btn" id="btnPrevPage">◀ પાછળ</button>
+      <span id="levelPageInfo">લેવલ 1 – 20 | ⭐ 0</span>
+      <button class="icon-btn" id="btnNextPage">આગળ ▶</button>
+    </div>
+
+    <div class="level-grid" id="levelGrid"></div>
+
+    <button class="btn-ghost" id="btnCloseLevels">✕ બંધ કરો</button>
+  </div>
+</div>
+
+<!-- 3. LEVEL COMPLETE (WIN) OVERLAY -->
+<div class="overlay" id="winOverlay">
+  <div class="glass-card">
+    <div class="star-showcase" id="winStars">⭐⭐⭐</div>
+    <h2 class="card-title" style="color:#4ade80;" id="winTitle">લેવલ 1 પાર! 🎉</h2>
+    <p class="card-sub" id="winSub">અદ્ભુત તર્કશક્તિ! નવું ઓટો-લેવલ અનલોક થઈને કેશમાં સેવ થઈ ગયું છે.</p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>ચોકસાઈ</span><strong id="winAcc" style="color:#38bdf8;">100%</strong></div>
+      <div class="st-box"><span>બોનસ સિક્કા</span><strong id="winCoins" style="color:#facc15;">+25 🪙</strong></div>
+      <div class="st-box"><span>કુલ સ્કોર</span><strong id="winPts" style="color:#4ade80;">0</strong></div>
+    </div>
+
+    <button class="btn-primary green" id="btnNextLvl">આગળનું લેવલ ➔</button>
+    <button class="btn-ghost" id="btnReplayWin">🔄 ફરી રમી ૩ સ્ટાર મેળવો</button>
+    <button class="btn-ghost" id="btnMapFromWin">🗺️ લેવલ મેપ</button>
+  </div>
+</div>
+
+<!-- 4. LEVEL FAILED (OUT OF LIVES / TIME UP) OVERLAY -->
+<div class="overlay" id="loseOverlay">
+  <div class="glass-card">
+    <div style="font-size:3rem; margin-bottom:4px;">💔</div>
+    <h2 class="card-title" style="color:#f87171;" id="loseTitle">લાઇફ પૂરી થઈ ગઈ!</h2>
+    <p class="card-sub" id="loseSub">ચિંતા ન કરો! દરેક પ્રશ્નના લોજિકને સમજીને ફરી પ્રયાસ કરો.</p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>લેવલ</span><strong id="loseLvl">1</strong></div>
+      <div class="st-box"><span>સાચા જવાબ</span><strong id="loseSolved" style="color:#38bdf8;">0/5</strong></div>
+      <div class="st-box"><span>સ્કોર</span><strong id="loseScore" style="color:#facc15;">0</strong></div>
+    </div>
+
+    <button class="btn-primary amber" id="btnRetryLvl">આ લેવલ ફરી રમો 🔄</button>
+    <button class="btn-ghost" id="btnMapFromLose">🗺️ લેવલ મેપ</button>
+    <button class="btn-ghost" id="btnHomeLose">🏠 મુખ્ય સ્ક્રીન</button>
+  </div>
+</div>
+
+<!-- 5. THEME & CACHE SETTINGS OVERLAY -->
+<div class="overlay" id="themeOverlay">
+  <div class="glass-card">
+    <h2 class="card-title" style="font-size:1.36rem;">🎨 3D થીમ અને સેટિંગ્સ</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">તમારી પસંદગીની થીમ પસંદ કરો (કેશમાં આપમેળે સેવ થશે):</p>
+
+    <div class="pick-grid" id="themeGrid"></div>
+
+    <button class="btn-primary" id="btnCloseThemes">✔ સાચવો અને બંધ કરો</button>
+    <button class="btn-ghost" id="btnResetSave" style="color:#f87171; border-color:rgba(239,68,68,0.45);">🗑️ સેવ કરેલ પ્રોગ્રેસ રીસેટ કરો</button>
+  </div>
+</div>
+<script>
+// --- 1. MUSICAL WEB AUDIO ENGINE ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+const COMBO_SCALE = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+function initAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function playSound(type, comboIdx = 0) {
+  if (!saveData.soundOn) return;
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+
+    if (type === 'correct') {
+      const f = COMBO_SCALE[comboIdx % COMBO_SCALE.length];
+      [f, f * 1.25].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.055);
+        gn.gain.setValueAtTime(0.18, now + i * 0.055);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.28);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.3);
+      });
+    } else if (type === 'wrong') {
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(195, now);
+      o.frequency.linearRampToValueAtTime(85, now + 0.25);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.26);
+      o.start(now); o.stop(now + 0.27);
+    } else if (type === 'power') {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(480, now);
+      o.frequency.exponentialRampToValueAtTime(1180, now + 0.19);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.21);
+      o.start(now); o.stop(now + 0.22);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+        gn.gain.setValueAtTime(0.18, now + i * 0.065);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.42);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.44);
+      });
+    } else if (type === 'lose') {
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(210, now);
+      o.frequency.linearRampToValueAtTime(55, now + 0.42);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.44);
+      o.start(now); o.stop(now + 0.45);
+    }
+  } catch (e) {}
+}
+
+// --- 2. 4 PREMIUM NEON THEMES ---
+const THEMES = [
+  { id: 'cyber',   cls: '',           name: 'સાયબર નિયોન', sub: 'ડીપ સ્પેસ બ્લુ', dot: '#38bdf8' },
+  { id: 'gold',    cls: 'th-gold',    name: 'રોયલ ગોલ્ડ',   sub: 'સુવર્ણ મહલ',      dot: '#facc15' },
+  { id: 'emerald', cls: 'th-emerald', name: 'એમેરાલ્ડ જેડ', sub: 'ક્રિસ્ટલ ગ્રીન',  dot: '#34d399' },
+  { id: 'galaxy',  cls: 'th-galaxy',  name: 'ગેલેક્સી પર્પલ',sub: 'કોસ્મિક નિયોન',  dot: '#e879f9' }
+];
+
+// --- 3. LOCALSTORAGE CACHE SAVE SYSTEM ---
+const CACHE_KEY = 'number_logic_master_pro_infinite_v1';
+let saveData = {
+  maxUnlocked: 1,
+  currentLevel: 1,
+  stars: {},          // { "1": 3, "2": 2, ... }
+  bestScore: 0,
+  coins: 60,
+  powerups: { fifty: 2, hint: 3, skip: 1 },
+  themeId: 'cyber',
+  soundOn: true
+};
+
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      saveData = {
+        ...saveData,
+        ...p,
+        powerups: { ...saveData.powerups, ...(p.powerups || {}) },
+        stars: p.stars || {}
+      };
+    }
+  } catch (e) {}
+  applyTheme();
+}
+
+function saveCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(saveData));
+  } catch (e) {}
+}
+
+function getTotalStars() {
+  return Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+}
+
+// --- 4. DETERMINISTIC SEEDED RANDOM (SMOOTH INFINITE SCALING) ---
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rInt(rng, min, max) {
+  return Math.floor(rng() * (max - min + 1)) + min;
+}
+// --- 5. INFINITE LEVEL PROGRESSION SPECIFICATION (NO GRADES — PURE LEVELS 1..∞!) ---
+const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113];
+
+function getLevelSpec(lvl) {
+  let tierName, shortTag, tierNum, qCount;
+  if (lvl <= 5) {
+    tierNum = 1; tierName = '🌱 શિખાઉ શ્રેણી (સરવાળા-બાદબાકી)'; shortTag = 'સરળ'; qCount = 5;
+  } else if (lvl <= 12) {
+    tierNum = 2; tierName = '⚡ સ્પીડ ટેબલ & મોટા તફાવત'; shortTag = 'મધ્યમ'; qCount = 5;
+  } else if (lvl <= 22) {
+    tierNum = 3; tierName = '📐 વધતો તફાવત & વર્ગ શ્રેણી'; shortTag = 'વર્ગ'; qCount = 6;
+  } else if (lvl <= 35) {
+    tierNum = 4; tierName = '🔥 ગુણોત્તર, ઘન & અવિભાજ્ય'; shortTag = 'અઘરું'; qCount = 6;
+  } else if (lvl <= 55) {
+    tierNum = 5; tierName = '🧠 ફિબોનાકી & બેવડી શ્રેણી'; shortTag = 'પ્રો'; qCount = 7;
+  } else {
+    tierNum = 6; tierName = '👑 અનંત ગ્રાન્ડમાસ્ટર લોજિક'; shortTag = 'માસ્ટર'; qCount = 7;
+  }
+
+  const isBoss = lvl % 5 === 0;
+  const bossTimeSec = isBoss ? Math.max(38, qCount * 10 - Math.min(18, Math.floor(lvl / 5) * 2)) : 0;
+
+  return { level: lvl, tierNum, tierName, shortTag, qCount, isBoss, bossTimeSec };
+}
+
+// --- 6. 18+ MATHEMATICAL PATTERN FAMILIES (AUTO-SCALING TO INFINITY!) ---
+function generatePatternQuestion(lvl, qNum, attemptSalt) {
+  const rng = mulberry32(lvl * 10007 + qNum * 7919 + attemptSalt * 104729 + 1337);
+  const spec = getLevelSpec(lvl);
+  const scaleBoost = Math.min(60, Math.floor(lvl / 4) * 3);
+
+  // Choose pattern pool based on level tier so difficulty grows smoothly!
+  let pool = [];
+  if (spec.tierNum === 1) {
+    pool = ['add_easy', 'sub_easy', 'add_easy', 'table_easy'];
+  } else if (spec.tierNum === 2) {
+    pool = ['add_med', 'sub_med', 'table_med', 'inc_diff', 'alt_add_sub'];
+  } else if (spec.tierNum === 3) {
+    pool = ['inc_diff', 'squares', 'squares_plus', 'geom_mul', 'alt_add_sub', 'tri_nums'];
+  } else if (spec.tierNum === 4) {
+    pool = ['squares_plus', 'cubes', 'mul_plus_k', 'primes', 'geom_mul', 'dec_diff', 'n2_plus_n'];
+  } else if (spec.tierNum === 5) {
+    pool = ['fibonacci', 'interleaved', 'cubes_plus', 'mul_plus_k', 'alt_mul_add', 'n2_plus_n', 'primes'];
+  } else {
+    pool = ['fibonacci', 'interleaved', 'cubes_plus', 'mul_plus_k', 'alt_mul_add', 'quad_diff', 'n2_plus_n', 'div_half', 'primes'];
+  }
+
+  const kind = pool[rInt(rng, 0, pool.length - 1)];
+  let seq = [], rule = '', hint = '';
+
+  if (kind === 'add_easy') {
+    const start = rInt(rng, 2, 18);
+    const d = rInt(rng, 2, 6);
+    for (let i = 0; i < 5; i++) seq.push(start + i * d);
+    rule = `દરેક સંખ્યામાં +${d} ઉમેરાય છે.`;
+    hint = `બે ક્રમિક સંખ્યાઓ વચ્ચેનો સમાન વધારો (+) જુઓ!`;
+  }
+  else if (kind === 'sub_easy') {
+    const d = rInt(rng, 2, 6);
+    const start = rInt(rng, d * 5 + 4, d * 5 + 25);
+    for (let i = 0; i < 5; i++) seq.push(start - i * d);
+    rule = `દરેક સંખ્યામાંથી −${d} બાદ થાય છે.`;
+    hint = `શ્રેણી ઘટી રહી છે — સમાન બાદબાકી (−) શોધો!`;
+  }
+  else if (kind === 'table_easy' || kind === 'table_med') {
+    const m = kind === 'table_easy' ? rInt(rng, 2, 9) : rInt(rng, 6, 16);
+    const startMul = rInt(rng, 1, 5);
+    for (let i = 0; i < 5; i++) seq.push(m * (startMul + i));
+    rule = `${m} નો ઘડિયો (દરેક વખતે +${m} નો વધારો).`;
+    hint = `આ એક સીધો ઘડિયો (ગુણાંક) છે!`;
+  }
+  else if (kind === 'add_med') {
+    const start = rInt(rng, 10, 45 + scaleBoost);
+    const d = rInt(rng, 7, 19);
+    for (let i = 0; i < 5; i++) seq.push(start + i * d);
+    rule = `દરેક પદમાં +${d} નો સતત વધારો થાય છે.`;
+    hint = `પ્રથમ બે સંખ્યાનો તફાવત (બીજી − પહેલી) ગણો!`;
+  }
+  else if (kind === 'sub_med') {
+    const d = rInt(rng, 6, 17);
+    const start = rInt(rng, d * 5 + 10, d * 5 + 45 + scaleBoost);
+    for (let i = 0; i < 5; i++) seq.push(start - i * d);
+    rule = `દરેક પદમાંથી −${d} ઘટે છે.`;
+    hint = `સંખ્યા સતત એકસરખા અંતરે ઘટી રહી છે!`;
+  }
+  else if (kind === 'inc_diff') {
+    const start = rInt(rng, 2, 22 + Math.floor(scaleBoost / 2));
+    const baseD = rInt(rng, 2, 6);
+    const stepInc = rInt(rng, 2, 4);
+    let cur = start;
+    for (let i = 0; i < 5; i++) {
+      seq.push(cur);
+      cur += baseD + i * stepInc;
+    }
+    rule = `તફાવત દર વખતે +${stepInc} વધે છે (+${baseD}, +${baseD + stepInc}, +${baseD + 2 * stepInc}...).`;
+    hint = `ક્રમિક તફાવત જુઓ — તફાવત પોતે એક નિયમથી વધી રહ્યો છે!`;
+  }
+  else if (kind === 'dec_diff') {
+    const baseD = rInt(rng, 12, 20);
+    const stepDec = rInt(rng, 2, 3);
+    let cur = rInt(rng, 5, 25);
+    for (let i = 0; i < 5; i++) {
+      seq.push(cur);
+      cur += (baseD - i * stepDec);
+    }
+    rule = `વધારાનો તફાવત દર વખતે ${stepDec} ઘટે છે (+${baseD}, +${baseD - stepDec}...).`;
+    hint = `વધારો ધીમે-ધીમે ઘટી રહ્યો છે — તફાવતની પેટર્ન જુઓ!`;
+  }
+  else if (kind === 'alt_add_sub') {
+    const a = rInt(rng, 4, 11);
+    const b = rInt(rng, 2, a - 1);
+    let cur = rInt(rng, 10, 35);
+    for (let i = 0; i < 6; i++) {
+      seq.push(cur);
+      cur += (i % 2 === 0) ? a : -b;
+    }
+    rule = `વૈકલ્પિક નિયમ: એકવાર +${a}, પછી −${b}.`;
+    hint = `સંખ્યા એકવાર વધે છે અને એકવાર ઘટે છે (+ અને −)!`;
+  }
+  else if (kind === 'squares') {
+    const s = rInt(rng, 2, 11);
+    for (let i = 0; i < 5; i++) seq.push((s + i) * (s + i));
+    rule = `ક્રમિક સંખ્યાઓનો વર્ગ (n²: ${s}², ${s + 1}², ${s + 2}²...).`;
+    hint = `દરેક સંખ્યા કોઈ પૂર્ણાંકનો વર્ગ (Square) છે!`;
+  }
+  else if (kind === 'squares_plus') {
+    const s = rInt(rng, 2, 10);
+    const k = rng() < 0.5 ? rInt(rng, 1, 3) : -rInt(rng, 1, 2);
+    for (let i = 0; i < 5; i++) seq.push((s + i) * (s + i) + k);
+    rule = `વર્ગ પેટર્ન: n² ${k > 0 ? '+' : '−'} ${Math.abs(k)} (${s}²${k > 0 ? '+' : '−'}${Math.abs(k)}...).`;
+    hint = `દરેક સંખ્યા કોઈ વર્ગ (4, 9, 16, 25...) ની ખૂબ જ નજીક છે!`;
+  }
+  else if (kind === 'tri_nums') {
+    const s = rInt(rng, 1, 6);
+    for (let i = 0; i < 5; i++) {
+      const n = s + i;
+      seq.push((n * (n + 1)) / 2);
+    }
+    rule = `ત્રિકોણીય સંખ્યાઓ: તફાવત +${s + 1}, +${s + 2}, +${s + 3}... મુજબ વધે છે.`;
+    hint = `ક્રમિક તફાવત 1-1 વધી રહ્યો છે!`;
+  }
+  else if (kind === 'geom_mul') {
+    const r = rInt(rng, 2, 3);
+    const start = r === 3 ? rInt(rng, 1, 4) : rInt(rng, 2, 7);
+    let cur = start;
+    for (let i = 0; i < 5; i++) {
+      seq.push(cur);
+      cur *= r;
+    }
+    rule = `ગુણોત્તર શ્રેણી: દરેક પદને ×${r} વડે ગુણવામાં આવે છે.`;
+    hint = `સંખ્યા ઝડપથી વધી રહી છે — ગુણાકાર (×2 કે ×3) તપાસો!`;
+  }
+  else if (kind === 'mul_plus_k') {
+    const k = rng() < 0.6 ? rInt(rng, 1, 4) : -rInt(rng, 1, 2);
+    let cur = rInt(rng, 3, 9);
+    for (let i = 0; i < 5; i++) {
+      seq.push(cur);
+      cur = cur * 2 + k;
+    }
+    rule = `નિયમ: આગળના પદના બમણા ${k > 0 ? '+' : '−'} ${Math.abs(k)} (×2 ${k > 0 ? '+' : '−'} ${Math.abs(k)}).`;
+    hint = `દરેક પદ આગળની સંખ્યાના બમણાની આસપાસ છે!`;
+  }
+  else if (kind === 'cubes') {
+    const s = rInt(rng, 1, 6);
+    for (let i = 0; i < 5; i++) seq.push((s + i) ** 3);
+    rule = `ક્રમિક સંખ્યાઓનો ઘન (n³: ${s}³, ${s + 1}³, ${s + 2}³...).`;
+    hint = `આ પૂર્ણ ઘન (1, 8, 27, 64, 125...) ની શ્રેણી છે!`;
+  }
+  else if (kind === 'cubes_plus') {
+    const s = rInt(rng, 1, 5);
+    const k = rng() < 0.5 ? rInt(rng, 1, 3) : -1;
+    for (let i = 0; i < 5; i++) seq.push((s + i) ** 3 + k);
+    rule = `ઘન પેટર્ન: n³ ${k > 0 ? '+' : '−'} ${Math.abs(k)}.`;
+    hint = `દરેક સંખ્યા પૂર્ણ ઘન (8, 27, 64, 125) ની નજીક છે!`;
+  }
+  else if (kind === 'primes') {
+    const startIdx = rInt(rng, 0, Math.min(18, 5 + Math.floor(lvl / 3)));
+    for (let i = 0; i < 5; i++) seq.push(PRIMES[startIdx + i]);
+    rule = `ક્રમિક અવિભાજ્ય સંખ્યાઓ (Prime Numbers) ની શ્રેણી.`;
+    hint = `આ બધી સંખ્યાઓ માત્ર 1 અને પોતાના વડે જ ભાગી શકાય છે (અવિભાજ્ય)!`;
+  }
+  else if (kind === 'n2_plus_n') {
+    const s = rInt(rng, 2, 9);
+    for (let i = 0; i < 5; i++) {
+      const n = s + i;
+      seq.push(n * n + n);
+    }
+    rule = `નિયમ: n² + n અથવા n × (n + 1) (${s}×${s + 1}, ${s + 1}×${s + 2}...).`;
+    hint = `બે ક્રમિક સંખ્યાઓનો ગુણાકાર n(n+1) અથવા વર્ગ+સંખ્યા જુઓ!`;
+  }
+  else if (kind === 'fibonacci') {
+    const a = rInt(rng, 2, 12), b = rInt(rng, 3, 15);
+    seq = [a, b];
+    for (let i = 2; i < 6; i++) seq.push(seq[i - 1] + seq[i - 2]);
+    rule = `ફિબોનાકી નિયમ: આગળની બે સંખ્યાઓનો સરવાળો (જેમ કે ${seq[0]}+${seq[1]}=${seq[2]}).`;
+    hint = `પાછળની બે સંખ્યાઓનો સરવાળો કરીને આગળની સંખ્યા મેળવો!`;
+  }
+  else if (kind === 'interleaved') {
+    const a1 = rInt(rng, 4, 20), d1 = rInt(rng, 3, 8);
+    const b1 = rInt(rng, 30, 65), d2 = rInt(rng, 3, 7);
+    seq = [a1, b1, a1 + d1, b1 - d2, a1 + 2 * d1, b1 - 2 * d2];
+    rule = `બેવડી શ્રેણી: એકી સ્થાનમાં +${d1} અને બેકી સ્થાનમાં −${d2}.`;
+    hint = `એક સંખ્યા છોડીને બીજી સંખ્યા જુઓ — અહીં બે અલગ શ્રેણી ભેગી છે!`;
+  }
+  else if (kind === 'alt_mul_add') {
+    const addK = rInt(rng, 2, 6);
+    let cur = rInt(rng, 2, 7);
+    for (let i = 0; i < 6; i++) {
+      seq.push(cur);
+      cur = (i % 2 === 0) ? cur * 2 : cur + addK;
+    }
+    rule = `વૈકલ્પિક પ્રક્રિયા: એકવાર ×2 અને પછી +${addK}.`;
+    hint = `વારો-ફરતી ગુણાકાર (×2) અને સરવાળો (+) ચાલે છે!`;
+  }
+  else if (kind === 'div_half') {
+    const endVal = rInt(rng, 3, 9);
+    for (let i = 4; i >= 0; i--) seq.push(endVal * Math.pow(2, i));
+    rule = `દરેક સંખ્યા આગળની સંખ્યા કરતાં અડધી (÷ 2) થાય છે.`;
+    hint = `સંખ્યા દર પગલે બરાબર અડધી થઈ રહી છે (÷ 2)!`;
+  }
+  else {
+    // quad_diff: Second-order difference
+    let cur = rInt(rng, 3, 12);
+    let diff = rInt(rng, 3, 7);
+    const inc = rInt(rng, 3, 5);
+    for (let i = 0; i < 5; i++) {
+      seq.push(cur);
+      cur += diff;
+      diff += inc;
+    }
+    rule = `દ્વિતીય ક્રમનો તફાવત: તફાવત દર વખતે +${inc} થી વધે છે.`;
+    hint = `તફાવતનો તફાવત (Double Difference) અચળ છે!`;
+  }
+
+  // Pick missing index smartly (levels 1-5 hide 4th/5th; higher levels hide middle slots too!)
+  const missingIdx = spec.tierNum === 1
+    ? (rng() < 0.5 ? seq.length - 1 : seq.length - 2)
+    : rInt(rng, 2, seq.length - 1);
+
+  const ans = seq[missingIdx];
+  const options = buildSmartOptions(ans, rng);
+
+  return { seq, missingIdx, ans, rule, hint, options };
+}
+
+// 100% Loop-Safe Smart Distractor Generator
+function buildSmartOptions(ans, rng) {
+  const opts = new Set([ans]);
+  const mag = Math.max(4, Math.round(Math.abs(ans) * 0.14));
+  const candidateDeltas = [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -10, 10, -mag, mag, mag + 2, -mag - 2];
+
+  let guard = 0;
+  while (opts.size < 4 && guard < 80) {
+    guard++;
+    const delta = candidateDeltas[rInt(rng, 0, candidateDeltas.length - 1)];
+    const cand = ans + delta;
+    if (cand !== ans && (ans <= 0 || cand > 0)) {
+      opts.add(cand);
+    }
+  }
+  // Guaranteed fallback if ever needed
+  let pad = 1;
+  while (opts.size < 4) {
+    opts.add(ans + pad);
+    pad++;
+  }
+
+  const arr = Array.from(opts);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+// --- 7. 60FPS PARTICLE, CONFETTI & FLOATING TEXT FX ENGINE ---
+const fxCanvas = document.getElementById('fxCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+let particles = [];
+let floatTexts = [];
+let lastFxMs = 0;
+
+function resizeFxCanvas() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  fxCanvas.width = Math.round(window.innerWidth * dpr);
+  fxCanvas.height = Math.round(window.innerHeight * dpr);
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function spawnBurst(x, y, colors = ['#facc15', '#22c55e', '#38bdf8', '#e879f9'], count = 26) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 95 + Math.random() * 230;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 70,
+      size: 3 + Math.random() * 5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 10,
+      color: colors[i % colors.length],
+      rect: Math.random() < 0.55,
+      life: 1
+    });
+  }
+}
+
+function spawnConfetti() {
+  const w = window.innerWidth;
+  const cols = ['#facc15', '#22c55e', '#38bdf8', '#f43f5e', '#a855f7', '#fb923c'];
+  for (let i = 0; i < 68; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: -15 - Math.random() * 140,
+      vx: (Math.random() - 0.5) * 150,
+      vy: 150 + Math.random() * 230,
+      size: 4 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 12,
+      color: cols[i % cols.length],
+      rect: true,
+      life: 1.6
+    });
+  }
+}
+
+function spawnFloatText(text, x, y, color = '#facc15') {
+  floatTexts.push({ text, x, y, color, life: 1 });
+}
+
+function fxLoop(nowMs) {
+  requestAnimationFrame(fxLoop);
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (lastFxMs || nowMs)) / 1000));
+  lastFxMs = nowMs;
+
+  if (!particles.length && !floatTexts.length) {
+    fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    return;
+  }
+
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 430 * dt;
+    p.rot += p.vrot * dt;
+    p.life -= dt * 1.15;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.min(1, p.life);
+    fxCtx.translate(p.x, p.y);
+    fxCtx.rotate(p.rot);
+    fxCtx.fillStyle = p.color;
+    if (p.rect) fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+    else { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2); fxCtx.fill(); }
+    fxCtx.restore();
+  }
+
+  for (let i = floatTexts.length - 1; i >= 0; i--) {
+    const ft = floatTexts[i];
+    ft.y -= 56 * dt;
+    ft.life -= dt * 1.05;
+    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.min(1, ft.life);
+    fxCtx.fillStyle = ft.color;
+    fxCtx.font = '900 22px system-ui, sans-serif';
+    fxCtx.textAlign = 'center';
+    fxCtx.shadowColor = '#000';
+    fxCtx.shadowBlur = 8;
+    fxCtx.fillText(ft.text, ft.x, ft.y);
+    fxCtx.restore();
+  }
+}
+// --- 8. RUNTIME GAME STATE ---
+const game = {
+  phase: 'INTRO', // INTRO, PLAY, WIN, LOSE
+  spec: null,
+  qIndex: 0,      // 0 to spec.qCount - 1
+  qStatuses: [],  // 'pending', 'ok', 'bad'
+  curQ: null,
+  attemptSalt: 1,
+  locked: false,
+  lives: 3,
+  correctsInLvl: 0,
+  mistakesInLvl: 0,
+  usedPowerupInLvl: false,
+  usedFiftyOnQ: false,
+  usedHintOnQ: false,
+  combo: 0,
+  score: 0,
+  bossTimer: null,
+  bossTimeLeft: 0,
+  nextQTimeout: null,
+  levelMapPage: 0
+};
+
+function clearTimers() {
+  if (game.bossTimer) { clearInterval(game.bossTimer); game.bossTimer = null; }
+  if (game.nextQTimeout) { clearTimeout(game.nextQTimeout); game.nextQTimeout = null; }
+}
+
+function closeAllOverlays() {
+  ['introOverlay', 'levelOverlay', 'winOverlay', 'loseOverlay', 'themeOverlay'].forEach(id => {
+    document.getElementById(id).classList.remove('open');
+  });
+}
+
+function updateHUD() {
+  const lvl = game.spec ? game.spec.level : saveData.currentLevel;
+  const totalQ = game.spec ? game.spec.qCount : 5;
+
+  document.getElementById('hudLevel').textContent = lvl;
+  document.getElementById('hudCoins').textContent = saveData.coins;
+  document.getElementById('hudScore').textContent = game.score;
+  document.getElementById('hudLives').textContent = '❤️'.repeat(Math.max(0, game.lives)) + '🖤'.repeat(Math.max(0, 3 - game.lives));
+  document.getElementById('progressMini').textContent =
+    `પ્રશ્ન: ${Math.min(totalQ, game.qIndex + 1)} / ${totalQ}  •  🏆 શ્રેષ્ઠ સ્કોર: ${saveData.bestScore}`;
+
+  const comboEl = document.getElementById('hudCombo');
+  if (game.combo >= 2) {
+    comboEl.style.display = 'inline-flex';
+    comboEl.textContent = `🔥 ${game.combo}x`;
+  } else {
+    comboEl.style.display = 'none';
+  }
+
+  const timePill = document.getElementById('hudTimePill');
+  if (game.spec && game.spec.isBoss) {
+    timePill.style.display = 'inline-flex';
+    document.getElementById('hudTime').textContent = `${game.bossTimeLeft}s`;
+  } else {
+    timePill.style.display = 'none';
+  }
+
+  // Power-Up availability & costs
+  const active = game.phase === 'PLAY' && !game.locked;
+  document.getElementById('cntFifty').textContent = saveData.powerups.fifty > 0 ? saveData.powerups.fifty : '15🪙';
+  document.getElementById('cntHint').textContent = saveData.powerups.hint > 0 ? saveData.powerups.hint : '10🪙';
+  document.getElementById('cntSkip').textContent = saveData.powerups.skip > 0 ? saveData.powerups.skip : '25🪙';
+
+  document.getElementById('puFifty').disabled = !active || game.usedFiftyOnQ || (saveData.powerups.fifty <= 0 && saveData.coins < 15);
+  document.getElementById('puHint').disabled = !active || game.usedHintOnQ || (saveData.powerups.hint <= 0 && saveData.coins < 10);
+  document.getElementById('puSkip').disabled = !active || (saveData.powerups.skip <= 0 && saveData.coins < 25);
+}
+
+function renderProgressDots() {
+  const wrap = document.getElementById('qDotsWrap');
+  wrap.innerHTML = game.qStatuses.map((st, idx) => {
+    const cls = st === 'ok' ? 'ok' : (st === 'bad' ? 'bad' : (idx === game.qIndex ? 'active' : ''));
+    return `<span class="q-dot ${cls}"></span>`;
+  }).join('');
+}
+
+// --- 9. START ANY AUTO-GENERATED LEVEL ---
+function startLevel(lvlNum) {
+  initAudio();
+  clearTimers();
+  closeAllOverlays();
+
+  saveData.currentLevel = lvlNum;
+  saveCache();
+
+  const spec = getLevelSpec(lvlNum);
+  game.spec = spec;
+  game.qIndex = 0;
+  game.qStatuses = Array(spec.qCount).fill('pending');
+  game.attemptSalt++;
+  game.lives = 3;
+  game.correctsInLvl = 0;
+  game.mistakesInLvl = 0;
+  game.usedPowerupInLvl = false;
+  game.combo = 0;
+  game.bossTimeLeft = spec.bossTimeSec;
+  game.phase = 'PLAY';
+
+  const banner = document.getElementById('tierBanner');
+  if (spec.isBoss) {
+    banner.className = 'boss';
+    banner.textContent = `👑 બોસ લેવલ ${lvlNum} (${spec.bossTimeSec}s • 2x 🪙) — ${spec.tierName}`;
+    startBossTimer();
+  } else {
+    banner.className = '';
+    banner.textContent = `લેવલ ${lvlNum} • ${spec.tierName}`;
+    const bar = document.getElementById('timerBar');
+    bar.style.background = 'linear-gradient(90deg, #22c55e, #38bdf8, #a855f7)';
+    bar.style.width = '0%';
+  }
+
+  loadQuestion();
+}
+
+function startBossTimer() {
+  const total = game.spec.bossTimeSec;
+  const bar = document.getElementById('timerBar');
+  bar.style.background = 'linear-gradient(90deg, #facc15, #f97316)';
+  bar.style.width = '100%';
+
+  game.bossTimer = setInterval(() => {
+    if (game.phase !== 'PLAY') { clearTimers(); return; }
+    game.bossTimeLeft--;
+    const pct = Math.max(0, (game.bossTimeLeft / total) * 100);
+    bar.style.width = `${pct.toFixed(1)}%`;
+    if (pct < 30) bar.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+    updateHUD();
+    if (game.bossTimeLeft <= 0) {
+      handleLevelLose('⏱️ બોસ લેવલનો સમય પૂર્ણ થઈ ગયો!');
+    }
+  }, 1000);
+}
+
+// --- 10. RENDER 3D SEQUENCE TILES & 4 OPTIONS ---
+function loadQuestion() {
+  if (game.qIndex >= game.spec.qCount) {
+    handleLevelWin();
+    return;
+  }
+
+  game.locked = false;
+  game.usedFiftyOnQ = false;
+  game.usedHintOnQ = false;
+  game.curQ = generatePatternQuestion(game.spec.level, game.qIndex + 1, game.attemptSalt);
+
+  // Update Progress Bar on normal levels
+  if (!game.spec.isBoss) {
+    document.getElementById('timerBar').style.width = `${Math.round((game.qIndex / game.spec.qCount) * 100)}%`;
+  }
+
+  // Render 3D Sequence Number Tiles
+  const seqWrap = document.getElementById('seqTiles');
+  seqWrap.innerHTML = '';
+  game.curQ.seq.forEach((val, idx) => {
+    if (idx > 0) {
+      const arr = document.createElement('span');
+      arr.className = 'num-arrow';
+      arr.textContent = '›';
+      seqWrap.appendChild(arr);
+    }
+    const tile = document.createElement('div');
+    const isMissing = idx === game.curQ.missingIdx;
+    tile.className = `num-tile ${isMissing ? 'mystery' : ''}`;
+    tile.style.animationDelay = `${idx * 0.06}s`;
+    tile.textContent = isMissing ? '?' : val;
+    if (isMissing) tile.id = 'mysteryTile';
+    seqWrap.appendChild(tile);
+  });
+
+  // Reset Logic Box
+  const logicEl = document.getElementById('logicBox');
+  logicEl.className = '';
+  logicEl.innerHTML = '💡 પેટર્ન ઓળખો અને નીચેના ૪ વિકલ્પોમાંથી સાચો જવાબ પસંદ કરો!';
+
+  // Render 4 Tactile Option Cards
+  const optGrid = document.getElementById('optionsGrid');
+  optGrid.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  game.curQ.options.forEach((optVal, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.dataset.val = optVal;
+    btn.innerHTML = `<span class="opt-key">${labels[i]}</span><span>${optVal}</span>`;
+    btn.onclick = () => handleAnswer(btn, optVal);
+    optGrid.appendChild(btn);
+  });
+
+  renderProgressDots();
+  updateHUD();
+}
+
+function handleAnswer(btn, chosenVal, autoSolved = false) {
+  if (game.phase !== 'PLAY' || game.locked) return;
+  game.locked = true;
+
+  const ans = game.curQ.ans;
+  const mTile = document.getElementById('mysteryTile');
+  const logicEl = document.getElementById('logicBox');
+  const allBtns = Array.from(document.querySelectorAll('#optionsGrid .opt-btn'));
+  allBtns.forEach(b => b.disabled = true);
+
+  if (chosenVal === ans) {
+    // CORRECT!
+    game.correctsInLvl++;
+    game.qStatuses[game.qIndex] = 'ok';
+    if (!autoSolved) game.combo++;
+    playSound('correct', Math.max(0, game.combo - 1));
+    if (navigator.vibrate) navigator.vibrate(14);
+
+    if (btn) btn.classList.add('correct');
+    if (mTile) {
+      mTile.textContent = ans;
+      mTile.className = 'num-tile solved-ok';
+    }
+
+    const mult = Math.min(5, Math.max(1, game.combo));
+    const pts = autoSolved ? 15 : 20 * mult;
+    game.score += pts;
+
+    // Sparkles on the mystery tile!
+    if (mTile) {
+      const r = mTile.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, ['#22c55e', '#facc15', '#38bdf8'], 24);
+      spawnFloatText(game.combo >= 2 && !autoSolved ? `🔥 ${game.combo}x +${pts}` : `+${pts} ✔`, r.left + r.width / 2, r.top, '#4ade80');
+    }
+
+    logicEl.className = 'ok';
+    logicEl.innerHTML = `✅ <b>સાચો જવાબ (${ans})!</b> નિયમ: ${game.curQ.rule}`;
+    renderProgressDots();
+    updateHUD();
+
+    game.nextQTimeout = setTimeout(() => {
+      game.qIndex++;
+      loadQuestion();
+    }, 1200);
+
+  } else {
+    // WRONG!
+    game.mistakesInLvl++;
+    game.lives--;
+    game.combo = 0;
+    game.qStatuses[game.qIndex] = 'bad';
+    playSound('wrong');
+    if (navigator.vibrate) navigator.vibrate(140);
+
+    if (btn) btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (parseInt(b.dataset.val, 10) === ans) b.classList.add('correct');
+    });
+    if (mTile) {
+      mTile.textContent = ans;
+      mTile.className = 'num-tile solved-bad';
+    }
+
+    logicEl.className = 'bad';
+    logicEl.innerHTML = `❌ <b>સાચો જવાબ: ${ans}</b> — નિયમ: ${game.curQ.rule}`;
+    renderProgressDots();
+    updateHUD();
+
+    if (game.lives <= 0) {
+      game.nextQTimeout = setTimeout(() => handleLevelLose('💔 બધી ૩ લાઇફ પૂરી થઈ ગઈ!'), 1350);
+    } else {
+      game.nextQTimeout = setTimeout(() => {
+        game.qIndex++;
+        loadQuestion();
+      }, 1750);
+    }
+  }
+}
+
+function handleLevelWin() {
+  clearTimers();
+  game.phase = 'WIN';
+  playSound('win');
+  if (navigator.vibrate) navigator.vibrate([45, 45, 80]);
+  spawnConfetti();
+
+  const spec = game.spec;
+  if (!spec.isBoss) document.getElementById('timerBar').style.width = '100%';
+
+  const acc = Math.round((game.correctsInLvl / spec.qCount) * 100);
+  let stars = 1;
+  if (game.mistakesInLvl === 0 && !game.usedPowerupInLvl) stars = 3;
+  else if (game.mistakesInLvl <= 1) stars = 2;
+
+  const coinMult = spec.isBoss ? 2 : 1;
+  const earnedCoins = (12 + stars * 6) * coinMult;
+  const levelBonus = 40 + spec.level * 12 + stars * 25;
+
+  game.score += levelBonus;
+  saveData.coins += earnedCoins;
+
+  const prevStars = saveData.stars[String(spec.level)] || 0;
+  if (stars > prevStars) saveData.stars[String(spec.level)] = stars;
+  if (spec.level >= saveData.maxUnlocked) saveData.maxUnlocked = spec.level + 1;
+  if (game.score > saveData.bestScore) saveData.bestScore = game.score;
+
+  // Milestone reward every 5 newly cleared levels!
+  if (spec.level % 5 === 0 && prevStars === 0) {
+    saveData.powerups.fifty++;
+    saveData.powerups.hint++;
+  }
+  saveCache();
+  updateHUD();
+
+  document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('winTitle').textContent = spec.isBoss
+    ? `👑 બોસ લેવલ ${spec.level} જીત્યું!`
+    : `લેવલ ${spec.level} પાર! 🎉`;
+  document.getElementById('winSub').textContent =
+    `લેવલ ${spec.level + 1} ઓટો-અનલોક થઈને લોકલ સ્ટોરેજમાં સેવ થઈ ગયું છે!`;
+  document.getElementById('winAcc').textContent = `${acc}%`;
+  document.getElementById('winCoins').textContent = `+${earnedCoins} 🪙`;
+  document.getElementById('winPts').textContent = game.score;
+
+  document.getElementById('winOverlay').classList.add('open');
+}
+
+function handleLevelLose(msg) {
+  clearTimers();
+  game.phase = 'LOSE';
+  game.locked = true;
+  playSound('lose');
+  if (game.score > saveData.bestScore) { saveData.bestScore = game.score; saveCache(); }
+
+  document.getElementById('loseTitle').textContent = msg;
+  document.getElementById('loseLvl').textContent = game.spec.level;
+  document.getElementById('loseSolved').textContent = `${game.correctsInLvl} / ${game.spec.qCount}`;
+  document.getElementById('loseScore').textContent = game.score;
+  document.getElementById('loseOverlay').classList.add('open');
+}
+// --- 11. 3 POWER-UPS ENGINE (50-50, LOGIC HINT, AUTO-SOLVE) ---
+function consumePowerup(key, cost) {
+  if (saveData.powerups[key] > 0) {
+    saveData.powerups[key]--;
+    saveCache();
+    return true;
+  }
+  if (saveData.coins >= cost) {
+    saveData.coins -= cost;
+    saveCache();
+    return true;
+  }
+  return false;
+}
+
+// 1) 50-50: Eliminates 2 wrong options cleanly
+document.getElementById('puFifty').onclick = () => {
+  if (game.phase !== 'PLAY' || game.locked || game.usedFiftyOnQ) return;
+  if (!consumePowerup('fifty', 15)) return;
+
+  game.usedFiftyOnQ = true;
+  game.usedPowerupInLvl = true;
+  playSound('power');
+
+  const wrongBtns = Array.from(document.querySelectorAll('#optionsGrid .opt-btn'))
+    .filter(b => parseInt(b.dataset.val, 10) !== game.curQ.ans);
+  wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+    b.classList.add('eliminated');
+    b.disabled = true;
+  });
+
+  const logicEl = document.getElementById('logicBox');
+  logicEl.className = 'hint';
+  logicEl.innerHTML = '✂️ <b>50-50 વપરાયું!</b> ૨ ખોટા વિકલ્પો દૂર થઈ ગયા છે.';
+  updateHUD();
+};
+
+// 2) Logic Hint: Reveals the Gujarati clue (+10s bonus on Boss Levels!)
+document.getElementById('puHint').onclick = () => {
+  if (game.phase !== 'PLAY' || game.locked || game.usedHintOnQ) return;
+  if (!consumePowerup('hint', 10)) return;
+
+  game.usedHintOnQ = true;
+  game.usedPowerupInLvl = true;
+  playSound('power');
+
+  if (game.spec.isBoss) {
+    game.bossTimeLeft += 10;
+    spawnFloatText('⏱️ +10s બોનસ!', window.innerWidth / 2, 110, '#38bdf8');
+  }
+
+  const logicEl = document.getElementById('logicBox');
+  logicEl.className = 'hint';
+  logicEl.innerHTML = `💡 <b>લોજિક હિન્ટ:</b> ${game.curQ.hint}`;
+  updateHUD();
+};
+
+// 3) Auto-Solve: Reveals & locks the exact correct option automatically!
+document.getElementById('puSkip').onclick = () => {
+  if (game.phase !== 'PLAY' || game.locked) return;
+  if (!consumePowerup('skip', 25)) return;
+
+  game.usedPowerupInLvl = true;
+  playSound('power');
+  const correctBtn = Array.from(document.querySelectorAll('#optionsGrid .opt-btn'))
+    .find(b => parseInt(b.dataset.val, 10) === game.curQ.ans);
+  handleAnswer(correctBtn, game.curQ.ans, true);
+};
+
+// --- 12. INFINITE LEVEL MAP BROWSER (20 LEVELS PER PAGE, UNLIMITED PAGES!) ---
+const PAGE_SIZE = 20;
+
+function openLevelMap() {
+  game.levelMapPage = Math.floor((saveData.maxUnlocked - 1) / PAGE_SIZE);
+  renderLevelMap();
+  document.getElementById('levelOverlay').classList.add('open');
+}
+
+function renderLevelMap() {
+  const startL = game.levelMapPage * PAGE_SIZE + 1;
+  const endL = startL + PAGE_SIZE - 1;
+  const maxPage = Math.floor((saveData.maxUnlocked + 19) / PAGE_SIZE);
+
+  document.getElementById('levelPageInfo').textContent = `લેવલ ${startL} – ${endL}  |  ⭐ ${getTotalStars()}`;
+  document.getElementById('btnPrevPage').disabled = game.levelMapPage <= 0;
+  document.getElementById('btnNextPage').disabled = game.levelMapPage >= maxPage;
+
+  const grid = document.getElementById('levelGrid');
+  grid.innerHTML = '';
+
+  for (let l = startL; l <= endL; l++) {
+    const unlocked = l <= saveData.maxUnlocked;
+    const st = saveData.stars[String(l)] || 0;
+    const spec = getLevelSpec(l);
+    const isCur = l === saveData.maxUnlocked;
+
+    const btn = document.createElement('button');
+    btn.className = `lvl-cell ${!unlocked ? 'locked' : ''} ${spec.isBoss ? 'boss' : ''} ${st > 0 ? 'cleared' : ''} ${isCur ? 'current' : ''}`;
+    btn.innerHTML = `
+      <span class="lvl-num">${unlocked ? (spec.isBoss ? `👑${l}` : l) : '🔒'}</span>
+      <span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span>
+      <span class="lvl-tag">${spec.shortTag}</span>
+    `;
+    if (unlocked) btn.onclick = () => startLevel(l);
+    grid.appendChild(btn);
+  }
+}
+// --- 13. THEME STUDIO & INTRO STATS SYNC ---
+function applyTheme() {
+  const th = THEMES.find(t => t.id === saveData.themeId) || THEMES[0];
+  document.body.className = th.cls;
+}
+
+function renderThemeStudio() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = THEMES.map(t => `
+    <button class="pick-card ${saveData.themeId === t.id ? 'active' : ''}" data-tid="${t.id}">
+      <span class="pick-dot" style="background:${t.dot};"></span>
+      <div><div class="pick-name">${t.name}</div><div class="pick-sub">${t.sub}</div></div>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('.pick-card').forEach(c => {
+    c.onclick = () => {
+      saveData.themeId = c.dataset.tid;
+      saveCache();
+      applyTheme();
+      renderThemeStudio();
+    };
+  });
+}
+
+function syncIntroOverlay() {
+  document.getElementById('introMaxLvl').textContent = saveData.maxUnlocked;
+  document.getElementById('introStars').textContent = `${getTotalStars()} ⭐`;
+  document.getElementById('introBest').textContent = saveData.bestScore;
+  document.getElementById('btnPlayContinue').textContent = saveData.maxUnlocked > 1
+    ? `લેવલ ${saveData.maxUnlocked} ચાલુ રાખો ▶️`
+    : 'લેવલ 1 શરૂ કરો ▶️';
+}
+
+// --- 14. FULLSCREEN, NAVIGATION, KEYBOARD SHORTCUTS & RESET ---
+function tryEnterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) tryEnterFullscreen();
+  else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+}
+
+document.getElementById('btnFs').onclick = toggleFullscreen;
+
+document.getElementById('btnSound').onclick = () => {
+  saveData.soundOn = !saveData.soundOn;
+  saveCache();
+  document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+};
+
+document.getElementById('btnRestartCur').onclick = () => {
+  if (game.spec) startLevel(game.spec.level);
+};
+
+document.getElementById('btnThemes').onclick = () => { renderThemeStudio(); document.getElementById('themeOverlay').classList.add('open'); };
+document.getElementById('btnOpenThemesIntro').onclick = () => { renderThemeStudio(); document.getElementById('themeOverlay').classList.add('open'); };
+document.getElementById('btnCloseThemes').onclick = () => document.getElementById('themeOverlay').classList.remove('open');
+
+document.getElementById('btnHome').onclick = () => {
+  clearTimers();
+  game.phase = 'INTRO';
+  closeAllOverlays();
+  syncIntroOverlay();
+  document.getElementById('introOverlay').classList.add('open');
+};
+
+document.getElementById('btnPlayContinue').onclick = () => {
+  tryEnterFullscreen();
+  setTimeout(() => startLevel(saveData.maxUnlocked), 140);
+};
+
+document.getElementById('btnNextLvl').onclick = () => startLevel(game.spec.level + 1);
+document.getElementById('btnReplayWin').onclick = () => startLevel(game.spec.level);
+document.getElementById('btnMapFromWin').onclick = () => { closeAllOverlays(); openLevelMap(); };
+
+document.getElementById('btnRetryLvl').onclick = () => startLevel(game.spec.level);
+document.getElementById('btnMapFromLose').onclick = () => { closeAllOverlays(); openLevelMap(); };
+document.getElementById('btnHomeLose').onclick = () => {
+  clearTimers();
+  game.phase = 'INTRO';
+  closeAllOverlays();
+  syncIntroOverlay();
+  document.getElementById('introOverlay').classList.add('open');
+};
+
+document.getElementById('btnResetSave').onclick = () => {
+  if (confirm('શું તમે ખરેખર તમારા બધા સેવ થયેલા લેવલ, સ્ટાર અને સિક્કા રીસેટ કરવા માંગો છો?')) {
+    try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+    saveData = {
+      maxUnlocked: 1, currentLevel: 1, stars: {}, bestScore: 0, coins: 60,
+      powerups: { fifty: 2, hint: 3, skip: 1 }, themeId: 'cyber', soundOn: true
+    };
+    game.score = 0;
+    applyTheme();
+    renderThemeStudio();
+    syncIntroOverlay();
+    updateHUD();
+    closeAllOverlays();
+    document.getElementById('introOverlay').classList.add('open');
+  }
+};
+
+// Keyboard 1-4 Quick Selection on PC
+window.addEventListener('keydown', (e) => {
+  if (game.phase !== 'PLAY' || game.locked) return;
+  const idx = ['1', '2', '3', '4'].indexOf(e.key);
+  if (idx !== -1) {
+    const btns = document.querySelectorAll('#optionsGrid .opt-btn');
+    if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+  }
+});
+
+window.addEventListener('resize', resizeFxCanvas);
+
+// --- 15. INITIALIZE GAME ---
+loadCache();
+resizeFxCanvas();
+document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+syncIntroOverlay();
+updateHUD();
+requestAnimationFrame(fxLoop);
+</script>
+</body>
+</html>
+
+document.getElementById('btnPrevPage').onclick = () => { if (game.levelMapPage > 0) { game.levelMapPage--; renderLevelMap(); } };
+document.getElementById('btnNextPage').onclick = () => { game.levelMapPage++; renderLevelMap(); };
+document.getElementById('btnLevels').onclick = openLevelMap;
+document.getElementById('btnOpenLevelsIntro').onclick = openLevelMap;
+document.getElementById('btnCloseLevels').onclick = () => document.getElementById('levelOverlay').classList.remove('open');
