@@ -234,3 +234,1599 @@
     display: block;
     cursor: pointer;
   }
+  /* Bottom Controls Dock (Power-ups + Optional D-Pad) */
+  #bottomArea {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 10px;
+    background: linear-gradient(to top, rgba(4, 8, 22, 0.92), transparent);
+    flex-shrink: 0;
+  }
+
+  .powerup-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pu-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.12s, border-color 0.18s, opacity 0.2s;
+  }
+  .pu-btn:hover:not(:disabled) { border-color: var(--gold); }
+  .pu-btn:active:not(:disabled) { transform: scale(0.93); }
+  .pu-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+  .pu-btn.active-shield {
+    border-color: #facc15;
+    background: rgba(234, 179, 8, 0.24);
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+  }
+  .pu-badge {
+    background: var(--accent);
+    color: #050a18;
+    font-size: 0.67rem;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Compact Ergonomic D-Pad */
+  #dpadWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 46px);
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    background: linear-gradient(155deg, var(--surface-2), var(--surface-solid));
+    border: 1.8px solid var(--border);
+    border-radius: 14px;
+    color: var(--accent);
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.08s, background 0.12s, border-color 0.12s;
+  }
+  .ctrl-btn:active {
+    transform: scale(0.9);
+    background: var(--accent);
+    color: #050a18;
+    border-color: #fff;
+  }
+  .spacer { visibility: hidden; }
+
+  .hint-mini {
+    font-size: 0.69rem;
+    color: var(--muted);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* Fullscreen Glassmorphic Overlays */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: radial-gradient(circle at 50% 22%, rgba(20, 35, 82, 0.92), rgba(4, 8, 22, 0.97) 65%);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+
+  .glass-card {
+    width: 100%;
+    max-width: 470px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.65), var(--glow);
+    animation: cardPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    margin: auto;
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.88) translateY(12px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  /* Animated Floating Orb Emblem on Intro */
+  .orb-emblem {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #ffffff 0%, #fef08a 30%, #f59e0b 75%, #b45309 100%);
+    box-shadow: 0 0 32px rgba(250, 204, 21, 0.65), inset 0 -6px 14px rgba(180, 83, 9, 0.6);
+    position: relative;
+    animation: orbFloat 2.3s ease-in-out infinite;
+  }
+  .orb-emblem::before, .orb-emblem::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    width: 9px;
+    height: 11px;
+    border-radius: 50%;
+    background: #0f172a;
+    box-shadow: inset 2px 2px 0 #fff;
+  }
+  .orb-emblem::before { left: 23px; }
+  .orb-emblem::after { right: 23px; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .card-title {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+    line-height: 1.25;
+  }
+
+  .card-sub {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    margin: 7px 0 16px;
+    line-height: 1.5;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .st-box {
+    background: rgba(5, 10, 24, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 6px;
+  }
+  .st-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+  .st-box strong { font-size: 1.08rem; font-weight: 900; color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, #f59e0b, #ea580c, #db2777);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(234, 88, 12, 0.45);
+    transition: transform 0.14s, filter 0.18s;
+  }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-primary:active { transform: scale(0.96); }
+  .btn-primary.emerald {
+    background: linear-gradient(135deg, #10b981, #059669, #0284c7);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42);
+  }
+
+  .btn-ghost {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .btn-ghost:active { transform: scale(0.96); }
+
+  /* Star Rating Showcase on Win */
+  .star-showcase {
+    font-size: 2.3rem;
+    letter-spacing: 8px;
+    margin: 6px 0 8px;
+    filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.65));
+  }
+
+  /* Infinite Level Selector Map Grid */
+  .level-card {
+    max-width: 560px;
+  }
+  .lvl-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 12px;
+    background: rgba(5, 10, 24, 0.6);
+    padding: 7px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .lvl-cell {
+    background: var(--surface-2);
+    border: 1.8px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 4px 7px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 0.13s, border-color 0.15s;
+  }
+  .lvl-cell:hover:not(.locked) { transform: translateY(-2px); border-color: var(--gold); }
+  .lvl-cell.current {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.28), rgba(56, 189, 248, 0.25));
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+  }
+  .lvl-cell.cleared { border-color: rgba(34, 197, 94, 0.65); }
+  .lvl-cell.locked { opacity: 0.36; cursor: not-allowed; }
+  .lvl-num { font-size: 1rem; font-weight: 900; color: var(--text); }
+  .lvl-stars { font-size: 0.64rem; letter-spacing: 1px; color: var(--gold); }
+  .lvl-tag { font-size: 0.56rem; color: var(--muted); font-weight: 700; }
+
+  /* Theme Picker Grid */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 12px 0 14px;
+  }
+  .theme-card {
+    background: rgba(5, 10, 24, 0.7);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .theme-card.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+  .th-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; }
+  .th-name { font-size: 0.82rem; font-weight: 800; color: #fff; }
+  .th-desc { font-size: 0.66rem; color: var(--muted); }
+
+  /* Mobile Small Screen Tuning */
+  @media (max-height: 700px) {
+    #boardWrap { width: min(86vw, 350px); height: min(86vw, 350px); }
+    .dpad-grid { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 40px); gap: 5px; }
+    .ctrl-btn { font-size: 1rem; border-radius: 11px; }
+  }
+  @media (max-width: 480px) {
+    #topHud { padding: 6px 8px; }
+    .hud-pill { padding: 3px 8px; font-size: 0.72rem; }
+    .icon-btn { height: 29px; min-width: 29px; font-size: 0.72rem; padding: 0 7px; }
+    .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .glass-card { padding: 18px 14px; }
+    .card-title { font-size: 1.38rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="appShell">
+  <!-- Top Memorize Countdown Progress Bar -->
+  <div id="timerWrap"><div id="timerBar"></div></div>
+
+  <!-- Sleek Top HUD -->
+  <div id="topHud">
+    <div class="hud-left">
+      <button class="hud-pill lvl" id="btnLevels" title="લેવલ પસંદ કરો">🗺️ Lvl <b id="hudLevel">1</b> ▾</button>
+      <span class="hud-pill gold">🪙 <b id="hudCoins">50</b></span>
+      <span class="hud-pill">⭐ <b id="hudScore">0</b></span>
+      <span class="hud-pill lives" id="hudLives">❤️❤️</span>
+    </div>
+    <div class="hud-right">
+      <button class="icon-btn" id="btnToggleDpad" title="D-Pad ચાલુ/બંધ">🎮</button>
+      <button class="icon-btn" id="btnThemes" title="થીમ બદલો">🎨</button>
+      <button class="icon-btn" id="btnSound" title="અવાજ ચાલુ/બંધ">🔊</button>
+      <button class="icon-btn" id="btnFs" title="ફુલસ્ક્રીન">⛶</button>
+      <button class="icon-btn danger" id="btnHome" title="મુખ્ય મેનુ">🏠</button>
+    </div>
+  </div>
+
+  <!-- Center 3D Memory Board Stage -->
+  <div id="stageArea">
+    <div id="phaseBanner">👀 લીલો રસ્તો ધ્યાનથી યાદ રાખો!</div>
+    <div id="boardWrap">
+      <canvas id="boardCanvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Bottom Power-Ups & Ergonomic D-Pad -->
+  <div id="bottomArea">
+    <div class="powerup-row">
+      <button class="pu-btn" id="puPeek" title="૧.૨ સેકન્ડ માટે રસ્તો ફરી જુઓ (15 સિક્કા)">
+        👁️ ફ્લેશ <span class="pu-badge" id="cntPeek">2</span>
+      </button>
+      <button class="pu-btn" id="puHint" title="આગળનું સાચું પગલું જુઓ (10 સિક્કા)">
+        🧭 હિન્ટ <span class="pu-badge" id="cntHint">3</span>
+      </button>
+      <button class="pu-btn" id="puShield" title="૧ ખોટા પગલાથી સુરક્ષા (20 સિક્કા)">
+        🛡️ શિલ્ડ <span class="pu-badge" id="cntShield">1</span>
+      </button>
+    </div>
+
+    <div id="dpadWrap">
+      <div class="dpad-grid">
+        <div class="spacer"></div>
+        <button class="ctrl-btn" onclick="moveStep(0, -1)" aria-label="ઉપર">▲</button>
+        <div class="spacer"></div>
+        <button class="ctrl-btn" onclick="moveStep(-1, 0)" aria-label="ડાબે">◀</button>
+        <button class="ctrl-btn" onclick="moveStep(0, 1)" aria-label="નીચે">▼</button>
+        <button class="ctrl-btn" onclick="moveStep(1, 0)" aria-label="જમણે">▶</button>
+      </div>
+    </div>
+    <div class="hint-mini">👆 બાજુની ટાઇલ પર ટચ કરો, સ્વાઇપ કરો અથવા બટન વાપરો (PC: Arrow / WASD)</div>
+  </div>
+</div>
+
+<!-- 1. PREMIUM INTRO SPLASH OVERLAY -->
+<div class="overlay open" id="introOverlay">
+  <div class="glass-card">
+    <div class="orb-emblem"></div>
+    <h1 class="card-title">મેમરી પાથ PRO 3D</h1>
+    <p class="card-sub">
+      ચમકતો લીલો રસ્તો યાદ રાખો, જાળથી બચો અને ક્રાઉન પોર્ટલ સુધી પહોંચી અનંત લેવલ્સ પાર કરો!
+    </p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>અનલોક લેવલ</span><strong id="introMaxLvl">1</strong></div>
+      <div class="st-box"><span>કુલ સ્ટાર</span><strong id="introStars" style="color:#facc15;">0 ⭐</strong></div>
+      <div class="st-box"><span>શ્રેષ્ઠ સ્કોર</span><strong id="introBest" style="color:#4ade80;">0</strong></div>
+    </div>
+
+    <button class="btn-primary" id="btnPlayContinue">લેવલ 1 શરૂ કરો ▶️</button>
+    <button class="btn-ghost" id="btnOpenLevelsIntro">🗺️ લેવલ મેપ જુઓ (∞ ઓટો લેવલ્સ)</button>
+    <button class="btn-ghost" id="btnOpenThemesIntro">🎨 3D થીમ પસંદ કરો</button>
+  </div>
+</div>
+
+<!-- 2. INFINITE LEVEL MAP SELECTOR OVERLAY -->
+<div class="overlay" id="levelOverlay">
+  <div class="glass-card level-card">
+    <h2 class="card-title" style="font-size:1.38rem;">🗺️ લેવલ મેપ (અનંત ઓટો લેવલ્સ)</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">દરેક લેવલ કેશમાં સેવ રહે છે • આગળ વધતાં 4×4 થી 8×8 ગ્રીડ આપમેળે ખુલશે!</p>
+
+    <div class="lvl-nav-bar">
+      <button class="icon-btn" id="btnPrevPage">◀ પાછળ</button>
+      <span id="levelPageInfo">લેવલ 1 – 20 (⭐ 0)</span>
+      <button class="icon-btn" id="btnNextPage">આગળ ▶</button>
+    </div>
+
+    <div class="level-grid" id="levelGrid"></div>
+
+    <button class="btn-ghost" id="btnCloseLevels">✕ બંધ કરો</button>
+  </div>
+</div>
+
+<!-- 3. LEVEL COMPLETE (WIN) OVERLAY -->
+<div class="overlay" id="winOverlay">
+  <div class="glass-card">
+    <div class="star-showcase" id="winStars">⭐⭐⭐</div>
+    <h2 class="card-title" style="color:#4ade80;" id="winTitle">લેવલ 1 પાર!</h2>
+    <p class="card-sub" id="winSub">અદ્ભુત યાદશક્તિ! નવું ઓટો-લેવલ અનલોક થઈ ગયું છે.</p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>મેળવેલા પોઇન્ટ</span><strong id="winPts" style="color:#38bdf8;">+100</strong></div>
+      <div class="st-box"><span>બોનસ સિક્કા</span><strong id="winCoins" style="color:#facc15;">+25 🪙</strong></div>
+      <div class="st-box"><span>સમય</span><strong id="winTime" style="color:#4ade80;">4.2s</strong></div>
+    </div>
+
+    <button class="btn-primary emerald" id="btnNextLvl">આગળનું લેવલ ➔</button>
+    <button class="btn-ghost" id="btnReplayWin">🔄 ફરી રમી ૩ સ્ટાર મેળવો</button>
+    <button class="btn-ghost" id="btnMapFromWin">🗺️ લેવલ મેપ</button>
+  </div>
+</div>
+
+<!-- 4. WRONG STEP (FAIL) OVERLAY -->
+<div class="overlay" id="loseOverlay">
+  <div class="glass-card">
+    <div style="font-size:3rem; margin-bottom:4px;">💥</div>
+    <h2 class="card-title" style="color:#f87171;">ખોટો રસ્તો!</h2>
+    <p class="card-sub" id="loseSub">ચિંતા ન કરો! સાચો રસ્તો નકશા પર દેખાડી દીધો છે — ફરીથી પ્રયાસ કરો.</p>
+
+    <div class="stats-row">
+      <div class="st-box"><span>વર્તમાન લેવલ</span><strong id="loseLvl">1</strong></div>
+      <div class="st-box"><span>તમારો સ્કોર</span><strong id="loseScore" style="color:#facc15;">0</strong></div>
+      <div class="st-box"><span>શ્રેષ્ઠ સ્કોર</span><strong id="loseBest" style="color:#4ade80;">0</strong></div>
+    </div>
+
+    <button class="btn-primary" id="btnRetryLvl">આ લેવલ ફરી રમો 🔄</button>
+    <button class="btn-ghost" id="btnMapFromLose">🗺️ લેવલ મેપ</button>
+    <button class="btn-ghost" id="btnHomeLose">🏠 મુખ્ય સ્ક્રીન</button>
+  </div>
+</div>
+
+<!-- 5. THEMES & CACHE SETTINGS OVERLAY -->
+<div class="overlay" id="themeOverlay">
+  <div class="glass-card">
+    <h2 class="card-title" style="font-size:1.38rem;">🎨 3D થીમ અને સેટિંગ્સ</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">તમારી પસંદગીની નિયોન થીમ પસંદ કરો (કેશમાં આપમેળે સેવ થશે):</p>
+
+    <div class="theme-grid" id="themeGrid"></div>
+
+    <button class="btn-ghost" id="btnCloseThemes" style="background:var(--accent); color:#050a18; border-color:transparent;">✔ સાચવો અને બંધ કરો</button>
+    <button class="btn-ghost" id="btnResetSave" style="color:#f87171; border-color:rgba(239,68,68,0.45); margin-top:12px;">🗑️ સેવ કરેલ પ્રોગ્રેસ રીસેટ કરો</button>
+  </div>
+</div>
+<script>
+// --- 1. MUSICAL WEB AUDIO SYNTH ENGINE ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+const PENTATONIC = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+function initAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function playSound(type, stepIdx = 0) {
+  if (!saveData.soundOn) return;
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+
+    if (type === 'step') {
+      const freq = PENTATONIC[stepIdx % PENTATONIC.length];
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.08, now + 0.09);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now); osc.stop(now + 0.15);
+    } else if (type === 'coin') {
+      [880, 1318.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.055);
+        gn.gain.setValueAtTime(0.16, now + i * 0.055);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.22);
+        o.connect(gn); gn.connect(audioCtx.destination);
+        o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.24);
+      });
+    } else if (type === 'power') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(1120, now + 0.2);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.22);
+      osc.start(now); osc.stop(now + 0.23);
+    } else if (type === 'shield') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.linearRampToValueAtTime(280, now + 0.22);
+      g.gain.setValueAtTime(0.2, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.07);
+        gn.gain.setValueAtTime(0.18, now + i * 0.07);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.42);
+        o.connect(gn); gn.connect(audioCtx.destination);
+        o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.45);
+      });
+    } else if (type === 'lose') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(185, now);
+      osc.frequency.linearRampToValueAtTime(58, now + 0.34);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.35);
+      osc.start(now); osc.stop(now + 0.36);
+    }
+  } catch (e) {}
+}
+
+// --- 2. 4 PREMIUM 3D VISUAL THEMES ---
+const THEMES = [
+  {
+    id: 'cyber', bodyCls: '', name: 'સાયબર નિયોન', desc: 'ડીપ સ્પેસ & નિયોન બ્લુ', dot: '#38bdf8',
+    tileTop: '#0f2247', tileSide: '#071229', tileBorder: 'rgba(56,189,248,0.42)',
+    pathTop: '#16a34a', pathSide: '#14532d', pathGlow: '#4ade80',
+    visitedTop: '#0284c7', visitedSide: '#0c4a6e', visitedGlow: '#38bdf8',
+    goalTop: '#eab308', goalGlow: '#facc15', orb1: '#ffffff', orb2: '#fde047', orb3: '#ea580c'
+  },
+  {
+    id: 'magma', bodyCls: 'th-magma', name: 'મેગ્મા ટેમ્પલ', desc: 'લાવા ગોલ્ડ & ઓબ્સિડિયન', dot: '#f97316',
+    tileTop: '#2b130b', tileSide: '#170804', tileBorder: 'rgba(249,115,22,0.42)',
+    pathTop: '#f59e0b', pathSide: '#78350f', pathGlow: '#fde047',
+    visitedTop: '#ea580c', visitedSide: '#7c2d12', visitedGlow: '#fb923c',
+    goalTop: '#22d3ee', goalGlow: '#38bdf8', orb1: '#ffffff', orb2: '#38bdf8', orb3: '#1d4ed8'
+  },
+  {
+    id: 'emerald', bodyCls: 'th-emerald', name: 'એમેરાલ્ડ ક્રિસ્ટલ', desc: 'મિસ્ટિક જેડ & મિન્ટ', dot: '#34d399',
+    tileTop: '#0a291f', tileSide: '#04140f', tileBorder: 'rgba(52,211,153,0.4)',
+    pathTop: '#10b981', pathSide: '#064e3b', pathGlow: '#6ee7b7',
+    visitedTop: '#0d9488', visitedSide: '#134e4a', visitedGlow: '#2dd4bf',
+    goalTop: '#facc15', goalGlow: '#fde047', orb1: '#ffffff', orb2: '#facc15', orb3: '#d97706'
+  },
+  {
+    id: 'galaxy', bodyCls: 'th-galaxy', name: 'રોયલ ગેલેક્સી', desc: 'એમેથિસ્ટ & મેજેન્ટા', dot: '#e879f9',
+    tileTop: '#211042', tileSide: '#110724', tileBorder: 'rgba(232,121,249,0.4)',
+    pathTop: '#a855f7', pathSide: '#581c87', pathGlow: '#e879f9',
+    visitedTop: '#ec4899', visitedSide: '#831843', visitedGlow: '#f472b6',
+    goalTop: '#facc15', goalGlow: '#fde047', orb1: '#ffffff', orb2: '#67e8f9', orb3: '#0284c7'
+  }
+];
+
+function getTheme() {
+  return THEMES.find(t => t.id === saveData.themeId) || THEMES[0];
+}
+
+// --- 3. CACHE / LOCALSTORAGE PERSISTENT SAVE SYSTEM ---
+const STORAGE_KEY = 'memory_path_3d_infinite_cache_v2';
+let saveData = {
+  maxUnlocked: 1,
+  currentLevel: 1,
+  stars: {},          // { "1": 3, "2": 2, ... }
+  bestScore: 0,
+  coins: 60,
+  powerups: { peek: 2, hint: 3, shield: 1 },
+  themeId: 'cyber',
+  soundOn: true,
+  showDpad: true
+};
+
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      saveData = {
+        ...saveData,
+        ...parsed,
+        powerups: { ...saveData.powerups, ...(parsed.powerups || {}) },
+        stars: parsed.stars || {}
+      };
+    }
+  } catch (e) {}
+  applyThemeClass();
+}
+
+function saveCache() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+  } catch (e) {}
+}
+
+function getTotalStars() {
+  return Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+}
+
+// --- 4. DETERMINISTIC SEEDED PRNG & INFINITE AUTO-LEVEL GENERATOR ---
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function getLevelMeta(lvl) {
+  let gridSize = 4, tier = 'પ્રાથમિક', memMs = 2400;
+  if (lvl <= 5) {
+    gridSize = 4; tier = 'શિખાઉ (4×4)'; memMs = 2450 - (lvl - 1) * 110;
+  } else if (lvl <= 15) {
+    gridSize = 5; tier = 'સાહસિક (5×5)'; memMs = 2650 - (lvl - 6) * 75;
+  } else if (lvl <= 35) {
+    gridSize = 6; tier = 'નિષ્ણાત (6×6)'; memMs = 2850 - (lvl - 16) * 45;
+  } else if (lvl <= 70) {
+    gridSize = 7; tier = 'માસ્ટર (7×7)'; memMs = 2950 - (lvl - 36) * 28;
+  } else {
+    gridSize = 8; tier = 'અનંત ગ્રાન્ડમાસ્ટર (8×8)'; memMs = Math.max(1550, 3000 - (lvl - 71) * 12);
+  }
+  memMs = Math.max(1250, memMs);
+  return { gridSize, tier, memMs };
+}
+
+// Guaranteed Clean, 1-Tile-Wide, Unambiguous Winding Path Generator (Infinite Levels!)
+function generateLevelData(lvl) {
+  const meta = getLevelMeta(lvl);
+  const N = meta.gridSize;
+  let bestPath = null;
+  let bestScore = -1;
+
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const rng = mulberry32(lvl * 7919 + attempt * 104729 + 31337);
+    const startX = Math.floor(rng() * N);
+    const p = [{ x: startX, y: N - 1 }];
+    const hasTile = (x, y) => p.some(pt => pt.x === x && pt.y === y);
+
+    let cx = startX, cy = N - 1;
+    let turns = 0;
+    let lastDir = 'U';
+    const turnBias = Math.min(0.72, 0.44 + lvl * 0.008);
+
+    while (cy > 0) {
+      const sideCandidates = [];
+      // Left: never touch row below (prevents confusing 2x2 blobs!)
+      if (cx > 0 && !hasTile(cx - 1, cy) && !hasTile(cx - 1, cy + 1)) {
+        sideCandidates.push({ x: cx - 1, y: cy, dir: 'L' });
+      }
+      // Right: never touch row below
+      if (cx < N - 1 && !hasTile(cx + 1, cy) && !hasTile(cx + 1, cy + 1)) {
+        sideCandidates.push({ x: cx + 1, y: cy, dir: 'R' });
+      }
+
+      let chosen = null;
+      if (sideCandidates.length > 0 && rng() < turnBias) {
+        chosen = sideCandidates[Math.floor(rng() * sideCandidates.length)];
+      } else {
+        chosen = { x: cx, y: cy - 1, dir: 'U' };
+      }
+
+      if (chosen.dir !== lastDir) turns++;
+      lastDir = chosen.dir;
+      cx = chosen.x; cy = chosen.y;
+      p.push({ x: cx, y: cy });
+    }
+
+    // Score candidate path for ideal engaging winding length
+    const targetLen = Math.round(N * 1.65 + Math.min(N, Math.floor(lvl / 12)));
+    const quality = turns * 3 - Math.abs(p.length - targetLen);
+    if (quality > bestScore) {
+      bestScore = quality;
+      bestPath = p;
+    }
+  }
+
+  // Place 1 to 3 Collectible Golden Coins along interior path tiles
+  const rngGem = mulberry32(lvl * 9973 + 551);
+  const gemIndices = [];
+  const gemCount = lvl === 1 ? 1 : Math.min(3, Math.floor((bestPath.length - 2) / 3));
+  for (let i = 1; i < bestPath.length - 1; i++) {
+    if (gemIndices.length < gemCount && rngGem() < 0.35) gemIndices.push(i);
+  }
+  if (gemIndices.length === 0 && bestPath.length > 2) {
+    gemIndices.push(Math.floor(bestPath.length / 2));
+  }
+
+  return {
+    level: lvl,
+    gridSize: N,
+    tier: meta.tier,
+    memMs: meta.memMs,
+    path: bestPath,
+    gems: gemIndices.map(idx => ({ ...bestPath[idx], collected: false }))
+  };
+}
+// --- 5. RUNTIME GAME STATE & VISUAL FX ---
+const canvas = document.getElementById('boardCanvas');
+const ctx = canvas.getContext('2d');
+const LOGICAL = 640;
+
+const game = {
+  phase: 'INTRO', // INTRO, MEMORIZE, PLAY, WIN, LOSE
+  levelData: null,
+  score: 0,
+  lives: 2,
+  mistakesInLvl: 0,
+  usedPowerupInLvl: false,
+  shieldActive: false,
+
+  // Player logical grid pos & smooth visual interpolated pos
+  player: { x: 0, y: 0, vx: 0, vy: 0, lookX: 0, lookY: -1, stepMaxIdx: 0 },
+  visitedKeys: new Set(),
+  wrongTile: null,
+
+  // Timers & Animations
+  memStartMs: 0,
+  playStartMs: 0,
+  peekUntilMs: 0,
+  hintTile: null,
+  hintUntilMs: 0,
+  shake: 0,
+  lastTs: 0,
+  levelMapPage: 0
+};
+
+let bgStars = [];
+let particles = [];
+let ripples = [];
+let floatTexts = [];
+
+function initBoardCanvas() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = LOGICAL * dpr;
+  canvas.height = LOGICAL * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  bgStars = [];
+  for (let i = 0; i < 42; i++) {
+    bgStars.push({
+      x: Math.random() * LOGICAL,
+      y: Math.random() * LOGICAL,
+      r: 0.8 + Math.random() * 1.8,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function getGridGeometry() {
+  const N = game.levelData ? game.levelData.gridSize : 4;
+  const pad = 28;
+  const gap = Math.max(5, Math.min(10, Math.round(44 / N)));
+  const usable = LOGICAL - pad * 2 - gap * (N - 1);
+  const tile = usable / N;
+  return { N, pad, gap, tile };
+}
+
+function cellToPx(gx, gy) {
+  const { pad, gap, tile } = getGridGeometry();
+  const x = pad + gx * (tile + gap);
+  const y = pad + gy * (tile + gap);
+  return { x, y, cx: x + tile / 2, cy: y + tile / 2, tile };
+}
+
+function spawnParticles(cx, cy, colors, count = 26) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+    const sp = 80 + Math.random() * 210;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 40,
+      r: 2.5 + Math.random() * 4.5,
+      color: colors[i % colors.length],
+      life: 1
+    });
+  }
+}
+
+function spawnRipple(cx, cy, color) {
+  ripples.push({ x: cx, y: cy, r: 10, color, life: 1 });
+}
+
+function addFloatText(text, cx, cy, color = '#facc15') {
+  floatTexts.push({ text, x: cx, y: cy - 12, color, life: 1 });
+}
+
+function roundRect(x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
+// --- 6. SINGLE SMOOTH 60FPS 3D RENDER LOOP ---
+function renderFrame(nowMs) {
+  requestAnimationFrame(renderFrame);
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (game.lastTs || nowMs)) / 1000));
+  game.lastTs = nowMs;
+
+  if (game.shake > 0) game.shake = Math.max(0, game.shake - 45 * dt);
+
+  // Smooth Orb Interpolation toward target cell
+  game.player.vx += (game.player.x - game.player.vx) * Math.min(1, dt * 16);
+  game.player.vy += (game.player.y - game.player.vy) * Math.min(1, dt * 16);
+
+  // Update Memorize Countdown Bar inside same smooth RAF loop!
+  if (game.phase === 'MEMORIZE' && game.levelData) {
+    const elapsed = nowMs - game.memStartMs;
+    const pct = Math.max(0, 100 - (elapsed / game.levelData.memMs) * 100);
+    document.getElementById('timerBar').style.width = `${pct.toFixed(1)}%`;
+    if (elapsed >= game.levelData.memMs) {
+      beginPlayPhase(nowMs);
+    }
+  }
+
+  const th = getTheme();
+  ctx.save();
+  if (game.shake > 0) {
+    ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
+  }
+  ctx.clearRect(-12, -12, LOGICAL + 24, LOGICAL + 24);
+
+  // Twinkling Space Particles behind Tiles
+  bgStars.forEach(s => {
+    const a = 0.16 + 0.36 * Math.abs(Math.sin(nowMs * 0.002 + s.tw));
+    ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  });
+
+  if (!game.levelData) {
+    ctx.restore();
+    return;
+  }
+
+  const { N, tile } = getGridGeometry();
+  const path = game.levelData.path;
+  const depth = Math.max(5, Math.min(10, tile * 0.1));
+  const rad = Math.max(8, Math.min(16, tile * 0.18));
+  const isPeeking = nowMs < game.peekUntilMs;
+  const isHinting = game.hintTile && nowMs < game.hintUntilMs;
+
+  // Memorize Wave Progress (lights up path sequentially like a glowing wave!)
+  const memProgress = game.phase === 'MEMORIZE'
+    ? Math.min(1.4, (nowMs - game.memStartMs) / Math.max(450, game.levelData.memMs * 0.45))
+    : 1;
+
+  // Draw All 3D Beveled Grid Tiles
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const c = cellToPx(x, y);
+      const key = `${x},${y}`;
+      const pathIdx = path.findIndex(pt => pt.x === x && pt.y === y);
+      const isPath = pathIdx !== -1;
+      const isStart = pathIdx === 0;
+      const isGoal = pathIdx === path.length - 1;
+      const isVisited = game.visitedKeys.has(key);
+      const isWrong = game.wrongTile && game.wrongTile.x === x && game.wrongTile.y === y;
+      const isHintCell = isHinting && game.hintTile.x === x && game.hintTile.y === y;
+
+      // Determine Tile Visual Style
+      let topCol = th.tileTop;
+      let sideCol = th.tileSide;
+      let strokeCol = th.tileBorder;
+      let glowCol = null;
+
+      const waveVisible = game.phase === 'MEMORIZE' && isPath && (pathIdx / path.length <= memProgress);
+
+      if (isWrong) {
+        topCol = '#dc2626'; sideCol = '#7f1d1d'; strokeCol = '#fca5a5'; glowCol = '#ef4444';
+      } else if (isGoal) {
+        topCol = th.goalTop; sideCol = '#854d0e'; strokeCol = '#fef08a'; glowCol = th.goalGlow;
+      } else if (waveVisible || isPeeking || (game.phase === 'LOSE' && isPath)) {
+        topCol = th.pathTop; sideCol = th.pathSide; strokeCol = '#bbf7d0'; glowCol = th.pathGlow;
+      } else if (isVisited) {
+        topCol = th.visitedTop; sideCol = th.visitedSide; strokeCol = '#bae6fd'; glowCol = th.visitedGlow;
+      } else if (isHintCell) {
+        const pulse = 0.5 + 0.5 * Math.sin(nowMs * 0.015);
+        topCol = `rgba(250, 204, 21, ${(0.45 + pulse * 0.4).toFixed(2)})`;
+        sideCol = '#92400e'; strokeCol = '#fef08a'; glowCol = '#facc15';
+      }
+
+      // 3D Extruded Bottom Shadow Lip
+      ctx.fillStyle = sideCol;
+      roundRect(c.x, c.y + depth, tile, tile - depth * 0.35, rad);
+      ctx.fill();
+
+      // Main 3D Top Face
+      ctx.save();
+      if (glowCol) {
+        ctx.shadowColor = glowCol;
+        ctx.shadowBlur = isGoal ? 18 : 13;
+      }
+      ctx.fillStyle = topCol;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = (glowCol || isStart) ? 2.2 : 1.3;
+      roundRect(c.x, c.y, tile, tile - depth * 0.4, rad);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Top Glass Specular Highlight Strip
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      roundRect(c.x + 5, c.y + 4, tile - 10, Math.max(5, tile * 0.14), rad * 0.5);
+      ctx.fill();
+
+      // Tile Badges: Start Flag, Goal Crown, Step Numbers during Memorize
+      if (isGoal) {
+        const bob = Math.sin(nowMs * 0.006) * 3;
+        ctx.font = `${Math.round(tile * 0.44)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('👑', c.cx, c.cy - 2 + bob);
+      } else if (isStart && game.phase === 'MEMORIZE') {
+        ctx.fillStyle = '#fff';
+        ctx.font = `900 ${Math.max(10, Math.round(tile * 0.22))}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('START', c.cx, c.cy);
+      } else if (waveVisible && pathIdx > 0 && pathIdx < path.length - 1) {
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `900 ${Math.max(11, Math.round(tile * 0.26))}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(pathIdx), c.cx, c.cy);
+      } else if (isWrong) {
+        ctx.fillStyle = '#fff';
+        ctx.font = `900 ${Math.round(tile * 0.42)}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('✖', c.cx, c.cy);
+      }
+    }
+  }
+
+  // Draw Collectible Bonus Coins on Path (Visible during Memorize, Peek, or when adjacent!)
+  game.levelData.gems.forEach(gem => {
+    if (gem.collected) return;
+    const dist = Math.abs(gem.x - game.player.x) + Math.abs(gem.y - game.player.y);
+    const showGem = game.phase === 'MEMORIZE' || isPeeking || dist <= 1;
+    if (!showGem) return;
+    const gc = cellToPx(gem.x, gem.y);
+    const spinW = Math.max(4, Math.abs(Math.cos(nowMs * 0.005)) * (tile * 0.2));
+    ctx.save();
+    ctx.fillStyle = '#facc15';
+    ctx.strokeStyle = '#fef9c3';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = '#facc15';
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.ellipse(gc.cx, gc.cy - 4 + Math.sin(nowMs * 0.007) * 3, spinW, tile * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
+
+  // Draw Cute Expressive Glowing Player Orb
+  if (game.phase !== 'INTRO') {
+    const pCell = cellToPx(game.player.vx, game.player.vy);
+    const bounce = Math.sin(nowMs * 0.008) * 4;
+    const r = Math.max(13, tile * 0.32);
+    const orbY = pCell.cy - 6 + bounce;
+
+    // Ground Contact Shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(pCell.cx, pCell.cy + r * 0.65, r * 0.95, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Active Shield Aura
+    if (game.shieldActive) {
+      ctx.save();
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = '#facc15';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(pCell.cx, orbY, r + 7 + Math.sin(nowMs * 0.01) * 2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3D Spherical Orb Body
+    const grad = ctx.createRadialGradient(pCell.cx - r * 0.32, orbY - r * 0.35, r * 0.12, pCell.cx, orbY, r);
+    grad.addColorStop(0, th.orb1);
+    grad.addColorStop(0.35, th.orb2);
+    grad.addColorStop(1, th.orb3);
+    ctx.save();
+    ctx.fillStyle = grad;
+    ctx.shadowColor = th.orb2;
+    ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(pCell.cx, orbY, r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Cute Blinking Eyes looking in movement direction!
+    const blinking = (nowMs % 3400) > 3270;
+    const exOff = game.player.lookX * (r * 0.16);
+    const eyOff = game.player.lookY * (r * 0.14);
+    const eyeSep = r * 0.34;
+    const eyeR = Math.max(2.5, r * 0.17);
+
+    ctx.fillStyle = '#0f172a';
+    if (blinking) {
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(pCell.cx - eyeSep - eyeR + exOff, orbY - 2 + eyOff);
+      ctx.lineTo(pCell.cx - eyeSep + eyeR + exOff, orbY - 2 + eyOff);
+      ctx.moveTo(pCell.cx + eyeSep - eyeR + exOff, orbY - 2 + eyOff);
+      ctx.lineTo(pCell.cx + eyeSep + eyeR + exOff, orbY - 2 + eyOff);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(pCell.cx - eyeSep + exOff, orbY - 2 + eyOff, eyeR, 0, Math.PI * 2);
+      ctx.arc(pCell.cx + eyeSep + exOff, orbY - 2 + eyOff, eyeR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(pCell.cx - eyeSep - 1 + exOff, orbY - 3.5 + eyOff, eyeR * 0.38, 0, Math.PI * 2);
+      ctx.arc(pCell.cx + eyeSep - 1 + exOff, orbY - 3.5 + eyOff, eyeR * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Render Expanding Ripples, Sparkle Particles & Floating Popups
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i];
+    rp.r += 140 * dt; rp.life -= dt * 1.8;
+    if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = rp.life;
+    ctx.strokeStyle = rp.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 360 * dt; p.life -= dt * 1.4;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (let i = floatTexts.length - 1; i >= 0; i--) {
+    const ft = floatTexts[i];
+    ft.y -= 52 * dt; ft.life -= dt * 1.05;
+    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = ft.life;
+    ctx.fillStyle = ft.color;
+    ctx.font = '900 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 6;
+    ctx.fillText(ft.text, ft.x, ft.y);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+// --- 7. HUD SYNC & PHASE BANNER ---
+function updateHUD() {
+  document.getElementById('hudLevel').textContent = saveData.currentLevel;
+  document.getElementById('hudScore').textContent = game.score;
+  document.getElementById('hudCoins').textContent = saveData.coins;
+  document.getElementById('hudLives').textContent = '❤️'.repeat(Math.max(0, game.lives)) + '🖤'.repeat(Math.max(0, 2 - game.lives));
+
+  document.getElementById('cntPeek').textContent = saveData.powerups.peek > 0 ? saveData.powerups.peek : '15🪙';
+  document.getElementById('cntHint').textContent = saveData.powerups.hint > 0 ? saveData.powerups.hint : '10🪙';
+  document.getElementById('cntShield').textContent = saveData.powerups.shield > 0 ? saveData.powerups.shield : '20🪙';
+
+  const canUsePU = game.phase === 'PLAY';
+  document.getElementById('puPeek').disabled = !canUsePU || (saveData.powerups.peek <= 0 && saveData.coins < 15);
+  document.getElementById('puHint').disabled = !canUsePU || (saveData.powerups.hint <= 0 && saveData.coins < 10);
+  document.getElementById('puShield').disabled = !canUsePU || game.shieldActive || (saveData.powerups.shield <= 0 && saveData.coins < 20);
+  document.getElementById('puShield').classList.toggle('active-shield', game.shieldActive);
+
+  document.getElementById('dpadWrap').style.display = saveData.showDpad ? 'flex' : 'none';
+}
+
+function setPhaseBanner(text, cls = '') {
+  const el = document.getElementById('phaseBanner');
+  el.textContent = text;
+  el.className = cls;
+}
+
+function closeAllOverlays() {
+  ['introOverlay', 'levelOverlay', 'winOverlay', 'loseOverlay', 'themeOverlay'].forEach(id => {
+    document.getElementById(id).classList.remove('open');
+  });
+}
+
+// --- 8. LOAD & START ANY AUTO-GENERATED LEVEL ---
+function startLevel(lvlNum) {
+  initAudio();
+  closeAllOverlays();
+
+  saveData.currentLevel = lvlNum;
+  saveCache();
+
+  game.levelData = generateLevelData(lvlNum);
+  const startPt = game.levelData.path[0];
+
+  game.player = {
+    x: startPt.x, y: startPt.y,
+    vx: startPt.x, vy: startPt.y,
+    lookX: 0, lookY: -1,
+    stepMaxIdx: 0
+  };
+  game.visitedKeys = new Set([`${startPt.x},${startPt.y}`]);
+  game.wrongTile = null;
+  game.lives = 2;
+  game.mistakesInLvl = 0;
+  game.usedPowerupInLvl = false;
+  game.shieldActive = false;
+  game.peekUntilMs = 0;
+  game.hintTile = null;
+  game.hintUntilMs = 0;
+
+  game.phase = 'MEMORIZE';
+  game.memStartMs = performance.now();
+  document.getElementById('timerBar').style.width = '100%';
+  setPhaseBanner(`👀 લેવલ ${lvlNum} (${game.levelData.tier}) — રસ્તો યાદ રાખો!`);
+  updateHUD();
+}
+
+function beginPlayPhase(nowMs) {
+  game.phase = 'PLAY';
+  game.playStartMs = nowMs;
+  document.getElementById('timerBar').style.width = '0%';
+  setPhaseBanner('🚀 ચાલો! યાદ રાખેલા રસ્તે 👑 સુધી પહોંચો!', 'go');
+  updateHUD();
+}
+
+// --- 9. PLAYER MOVEMENT, SHIELD & WIN/FAIL LOGIC ---
+function moveStep(dx, dy) {
+  if (game.phase !== 'PLAY' || !game.levelData) return;
+  const N = game.levelData.gridSize;
+  const nx = game.player.x + dx;
+  const ny = game.player.y + dy;
+  if (nx < 0 || nx >= N || ny < 0 || ny >= N) return;
+
+  game.player.lookX = dx;
+  game.player.lookY = dy;
+
+  const path = game.levelData.path;
+  const pathIdx = path.findIndex(pt => pt.x === nx && pt.y === ny);
+  const targetPx = cellToPx(nx, ny);
+
+  if (pathIdx !== -1) {
+    // SAFE STEP ON PATH!
+    if (navigator.vibrate) navigator.vibrate(10);
+    game.player.x = nx;
+    game.player.y = ny;
+    const key = `${nx},${ny}`;
+    const isNewStep = !game.visitedKeys.has(key);
+    game.visitedKeys.add(key);
+
+    if (pathIdx > game.player.stepMaxIdx) game.player.stepMaxIdx = pathIdx;
+    playSound('step', pathIdx);
+    spawnRipple(targetPx.cx, targetPx.cy, getTheme().visitedGlow);
+
+    if (isNewStep) {
+      game.score += 10;
+      addFloatText('+10', targetPx.cx, targetPx.cy, '#4ade80');
+    }
+
+    // Check Bonus Coin Collection
+    game.levelData.gems.forEach(gem => {
+      if (!gem.collected && gem.x === nx && gem.y === ny) {
+        gem.collected = true;
+        saveData.coins += 10;
+        playSound('coin');
+        spawnParticles(targetPx.cx, targetPx.cy, ['#facc15', '#fef08a', '#fb923c'], 16);
+        addFloatText('+10 🪙', targetPx.cx, targetPx.cy - 18, '#facc15');
+      }
+    });
+
+    // Clear hint if stepped onto it
+    if (game.hintTile && game.hintTile.x === nx && game.hintTile.y === ny) {
+      game.hintTile = null;
+    }
+
+    // CHECK LEVEL WIN (Reached Crown Portal!)
+    if (pathIdx === path.length - 1) {
+      handleLevelWin(targetPx);
+    } else {
+      updateHUD();
+    }
+
+  } else {
+    // WRONG TILE!
+    if (game.shieldActive) {
+      // Shield absorbs 1 mistake!
+      game.shieldActive = false;
+      playSound('shield');
+      game.shake = 12;
+      spawnRipple(targetPx.cx, targetPx.cy, '#facc15');
+      addFloatText('🛡️ શિલ્ડે બચાવ્યું!', targetPx.cx, targetPx.cy, '#facc15');
+      setPhaseBanner('🛡️ શિલ્ડે તમને ખોટા પગલાથી બચાવી લીધા!', 'warn');
+      updateHUD();
+      return;
+    }
+
+    game.mistakesInLvl++;
+    game.lives--;
+    game.shake = 18;
+    game.wrongTile = { x: nx, y: ny };
+    playSound('lose');
+    if (navigator.vibrate) navigator.vibrate(140);
+    spawnParticles(targetPx.cx, targetPx.cy, ['#ef4444', '#f97316', '#fca5a5'], 22);
+
+    if (game.lives > 0) {
+      // Second chance! Keep player on last safe tile and flash error tile briefly
+      addFloatText('❌ -1 ❤️', targetPx.cx, targetPx.cy, '#f87171');
+      setPhaseBanner('⚠️ ખોટું પગલું! ૧ લાઇફ બાકી છે — ધ્યાનથી ચાલો!', 'warn');
+      updateHUD();
+      setTimeout(() => {
+        if (game.phase === 'PLAY') game.wrongTile = null;
+      }, 650);
+    } else {
+      handleLevelLose();
+    }
+  }
+}
+
+function handleLevelWin(goalPx) {
+  game.phase = 'WIN';
+  playSound('win');
+  if (navigator.vibrate) navigator.vibrate([45, 45, 70]);
+  spawnParticles(goalPx.cx, goalPx.cy, ['#facc15', '#22c55e', '#38bdf8', '#e879f9', '#ffffff'], 48);
+
+  const elapsedSec = Math.max(0.5, (performance.now() - game.playStartMs) / 1000);
+  const lvl = game.levelData.level;
+
+  // Star Rating (3 Stars = No mistakes & No powerups; 2 Stars = 1 mistake/powerup; 1 Star = Cleared)
+  let stars = 3;
+  if (game.mistakesInLvl > 0 || game.usedPowerupInLvl) stars = 2;
+  if (game.mistakesInLvl > 0 && game.usedPowerupInLvl) stars = 1;
+
+  const levelPts = 50 + lvl * 10 + stars * 20;
+  const bonusCoins = 12 + stars * 5;
+  game.score += levelPts;
+  saveData.coins += bonusCoins;
+
+  // Save Highest Stars & Auto-Unlock Next Infinite Level in Cache!
+  const prevStars = saveData.stars[String(lvl)] || 0;
+  if (stars > prevStars) saveData.stars[String(lvl)] = stars;
+  if (lvl >= saveData.maxUnlocked) saveData.maxUnlocked = lvl + 1;
+  if (game.score > saveData.bestScore) saveData.bestScore = game.score;
+
+  // Gift +1 free Hint every 5 new levels!
+  if (lvl % 5 === 0 && prevStars === 0) {
+    saveData.powerups.hint++;
+  }
+  saveCache();
+  updateHUD();
+
+  // Populate Win Overlay
+  document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('winTitle').textContent = `લેવલ ${lvl} પાર! 🎉`;
+  document.getElementById('winSub').textContent = `લેવલ ${lvl + 1} અનલોક થઈ ગયું છે અને કેશમાં સેવ થઈ ગયું છે!`;
+  document.getElementById('winPts').textContent = `+${levelPts}`;
+  document.getElementById('winCoins').textContent = `+${bonusCoins} 🪙`;
+  document.getElementById('winTime').textContent = `${elapsedSec.toFixed(1)}s`;
+
+  setTimeout(() => {
+    document.getElementById('winOverlay').classList.add('open');
+  }, 550);
+}
+
+function handleLevelLose() {
+  game.phase = 'LOSE';
+  if (game.score > saveData.bestScore) saveData.bestScore = game.score;
+  saveCache();
+  updateHUD();
+  setPhaseBanner('💥 ખોટો રસ્તો! સાચો રસ્તો નકશા પર જુઓ.', 'warn');
+
+  document.getElementById('loseLvl').textContent = game.levelData.level;
+  document.getElementById('loseScore').textContent = game.score;
+  document.getElementById('loseBest').textContent = saveData.bestScore;
+
+  setTimeout(() => {
+    document.getElementById('loseOverlay').classList.add('open');
+  }, 850);
+}
+// --- 10. POWER-UPS ENGINE (PEEK, HINT, SHIELD — FREE OR BUY WITH COINS) ---
+function consumePowerup(key, cost) {
+  if (saveData.powerups[key] > 0) {
+    saveData.powerups[key]--;
+    saveCache();
+    return true;
+  }
+  if (saveData.coins >= cost) {
+    saveData.coins -= cost;
+    saveCache();
+    return true;
+  }
+  return false;
+}
+
+document.getElementById('puPeek').onclick = () => {
+  if (game.phase !== 'PLAY') return;
+  if (!consumePowerup('peek', 15)) return;
+  game.usedPowerupInLvl = true;
+  game.peekUntilMs = performance.now() + 1250;
+  playSound('power');
+  setPhaseBanner('👁️ ૧.૨ સેકન્ડ માટે રસ્તો ફરી ચમક્યો — જલ્દી જુઓ!');
+  updateHUD();
+};
+
+document.getElementById('puHint').onclick = () => {
+  if (game.phase !== 'PLAY' || !game.levelData) return;
+  const path = game.levelData.path;
+  // Find exact next unvisited tile adjacent to current player position
+  const curIdx = path.findIndex(pt => pt.x === game.player.x && pt.y === game.player.y);
+  const nextPt = path[Math.min(path.length - 1, curIdx + 1)];
+  if (!nextPt) return;
+  if (!consumePowerup('hint', 10)) return;
+  game.usedPowerupInLvl = true;
+  game.hintTile = { x: nextPt.x, y: nextPt.y };
+  game.hintUntilMs = performance.now() + 3500;
+  playSound('power');
+  const px = cellToPx(nextPt.x, nextPt.y);
+  spawnRipple(px.cx, px.cy, '#facc15');
+  setPhaseBanner('🧭 આગળનું સાચું પગલું પીળા રંગથી ચમકી રહ્યું છે!');
+  updateHUD();
+};
+
+document.getElementById('puShield').onclick = () => {
+  if (game.phase !== 'PLAY' || game.shieldActive) return;
+  if (!consumePowerup('shield', 20)) return;
+  game.shieldActive = true;
+  playSound('power');
+  setPhaseBanner('🛡️ શિલ્ડ સક્રિય! ૧ ખોટા પગલાથી સુરક્ષિત.', 'go');
+  updateHUD();
+};
+
+// --- 11. INFINITE LEVEL MAP BROWSER (20 LEVELS PER PAGE, UNLIMITED PAGES!) ---
+const PAGE_SIZE = 20;
+
+function openLevelMap() {
+  game.levelMapPage = Math.floor((saveData.maxUnlocked - 1) / PAGE_SIZE);
+  renderLevelMapPage();
+  document.getElementById('levelOverlay').classList.add('open');
+}
+
+function renderLevelMapPage() {
+  const startLvl = game.levelMapPage * PAGE_SIZE + 1;
+  const endLvl = startLvl + PAGE_SIZE - 1;
+  const maxViewablePage = Math.floor((saveData.maxUnlocked + 19) / PAGE_SIZE);
+
+  document.getElementById('levelPageInfo').textContent = `લેવલ ${startLvl} – ${endLvl}  |  કુલ ⭐ ${getTotalStars()}`;
+  document.getElementById('btnPrevPage').disabled = game.levelMapPage <= 0;
+  document.getElementById('btnNextPage').disabled = game.levelMapPage >= maxViewablePage;
+
+  const grid = document.getElementById('levelGrid');
+  grid.innerHTML = '';
+
+  for (let l = startLvl; l <= endLvl; l++) {
+    const unlocked = l <= saveData.maxUnlocked;
+    const st = saveData.stars[String(l)] || 0;
+    const isCurrent = l === saveData.maxUnlocked;
+    const meta = getLevelMeta(l);
+
+    const cell = document.createElement('button');
+    cell.className = `lvl-cell ${!unlocked ? 'locked' : ''} ${st > 0 ? 'cleared' : ''} ${isCurrent ? 'current' : ''}`;
+    cell.innerHTML = `
+      <span class="lvl-num">${unlocked ? l : '🔒'}</span>
+      <span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span>
+      <span class="lvl-tag">${meta.gridSize}×${meta.gridSize}</span>
+    `;
+    if (unlocked) {
+      cell.onclick = () => startLevel(l);
+    }
+    grid.appendChild(cell);
+  }
+}
+
+document.getElementById('btnPrevPage').onclick = () => {
+  if (game.levelMapPage > 0) { game.levelMapPage--; renderLevelMapPage(); }
+};
+document.getElementById('btnNextPage').onclick = () => {
+  game.levelMapPage++; renderLevelMapPage();
+};
+document.getElementById('btnLevels').onclick = openLevelMap;
+document.getElementById('btnOpenLevelsIntro').onclick = openLevelMap;
+document.getElementById('btnCloseLevels').onclick = () => document.getElementById('levelOverlay').classList.remove('open');
+
+// --- 12. 3D THEME PICKER & INTRO SYNC ---
+function applyThemeClass() {
+  document.body.className = getTheme().bodyCls;
+}
+
+function renderThemeModal() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = THEMES.map(t => `
+    <button class="theme-card ${saveData.themeId === t.id ? 'active' : ''}" data-tid="${t.id}">
+      <span class="th-dot" style="background:${t.dot};"></span>
+      <div>
+        <div class="th-name">${t.name}</div>
+        <div class="th-desc">${t.desc}</div>
+      </div>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('.theme-card').forEach(c => {
+    c.onclick = () => {
+      saveData.themeId = c.dataset.tid;
+      saveCache();
+      applyThemeClass();
+      renderThemeModal();
+    };
+  });
+}
+
+function syncIntroOverlay() {
+  document.getElementById('introMaxLvl').textContent = saveData.maxUnlocked;
+  document.getElementById('introStars').textContent = `${getTotalStars()} ⭐`;
+  document.getElementById('introBest').textContent = saveData.bestScore;
+  document.getElementById('btnPlayContinue').textContent = saveData.maxUnlocked > 1
+    ? `લેવલ ${saveData.maxUnlocked} ચાલુ રાખો ▶️`
+    : 'લેવલ 1 શરૂ કરો ▶️';
+}
+
+document.getElementById('btnThemes').onclick = () => { renderThemeModal(); document.getElementById('themeOverlay').classList.add('open'); };
+document.getElementById('btnOpenThemesIntro').onclick = () => { renderThemeModal(); document.getElementById('themeOverlay').classList.add('open'); };
+document.getElementById('btnCloseThemes').onclick = () => document.getElementById('themeOverlay').classList.remove('open');
+
+document.getElementById('btnResetSave').onclick = () => {
+  if (confirm('શું તમે ખરેખર તમારા બધા સેવ થયેલા લેવલ, સ્ટાર અને સિક્કા રીસેટ કરવા માંગો છો?')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    saveData = {
+      maxUnlocked: 1, currentLevel: 1, stars: {}, bestScore: 0, coins: 60,
+      powerups: { peek: 2, hint: 3, shield: 1 }, themeId: 'cyber', soundOn: true, showDpad: true
+    };
+    game.score = 0;
+    applyThemeClass();
+    renderThemeModal();
+    syncIntroOverlay();
+    updateHUD();
+    document.getElementById('themeOverlay').classList.remove('open');
+    document.getElementById('introOverlay').classList.add('open');
+  }
+};
+// --- 13. UNIFIED INPUTS: DIRECT ADJACENT TILE TAP, SWIPE & KEYBOARD ---
+let swipeStart = null;
+
+function getCanvasLogicalCoords(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * LOGICAL,
+    y: ((clientY - rect.top) / rect.height) * LOGICAL
+  };
+}
+
+function handleBoardTap(clientX, clientY) {
+  if (game.phase !== 'PLAY' || !game.levelData) return;
+  const pt = getCanvasLogicalCoords(clientX, clientY);
+  const { N, pad, gap, tile } = getGridGeometry();
+
+  const gx = Math.floor((pt.x - pad) / (tile + gap));
+  const gy = Math.floor((pt.y - pad) / (tile + gap));
+  if (gx < 0 || gx >= N || gy < 0 || gy >= N) return;
+
+  const dx = gx - game.player.x;
+  const dy = gy - game.player.y;
+  // Direct tap on an orthogonally adjacent tile moves there immediately!
+  if (Math.abs(dx) + Math.abs(dy) === 1) {
+    moveStep(dx, dy);
+  }
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  swipeStart = { x: e.clientX, y: e.clientY };
+});
+
+canvas.addEventListener('pointerup', (e) => {
+  if (!swipeStart) return;
+  const dx = e.clientX - swipeStart.x;
+  const dy = e.clientY - swipeStart.y;
+  const dist = Math.hypot(dx, dy);
+  swipeStart = null;
+
+  if (dist >= 28) {
+    // Smooth 4-way Touch / Mouse Swipe!
+    if (Math.abs(dx) > Math.abs(dy)) moveStep(dx > 0 ? 1 : -1, 0);
+    else moveStep(0, dy > 0 ? 1 : -1);
+  } else {
+    // Crisp Tap on adjacent tile!
+    handleBoardTap(e.clientX, e.clientY);
+  }
+});
+
+canvas.addEventListener('pointercancel', () => { swipeStart = null; });
+
+window.addEventListener('keydown', (e) => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') moveStep(0, -1);
+  else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') moveStep(0, 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') moveStep(-1, 0);
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') moveStep(1, 0);
+});
+
+// --- 14. NAVIGATION, FULLSCREEN & HUD BUTTONS ---
+function tryEnterFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    tryEnterFullscreen();
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+}
+
+document.getElementById('btnFs').onclick = toggleFullscreen;
+
+document.getElementById('btnSound').onclick = () => {
+  saveData.soundOn = !saveData.soundOn;
+  saveCache();
+  document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+};
+
+document.getElementById('btnToggleDpad').onclick = () => {
+  saveData.showDpad = !saveData.showDpad;
+  saveCache();
+  updateHUD();
+};
+
+document.getElementById('btnHome').onclick = () => {
+  game.phase = 'INTRO';
+  closeAllOverlays();
+  syncIntroOverlay();
+  document.getElementById('introOverlay').classList.add('open');
+};
+
+document.getElementById('btnPlayContinue').onclick = () => {
+  tryEnterFullscreen();
+  startLevel(saveData.maxUnlocked);
+};
+
+document.getElementById('btnNextLvl').onclick = () => startLevel(game.levelData.level + 1);
+document.getElementById('btnReplayWin').onclick = () => startLevel(game.levelData.level);
+document.getElementById('btnMapFromWin').onclick = () => { closeAllOverlays(); openLevelMap(); };
+
+document.getElementById('btnRetryLvl').onclick = () => startLevel(game.levelData.level);
+document.getElementById('btnMapFromLose').onclick = () => { closeAllOverlays(); openLevelMap(); };
+document.getElementById('btnHomeLose').onclick = () => {
+  game.phase = 'INTRO';
+  closeAllOverlays();
+  syncIntroOverlay();
+  document.getElementById('introOverlay').classList.add('open');
+};
+
+// --- 15. INITIALIZE GAME ---
+loadCache();
+initBoardCanvas();
+document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+game.levelData = generateLevelData(saveData.maxUnlocked);
+syncIntroOverlay();
+updateHUD();
+requestAnimationFrame(renderFrame);
+</script>
+</body>
+</html>
