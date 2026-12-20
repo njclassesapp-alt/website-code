@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Word Ninja PRO - ગુજરાતી વ્યાકરણ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --neon-cyan: #00f2fe;
+    --neon-blue: #4facfe;
+    --neon-pink: #ff2a85;
+    --neon-gold: #ffd700;
+    --neon-green: #00ffaa;
+    --bg-dark: #070712;
+    --glass-bg: rgba(16, 20, 40, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    color: #fff;
+    font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 35%, #191c3a 0%, #0a0b1a 60%, #04040a 100%);
+    overflow: hidden;
+}
+
+#ad-banner-container {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: #05050a;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-container.show-ad #ad-banner-container {
+    display: flex;
+}
+
+#game-container.show-ad #gameCanvas,
+#game-container.show-ad .ui-layer,
+#game-container.show-ad .fx-overlay {
+    top: 55px !important;
+    height: calc(100% - 55px) !important;
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    z-index: 1;
+}
+
+.fx-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    z-index: 4;
+}
+
+#damage-overlay {
+    background: radial-gradient(circle, rgba(255, 0, 50, 0.08) 35%, rgba(255, 0, 50, 0.78) 100%);
+}
+
+#freeze-overlay {
+    background: radial-gradient(circle, rgba(0, 225, 255, 0.05) 40%, rgba(0, 210, 255, 0.45) 100%);
+    box-shadow: inset 0 0 60px rgba(0, 242, 254, 0.6);
+}
+
+#fever-overlay {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.03) 45%, rgba(255, 140, 0, 0.35) 100%);
+    box-shadow: inset 0 0 50px rgba(255, 215, 0, 0.55);
+}
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    pointer-events: auto;
+    flex-wrap: wrap;
+}
+
+.hud-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.glass-pill {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 6px 12px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.3px;
+}
+
+.pill-score { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 242, 254, 0.7); }
+.pill-level { color: var(--neon-green); text-shadow: 0 0 10px rgba(0, 255, 170, 0.7); }
+.pill-coins { color: var(--neon-gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+.pill-lives { color: #ff4d79; text-shadow: 0 0 10px rgba(255, 77, 121, 0.8); letter-spacing: 2px; }
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(20, 24, 48, 0.75);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.icon-btn:active { transform: scale(0.9); }
+
+#fever-bar-wrap {
+    width: 180px;
+    max-width: 55vw;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    margin: 8px auto 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: none;
+}
+
+#fever-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f2fe, #00ffaa, #ffd700, #ff2a85);
+    border-radius: 10px;
+    transition: width 0.2s ease;
+    box-shadow: 0 0 12px #ffd700;
+}
+
+#target-word-container {
+    margin: 10px auto 0 auto;
+    text-align: center;
+    display: none;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.target-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: linear-gradient(180deg, rgba(35, 38, 70, 0.92), rgba(14, 15, 32, 0.95));
+    border: 2px solid var(--neon-gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 215, 0, 0.45), inset 0 0 16px rgba(255, 215, 0, 0.2);
+    padding: 8px 26px 10px 26px;
+    border-radius: 24px;
+    animation: targetPulse 2.2s infinite ease-in-out;
+}
+
+#target-mode-tag {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--neon-gold);
+    background: rgba(255, 215, 0, 0.15);
+    padding: 2px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+#target-word {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 242, 254, 0.6);
+}
+
+#combo-badge {
+    position: absolute;
+    top: 138px;
+    right: 16px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    box-shadow: 0 0 20px rgba(255, 106, 0, 0.8);
+    transform: scale(0);
+    transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    z-index: 15;
+}
+
+#combo-badge.show { transform: scale(1); }
+
+.center-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 430px;
+    max-height: 88vh;
+    overflow-y: auto;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 24px 20px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(22, 26, 54, 0.92), rgba(10, 12, 26, 0.95));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(0, 242, 254, 0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.88), inset 0 0 35px rgba(0, 242, 254, 0.12);
+    text-align: center;
+    z-index: 25;
+}
+
+.title-neon {
+    margin: 0;
+    font-size: 2.15rem;
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #ffffff 0%, #00f2fe 50%, #ffd700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(0, 242, 254, 0.65));
+}
+
+.subtitle {
+    margin: 0;
+    color: #d6e4ff;
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+.stats-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+.stat-chip {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #e8f1ff;
+}
+
+.selector-label {
+    font-size: 0.82rem;
+    color: #9bb4dc;
+    font-weight: 700;
+    margin-bottom: -6px;
+    letter-spacing: 0.4px;
+}
+
+.pill-selector {
+    display: flex;
+    gap: 7px;
+    width: 100%;
+    justify-content: center;
+}
+
+.choice-btn {
+    flex: 1;
+    padding: 9px 6px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cfe0ff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.choice-btn.active {
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.28), rgba(79, 172, 254, 0.28));
+    border-color: var(--neon-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(0, 242, 254, 0.4);
+}
+.btn {
+    width: 100%;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: 900;
+    cursor: pointer;
+    letter-spacing: 0.6px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:active { transform: scale(0.95) translateY(2px); }
+
+.btn-play {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 55%, #00c6ff 100%);
+    color: #04101e;
+    box-shadow: 0 10px 24px rgba(0, 242, 254, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn-shop {
+    background: linear-gradient(135deg, #9d50bb 0%, #6e48aa 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 20px rgba(157, 80, 187, 0.4);
+}
+
+.btn-ad {
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    color: #1f1100;
+    box-shadow: 0 8px 20px rgba(255, 210, 0, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e4ecff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.blade-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.blade-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 12px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.blade-card.equipped {
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 170, 0.14);
+    box-shadow: 0 0 18px rgba(0, 255, 170, 0.35);
+}
+
+.blade-preview {
+    width: 70%;
+    height: 7px;
+    border-radius: 10px;
+}
+
+.blade-name { font-size: 0.88rem; font-weight: 800; color: #fff; }
+.blade-status { font-size: 0.76rem; font-weight: 700; color: var(--neon-gold); }
+
+.review-card {
+    width: 100%;
+    background: rgba(0, 242, 254, 0.09);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    border-radius: 16px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+#review-title {
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+#review-answers {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.powerup-legend {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    color: #b7c8e8;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 10px;
+    border-radius: 12px;
+    width: 100%;
+}
+
+#countdown-screen {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+#countdown-text {
+    font-size: 5.5rem;
+    margin: 0;
+    font-weight: 900;
+    color: var(--neon-gold);
+    text-shadow: 0 0 25px #ffd700, 0 0 50px #ff7b00;
+    animation: popCount 0.85s ease-out infinite;
+}
+
+@keyframes targetPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes popCount {
+    0% { transform: scale(0.6); opacity: 0.4; }
+    50% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+@media (max-width: 480px) {
+    .glass-pill { padding: 5px 9px; font-size: 0.82rem; }
+    #target-word { font-size: 1.42rem; }
+    .title-neon { font-size: 1.85rem; }
+    .center-screen { padding: 18px 15px; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="ad-banner-container">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1628441013593322" crossorigin="anonymous"></script>
+        <ins class="adsbygoogle"
+             style="display:inline-block;width:320px;height:50px"
+             data-ad-client="ca-pub-1628441013593322"
+             data-ad-slot="1454627676"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <div id="damage-overlay" class="fx-overlay"></div>
+    <div id="freeze-overlay" class="fx-overlay"></div>
+    <div id="fever-overlay" class="fx-overlay"></div>
+
+    <div class="ui-layer" id="ui-layer">
+        <div class="top-bar" id="hud-bar" style="visibility: hidden;">
+            <div class="hud-group">
+                <div class="glass-pill pill-score" id="score-display">🎯 0</div>
+                <div class="glass-pill pill-level" id="level-display">⚡ Lv.1</div>
+                <div class="glass-pill pill-coins" id="coins-display">🪙 0</div>
+            </div>
+            <div class="hud-group">
+                <div class="glass-pill pill-lives" id="lives-display">❤️❤️❤️</div>
+                <button class="icon-btn" id="sound-btn" title="અવાજ">🔊</button>
+                <button class="icon-btn" id="pause-btn" title="રોકો">⏸️</button>
+                <button class="icon-btn" id="fullscreen-btn" title="ફુલસ્ક્રીન">⛶</button>
+            </div>
+        </div>
+
+        <div id="fever-bar-wrap"><div id="fever-bar-fill"></div></div>
+
+        <div id="target-word-container">
+            <div class="target-box">
+                <span id="target-mode-tag">સમાનાર્થી શોધો ⚔️</span>
+                <span id="target-word">સૂર્ય</span>
+            </div>
+        </div>
+
+        <div id="combo-badge">🔥 COMBO x2</div>
+
+        <div class="center-screen" id="menu-screen">
+            <h1 class="title-neon">⚔️ Word Ninja PRO</h1>
+            <p class="subtitle">ગુજરાતી વ્યાકરણનો સુપર નિન્જા પડકાર!</p>
+
+            <div class="stats-row">
+                <div class="stat-chip" id="menu-best">🏆 બેસ્ટ: 0</div>
+                <div class="stat-chip" id="menu-coins">🪙 સિક્કા: 0</div>
+            </div>
+
+            <div class="selector-label">ગેમ મોડ પસંદ કરો</div>
+            <div class="pill-selector" id="mode-selector">
+                <button class="choice-btn active" data-mode="synonym">સમાનાર્થી</button>
+                <button class="choice-btn" data-mode="antonym">વિરુદ્ધાર્થી</button>
+                <button class="choice-btn" data-mode="mix">મિક્સ 🔥</button>
+            </div>
+
+            <div class="selector-label">મુશ્કેલી સ્તર</div>
+            <div class="pill-selector" id="diff-selector">
+                <button class="choice-btn" data-diff="easy">સરળ</button>
+                <button class="choice-btn active" data-diff="medium">મધ્યમ</button>
+                <button class="choice-btn" data-diff="hard">નિન્જા</button>
+            </div>
+
+            <div class="powerup-legend">
+                <span>❄️ ધીમી ગતિ</span>
+                <span>❤️ +1 લાઈફ</span>
+                <span>⭐ +50 બોનસ</span>
+                <span>💣 બોમ્બથી બચો</span>
+            </div>
+
+            <button id="start-game-btn" class="btn btn-play">ગેમ શરૂ કરો 🎮</button>
+            <button id="open-shop-btn" class="btn btn-shop">⚔️ તલવારની દુકાન (Blades)</button>
+        </div>
+
+        <div class="center-screen" id="shop-screen" style="display: none;">
+            <h2 class="title-neon" style="font-size: 1.7rem;">⚔️ તલવારની દુકાન</h2>
+            <div class="stat-chip" id="shop-coins" style="width: 100%;">🪙 ઉપલબ્ધ સિક્કા: 0</div>
+            <div class="blade-grid" id="blade-grid"></div>
+            <button id="close-shop-btn" class="btn btn-ghost">પાછા જાઓ ↩️</button>
+        </div>
+
+        <div class="center-screen" id="pause-screen" style="display: none;">
+            <h2 class="title-neon" style="font-size: 1.9rem;">⏸️ ગેમ થોભાવી છે</h2>
+            <p class="subtitle">થોડો આરામ લો અને ફરી નિન્જા બનો!</p>
+            <button id="resume-btn" class="btn btn-play">આગળ રમો ▶️</button>
+            <button id="restart-from-pause-btn" class="btn btn-shop">ફરીથી શરૂ કરો 🔄</button>
+            <button id="home-from-pause-btn" class="btn btn-ghost">મુખ્ય મેનુ 🏠</button>
+        </div>
+
+        <div class="center-screen" id="game-over-screen" style="display: none;">
+            <h1 class="title-neon" style="background: linear-gradient(135deg, #ff758c, #ff2a55); -webkit-background-clip: text;">ગેમ ઓવર!</h1>
+            <div class="stats-row">
+                <div class="stat-chip" id="final-score">🎯 સ્કોર: 0</div>
+                <div class="stat-chip" id="final-best">🏆 બેસ્ટ: 0</div>
+            </div>
+            <div class="stat-chip" id="earned-coins" style="width: 100%; color: #ffd700;">🪙 મેળવેલા સિક્કા: +0</div>
+
+            <div class="review-card">
+                <div id="review-title">📚 છેલ્લો શબ્દ શીખો:</div>
+                <div id="review-answers">...</div>
+            </div>
+
+            <button id="watch-ad-btn" class="btn btn-ad">📺 એડ જોઈને આગળ રમો (+3 ❤️)</button>
+            <button id="restart-btn" class="btn btn-play">ફરી રમો 🔄</button>
+            <button id="home-btn" class="btn btn-ghost">મુખ્ય મેનુ 🏠</button>
+        </div>
+
+        <div class="center-screen" id="countdown-screen" style="display: none;">
+            <h1 id="countdown-text">3</h1>
+        </div>
+    </div>
+</div>
+
+<script>
+'use strict';
+// --- વિશાળ ગુજરાતી સમાનાર્થી શબ્દભંડોળ (ભાગ 1: 30 શબ્દો) ---
+const SYNONYMS_DATA = [
+    { target: "સૂર્ય", correct: ["રવિ", "ભાનુ", "દિનકર", "ભાસ્કર", "આદિત્ય"], wrong: ["ચંદ્ર", "રાત્રિ", "તારો", "વાદળ", "અંધકાર"] },
+    { target: "પાણી", correct: ["જળ", "નીર", "વારિ", "સલિલ", "ઉદક"], wrong: ["અગ્નિ", "પવન", "માટી", "આકાશ", "પર્વત"] },
+    { target: "આકાશ", correct: ["ગગન", "નભ", "આભ", "વ્યોમ", "અંબર"], wrong: ["ધરતી", "પાતાળ", "સમુદ્ર", "જંગલ", "નદી"] },
+    { target: "ચંદ્ર", correct: ["શશી", "ઇન્દુ", "મયંક", "સોમ", "રાકેશ"], wrong: ["સૂર્ય", "દિવસ", "અગ્નિ", "પર્વત", "વાદળ"] },
+    { target: "પૃથ્વી", correct: ["ધરા", "ધરતી", "વસુધા", "ભૂમિ", "અવનિ"], wrong: ["આકાશ", "ગગન", "સમુદ્ર", "પવન", "તારો"] },
+    { target: "અગ્નિ", correct: ["આગ", "અનલ", "પાવક", "હુતાશન", "વહ્નિ"], wrong: ["પાણી", "બરફ", "પવન", "વાદળ", "નદી"] },
+    { target: "પવન", correct: ["વાયુ", "સમીર", "અનિલ", "મારુત", "હવા"], wrong: ["અગ્નિ", "પર્વત", "જળ", "ધરતી", "પથ્થર"] },
+    { target: "પર્વત", correct: ["પહાડ", "ગિરિ", "શૈલ", "નગ", "અચલ"], wrong: ["નદી", "સાગર", "મેદાન", "આકાશ", "વૃક્ષ"] },
+    { target: "નદી", correct: ["સરિતા", "તટિની", "તરંગિણી", "નિર્ઝરિણી"], wrong: ["પર્વત", "રણ", "વૃક્ષ", "આકાશ", "વાદળ"] },
+    { target: "સમુદ્ર", correct: ["સાગર", "રત્નાકર", "ઉદધિ", "જલધિ", "સિંધુ"], wrong: ["પર્વત", "જંગલ", "આકાશ", "કૂવો", "તળાવ"] },
+    { target: "વૃક્ષ", correct: ["ઝાડ", "તરુ", "દ્રુમ", "પાદપ", "વિટપ"], wrong: ["ફૂલ", "પથ્થર", "નદી", "પક્ષી", "પર્વત"] },
+    { target: "ફૂલ", correct: ["પુષ્પ", "કુસુમ", "સુમન", "પ્રસૂન"], wrong: ["કાંટો", "પાંદડું", "મૂળ", "થડ", "પથ્થર"] },
+    { target: "કમળ", correct: ["પંકજ", "નીરજ", "જલજ", "અરવિંદ", "સરોજ"], wrong: ["ગુલાબ", "વૃક્ષ", "કાંટો", "પર્વત", "નદી"] },
+    { target: "વાદળ", correct: ["મેઘ", "ઘન", "જલદ", "નીરદ", "અંબુદ"], wrong: ["ધરતી", "અગ્નિ", "પર્વત", "તારો", "સૂર્ય"] },
+    { target: "રાત્રિ", correct: ["રાત", "નિશા", "રજની", "યામિની", "શર્વરી"], wrong: ["દિવસ", "સવાર", "બપોર", "સૂર્ય", "પ્રકાશ"] },
+    { target: "દિવસ", correct: ["દિન", "વાસર", "દિવા", "અહ"], wrong: ["રાત્રિ", "અંધકાર", "સાંજ", "ચંદ્ર", "નિશા"] },
+    { target: "આંખ", correct: ["નયન", "નેત્ર", "લોચન", "ચક્ષુ", "અક્ષિ"], wrong: ["કાન", "નાક", "હાથ", "પગ", "મસ્તક"] },
+    { target: "હાથ", correct: ["કર", "હસ્ત", "પાણિ", "ભુજા"], wrong: ["પગ", "આંખ", "કાન", "માથું", "મોઢું"] },
+    { target: "માતા", correct: ["જનની", "અંબા", "માતૃ", "જનેતા", "મા"], wrong: ["પિતા", "પુત્ર", "ભાઈ", "મિત્ર", "શત્રુ"] },
+    { target: "પિતા", correct: ["જનક", "તાત", "બાપ", "પિતૃ"], wrong: ["માતા", "પુત્રી", "બહેન", "મિત્ર", "શિષ્ય"] },
+    { target: "પુત્ર", correct: ["દીકરો", "સુત", "તનય", "આત્મજ", "નંદન"], wrong: ["પિતા", "માતા", "પુત્રી", "શત્રુ", "ગુરુ"] },
+    { target: "પુત્રી", correct: ["દીકરી", "સુતા", "તનયા", "દુહિતા", "આત્મજા"], wrong: ["પુત્ર", "પિતા", "ભાઈ", "મિત્ર", "રાજા"] },
+    { target: "મિત્ર", correct: ["દોસ્ત", "સખા", "સહચર", "ભેરુ", "મીત"], wrong: ["શત્રુ", "દુશ્મન", "અરિ", "રિપુ", "વૈરી"] },
+    { target: "શત્રુ", correct: ["દુશ્મન", "અરિ", "રિપુ", "વૈરી"], wrong: ["મિત્ર", "સખા", "દોસ્ત", "બંધુ", "સ્વજન"] },
+    { target: "રાજા", correct: ["નૃપ", "ભૂપ", "નરેશ", "મહીપ", "રાય"], wrong: ["રંક", "ભિખારી", "સેવક", "દાસ", "પ્રજા"] },
+    { target: "ઘર", correct: ["ગૃહ", "સદન", "ભવન", "નિલય", "આવાસ"], wrong: ["જંગલ", "રસ્તો", "બજાર", "પર્વત", "નદી"] },
+    { target: "જંગલ", correct: ["વન", "અરણ્ય", "કાનન", "વિપિન", "અટવી"], wrong: ["શહેર", "ગામ", "ઘર", "સાગર", "આકાશ"] },
+    { target: "પક્ષી", correct: ["ખગ", "વિહગ", "પંખી", "દ્વિજ", "વિહંગ"], wrong: ["પશુ", "માછલી", "સર્પ", "સિંહ", "વૃક્ષ"] },
+    { target: "સિંહ", correct: ["કેસરી", "વનરાજ", "મૃગેન્દ્ર", "શાર્દૂલ", "સાવજ"], wrong: ["હરણ", "હાથી", "ઘોડો", "ગાય", "પક્ષી"] },
+    { target: "હાથી", correct: ["ગજ", "કુંજર", "હસ્તી", "મતંગ", "દ્વિપ"], wrong: ["સિંહ", "ઘોડો", "હરણ", "વાઘ", "ઊંટ"] },
+    // --- સમાનાર્થી શબ્દભંડોળ (ભાગ 2: વધુ 30 શબ્દો - કુલ 60) ---
+    { target: "ઘોડો", correct: ["અશ્વ", "હય", "તુરંગ", "વાજી", "ઘોટક"], wrong: ["હાથી", "ગાય", "સિંહ", "હરણ", "બળદ"] },
+    { target: "ગાય", correct: ["ધેનુ", "ગૌ", "સુરભિ", "પયસ્વિની"], wrong: ["સિંહ", "વાઘ", "ઘોડો", "હાથી", "સર્પ"] },
+    { target: "સર્પ", correct: ["સાપ", "ભુજંગ", "નાગ", "અહિ", "વ્યાલ"], wrong: ["પક્ષી", "માછલી", "હરણ", "સિંહ", "ગાય"] },
+    { target: "માછલી", correct: ["મત્સ્ય", "મીન", "મકર", "ઝષ"], wrong: ["પક્ષી", "સર્પ", "હરણ", "દેડકો", "સિંહ"] },
+    { target: "હરણ", correct: ["મૃગ", "સારંગ", "કુરંગ", "હરિણ"], wrong: ["સિંહ", "વાઘ", "હાથી", "સર્પ", "ઘોડો"] },
+    { target: "સોનું", correct: ["સુવર્ણ", "કનક", "હેમ", "કંચન", "સ્વર્ણ"], wrong: ["લોખંડ", "તાંબું", "માટી", "પથ્થર", "કાચ"] },
+    { target: "અમૃત", correct: ["સુધા", "પીયૂષ", "અમી", "સોમ"], wrong: ["ઝેર", "વિષ", "ગરલ", "હળાહળ", "ધુમાડો"] },
+    { target: "ઝેર", correct: ["વિષ", "ગરલ", "હળાહળ", "કાળકૂટ"], wrong: ["અમૃત", "સુધા", "પીયૂષ", "મધ", "દૂધ"] },
+    { target: "વિદ્યા", correct: ["જ્ઞાન", "શિક્ષણ", "કેળવણી", "ભણતર"], wrong: ["અજ્ઞાન", "મૂર્ખતા", "અંધકાર", "આળસ", "નિંદ્રા"] },
+    { target: "ઈશ્વર", correct: ["પ્રભુ", "પરમાત્મા", "વિભુ", "જગદીશ", "ભગવાન"], wrong: ["દાનવ", "અસુર", "રાક્ષસ", "શત્રુ", "દુષ્ટ"] },
+    { target: "દેવ", correct: ["સુર", "અમર", "નિર્જર", "વિબુધ"], wrong: ["અસુર", "દાનવ", "રાક્ષસ", "દૈત્ય", "મનુષ્ય"] },
+    { target: "રાક્ષસ", correct: ["દાનવ", "અસુર", "દૈત્ય", "નિશાચર"], wrong: ["દેવ", "સુર", "ઋષિ", "સાધુ", "સંત"] },
+    { target: "મનુષ્ય", correct: ["માનવ", "મનુજ", "નર", "માણસ", "જન"], wrong: ["પશુ", "પક્ષી", "વૃક્ષ", "પર્વત", "દેવ"] },
+    { target: "સ્ત્રી", correct: ["નારી", "મહિલા", "વનિતા", "કામિની", "અબળા"], wrong: ["પુરુષ", "નર", "બાળક", "વૃદ્ધ", "રાજા"] },
+    { target: "શરીર", correct: ["તન", "દેહ", "કાયા", "અંગ", "વપુ"], wrong: ["આત્મા", "મન", "વસ્ત્ર", "ઘર", "પ્રાણ"] },
+    { target: "વસ્ત્ર", correct: ["કપડું", "અંબર", "પટ", "ચીર", "વસન"], wrong: ["શરીર", "ઘરેણું", "પગરખાં", "લાકડું", "પથ્થર"] },
+    { target: "રસ્તો", correct: ["માર્ગ", "પથ", "વાટ", "રાહ", "સડક"], wrong: ["ઘર", "દીવાલ", "પર્વત", "નદી", "જંગલ"] },
+    { target: "સવાર", correct: ["પ્રભાત", "પરોઢ", "ઉષા", "પ્રાતઃકાળ"], wrong: ["સાંજ", "રાત્રિ", "બપોર", "મધરાત", "અંધારું"] },
+    { target: "સાંજ", correct: ["સંધ્યા", "ગોધૂલિ", "સાયંકાળ", "દિનઅંત"], wrong: ["સવાર", "પરોઢ", "બપોર", "પ્રભાત", "ઉષા"] },
+    { target: "પ્રકાશ", correct: ["ઉજાસ", "તેજ", "જ્યોતિ", "અજવાળું", "દીપ્તિ"], wrong: ["અંધકાર", "તિમિર", "તમસ", "અંધારું", "રાત્રિ"] },
+    { target: "અંધકાર", correct: ["અંધારું", "તિમિર", "તમસ", "ધ્વાંત"], wrong: ["પ્રકાશ", "ઉજાસ", "તેજ", "અજવાળું", "સૂર્ય"] },
+    { target: "આનંદ", correct: ["હર્ષ", "ખુશી", "મોદ", "પ્રમોદ", "ઉલ્લાસ"], wrong: ["દુઃખ", "શોક", "ખેદ", "વેદના", "ક્રોધ"] },
+    { target: "દુઃખ", correct: ["શોક", "ખેદ", "વેદના", "પીડા", "વ્યથા"], wrong: ["સુખ", "આનંદ", "હર્ષ", "ખુશી", "ઉલ્લાસ"] },
+    { target: "ક્રોધ", correct: ["ગુસ્સો", "કોપ", "રોષ", "અમર્ષ"], wrong: ["શાંતિ", "પ્રેમ", "દયા", "ક્ષમા", "આનંદ"] },
+    { target: "પ્રેમ", correct: ["સ્નેહ", "હેત", "અનુરાગ", "પ્રણય", "વહાલ"], wrong: ["દ્વેષ", "ધિક્કાર", "ક્રોધ", "ઈર્ષ્યા", "વૈર"] },
+    { target: "ધન", correct: ["સંપત્તિ", "દ્રવ્ય", "વિત્ત", "અર્થ", "દૌલત"], wrong: ["ગરીબી", "દરિદ્રતા", "ભૂખ", "દુઃખ", "રોગ"] },
+    { target: "વીજળી", correct: ["વિદ્યુત", "દામિની", "ચપલા", "સૌદામિની", "તડિત"], wrong: ["વાદળ", "વરસાદ", "પવન", "ધરતી", "પર્વત"] },
+    { target: "તળાવ", correct: ["સરોવર", "જળાશય", "તડાગ", "પુષ્કર", "કાસાર"], wrong: ["પર્વત", "રણ", "જંગલ", "આકાશ", "અગ્નિ"] },
+    { target: "પથ્થર", correct: ["પાષાણ", "શિલા", "પ્રસ્તર", "પહાણ", "ઉપલ"], wrong: ["પાણી", "ફૂલ", "રૂ", "હવા", "પાંદડું"] },
+    { target: "બગીચો", correct: ["ઉદ્યાન", "ઉપવન", "વાટિકા", "બાગ", "આરામ"], wrong: ["રણ", "પર્વત", "સાગર", "રસ્તો", "ગુફા"] }
+];
+// --- વિશાળ ગુજરાતી વિરુદ્ધાર્થી શબ્દભંડોળ (50 શબ્દો) ---
+const ANTONYMS_DATA = [
+    { target: "સત્ય", correct: ["અસત્ય", "જૂઠ"], wrong: ["સાચું", "ખરું", "યથાર્થ", "ધર્મ", "ન્યાય"] },
+    { target: "સુખ", correct: ["દુઃખ", "પીડા"], wrong: ["આનંદ", "હર્ષ", "ખુશી", "શાંતિ", "ઉલ્લાસ"] },
+    { target: "પ્રકાશ", correct: ["અંધકાર", "અંધારું"], wrong: ["ઉજાસ", "તેજ", "જ્યોતિ", "અજવાળું", "સૂર્ય"] },
+    { target: "દિવસ", correct: ["રાત", "રાત્રિ"], wrong: ["દિન", "સવાર", "બપોર", "પ્રભાત", "વાસર"] },
+    { target: "જન્મ", correct: ["મૃત્યુ", "મરણ"], wrong: ["જીવન", "ઉદય", "આરંભ", "શરૂઆત", "વિકાસ"] },
+    { target: "મિત્ર", correct: ["શત્રુ", "દુશ્મન"], wrong: ["દોસ્ત", "સખા", "ભેરુ", "સાથી", "સ્વજન"] },
+    { target: "અમૃત", correct: ["ઝેર", "વિષ"], wrong: ["સુધા", "અમી", "પીયૂષ", "મધ", "મીઠું"] },
+    { target: "જ્ઞાન", correct: ["અજ્ઞાન", "અવિદ્યા"], wrong: ["વિદ્યા", "બુદ્ધિ", "સમજ", "ભણતર", "ડહાપણ"] },
+    { target: "આશા", correct: ["નિરાશા", "હતાશા"], wrong: ["ઉમ્મીદ", "અપેક્ષા", "વિશ્વાસ", "શ્રદ્ધા", "ઈચ્છા"] },
+    { target: "જય", correct: ["પરાજય", "હાર"], wrong: ["જીત", "વિજય", "સફળતા", "કીર્તિ", "માન"] },
+    { target: "લાભ", correct: ["હાનિ", "નુકસાન"], wrong: ["ફાયદો", "નફો", "વૃદ્ધિ", "સુખ", "ધન"] },
+    { target: "ઉદય", correct: ["અસ્ત", "આથમણું"], wrong: ["પ્રારંભ", "વિકાસ", "સવાર", "ઉન્નતિ", "ઉત્થાન"] },
+    { target: "સ્વર્ગ", correct: ["નર્ક", "પાતાળ"], wrong: ["દેવલોક", "આકાશ", "પુણ્ય", "મોક્ષ", "શાંતિ"] },
+    { target: "પુણ્ય", correct: ["પાપ", "અધર્મ"], wrong: ["ધર્મ", "સત્કર્મ", "દાન", "ભક્તિ", "સેવા"] },
+    { target: "ન્યાય", correct: ["અન્યાય", "અનીતિ"], wrong: ["સત્ય", "ધર્મ", "નીતિ", "કાયદો", "સાચું"] },
+    { target: "સજ્જન", correct: ["દુર્જન", "દુષ્ટ"], wrong: ["સાધુ", "સંત", "ભલો", "સારો", "સત્યવાદી"] },
+    { target: "અમીર", correct: ["ગરીબ", "દરિદ્ર"], wrong: ["ધનવાન", "શ્રીમંત", "રાજા", "સુખી", "સમૃદ્ધ"] },
+    { target: "રાજા", correct: ["રંક", "પ્રજા"], wrong: ["નૃપ", "સમ્રાટ", "નરેશ", "ભૂપ", "માલિક"] },
+    { target: "શાંતિ", correct: ["અશાંતિ", "કોલાહલ"], wrong: ["સંતોષ", "સુખ", "ધીરજ", "સ્થિરતા", "મૌન"] },
+    { target: "પ્રેમ", correct: ["ધિક્કાર", "દ્વેષ"], wrong: ["સ્નેહ", "વહાલ", "હેત", "મૈત્રી", "દયા"] },
+    { target: "ઉન્નતિ", correct: ["અવનતિ", "પતન"], wrong: ["પ્રગતિ", "વિકાસ", "વૃદ્ધિ", "સફળતા", "ઉત્કર્ષ"] },
+    { target: "આયાત", correct: ["નિકાસ"], wrong: ["આગમન", "ખરીદી", "વેપાર", "લાભ", "સંગ્રહ"] },
+    { target: "ઉદાર", correct: ["કંજૂસ", "કૃપણ"], wrong: ["દાની", "દયાળુ", "વિશાળ", "મહાન", "ભલો"] },
+    { target: "સફળ", correct: ["નિષ્ફળ", "વિફળ"], wrong: ["વિજયી", "સક્ષમ", "કાબેલ", "શ્રેષ્ઠ", "ઉત્તમ"] },
+    { target: "સ્વતંત્ર", correct: ["પરતંત્ર", "ગુલામ"], wrong: ["આઝાદ", "મુક્ત", "સ્વાધીન", "નિર્ભય", "મજબૂત"] },
+    { target: "નવું", correct: ["જૂનું", "પ્રાચીન"], wrong: ["નવીન", "તાજું", "અર્વાચીન", "આધુનિક", "સરસ"] },
+    { target: "ઊંચું", correct: ["નીચું", "ઠીંગણું"], wrong: ["લાંબુ", "વિશાળ", "મોટું", "ઉચ્ચ", "શ્રેષ્ઠ"] },
+    { target: "ગરમ", correct: ["ઠંડું", "શીતળ"], wrong: ["ઉષ્ણ", "તપ્ત", "અગ્નિ", "તીખું", "સૂકું"] },
+    { target: "મીઠું", correct: ["કડવું", "ખારું"], wrong: ["મધુર", "ગળ્યું", "સ્વાદિષ્ટ", "સરસ", "કોમળ"] },
+    { target: "કોમળ", correct: ["કઠોર", "કઠણ"], wrong: ["નરમ", "સુંવાળું", "મુલાયમ", "નાજુક", "મૃદુ"] },
+    { target: "ઝડપી", correct: ["ધીમું", "મંદ"], wrong: ["વેગીલું", "ચપળ", "તીવ્ર", "ફૂર્તિલું", "અધીરું"] },
+    { target: "ભારે", correct: ["હલકું", "હળવું"], wrong: ["વજનદાર", "મોટું", "મજબૂત", "ઘટ્ટ", "કઠણ"] },
+    { target: "ભીનું", correct: ["સૂકું", "કોરું"], wrong: ["ઓળું", "લીલું", "ઠંડું", "તાજું", "નરમ"] },
+    { target: "હાજર", correct: ["ગેરહાજર", "અદ્રશ્ય"], wrong: ["ઉપસ્થિત", "તૈયાર", "સામે", "નજીક", "સક્રિય"] },
+    { target: "માન", correct: ["અપમાન", "તિરસ્કાર"], wrong: ["સન્માન", "આદર", "પ્રતિષ્ઠા", "ગૌરવ", "કીર્તિ"] },
+    { target: "સજીવ", correct: ["નિર્જીવ", "મૃત"], wrong: ["જીવંત", "ચેતન", "સક્રિય", "પ્રાણી", "માનવ"] },
+    { target: "આરંભ", correct: ["અંત", "સમાપ્તિ"], wrong: ["શરૂઆત", "પ્રારંભ", "ઉદય", "મૂળ", "પહેલું"] },
+    { target: "વિશ્વાસ", correct: ["અવિશ્વાસ", "શંકા"], wrong: ["ભરોસો", "શ્રદ્ધા", "યકીન", "નિષ્ઠા", "સત્ય"] },
+    { target: "દયાળુ", correct: ["નિર્દયી", "ક્રૂર"], wrong: ["કૃપાળુ", "ઉદાર", "પરોપકારી", "ભલો", "માયાળુ"] },
+    { target: "બહાદુર", correct: ["કાયર", "ડરપોક"], wrong: ["વીર", "શૂરવીર", "નિડર", "સાહસી", "હિંમતવાન"] },
+    { target: "સસ્તું", correct: ["મોંઘું", "કીમતી"], wrong: ["સરળ", "નબળું", "નાનું", "ઓછું", "હલકું"] },
+    { target: "સૂક્ષ્મ", correct: ["સ્થૂળ", "વિશાળ"], wrong: ["ઝીણું", "બારીક", "નાનું", "પાતળું", "કોમળ"] },
+    { target: "દૂર", correct: ["નજીક", "પાસે"], wrong: ["છેટે", "લાંબુ", "અલગ", "બહાર", "ઊંચે"] },
+    { target: "સક્રિય", correct: ["નિષ્ક્રિય", "આળસુ"], wrong: ["કાર્યરત", "ચપળ", "મહેનતુ", "જાગૃત", "તૈયાર"] },
+    { target: "વરદાન", correct: ["શાપ", "અભિશાપ"], wrong: ["આશીર્વાદ", "કૃપા", "લાભ", "ઈનામ", "ભેટ"] },
+    { target: "સંયોગ", correct: ["વિયોગ", "વિરહ"], wrong: ["મિલન", "જોડાણ", "મેળાપ", "સંગમ", "સાથ"] },
+    { target: "ખાનગી", correct: ["જાહેર", "સાર્વજનિક"], wrong: ["અંગત", "ગુપ્ત", "પોતાનું", "છૂપું", "એકાંત"] },
+    { target: "વખાણ", correct: ["નિંદા", "ટીકા"], wrong: ["પ્રશંસા", "સ્તુતિ", "આદર", "માન", "ગૌરવ"] },
+    { target: "સ્વદેશી", correct: ["વિદેશી", "પરદેશી"], wrong: ["દેશી", "ભારતીય", "સ્થાનિક", "રાષ્ટ્રીય", "પોતાનું"] },
+    { target: "આસ્તિક", correct: ["નાસ્તિક"], wrong: ["ભક્ત", "શ્રદ્ધાળુ", "ધાર્મિક", "સાધુ", "પૂજારી"] }
+];
+
+// --- તલવારની થીમ્સ (Blade Skins) ---
+const BLADE_SKINS = [
+    { id: 'cyber', name: 'નિયોન સાયન', cost: 0, core: '#ffffff', glow: '#00f2fe', preview: 'linear-gradient(90deg, #00f2fe, #4facfe)' },
+    { id: 'fire', name: 'અગ્નિ બ્લેડ 🔥', cost: 60, core: '#fff7cc', glow: '#ff4500', preview: 'linear-gradient(90deg, #ff4500, #ffd700)' },
+    { id: 'emerald', name: 'એમરાલ્ડ કટાના', cost: 120, core: '#e6fff5', glow: '#00ff88', preview: 'linear-gradient(90deg, #00ff88, #00c9a7)' },
+    { id: 'plasma', name: 'પ્લાઝ્મા પિંક ⚡', cost: 180, core: '#ffe6f7', glow: '#ff00aa', preview: 'linear-gradient(90deg, #ff00aa, #9d00ff)' },
+    { id: 'gold', name: 'ગોલ્ડન ડ્રેગન 👑', cost: 250, core: '#ffffff', glow: '#ffd700', preview: 'linear-gradient(90deg, #f7971e, #ffd200)' },
+    { id: 'rainbow', name: 'રેઈન્બો માસ્ટર 🌈', cost: 400, core: '#ffffff', glow: 'rainbow', preview: 'linear-gradient(90deg, #ff0055, #ffd700, #00ff88, #00f2fe, #9d00ff)' }
+];
+
+// --- Orb Colors (રંગ જોઈને જવાબ ન ઓળખાય તે માટે બધા શબ્દોમાં રેન્ડમ રંગો) ---
+const ORB_PALETTES = [
+    { light: '#00f2fe', dark: '#003a52' },
+    { light: '#b76cff', dark: '#2c0b59' },
+    { light: '#ff5ea8', dark: '#54082c' },
+    { light: '#38ef7d', dark: '#084723' },
+    { light: '#4facfe', dark: '#0a265c' },
+    { light: '#ffb347', dark: '#592c00' }
+];
+
+// --- Local Storage & Game State ---
+const SAVE_KEY = 'word_ninja_pro_guj_v2';
+let saveData = { bestScore: 0, coins: 0, ownedBlades: ['cyber'], activeBlade: 'cyber' };
+try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) saveData = Object.assign(saveData, JSON.parse(raw));
+} catch (e) {}
+
+function persistSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
+}
+
+let width = 0, height = 0, dpr = 1;
+let gameState = 'MENU'; // MENU, PLAYING, PAUSED, GAMEOVER, COUNTDOWN
+let gameMode = 'synonym'; // synonym, antonym, mix
+let difficulty = 'medium'; // easy, medium, hard
+
+let score = 0, level = 1, lives = 3, maxLives = 3, sessionCoins = 0;
+let combo = 0, comboTimer = 0;
+let feverCharge = 0, feverTimer = 0;
+let freezeTimer = 0, shakeTime = 0, shakeMag = 0;
+let soundEnabled = true;
+let frames = 0, animationId = null;
+
+let currentQuestion = null; // { target, correct, wrong, type }
+let lastTargetIndex = -1;
+
+let stars = [];
+let activeOrbs = [];
+let slicedHalves = [];
+let particles = [];
+let floatingTexts = [];
+let sliceTrail = [];
+let isDrawing = false;
+let lastPointer = null;
+// --- DOM Elements ---
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+const gameContainer = document.getElementById('game-container');
+const hudBar = document.getElementById('hud-bar');
+const scoreDisplay = document.getElementById('score-display');
+const levelDisplay = document.getElementById('level-display');
+const coinsDisplay = document.getElementById('coins-display');
+const livesDisplay = document.getElementById('lives-display');
+const feverBarWrap = document.getElementById('fever-bar-wrap');
+const feverBarFill = document.getElementById('fever-bar-fill');
+const targetContainer = document.getElementById('target-word-container');
+const targetModeTag = document.getElementById('target-mode-tag');
+const targetWordEl = document.getElementById('target-word');
+const comboBadge = document.getElementById('combo-badge');
+
+const damageOverlay = document.getElementById('damage-overlay');
+const freezeOverlay = document.getElementById('freeze-overlay');
+const feverOverlay = document.getElementById('fever-overlay');
+
+const menuScreen = document.getElementById('menu-screen');
+const shopScreen = document.getElementById('shop-screen');
+const pauseScreen = document.getElementById('pause-screen');
+const gameOverScreen = document.getElementById('game-over-screen');
+const countdownScreen = document.getElementById('countdown-screen');
+const countdownText = document.getElementById('countdown-text');
+
+const menuBestEl = document.getElementById('menu-best');
+const menuCoinsEl = document.getElementById('menu-coins');
+const shopCoinsEl = document.getElementById('shop-coins');
+const bladeGridEl = document.getElementById('blade-grid');
+
+const finalScoreEl = document.getElementById('final-score');
+const finalBestEl = document.getElementById('final-best');
+const earnedCoinsEl = document.getElementById('earned-coins');
+const reviewTitleEl = document.getElementById('review-title');
+const reviewAnswersEl = document.getElementById('review-answers');
+
+const soundBtn = document.getElementById('sound-btn');
+const pauseBtn = document.getElementById('pause-btn');
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+const startGameBtn = document.getElementById('start-game-btn');
+const openShopBtn = document.getElementById('open-shop-btn');
+const closeShopBtn = document.getElementById('close-shop-btn');
+const resumeBtn = document.getElementById('resume-btn');
+const restartFromPauseBtn = document.getElementById('restart-from-pause-btn');
+const homeFromPauseBtn = document.getElementById('home-from-pause-btn');
+const watchAdBtn = document.getElementById('watch-ad-btn');
+const restartBtn = document.getElementById('restart-btn');
+const homeBtn = document.getElementById('home-btn');
+
+// --- Web Audio API Sound Engine ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function initAudio() {
+    if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function vibrate(pattern) {
+    if (navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (e) {}
+    }
+}
+
+function playSound(type) {
+    if (!soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'throw') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.16);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.16);
+        osc.start(now); osc.stop(now + 0.16);
+    } else if (type === 'slice') {
+        osc.type = 'triangle';
+        const baseFreq = 650 + Math.min(combo * 70, 500);
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, now + 0.14);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.16);
+        osc.start(now); osc.stop(now + 0.16);
+    } else if (type === 'powerup') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523, now);
+        osc.frequency.setValueAtTime(659, now + 0.08);
+        osc.frequency.setValueAtTime(1046, now + 0.16);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.35);
+        osc.start(now); osc.stop(now + 0.35);
+    } else if (type === 'bomb' || type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.42);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.42);
+        osc.start(now); osc.stop(now + 0.42);
+    } else if (type === 'level_up') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(554, now + 0.1);
+        osc.frequency.setValueAtTime(659, now + 0.2);
+        osc.frequency.setValueAtTime(880, now + 0.3);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.55);
+        osc.start(now); osc.stop(now + 0.55);
+    } else if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(500, now);
+        osc.frequency.exponentialRampToValueAtTime(700, now + 0.06);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.06);
+        osc.start(now); osc.stop(now + 0.06);
+    }
+}
+
+function pickNextQuestion() {
+    let type = gameMode;
+    if (gameMode === 'mix') {
+        type = Math.random() < 0.55 ? 'synonym' : 'antonym';
+    }
+    const pool = type === 'synonym' ? SYNONYMS_DATA : ANTONYMS_DATA;
+    let idx = Math.floor(Math.random() * pool.length);
+    if (idx === lastTargetIndex) idx = (idx + 1) % pool.length;
+    lastTargetIndex = idx;
+
+    const item = pool[idx];
+    currentQuestion = {
+        target: item.target,
+        correct: item.correct,
+        wrong: item.wrong,
+        type: type
+    };
+
+    targetModeTag.innerText = type === 'synonym' ? 'સમાનાર્થી કાપો ⚔️' : 'વિરુદ્ધાર્થી કાપો 🔄';
+    targetWordEl.innerText = currentQuestion.target;
+}
+
+function updateHUD() {
+    scoreDisplay.innerText = `🎯 ${score}`;
+    levelDisplay.innerText = `⚡ Lv.${level}`;
+    coinsDisplay.innerText = `🪙 ${saveData.coins}`;
+    livesDisplay.innerText = '❤️'.repeat(Math.max(0, lives)) || '💔';
+    feverBarFill.style.width = `${Math.min(100, feverCharge)}%`;
+    menuBestEl.innerText = `🏆 બેસ્ટ: ${saveData.bestScore}`;
+    menuCoinsEl.innerText = `🪙 સિક્કા: ${saveData.coins}`;
+}
+
+function triggerShake(duration, magnitude) {
+    shakeTime = duration;
+    shakeMag = magnitude;
+}
+
+function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = gameContainer.clientWidth;
+    height = gameContainer.clientHeight - (gameContainer.classList.contains('show-ad') ? 55 : 0);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initStars();
+}
+// --- Background Stars ---
+function initStars() {
+    stars = [];
+    const count = Math.min(75, Math.floor((width * height) / 9000));
+    for (let i = 0; i < count; i++) {
+        stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.8 + 0.4,
+            speed: Math.random() * 0.4 + 0.1,
+            alpha: Math.random() * 0.7 + 0.2,
+            phase: Math.random() * Math.PI * 2
+        });
+    }
+}
+
+function getDiffConfig() {
+    if (difficulty === 'easy') return { gravity: 0.052, vyBase: 6.8, spawnBase: 112, bombChance: 0.04, maxLives: 5 };
+    if (difficulty === 'hard') return { gravity: 0.088, vyBase: 9.0, spawnBase: 76, bombChance: 0.13, maxLives: 3 };
+    return { gravity: 0.068, vyBase: 7.9, spawnBase: 94, bombChance: 0.08, maxLives: 3 };
+}
+
+// --- Word & Power-up Orb Class ---
+class WordOrb {
+    constructor() {
+        const cfg = getDiffConfig();
+        const minDim = Math.min(width, height);
+        this.radius = Math.max(36, Math.min(54, minDim * 0.095));
+        this.x = Math.random() * (width - this.radius * 2.4) + this.radius * 1.2;
+        this.y = height + this.radius + 10;
+
+        // કેન્દ્ર તરફ હળવો ઝુકાવ જેથી શબ્દો સ્ક્રીન બહાર ન જાય
+        const centerBias = (width * 0.5 - this.x) * 0.0045;
+        this.vx = centerBias + (Math.random() - 0.5) * 1.8;
+
+        // સ્ક્રીનની ઊંચાઈ પ્રમાણે પરફેક્ટ ઊંચાઈ સુધી ઉછાળો
+        const targetPeak = height * (0.62 + Math.random() * 0.18);
+        const speedBoost = Math.min(level * 0.08, 1.4);
+        this.gravity = cfg.gravity * (height / 650);
+        this.vy = -Math.sqrt(2 * this.gravity * targetPeak) - speedBoost * 0.25;
+
+        this.rotation = (Math.random() - 0.5) * 0.25;
+        this.rotSpeed = (Math.random() - 0.5) * 0.015;
+        this.markedForDeletion = false;
+        this.kind = 'word'; // word, bomb, freeze, life, gold
+        this.isCorrect = false;
+        this.text = '';
+
+        const roll = Math.random();
+        if (roll < cfg.bombChance) {
+            this.kind = 'bomb';
+            this.text = '💣';
+            this.lightColor = '#ff3b30';
+            this.darkColor = '#1c0505';
+            this.radius *= 0.88;
+        } else if (roll < cfg.bombChance + 0.045) {
+            this.kind = 'freeze';
+            this.text = '❄️';
+            this.lightColor = '#00f2fe';
+            this.darkColor = '#003d5c';
+            this.radius *= 0.88;
+        } else if (roll < cfg.bombChance + 0.075 && lives < maxLives) {
+            this.kind = 'life';
+            this.text = '❤️';
+            this.lightColor = '#ff4d79';
+            this.darkColor = '#520018';
+            this.radius *= 0.88;
+        } else if (roll < cfg.bombChance + 0.115) {
+            this.kind = 'gold';
+            this.text = '⭐';
+            this.lightColor = '#ffd700';
+            this.darkColor = '#5c4000';
+            this.radius *= 0.88;
+        } else {
+            this.kind = 'word';
+            this.isCorrect = Math.random() < 0.56;
+            const list = this.isCorrect ? currentQuestion.correct : currentQuestion.wrong;
+            this.text = list[Math.floor(Math.random() * list.length)];
+            const pal = ORB_PALETTES[Math.floor(Math.random() * ORB_PALETTES.length)];
+            this.lightColor = pal.light;
+            this.darkColor = pal.dark;
+        }
+    }
+
+    update(timeScale) {
+        this.x += this.vx * timeScale;
+        this.y += this.vy * timeScale;
+        this.vy += this.gravity * timeScale;
+        this.rotation += this.rotSpeed * timeScale;
+
+        if (this.x - this.radius < 4) { this.x = this.radius + 4; this.vx = Math.abs(this.vx); }
+        if (this.x + this.radius > width - 4) { this.x = width - this.radius - 4; this.vx = -Math.abs(this.vx); }
+
+        if (this.y - this.radius > height + 30 && this.vy > 0) {
+            this.markedForDeletion = true;
+            if (this.kind === 'word' && this.isCorrect && gameState === 'PLAYING') {
+                resetCombo();
+                takeDamage('ચૂકી ગયા! -1 ❤️');
+            }
+        }
+    }
+
+    draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+
+        // 3D Glowing Orb
+        const grad = ctx.createRadialGradient(-this.radius * 0.3, -this.radius * 0.3, this.radius * 0.08, 0, 0, this.radius);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.28, this.lightColor);
+        grad.addColorStop(1, this.darkColor);
+
+        ctx.shadowBlur = this.kind === 'word' ? 18 : 26;
+        ctx.shadowColor = this.lightColor;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer neon ring
+        ctx.lineWidth = this.kind === 'word' ? 2.2 : 3;
+        ctx.strokeStyle = this.kind === 'bomb' ? '#ff4444' : 'rgba(255,255,255,0.65)';
+        ctx.stroke();
+
+        // Glossy specular shine
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(-this.radius * 0.26, -this.radius * 0.36, this.radius * 0.34, this.radius * 0.16, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Text auto-scaling for Gujarati words
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (this.kind !== 'word') {
+            ctx.font = `${Math.round(this.radius * 0.92)}px sans-serif`;
+            ctx.fillText(this.text, 0, 2);
+        } else {
+            let fontSize = this.radius * 0.44;
+            if (this.text.length >= 6) fontSize = this.radius * 0.34;
+            else if (this.text.length >= 4) fontSize = this.radius * 0.39;
+            ctx.font = `900 ${Math.round(fontSize)}px 'Noto Sans Gujarati', sans-serif`;
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+            ctx.strokeText(this.text, 0, 1);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(this.text, 0, 1);
+        }
+        ctx.restore();
+    }
+}
+
+// --- Sliced Half Animation Class ---
+class SlicedHalf {
+    constructor(orb, side, sliceAngle) {
+        this.x = orb.x;
+        this.y = orb.y;
+        this.radius = orb.radius;
+        this.lightColor = orb.lightColor;
+        this.darkColor = orb.darkColor;
+        this.side = side; // -1 or 1
+        this.angle = sliceAngle;
+        this.vx = orb.vx + side * (2.6 + Math.random() * 2);
+        this.vy = orb.vy - 1.5;
+        this.rotSpeed = side * 0.08;
+        this.alpha = 1;
+    }
+
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.22;
+        this.angle += this.rotSpeed;
+        this.alpha -= 0.025;
+    }
+
+    draw() {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+
+        ctx.beginPath();
+        if (this.side === -1) ctx.arc(0, 0, this.radius, 0, Math.PI);
+        else ctx.arc(0, 0, this.radius, Math.PI, Math.PI * 2);
+        ctx.closePath();
+
+        const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, this.radius);
+        grad.addColorStop(0, this.lightColor);
+        grad.addColorStop(1, this.darkColor);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+    }
+}
+
+// --- Particle & Floating Text Classes ---
+class Particle {
+    constructor(x, y, color, speed = 11) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = Math.random() * speed + 2;
+        this.x = x; this.y = y;
+        this.vx = Math.cos(ang) * spd;
+        this.vy = Math.sin(ang) * spd;
+        this.size = Math.random() * 5 + 2;
+        this.color = color;
+        this.life = 1;
+        this.decay = Math.random() * 0.03 + 0.022;
+    }
+    update() { this.x += this.vx; this.y += this.vy; this.vy += 0.14; this.life -= this.decay; }
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+class FloatingText {
+    constructor(x, y, text, color, size = 22) {
+        this.x = Math.max(60, Math.min(width - 60, x));
+        this.y = y;
+        this.text = text;
+        this.color = color;
+        this.size = size;
+        this.life = 1;
+    }
+    update() { this.y -= 1.6; this.life -= 0.022; }
+    draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.font = `900 ${this.size}px 'Noto Sans Gujarati', sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+        ctx.strokeText(this.text, this.x, this.y);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fillText(this.text, this.x, this.y);
+        ctx.restore();
+    }
+}
+// --- Fast Swipe Line-Circle Collision Helper ---
+function segmentCircleHit(x1, y1, x2, y2, cx, cy, r) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const lenSq = dx * dx + dy * dy;
+    let t = 0;
+    if (lenSq > 0) {
+        t = ((cx - x1) * dx + (cy - y1) * dy) / lenSq;
+        t = Math.max(0, Math.min(1, t));
+    }
+    const nearX = x1 + t * dx, nearY = y1 + t * dy;
+    const distX = cx - nearX, distY = cy - nearY;
+    return (distX * distX + distY * distY) <= (r * r);
+}
+
+function createBurst(x, y, color, count = 22) {
+    for (let i = 0; i < count; i++) particles.push(new Particle(x, y, color));
+}
+
+function resetCombo() {
+    combo = 0;
+    comboTimer = 0;
+    comboBadge.classList.remove('show');
+}
+
+function takeDamage(msg) {
+    lives--;
+    vibrate([60, 40, 80]);
+    triggerShake(16, 10);
+    playSound('bomb');
+    damageOverlay.style.opacity = '1';
+    setTimeout(() => { damageOverlay.style.opacity = '0'; }, 180);
+    if (msg) floatingTexts.push(new FloatingText(width / 2, height * 0.42, msg, '#ff4d79', 26));
+    updateHUD();
+    if (lives <= 0) gameOver();
+}
+
+function checkLevelUp() {
+    const req = level * 80;
+    if (score >= req) {
+        level++;
+        pickNextQuestion();
+        playSound('level_up');
+        vibrate([40, 40, 60]);
+
+        // લેવલ અપ સમયે હવામાં રહેલા જૂના શબ્દોને સુરક્ષિત રીતે સ્પાર્ક કરીને દૂર કરો
+        activeOrbs.forEach(o => {
+            createBurst(o.x, o.y, '#00f2fe', 10);
+        });
+        activeOrbs = [];
+
+        floatingTexts.push(new FloatingText(width / 2, height * 0.38, `⚡ LEVEL ${level} UP!`, '#00ffaa', 30));
+        updateHUD();
+    }
+}
+
+function handleOrbSlice(orb, sliceAngle) {
+    orb.markedForDeletion = true;
+    slicedHalves.push(new SlicedHalf(orb, -1, sliceAngle));
+    slicedHalves.push(new SlicedHalf(orb, 1, sliceAngle));
+
+    if (orb.kind === 'bomb') {
+        resetCombo();
+        createBurst(orb.x, orb.y, '#ff3b30', 36);
+        createBurst(orb.x, orb.y, '#ffd700', 18);
+        takeDamage('💥 બોમ્બ! -1 ❤️');
+        return;
+    }
+
+    if (orb.kind === 'freeze') {
+        freezeTimer = 300; // ~5 સેકન્ડ સ્લો-મોશન
+        playSound('powerup');
+        vibrate(35);
+        createBurst(orb.x, orb.y, '#00f2fe', 28);
+        floatingTexts.push(new FloatingText(orb.x, orb.y, '❄️ સ્લો મોશન!', '#00f2fe', 24));
+        return;
+    }
+
+    if (orb.kind === 'life') {
+        if (lives < maxLives) lives++;
+        playSound('powerup');
+        vibrate(35);
+        createBurst(orb.x, orb.y, '#ff4d79', 26);
+        floatingTexts.push(new FloatingText(orb.x, orb.y, '❤️ +1 લાઈફ!', '#ff4d79', 24));
+        updateHUD();
+        return;
+    }
+
+    if (orb.kind === 'gold') {
+        const bonus = feverTimer > 0 ? 100 : 50;
+        score += bonus;
+        saveData.coins += 10;
+        sessionCoins += 10;
+        playSound('powerup');
+        vibrate(40);
+        createBurst(orb.x, orb.y, '#ffd700', 32);
+        floatingTexts.push(new FloatingText(orb.x, orb.y, `⭐ +${bonus} & +10🪙`, '#ffd700', 25));
+        checkLevelUp();
+        updateHUD();
+        return;
+    }
+
+    // સામાન્ય ગુજરાતી શબ્દ
+    if (orb.isCorrect) {
+        combo++;
+        comboTimer = 170;
+        const mult = Math.min(5, 1 + Math.floor(combo / 3));
+        const feverMult = feverTimer > 0 ? 2 : 1;
+        const pts = 10 * mult * feverMult;
+        const coinGain = mult >= 2 ? 3 : 2;
+
+        score += pts;
+        saveData.coins += coinGain;
+        sessionCoins += coinGain;
+
+        if (feverTimer <= 0) {
+            feverCharge = Math.min(100, feverCharge + 14);
+            if (feverCharge >= 100) {
+                feverTimer = 360; // ~6 સેકન્ડ ફીવર મોડ (2X સ્કોર)
+                playSound('level_up');
+                floatingTexts.push(new FloatingText(width / 2, height * 0.34, '🔥 FEVER MODE! 2X સ્કોર!', '#ffd700', 28));
+            }
+        }
+
+        if (combo >= 2) {
+            comboBadge.innerText = `🔥 COMBO x${combo}`;
+            comboBadge.classList.add('show');
+        }
+
+        playSound('slice');
+        vibrate(18);
+        createBurst(orb.x, orb.y, '#00ffaa', 22);
+        floatingTexts.push(new FloatingText(orb.x, orb.y, `+${pts}`, feverTimer > 0 ? '#ffd700' : '#00ffaa', 24));
+        checkLevelUp();
+        updateHUD();
+    } else {
+        resetCombo();
+        feverCharge = Math.max(0, feverCharge - 25);
+        createBurst(orb.x, orb.y, '#ff2a55', 26);
+        takeDamage(`❌ ખોટો શબ્દ: ${orb.text}`);
+    }
+}
+
+function getCanvasPos(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const touch = evt.touches ? evt.touches[0] : evt;
+    return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+}
+
+function onPointerDown(e) {
+    if (gameState !== 'PLAYING') return;
+    if (e.cancelable) e.preventDefault();
+    isDrawing = true;
+    const pos = getCanvasPos(e);
+    lastPointer = pos;
+    sliceTrail = [{ x: pos.x, y: pos.y, life: 1 }];
+}
+
+function onPointerMove(e) {
+    if (!isDrawing || gameState !== 'PLAYING') return;
+    if (e.cancelable) e.preventDefault();
+    const pos = getCanvasPos(e);
+    const prev = lastPointer || pos;
+    const sliceAngle = Math.atan2(pos.y - prev.y, pos.x - prev.x);
+
+    sliceTrail.push({ x: pos.x, y: pos.y, life: 1 });
+    if (sliceTrail.length > 16) sliceTrail.shift();
+
+    activeOrbs.forEach(orb => {
+        if (orb.markedForDeletion) return;
+        if (segmentCircleHit(prev.x, prev.y, pos.x, pos.y, orb.x, orb.y, orb.radius * 1.06)) {
+            handleOrbSlice(orb, sliceAngle);
+        }
+    });
+    lastPointer = pos;
+}
+
+function onPointerUp() {
+    isDrawing = false;
+    lastPointer = null;
+}
+
+function drawBackground() {
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.35, 10, width * 0.5, height * 0.5, Math.max(width, height));
+    grad.addColorStop(0, feverTimer > 0 ? '#2b1938' : '#161b38');
+    grad.addColorStop(0.65, '#090b1a');
+    grad.addColorStop(1, '#04040a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle Cyberpunk Grid
+    ctx.strokeStyle = feverTimer > 0 ? 'rgba(255, 215, 0, 0.05)' : 'rgba(0, 242, 254, 0.045)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const grid = 48;
+    for (let x = 0; x < width; x += grid) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+    for (let y = 0; y < height; y += grid) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+    ctx.stroke();
+
+    // Twinkling Stars
+    for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.y -= s.speed;
+        if (s.y < -4) { s.y = height + 4; s.x = Math.random() * width; }
+        const twinkle = s.alpha + Math.sin(frames * 0.04 + s.phase) * 0.25;
+        ctx.fillStyle = `rgba(210, 240, 255, ${Math.max(0.1, twinkle)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawSliceTrail() {
+    if (sliceTrail.length < 2) return;
+    const skin = BLADE_SKINS.find(b => b.id === saveData.activeBlade) || BLADE_SKINS[0];
+    const glowColor = feverTimer > 0
+        ? '#ffd700'
+        : (skin.glow === 'rainbow' ? `hsl(${(frames * 9) % 360}, 100%, 58%)` : skin.glow);
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (let i = 1; i < sliceTrail.length; i++) {
+        const p0 = sliceTrail[i - 1];
+        const p1 = sliceTrail[i];
+        const ratio = i / sliceTrail.length;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.lineWidth = 2 + ratio * 9;
+        ctx.strokeStyle = glowColor;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = glowColor;
+        ctx.globalAlpha = Math.max(0, p1.life);
+        ctx.stroke();
+
+        ctx.lineWidth = 1 + ratio * 3.5;
+        ctx.strokeStyle = skin.core;
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    sliceTrail.forEach(p => { p.life -= 0.09; });
+    sliceTrail = sliceTrail.filter(p => p.life > 0);
+}
+
+function gameLoop() {
+    if (gameState !== 'PLAYING') return;
+    frames++;
+
+    // Timers
+    const timeScale = freezeTimer > 0 ? 0.45 : 1;
+    if (freezeTimer > 0) {
+        freezeTimer--;
+        freezeOverlay.style.opacity = freezeTimer > 30 ? '1' : String(freezeTimer / 30);
+    } else {
+        freezeOverlay.style.opacity = '0';
+    }
+
+    if (feverTimer > 0) {
+        feverTimer--;
+        feverCharge = (feverTimer / 360) * 100;
+        feverBarFill.style.width = `${feverCharge}%`;
+        feverOverlay.style.opacity = '1';
+    } else {
+        feverOverlay.style.opacity = '0';
+    }
+
+    if (comboTimer > 0) {
+        comboTimer--;
+        if (comboTimer === 0) resetCombo();
+    }
+
+    ctx.save();
+    if (shakeTime > 0) {
+        shakeTime--;
+        const sx = (Math.random() - 0.5) * shakeMag;
+        const sy = (Math.random() - 0.5) * shakeMag;
+        ctx.translate(sx, sy);
+    }
+
+    drawBackground();
+
+    // Spawn Words (કેટલીક વાર એકસાથે 2 શબ્દો ઉછળશે)
+    const cfg = getDiffConfig();
+    const spawnRate = Math.max(38, Math.round(cfg.spawnBase - level * 3.2));
+    if (frames % spawnRate === 0) {
+        activeOrbs.push(new WordOrb());
+        if (level >= 3 && Math.random() < 0.35) activeOrbs.push(new WordOrb());
+        playSound('throw');
+    }
+
+    activeOrbs.forEach(o => { o.update(timeScale); o.draw(); });
+    activeOrbs = activeOrbs.filter(o => !o.markedForDeletion);
+
+    slicedHalves.forEach(h => { h.update(); h.draw(); });
+    slicedHalves = slicedHalves.filter(h => h.alpha > 0);
+
+    particles.forEach(p => { p.update(); p.draw(); });
+    particles = particles.filter(p => p.life > 0);
+
+    floatingTexts.forEach(t => { t.update(); t.draw(); });
+    floatingTexts = floatingTexts.filter(t => t.life > 0);
+
+    drawSliceTrail();
+    ctx.restore();
+
+    animationId = requestAnimationFrame(gameLoop);
+}
+// --- Game Flow & UI Screens ---
+function startGame() {
+    initAudio();
+    const cfg = getDiffConfig();
+    maxLives = cfg.maxLives;
+    lives = maxLives;
+    score = 0;
+    level = 1;
+    sessionCoins = 0;
+    frames = 0;
+    combo = 0;
+    comboTimer = 0;
+    feverCharge = 0;
+    feverTimer = 0;
+    freezeTimer = 0;
+    activeOrbs = [];
+    slicedHalves = [];
+    particles = [];
+    floatingTexts = [];
+    sliceTrail = [];
+
+    pickNextQuestion();
+    menuScreen.style.display = 'none';
+    shopScreen.style.display = 'none';
+    pauseScreen.style.display = 'none';
+    gameOverScreen.style.display = 'none';
+    hudBar.style.visibility = 'visible';
+    feverBarWrap.style.display = 'block';
+    targetContainer.style.display = 'block';
+    comboBadge.classList.remove('show');
+
+    gameState = 'PLAYING';
+    updateHUD();
+    cancelAnimationFrame(animationId);
+    gameLoop();
+}
+
+function pauseGame() {
+    if (gameState !== 'PLAYING') return;
+    playSound('click');
+    gameState = 'PAUSED';
+    cancelAnimationFrame(animationId);
+    pauseScreen.style.display = 'flex';
+}
+
+function resumeGame() {
+    if (gameState !== 'PAUSED') return;
+    playSound('click');
+    pauseScreen.style.display = 'none';
+    gameState = 'PLAYING';
+    gameLoop();
+}
+
+function gameOver() {
+    gameState = 'GAMEOVER';
+    cancelAnimationFrame(animationId);
+    freezeOverlay.style.opacity = '0';
+    feverOverlay.style.opacity = '0';
+    comboBadge.classList.remove('show');
+    targetContainer.style.display = 'none';
+    feverBarWrap.style.display = 'none';
+
+    if (score > saveData.bestScore) saveData.bestScore = score;
+    persistSave();
+
+    finalScoreEl.innerText = `🎯 સ્કોર: ${score}`;
+    finalBestEl.innerText = `🏆 બેસ્ટ: ${saveData.bestScore}`;
+    earnedCoinsEl.innerText = `🪙 મેળવેલા સિક્કા: +${sessionCoins} (કુલ: ${saveData.coins})`;
+
+    if (currentQuestion) {
+        const label = currentQuestion.type === 'synonym' ? 'સમાનાર્થી' : 'વિરુદ્ધાર્થી';
+        reviewTitleEl.innerText = `📚 શબ્દ શીખો: "${currentQuestion.target}" ના સાચા ${label}`;
+        reviewAnswersEl.innerText = currentQuestion.correct.join('  •  ');
+    }
+
+    gameOverScreen.style.display = 'flex';
+    updateHUD();
+}
+
+function goHome() {
+    playSound('click');
+    gameState = 'MENU';
+    cancelAnimationFrame(animationId);
+    activeOrbs = [];
+    particles = [];
+    slicedHalves = [];
+    floatingTexts = [];
+    freezeOverlay.style.opacity = '0';
+    feverOverlay.style.opacity = '0';
+    hudBar.style.visibility = 'hidden';
+    targetContainer.style.display = 'none';
+    feverBarWrap.style.display = 'none';
+    pauseScreen.style.display = 'none';
+    gameOverScreen.style.display = 'none';
+    shopScreen.style.display = 'none';
+    menuScreen.style.display = 'flex';
+    persistSave();
+    updateHUD();
+    drawBackground();
+}
+
+// --- Blade Shop Logic ---
+function renderBladeShop() {
+    shopCoinsEl.innerText = `🪙 ઉપલબ્ધ સિક્કા: ${saveData.coins}`;
+    bladeGridEl.innerHTML = '';
+
+    BLADE_SKINS.forEach(skin => {
+        const owned = saveData.ownedBlades.includes(skin.id);
+        const equipped = saveData.activeBlade === skin.id;
+        const card = document.createElement('div');
+        card.className = 'blade-card' + (equipped ? ' equipped' : '');
+
+        let statusText = equipped ? '✅ પસંદ કરેલ' : (owned ? 'પસંદ કરો' : `🔒 ${skin.cost} 🪙`);
+        card.innerHTML = `
+            <div class="blade-preview" style="background:${skin.preview}; box-shadow: 0 0 12px ${skin.glow === 'rainbow' ? '#ff00aa' : skin.glow};"></div>
+            <div class="blade-name">${skin.name}</div>
+            <div class="blade-status">${statusText}</div>
+        `;
+
+        card.addEventListener('click', () => {
+            initAudio();
+            if (owned) {
+                saveData.activeBlade = skin.id;
+                playSound('click');
+                persistSave();
+                renderBladeShop();
+            } else if (saveData.coins >= skin.cost) {
+                saveData.coins -= skin.cost;
+                saveData.ownedBlades.push(skin.id);
+                saveData.activeBlade = skin.id;
+                playSound('level_up');
+                vibrate([30, 30, 50]);
+                persistSave();
+                updateHUD();
+                renderBladeShop();
+            } else {
+                playSound('wrong');
+                vibrate(50);
+                card.style.borderColor = '#ff3b30';
+                setTimeout(() => { card.style.borderColor = ''; }, 350);
+            }
+        });
+
+        bladeGridEl.appendChild(card);
+    });
+}
+
+// --- Rewarded Ad / Continue Handler ---
+function startCountdown(callback) {
+    gameState = 'COUNTDOWN';
+    countdownScreen.style.display = 'flex';
+    let count = 3;
+    countdownText.innerText = count;
+    playSound('throw');
+
+    const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+            countdownText.innerText = count;
+            playSound('throw');
+        } else if (count === 0) {
+            countdownText.innerText = 'GO!';
+            playSound('level_up');
+        } else {
+            clearInterval(timer);
+            countdownScreen.style.display = 'none';
+            callback();
+        }
+    }, 850);
+}
+
+window.onRewardedAdWatched = function() {
+    gameOverScreen.style.display = 'none';
+    activeOrbs = [];
+    particles = [];
+    slicedHalves = [];
+    startCountdown(() => {
+        lives = Math.min(maxLives, 3);
+        gameState = 'PLAYING';
+        targetContainer.style.display = 'block';
+        feverBarWrap.style.display = 'block';
+        updateHUD();
+        gameLoop();
+    });
+};
+
+watchAdBtn.addEventListener('click', () => {
+    initAudio();
+    playSound('click');
+    if (window.Android && typeof window.Android.showRewardedAd === 'function') {
+        window.Android.showRewardedAd();
+    } else {
+        // બ્રાઉઝર/GitHub Pages પર સીધું Continue ચાલુ થાય
+        window.onRewardedAdWatched();
+    }
+});
+
+// --- Fullscreen Toggle ---
+function toggleFullscreen() {
+    const doc = document;
+    if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+        if (gameContainer.requestFullscreen) gameContainer.requestFullscreen().catch(() => {});
+        else if (gameContainer.webkitRequestFullscreen) gameContainer.webkitRequestFullscreen();
+        gameContainer.classList.add('show-ad');
+    } else {
+        if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+        else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+        gameContainer.classList.remove('show-ad');
+    }
+    setTimeout(resizeCanvas, 200);
+}
+
+document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) gameContainer.classList.remove('show-ad');
+    setTimeout(resizeCanvas, 150);
+});
+
+// --- Selector Buttons ---
+document.querySelectorAll('#mode-selector .choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        initAudio(); playSound('click');
+        document.querySelectorAll('#mode-selector .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gameMode = btn.dataset.mode;
+    });
+});
+
+document.querySelectorAll('#diff-selector .choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        initAudio(); playSound('click');
+        document.querySelectorAll('#diff-selector .choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        difficulty = btn.dataset.diff;
+    });
+});
+
+// --- Main Event Listeners ---
+canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+canvas.addEventListener('touchmove', onPointerMove, { passive: false });
+canvas.addEventListener('touchend', onPointerUp);
+canvas.addEventListener('touchcancel', onPointerUp);
+canvas.addEventListener('mousedown', onPointerDown);
+canvas.addEventListener('mousemove', onPointerMove);
+window.addEventListener('mouseup', onPointerUp);
+
+startGameBtn.addEventListener('click', () => { initAudio(); playSound('click'); startGame(); });
+openShopBtn.addEventListener('click', () => {
+    initAudio(); playSound('click');
+    menuScreen.style.display = 'none';
+    renderBladeShop();
+    shopScreen.style.display = 'flex';
+});
+closeShopBtn.addEventListener('click', () => {
+    playSound('click');
+    shopScreen.style.display = 'none';
+    menuScreen.style.display = 'flex';
+});
+
+pauseBtn.addEventListener('click', pauseGame);
+resumeBtn.addEventListener('click', resumeGame);
+restartFromPauseBtn.addEventListener('click', () => { playSound('click'); startGame(); });
+homeFromPauseBtn.addEventListener('click', goHome);
+restartBtn.addEventListener('click', () => { playSound('click'); startGame(); });
+homeBtn.addEventListener('click', goHome);
+fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+soundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundBtn.innerText = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) { initAudio(); playSound('click'); }
+});
+
+window.addEventListener('resize', resizeCanvas);
+
+// --- Initial Boot & Animated Menu Background ---
+resizeCanvas();
+updateHUD();
+
+(function idleBgLoop() {
+    if (gameState !== 'PLAYING') {
+        frames++;
+        drawBackground();
+    }
+    requestAnimationFrame(idleBgLoop);
+})();
+</script>
+</body>
+</html>
