@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Arrow Mind PRO - એરો મેમરી પઝલ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00f2fe;
+      --neon-blue: #4facfe;
+      --neon-pink: #ff2a85;
+      --neon-gold: #ffd700;
+      --neon-green: #00ffaa;
+      --neon-purple: #b84dff;
+      --bg-dark: #070712;
+      --glass-bg: rgba(16, 22, 46, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 242, 254, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 42, 133, 0.14), transparent 48%),
+        radial-gradient(circle at 50% 40%, #141a38 0%, #090b1a 62%, #05050d 100%);
+      z-index: 0;
+    }
+
+    #app {
+      position: relative;
+      z-index: 2;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 14px;
+      overflow: hidden;
+    }
+
+    #ad-banner-container {
+      display: none;
+      width: 100%;
+      height: 54px;
+      background: #05050a;
+      border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #app.show-ad #ad-banner-container {
+      display: flex;
+    }
+    .top-hud {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .mode-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 242, 254, 0.14);
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      color: var(--neon-cyan);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.1;
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 900;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .stat-val.cyan { color: var(--neon-cyan); }
+    .stat-val.gold { color: var(--neon-gold); }
+    .stat-val.green { color: var(--neon-green); }
+    .stat-val.pink { color: var(--neon-pink); }
+
+    #memory-bar-wrap {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(184, 77, 255, 0.14);
+      border: 1px solid rgba(184, 77, 255, 0.45);
+      border-radius: 14px;
+      padding: 7px 10px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #memory-bar-wrap.active { display: flex; }
+
+    .mem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f3d9ff;
+    }
+
+    .skip-mem-btn {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mem-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #memory-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    #board-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+      min-height: 0;
+    }
+
+    #board {
+      display: grid;
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(12, 16, 36, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 24px rgba(0, 242, 254, 0.06);
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+    .tile {
+      position: relative;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: linear-gradient(145deg, rgba(32, 44, 84, 0.95), rgba(14, 20, 42, 0.96));
+      border: 2px solid var(--tile-color, var(--neon-cyan));
+      box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.45),
+        0 0 14px var(--tile-glow, rgba(0, 242, 254, 0.28)),
+        inset 0 1px 6px rgba(255, 255, 255, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, box-shadow 0.2s ease, background 0.25s ease;
+      will-change: transform, opacity;
+    }
+
+    .tile:active {
+      transform: scale(0.92);
+    }
+
+    .tile.dir-up { --tile-color: #00f2fe; --tile-glow: rgba(0, 242, 254, 0.35); }
+    .tile.dir-right { --tile-color: #00ffaa; --tile-glow: rgba(0, 255, 170, 0.35); }
+    .tile.dir-down { --tile-color: #ff2a85; --tile-glow: rgba(255, 42, 133, 0.35); }
+    .tile.dir-left { --tile-color: #ffd700; --tile-glow: rgba(255, 215, 0, 0.35); }
+
+    .tile svg {
+      width: 56%;
+      height: 56%;
+      fill: none;
+      stroke: var(--tile-color);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--tile-color));
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .tile.bonus::after {
+      content: '★';
+      position: absolute;
+      top: 2px;
+      right: 5px;
+      font-size: 0.72rem;
+      color: var(--neon-gold);
+      text-shadow: 0 0 8px var(--neon-gold);
+    }
+
+    .tile.hidden-arrow {
+      background: linear-gradient(145deg, #2a1852, #150c2e);
+      border-color: var(--neon-purple);
+      box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.5),
+        0 0 14px rgba(184, 77, 255, 0.42),
+        inset 0 0 10px rgba(184, 77, 255, 0.25);
+    }
+
+    .tile.hidden-arrow svg {
+      opacity: 0;
+      transform: scale(0.4) !important;
+    }
+
+    .tile .q-mark {
+      position: absolute;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #e4b8ff;
+      text-shadow: 0 0 10px var(--neon-purple);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .tile.hidden-arrow .q-mark {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .tile.flying {
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+    }
+
+    .tile.blocked {
+      animation: shakeTile 0.34s ease;
+      border-color: #ff3b5c !important;
+      box-shadow: 0 0 22px rgba(255, 59, 92, 0.85) !important;
+    }
+
+    .tile.blocker-flash {
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.95) !important;
+      transform: scale(1.06);
+    }
+
+    .tile.hint-glow {
+      animation: hintPulse 0.9s infinite alternate;
+      z-index: 5;
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-4deg); }
+      45% { transform: translateX(6px) rotate(4deg); }
+      70% { transform: translateX(-4px) rotate(-2deg); }
+    }
+
+    @keyframes hintPulse {
+      from { transform: scale(1); box-shadow: 0 0 12px var(--neon-green); }
+      to { transform: scale(1.09); box-shadow: 0 0 26px var(--neon-green), 0 0 42px var(--neon-cyan); }
+    }
+
+    #combo-pop {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.6);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-gold), var(--neon-pink));
+      color: #090914;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    #combo-pop.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+    .controls-dock {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dock-btn {
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .dock-btn:active { transform: scale(0.93); }
+    .dock-btn .ico { font-size: 1.15rem; line-height: 1; }
+    .dock-btn.accent-purple { border-color: rgba(184, 77, 255, 0.55); }
+    .dock-btn.accent-green { border-color: rgba(0, 255, 170, 0.55); }
+
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--neon-pink);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 8px var(--neon-pink);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(10, 14, 34, 0.94);
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(0, 242, 254, 0.28);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 18, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(22, 30, 62, 0.96), rgba(10, 13, 28, 0.98));
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 28px rgba(0, 242, 254, 0.16);
+    }
+
+    .hero-logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 14px;
+    }
+
+    .rank-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px 8px;
+      margin-bottom: 14px;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: var(--neon-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .mode-btn:active { transform: scale(0.97); }
+    .mode-btn.m-mem { border-color: rgba(184, 77, 255, 0.6); background: linear-gradient(135deg, rgba(184, 77, 255, 0.22), rgba(16, 22, 46, 0.8)); }
+    .mode-btn.m-cls { border-color: rgba(0, 242, 254, 0.6); background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(16, 22, 46, 0.8)); }
+    .mode-btn.m-spd { border-color: rgba(255, 42, 133, 0.6); background: linear-gradient(135deg, rgba(255, 42, 133, 0.18), rgba(16, 22, 46, 0.8)); }
+
+    .mode-btn-title { font-size: 0.96rem; font-weight: 900; }
+    .mode-btn-desc { font-size: 0.72rem; color: rgba(255, 255, 255, 0.75); margin-top: 2px; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+      color: #060916;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .stars-row {
+      font-size: 2rem;
+      letter-spacing: 6px;
+      margin: 6px 0 8px;
+      color: var(--neon-gold);
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+    }
+
+    .guide-list {
+      text-align: left;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      padding-left: 18px;
+      margin: 10px 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+
+  <div id="app">
+    <div id="ad-banner-container"></div>
+
+    <header class="top-hud">
+      <div class="brand-row">
+        <div class="brand-title">⚡ Arrow Mind PRO</div>
+        <div id="mode-badge" class="mode-pill">🧠 મેમરી માસ્ટર</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">લેવલ</div>
+          <div id="hud-level" class="stat-val cyan">1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">સ્કોર</div>
+          <div id="hud-score" class="stat-val gold">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">બ્રેઇન IQ</div>
+          <div id="hud-iq" class="stat-val green">100</div>
+        </div>
+        <div class="stat-card">
+          <div id="hud-hearts-label" class="stat-label">લાઇફ</div>
+          <div id="hud-hearts" class="stat-val pink">❤️❤️❤️</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="memory-bar-wrap">
+      <div class="mem-row">
+        <span id="memory-status-text">👀 એરોની દિશા યાદ રાખો...</span>
+        <button id="btn-skip-mem" class="skip-mem-btn">હવે રમો ▶</button>
+      </div>
+      <div class="mem-track"><div id="memory-bar-fill"></div></div>
+    </div>
+
+    <main id="board-wrap">
+      <div id="combo-pop">🔥 2x કોમ્બો!</div>
+      <div id="board"></div>
+    </main>
+
+    <footer class="controls-dock">
+      <button id="btn-peek" class="dock-btn accent-purple">
+        <span class="badge-count" id="peek-count">2</span>
+        <span class="ico">👁️</span>
+        <span>ઝલક</span>
+      </button>
+      <button id="btn-hint" class="dock-btn accent-green">
+        <span class="badge-count" id="hint-count">2</span>
+        <span class="ico">💡</span>
+        <span>હિન્ટ</span>
+      </button>
+      <button id="btn-restart" class="dock-btn">
+        <span class="ico">🔄</span>
+        <span>ફરીથી</span>
+      </button>
+      <button id="btn-sound" class="dock-btn">
+        <span class="ico" id="sound-ico">🔊</span>
+        <span>સાઉન્ડ</span>
+      </button>
+      <button id="btn-home" class="dock-btn">
+        <span class="ico">🏠</span>
+        <span>મેનુ</span>
+      </button>
+    </footer>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="modal-home" class="modal-overlay open">
+    <div class="modal-card">
+      <div class="hero-logo">⚡ Arrow Mind PRO</div>
+      <div class="hero-sub">એરો સોલ્વ કરો • મેમરી પાવર અને લોજિક વધારો</div>
+      <div id="home-rank" class="rank-pill">🏅 રેન્ક: નવશિખિયા</div>
+
+      <div class="rank-box">
+        <div>
+          <div class="stat-label">બ્રેઇન IQ</div>
+          <div id="home-iq" class="stat-val green">100</div>
+        </div>
+        <div>
+          <div class="stat-label">બેસ્ટ સ્કોર</div>
+          <div id="home-best" class="stat-val gold">0</div>
+        </div>
+        <div>
+          <div class="stat-label">સોલ્વ એરો</div>
+          <div id="home-solved" class="stat-val cyan">0</div>
+        </div>
+      </div>
+
+      <div class="mode-list">
+        <button class="mode-btn m-mem" onclick="startGame('memory')">
+          <div>
+            <div class="mode-btn-title">🧠 મેમરી માસ્ટર (Memory Flash)</div>
+            <div class="mode-btn-desc">એરો થોડી સેકન્ડ દેખાઈ છુપાઈ જશે — યાદશક્તિથી ઉડાડો!</div>
+          </div>
+          <span>▶</span>
+        </button>
+        <button class="mode-btn m-cls" onclick="startGame('classic')">
+          <div>
+            <div class="mode-btn-title">⚡ ક્લાસિક લોજિક (અનંત લેવલ)</div>
+            <div class="mode-btn-desc">સાચા ક્રમમાં એરો કાઢો + દર 4થા લેવલે મેમરી બોનસ!</div>
+          </div>
+          <span>▶</span>
+        </button>
+        <button class="mode-btn m-spd" onclick="startGame('speed')">
+          <div>
+            <div class="mode-btn-title">⏱️ સ્પીડ બ્લિટ્ઝ (60 સેકન્ડ)</div>
+            <div class="mode-btn-desc">ઝડપથી લેવલ સોલ્વ કરો અને બોનસ ટાઇમ મેળવો!</div>
+          </div>
+          <span>▶</span>
+        </button>
+      </div>
+
+      <button class="secondary-btn" onclick="openModal('modal-guide')">📖 કેવી રીતે રમવું?</button>
+    </div>
+  </div>
+
+  <div id="modal-win" class="modal-overlay">
+    <div class="modal-card">
+      <div id="win-stars" class="stars-row">⭐⭐⭐</div>
+      <div id="win-title" class="hero-logo">લેવલ પૂર્ણ!</div>
+      <div id="win-msg" class="hero-sub">અદ્ભુત યાદશક્તિ અને લોજિક!</div>
+      <div class="rank-box">
+        <div>
+          <div class="stat-label">સ્કોર</div>
+          <div id="win-score" class="stat-val gold">0</div>
+        </div>
+        <div>
+          <div class="stat-label">IQ વધારો</div>
+          <div id="win-iq-gain" class="stat-val green">+3</div>
+        </div>
+        <div>
+          <div class="stat-label">બેસ્ટ કોમ્બો</div>
+          <div id="win-combo" class="stat-val cyan">0x</div>
+        </div>
+      </div>
+      <button id="btn-next-level" class="primary-btn">આગળનું લેવલ ▶</button>
+      <button class="secondary-btn" onclick="openModal('modal-home')">🏠 મેનુ પર જાઓ</button>
+    </div>
+  </div>
+
+  <div id="modal-over" class="modal-overlay">
+    <div class="modal-card">
+      <div style="font-size:2.4rem;">💥</div>
+      <div id="over-title" class="hero-logo">ગેમ ઓવર!</div>
+      <div id="over-msg" class="hero-sub">ફરી પ્રયાસ કરો, તમારું મગજ વધુ તેજ બનશે!</div>
+      <div class="rank-box">
+        <div>
+          <div class="stat-label">ફાઇનલ સ્કોર</div>
+          <div id="over-score" class="stat-val gold">0</div>
+        </div>
+        <div>
+          <div class="stat-label">પહોંચેલું લેવલ</div>
+          <div id="over-level" class="stat-val cyan">1</div>
+        </div>
+        <div>
+          <div class="stat-label">બ્રેઇન IQ</div>
+          <div id="over-iq" class="stat-val green">100</div>
+        </div>
+      </div>
+      <button id="btn-retry" class="primary-btn">🔄 ફરીથી રમો</button>
+      <button class="secondary-btn" onclick="openModal('modal-home')">🏠 મેનુ પર જાઓ</button>
+    </div>
+  </div>
+
+  <div id="modal-guide" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-logo">📖 રમવાના નિયમો</div>
+      <ul class="guide-list">
+        <li>દરેક બોક્સમાં એક <b>એરો (દિશા)</b> છે — ઉપર, નીચે, ડાબે કે જમણે.</li>
+        <li>જે એરોનો રસ્તો <b>ખાલી</b> હોય તેના પર ટચ કરો, તે બોર્ડની બહાર ઊડી જશે.</li>
+        <li>જો આગળ બીજો એરો આડો હશે, તો તે અથડાશે અને <b>1 લાઇફ</b> કપાશે.</li>
+        <li><b>મેમરી મોડ</b>માં પહેલાં બધા એરો યાદ રાખી લો; છુપાયા પછી <b>👁️ ઝલક</b> અથવા <b>💡 હિન્ટ</b> વાપરી શકો છો.</li>
+        <li>ભૂલ કર્યા વિના સતત એરો ઉડાડવાથી <b>કોમ્બો</b> અને <b>બ્રેઇન IQ</b> ઝડપથી વધશે!</li>
+      </ul>
+      <button class="primary-btn" onclick="openModal('modal-home')">સમજાઈ ગયું! 👍</button>
+    </div>
+  </div>
+  <script>
+    // ===== PART 6/10: STATE, STORAGE, SFX & FX =====
+    const DIRS = ['up', 'right', 'down', 'left'];
+    const DIR_META = {
+      up:    { dr: -1, dc: 0,  deg: 0,   color: '#00f2fe', cls: 'dir-up' },
+      right: { dr: 0,  dc: 1,  deg: 90,  color: '#00ffaa', cls: 'dir-right' },
+      down:  { dr: 1,  dc: 0,  deg: 180, color: '#ff2a85', cls: 'dir-down' },
+      left:  { dr: 0,  dc: -1, deg: 270, color: '#ffd700', cls: 'dir-left' }
+    };
+
+    const RANKS = [
+      { min: 100, name: 'નવશિખિયા 🎯' },
+      { min: 115, name: 'તીરંદાજ 🏹' },
+      { min: 135, name: 'લોજિક સ્ટાર ⭐' },
+      { min: 160, name: 'મેમરી માસ્ટર 🧠' },
+      { min: 195, name: 'બ્રેઇન નિન્જા 🥷' },
+      { min: 240, name: 'સુપર જીનિયસ ⚡' },
+      { min: 300, name: 'ગ્રાન્ડમાસ્ટર 👑' }
+    ];
+
+    const WIN_MSGS = [
+      'અદ્ભુત યાદશક્તિ! તમારું મગજ સુપરફાસ્ટ છે!',
+      'એકદમ પરફેક્ટ લોજિક! આમ જ આગળ વધો!',
+      'શાનદાર ફોકસ! તમારી મેમરી પાવર વધી રહી છે!',
+      'વાહ! બધા એરો ચપટીમાં સોલ્વ કરી નાખ્યા!'
+    ];
+
+    const STORAGE_KEY = 'arrow_mind_pro_v1';
+    const state = {
+      mode: 'memory',
+      level: 1,
+      score: 0,
+      bestScore: 0,
+      totalCleared: 0,
+      iq: 100,
+      hearts: 3,
+      maxHearts: 3,
+      mistakesInLevel: 0,
+      combo: 0,
+      maxCombo: 0,
+      tiles: [],
+      rows: 3,
+      cols: 3,
+      peekLeft: 2,
+      hintLeft: 2,
+      peeking: false,
+      phase: 'idle',
+      soundOn: true,
+      timeLeft: 60,
+      memTimer: null,
+      speedTimer: null,
+      comboTimer: null,
+      toastTimer: null
+    };
+
+    function getRankName(iq) {
+      let current = RANKS[0].name;
+      for (const r of RANKS) {
+        if (iq >= r.min) current = r.name;
+      }
+      return current;
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.bestScore === 'number') state.bestScore = data.bestScore;
+        if (typeof data.totalCleared === 'number') state.totalCleared = data.totalCleared;
+        if (typeof data.iq === 'number') state.iq = Math.max(100, data.iq);
+        if (typeof data.soundOn === 'boolean') state.soundOn = data.soundOn;
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bestScore: state.bestScore,
+          totalCleared: state.totalCleared,
+          iq: state.iq,
+          soundOn: state.soundOn
+        }));
+      } catch (e) {}
+    }
+
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, dur, type = 'sine', vol = 0.14, slide = null) {
+        if (!state.soundOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + dur);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      },
+      playWhoosh(combo) {
+        const scale = [330, 392, 440, 523, 587, 659, 784, 880, 1046];
+        const f = scale[Math.min(scale.length - 1, Math.max(0, combo - 1))];
+        this.tone(f, 0.16, 'triangle', 0.16, f * 1.35);
+      },
+      playBlocked() {
+        this.tone(150, 0.18, 'sawtooth', 0.13, 85);
+      },
+      playFlip() {
+        this.tone(520, 0.12, 'sine', 0.1, 300);
+      },
+      playHint() {
+        this.tone(660, 0.12, 'sine', 0.12, 880);
+      },
+      playWin() {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 0.22, 'triangle', 0.15), i * 85);
+        });
+      },
+      playOver() {
+        [300, 240, 180].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 0.24, 'sawtooth', 0.11), i * 110);
+        });
+      }
+    };
+
+    const FX = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      init() {
+        this.canvas = document.getElementById('fx-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame(() => this.loop());
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+      burst(x, y, color, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 2.2 + Math.random() * 4.8;
+          this.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.5 + Math.random() * 3.5,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.02,
+            color
+          });
+        }
+      },
+      loop() {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.96;
+            p.vy *= 0.96;
+            p.life -= p.decay;
+            if (p.life <= 0) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+    // ===== PART 7/10: 100% SOLVABLE LEVEL GENERATOR =====
+    function generateLevel(levelNum, mode) {
+      let rows = 3, cols = 3, targetCount = 5;
+
+      if (mode === 'speed') {
+        rows = Math.min(5, 3 + Math.floor((levelNum - 1) / 3));
+        cols = Math.min(5, 3 + Math.floor(levelNum / 3));
+        targetCount = Math.min(rows * cols - 2, 5 + levelNum * 2);
+      } else {
+        if (levelNum === 1)      { rows = 3; cols = 3; targetCount = 5; }
+        else if (levelNum === 2) { rows = 3; cols = 4; targetCount = 7; }
+        else if (levelNum === 3) { rows = 4; cols = 4; targetCount = 10; }
+        else if (levelNum <= 5)  { rows = 4; cols = 4; targetCount = 12 + (levelNum - 4); }
+        else if (levelNum <= 8)  { rows = 5; cols = 4; targetCount = 14 + Math.min(4, levelNum - 6); }
+        else if (levelNum <= 12) { rows = 5; cols = 5; targetCount = 17 + Math.min(5, levelNum - 9); }
+        else if (levelNum <= 18) { rows = 6; cols = 5; targetCount = 21 + Math.min(6, levelNum - 13); }
+        else                     { rows = 6; cols = 6; targetCount = Math.min(32, 25 + Math.floor((levelNum - 18) / 2)); }
+      }
+
+      const placed = [];
+      const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+
+      const isRayClearOfPlaced = (r, c, dir) => {
+        const { dr, dc } = DIR_META[dir];
+        let nr = r + dr, nc = c + dc;
+        while (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+          if (grid[nr][nc]) return false;
+          nr += dr;
+          nc += dc;
+        }
+        return true;
+      };
+
+      const blocksAnyPlaced = (r, c) => {
+        for (const p of placed) {
+          const { dr, dc } = DIR_META[p.dir];
+          let nr = p.r + dr, nc = p.c + dc;
+          while (nr >= 0 && nr < rows && nc >= 0 && nc < cols) {
+            if (nr === r && nc === c) return true;
+            nr += dr;
+            nc += dc;
+          }
+        }
+        return false;
+      };
+
+      for (let step = 0; step < targetCount; step++) {
+        const highPriority = [];
+        const normalPriority = [];
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (grid[r][c]) continue;
+            const validDirs = DIRS.filter(d => isRayClearOfPlaced(r, c, d));
+            if (!validDirs.length) continue;
+            const doesBlock = placed.length > 0 && blocksAnyPlaced(r, c);
+            for (const d of validDirs) {
+              const cand = { r, c, dir: d };
+              if (doesBlock) highPriority.push(cand);
+              else normalPriority.push(cand);
+            }
+          }
+        }
+
+        const pool = (highPriority.length && Math.random() < 0.82)
+          ? highPriority
+          : (normalPriority.length ? normalPriority : highPriority);
+
+        if (!pool.length) break;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+
+        const tile = {
+          id: 't_' + step,
+          r: pick.r,
+          c: pick.c,
+          dir: pick.dir,
+          removed: false,
+          willHide: false,
+          hidden: false,
+          bonus: false
+        };
+        grid[pick.r][pick.c] = tile;
+        placed.push(tile);
+      }
+
+      if (placed.length >= 6) {
+        const bCount = placed.length >= 16 ? 2 : 1;
+        for (let i = 0; i < bCount; i++) {
+          placed[Math.floor(Math.random() * placed.length)].bonus = true;
+        }
+      }
+
+      const isBonusMemory = (mode === 'classic' && levelNum % 4 === 0);
+      const useMemory = (mode === 'memory' || isBonusMemory);
+      if (useMemory) {
+        const ratio = mode === 'memory'
+          ? Math.min(1, 0.55 + (levelNum - 1) * 0.08)
+          : 0.65;
+        const hideCount = Math.max(2, Math.round(placed.length * ratio));
+        const copy = [...placed].sort(() => Math.random() - 0.5);
+        for (let i = 0; i < hideCount; i++) {
+          copy[i].willHide = true;
+        }
+      }
+
+      return { rows, cols, tiles: placed, useMemory, isBonusMemory };
+    }
+
+    function getBlockingTile(tile) {
+      const { dr, dc } = DIR_META[tile.dir];
+      let nr = tile.r + dr;
+      let nc = tile.c + dc;
+      while (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
+        const hit = state.tiles.find(t => !t.removed && t.r === nr && t.c === nc);
+        if (hit) return hit;
+        nr += dr;
+        nc += dc;
+      }
+      return null;
+    }
+
+    function isPathClear(tile) {
+      return !getBlockingTile(tile);
+    }
+    // ===== PART 8/10: BOARD RENDER, MEMORY PHASE & PEEK =====
+    function arrowSVG(deg) {
+      return `<svg viewBox="0 0 24 24" style="transform: rotate(${deg}deg)">
+        <path d="M12 19V5M12 5L6 11M12 5L18 11"></path>
+      </svg>`;
+    }
+
+    function renderBoard() {
+      const wrap = document.getElementById('board-wrap');
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+
+      const availW = Math.max(240, wrap.clientWidth - 26);
+      const availH = Math.max(240, wrap.clientHeight - 26);
+      const gap = state.cols >= 6 ? 6 : 8;
+      const maxByW = (availW - 24 - gap * (state.cols - 1)) / state.cols;
+      const maxByH = (availH - 24 - gap * (state.rows - 1)) / state.rows;
+      const tileSize = Math.max(40, Math.min(82, Math.floor(Math.min(maxByW, maxByH))));
+
+      board.style.gridTemplateColumns = `repeat(${state.cols}, ${tileSize}px)`;
+      board.style.gridTemplateRows = `repeat(${state.rows}, ${tileSize}px)`;
+      board.style.gap = `${gap}px`;
+
+      for (const t of state.tiles) {
+        const meta = DIR_META[t.dir];
+        const el = document.createElement('div');
+        el.id = t.id;
+        el.className = `tile ${meta.cls}${t.bonus ? ' bonus' : ''}`;
+        el.style.gridRow = t.r + 1;
+        el.style.gridColumn = t.c + 1;
+        el.innerHTML = `${arrowSVG(meta.deg)}<span class="q-mark">?</span>`;
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleTileTap(t.id);
+        });
+        board.appendChild(el);
+      }
+    }
+
+    function startMemoryPhase(durationSec) {
+      state.phase = 'memorize';
+      const wrap = document.getElementById('memory-bar-wrap');
+      const fill = document.getElementById('memory-bar-fill');
+      const status = document.getElementById('memory-status-text');
+      wrap.classList.add('active');
+      fill.style.width = '100%';
+
+      const start = performance.now();
+      const totalMs = durationSec * 1000;
+
+      clearInterval(state.memTimer);
+      state.memTimer = setInterval(() => {
+        const elapsed = performance.now() - start;
+        const left = Math.max(0, totalMs - elapsed);
+        const pct = (left / totalMs) * 100;
+        fill.style.width = pct + '%';
+        status.textContent = `👀 એરોની દિશા યાદ રાખો... ${(left / 1000).toFixed(1)}s`;
+        if (left <= 0) {
+          finishMemoryPhase();
+        }
+      }, 60);
+    }
+
+    function finishMemoryPhase() {
+      if (state.phase !== 'memorize') return;
+      clearInterval(state.memTimer);
+      state.memTimer = null;
+      state.phase = 'playing';
+
+      document.getElementById('memory-bar-wrap').classList.remove('active');
+      SFX.playFlip();
+
+      for (const t of state.tiles) {
+        if (!t.removed && t.willHide) {
+          t.hidden = true;
+          const el = document.getElementById(t.id);
+          if (el) el.classList.add('hidden-arrow');
+        }
+      }
+      showToast('🧠 હવે યાદશક્તિથી એરો સોલ્વ કરો!');
+    }
+
+    function triggerPeek() {
+      if (state.phase !== 'playing' || state.peeking) return;
+      const hiddenTiles = state.tiles.filter(t => !t.removed && t.hidden);
+      if (!hiddenTiles.length) {
+        showToast('બધા એરો પહેલેથી દેખાય છે!');
+        return;
+      }
+      if (state.peekLeft <= 0) {
+        showToast('આ લેવલની ઝલક પૂરી થઈ ગઈ છે!');
+        SFX.playBlocked();
+        return;
+      }
+
+      state.peekLeft--;
+      state.peeking = true;
+      updateHUD();
+      SFX.playHint();
+      showToast('👁️ 2 સેકન્ડ માટે બધા એરો જુઓ!');
+
+      hiddenTiles.forEach(t => {
+        const el = document.getElementById(t.id);
+        if (el) el.classList.remove('hidden-arrow');
+      });
+
+      setTimeout(() => {
+        hiddenTiles.forEach(t => {
+          if (!t.removed && t.hidden) {
+            const el = document.getElementById(t.id);
+            if (el) el.classList.add('hidden-arrow');
+          }
+        });
+        state.peeking = false;
+      }, 2100);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-level').textContent = state.level;
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-iq').textContent = state.iq;
+      document.getElementById('peek-count').textContent = state.peekLeft;
+      document.getElementById('hint-count').textContent = state.hintLeft;
+
+      const labelEl = document.getElementById('hud-hearts-label');
+      const valEl = document.getElementById('hud-hearts');
+      if (state.mode === 'speed') {
+        labelEl.textContent = 'સમય';
+        valEl.textContent = state.timeLeft + 's';
+      } else {
+        labelEl.textContent = 'લાઇફ';
+        valEl.textContent = '❤️'.repeat(Math.max(0, state.hearts)) + '🖤'.repeat(Math.max(0, state.maxHearts - state.hearts));
+      }
+
+      const modeMap = {
+        memory: '🧠 મેમરી માસ્ટર',
+        classic: '⚡ ક્લાસિક લોજિક',
+        speed: '⏱️ સ્પીડ બ્લિટ્ઝ'
+      };
+      document.getElementById('mode-badge').textContent = modeMap[state.mode];
+      document.getElementById('sound-ico').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    // ===== PART 9/10: GAMEPLAY, COMBOS & HINTS =====
+    function showCombo(count) {
+      if (count < 2) return;
+      const el = document.getElementById('combo-pop');
+      let label = `🔥 ${count}x કોમ્બો!`;
+      if (count >= 10) label = `👑 ${count}x સુપર જીનિયસ!`;
+      else if (count >= 6) label = `⚡ ${count}x મેમરી પાવર!`;
+      el.textContent = label;
+      el.classList.add('show');
+      clearTimeout(state.comboTimer);
+      state.comboTimer = setTimeout(() => el.classList.remove('show'), 950);
+    }
+
+    function handleTileTap(id) {
+      if (state.phase === 'memorize') {
+        showToast('પહેલાં યાદ રાખો અથવા "હવે રમો" દબાવો!');
+        return;
+      }
+      if (state.phase !== 'playing') return;
+
+      const tile = state.tiles.find(t => t.id === id);
+      if (!tile || tile.removed) return;
+
+      const el = document.getElementById(tile.id);
+      const blocker = getBlockingTile(tile);
+
+      if (!blocker) {
+        // SUCCESS: Clear tile
+        tile.removed = true;
+        state.combo++;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.totalCleared++;
+
+        let pts = 10 + state.combo * 3;
+        if (tile.hidden) pts += 12;
+        if (tile.bonus) {
+          pts += 35;
+          if (state.mode === 'speed') state.timeLeft += 2;
+        }
+        state.score += pts;
+        if (state.score > state.bestScore) state.bestScore = state.score;
+
+        if (state.mode === 'speed' && state.combo > 0 && state.combo % 5 === 0) {
+          state.timeLeft += 2;
+          showToast('⏱️ 5x કોમ્બો! +2 સેકન્ડ બોનસ!');
+        }
+
+        if (el) {
+          el.classList.remove('hidden-arrow', 'hint-glow');
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const meta = DIR_META[tile.dir];
+          FX.burst(cx, cy, tile.bonus ? '#ffd700' : meta.color, tile.bonus ? 24 : 14);
+
+          const dist = Math.max(window.innerWidth, window.innerHeight) * 0.65;
+          el.classList.add('flying');
+          el.style.transform = `translate(${meta.dc * dist}px, ${meta.dr * dist}px) scale(0.75)`;
+        }
+
+        SFX.playWhoosh(state.combo);
+        if (navigator.vibrate) navigator.vibrate(14);
+        showCombo(state.combo);
+        updateHUD();
+
+        const remaining = state.tiles.filter(t => !t.removed).length;
+        if (remaining === 0) {
+          setTimeout(() => onLevelWin(), 280);
+        }
+      } else {
+        // BLOCKED: Wrong move
+        state.combo = 0;
+        state.mistakesInLevel++;
+        SFX.playBlocked();
+        if (navigator.vibrate) navigator.vibrate([35, 30, 35]);
+
+        if (el) {
+          el.classList.remove('blocked');
+          void el.offsetWidth;
+          el.classList.add('blocked');
+          setTimeout(() => el.classList.remove('blocked'), 380);
+
+          // Memory reinforcement: briefly reveal wrong hidden tile
+          if (tile.hidden) {
+            el.classList.remove('hidden-arrow');
+            setTimeout(() => {
+              if (!tile.removed && tile.hidden && !state.peeking) {
+                el.classList.add('hidden-arrow');
+              }
+            }, 850);
+          }
+        }
+
+        const blockerEl = document.getElementById(blocker.id);
+        if (blockerEl) {
+          blockerEl.classList.add('blocker-flash');
+          setTimeout(() => blockerEl.classList.remove('blocker-flash'), 420);
+        }
+
+        if (state.mode === 'speed') {
+          state.timeLeft = Math.max(0, state.timeLeft - 3);
+          showToast('❌ રસ્તો બંધ છે! -3 સેકન્ડ');
+          updateHUD();
+          if (state.timeLeft <= 0) onGameOver('સમય પૂરો થઈ ગયો!');
+        } else {
+          state.hearts--;
+          showToast('❌ આગળ બીજો એરો આડો છે!');
+          updateHUD();
+          if (state.hearts <= 0) onGameOver('બધી લાઇફ પૂરી થઈ ગઈ!');
+        }
+      }
+    }
+
+    function useHint() {
+      if (state.phase !== 'playing') return;
+      if (state.hintLeft <= 0) {
+        showToast('આ લેવલની હિન્ટ પૂરી થઈ ગઈ છે!');
+        SFX.playBlocked();
+        return;
+      }
+
+      const clearTiles = state.tiles.filter(t => !t.removed && isPathClear(t));
+      if (!clearTiles.length) return;
+
+      // Prefer a hidden clear tile in memory mode
+      const target = clearTiles.find(t => t.hidden) || clearTiles[0];
+      state.hintLeft--;
+      updateHUD();
+      SFX.playHint();
+
+      document.querySelectorAll('.tile.hint-glow').forEach(x => x.classList.remove('hint-glow'));
+      const el = document.getElementById(target.id);
+      if (el) {
+        if (target.hidden) {
+          target.hidden = false;
+          el.classList.remove('hidden-arrow');
+        }
+        el.classList.add('hint-glow');
+      }
+      showToast('💡 આ ચમકતા એરો પર ટચ કરો!');
+    }
+    // ===== PART 10/10: LEVEL FLOW, MODALS & INIT =====
+    function stopAllTimers() {
+      clearInterval(state.memTimer);
+      clearInterval(state.speedTimer);
+      state.memTimer = null;
+      state.speedTimer = null;
+    }
+
+    function openModal(id) {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      if (id === 'modal-home') {
+        stopAllTimers();
+        state.phase = 'idle';
+        updateHomeUI();
+      }
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function updateHomeUI() {
+      document.getElementById('home-rank').textContent = '🏅 રેન્ક: ' + getRankName(state.iq);
+      document.getElementById('home-iq').textContent = state.iq;
+      document.getElementById('home-best').textContent = state.bestScore;
+      document.getElementById('home-solved').textContent = state.totalCleared;
+    }
+
+    function startSpeedTimer() {
+      clearInterval(state.speedTimer);
+      state.speedTimer = setInterval(() => {
+        if (state.phase !== 'playing') return;
+        state.timeLeft--;
+        updateHUD();
+        if (state.timeLeft <= 0) {
+          onGameOver('⏱️ 60 સેકન્ડનો સમય પૂરો!');
+        }
+      }, 1000);
+    }
+
+    function startGame(mode) {
+      SFX.init();
+      stopAllTimers();
+      closeAllModals();
+      state.mode = mode;
+      state.level = 1;
+      state.score = 0;
+      state.timeLeft = 60;
+      loadLevel(1);
+      if (mode === 'speed') startSpeedTimer();
+    }
+
+    function loadLevel(num) {
+      clearInterval(state.memTimer);
+      state.level = num;
+      state.hearts = state.maxHearts;
+      state.mistakesInLevel = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.peeking = false;
+      state.peekLeft = 2;
+      state.hintLeft = 2;
+      document.getElementById('memory-bar-wrap').classList.remove('active');
+
+      const gen = generateLevel(num, state.mode);
+      state.rows = gen.rows;
+      state.cols = gen.cols;
+      state.tiles = gen.tiles;
+
+      renderBoard();
+      updateHUD();
+
+      if (gen.useMemory) {
+        const memSec = Math.min(8.5, 2.8 + state.tiles.length * 0.24);
+        if (gen.isBonusMemory) showToast('🧠 સ્પેશિયલ મેમરી બોનસ લેવલ!');
+        startMemoryPhase(memSec);
+      } else {
+        state.phase = 'playing';
+      }
+    }
+
+    function onLevelWin() {
+      if (state.phase === 'won') return;
+      state.phase = 'won';
+      SFX.playWin();
+      FX.burst(window.innerWidth * 0.3, window.innerHeight * 0.35, '#00f2fe', 24);
+      FX.burst(window.innerWidth * 0.7, window.innerHeight * 0.35, '#ffd700', 24);
+
+      const iqGain = state.mistakesInLevel === 0 ? 4 : (state.mistakesInLevel === 1 ? 2 : 1);
+      state.iq += iqGain;
+      state.score += state.level * 25 + (state.mistakesInLevel === 0 ? 40 : 0);
+      if (state.score > state.bestScore) state.bestScore = state.score;
+      saveProgress();
+
+      if (state.mode === 'speed') {
+        state.timeLeft += 8;
+        showToast(`⚡ લેવલ ${state.level} ક્લિયર! +8 સેકન્ડ!`);
+        updateHUD();
+        setTimeout(() => loadLevel(state.level + 1), 600);
+        return;
+      }
+
+      const stars = state.mistakesInLevel === 0 ? '⭐⭐⭐' : (state.mistakesInLevel === 1 ? '⭐⭐' : '⭐');
+      document.getElementById('win-stars').textContent = stars;
+      document.getElementById('win-title').textContent = `લેવલ ${state.level} પૂર્ણ!`;
+      document.getElementById('win-msg').textContent = WIN_MSGS[state.level % WIN_MSGS.length];
+      document.getElementById('win-score').textContent = state.score;
+      document.getElementById('win-iq-gain').textContent = '+' + iqGain;
+      document.getElementById('win-combo').textContent = state.maxCombo + 'x';
+      openModal('modal-win');
+    }
+
+    function onGameOver(reason) {
+      stopAllTimers();
+      state.phase = 'over';
+      SFX.playOver();
+      saveProgress();
+
+      document.getElementById('over-msg').textContent = reason;
+      document.getElementById('over-score').textContent = state.score;
+      document.getElementById('over-level').textContent = state.level;
+      document.getElementById('over-iq').textContent = state.iq;
+      openModal('modal-over');
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveProgress();
+      updateHUD();
+      showToast(state.soundOn ? '🔊 સાઉન્ડ ચાલુ છે' : '🔇 સાઉન્ડ બંધ છે');
+    }
+
+    function init() {
+      loadSave();
+      FX.init();
+      updateHUD();
+      updateHomeUI();
+
+      document.getElementById('btn-skip-mem').addEventListener('click', finishMemoryPhase);
+      document.getElementById('btn-peek').addEventListener('click', triggerPeek);
+      document.getElementById('btn-hint').addEventListener('click', useHint);
+      document.getElementById('btn-sound').addEventListener('click', toggleSound);
+      document.getElementById('btn-home').addEventListener('click', () => openModal('modal-home'));
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        if (state.mode === 'speed') startGame('speed');
+        else loadLevel(state.level);
+      });
+
+      document.getElementById('btn-next-level').addEventListener('click', () => {
+        closeAllModals();
+        loadLevel(state.level + 1);
+      });
+
+      document.getElementById('btn-retry').addEventListener('click', () => {
+        closeAllModals();
+        if (state.mode === 'speed') startGame('speed');
+        else loadLevel(state.level);
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.tiles.length && (state.phase === 'playing' || state.phase === 'memorize')) {
+          const prevHidden = new Set(state.tiles.filter(t => t.hidden).map(t => t.id));
+          renderBoard();
+          state.tiles.forEach(t => {
+            const el = document.getElementById(t.id);
+            if (!el) return;
+            if (t.removed) el.style.visibility = 'hidden';
+            else if (prevHidden.has(t.id)) el.classList.add('hidden-arrow');
+          });
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
