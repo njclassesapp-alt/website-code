@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ટાઇમ માસ્ટર PRO — ઘડિયાળ અને સમય લેબ</title>
+<style>
+  :root {
+    --bg-1: #040816;
+    --bg-2: #11204b;
+    --surface: rgba(13, 23, 50, 0.9);
+    --surface-solid: #0f1b3c;
+    --surface-2: rgba(28, 45, 88, 0.84);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --gold: #facc15;
+    --green: #22c55e;
+    --red: #ef4444;
+    --border: rgba(56, 189, 248, 0.32);
+    --glow: 0 0 26px rgba(56, 189, 248, 0.32);
+  }
+
+  body.th-gold {
+    --bg-1: #120903;
+    --bg-2: #381c07;
+    --surface: rgba(34, 18, 8, 0.92);
+    --surface-solid: #261408;
+    --surface-2: rgba(68, 36, 14, 0.84);
+    --accent: #facc15;
+    --accent-2: #f97316;
+    --border: rgba(250, 204, 21, 0.38);
+    --glow: 0 0 26px rgba(250, 204, 21, 0.32);
+  }
+
+  body.th-emerald {
+    --bg-1: #02120c;
+    --bg-2: #063827;
+    --surface: rgba(8, 32, 23, 0.92);
+    --surface-solid: #07261b;
+    --surface-2: rgba(14, 60, 44, 0.84);
+    --accent: #34d399;
+    --accent-2: #2dd4bf;
+    --border: rgba(52, 211, 153, 0.36);
+    --glow: 0 0 26px rgba(52, 211, 153, 0.32);
+  }
+
+  body.th-classic {
+    --bg-1: #e2e8f0;
+    --bg-2: #f8fafc;
+    --surface: rgba(255, 255, 255, 0.94);
+    --surface-solid: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+    --accent-2: #7c3aed;
+    --border: rgba(15, 23, 42, 0.16);
+    --glow: 0 10px 26px rgba(15, 23, 42, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-1);
+    color: var(--text);
+    font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Full-Viewport Game App Shell */
+  #appShell {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 18%, var(--bg-2) 0%, var(--bg-1) 74%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  #appShell:fullscreen,
+  #appShell:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  canvas#fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 85;
+  }
+
+  /* Top Timer Progress Strip */
+  #timerWrap {
+    width: 100%;
+    height: 6px;
+    background: rgba(128, 128, 128, 0.18);
+    position: relative;
+    z-index: 40;
+    flex-shrink: 0;
+  }
+
+  #timerBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #a855f7);
+    box-shadow: 0 0 14px var(--accent);
+    transition: width 0.2s linear, background 0.2s;
+  }
+
+  /* Sleek Top HUD Bar */
+  #topHud {
+    position: relative;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    flex-shrink: 0;
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text);
+  }
+  .hud-pill.lvl { border-color: var(--accent); color: var(--accent); cursor: pointer; }
+  .hud-pill.gold { color: #d97706; border-color: rgba(245, 158, 11, 0.55); }
+  body:not(.th-classic) .hud-pill.gold { color: var(--gold); }
+  .hud-pill.lives { border-color: rgba(239, 68, 68, 0.45); letter-spacing: 1px; }
+  .hud-pill.combo { color: #f97316; border-color: rgba(249, 115, 22, 0.6); display: none; }
+  .hud-pill.boss-time { color: #ef4444; border-color: rgba(239, 68, 68, 0.65); display: none; }
+
+  .icon-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    height: 32px;
+    min-width: 32px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.12s, border-color 0.16s;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.danger { background: rgba(239, 68, 68, 0.88); border-color: #fca5a5; color: #fff; }
+
+  /* 3-Mode Top Switcher Strip */
+  #modeStrip {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px 4px;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .mode-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+  /* Center Responsive Arena */
+  #arena {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6px 12px 8px;
+    display: grid;
+    grid-template-columns: minmax(240px, 340px) 1fr;
+    gap: 16px;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  /* Left Column: Luxury Analog Clock Display */
+  .clock-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .clock-top-tags {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .sky-badge {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .clock-shell {
+    position: relative;
+    width: min(74vw, 290px);
+    height: min(74vw, 290px);
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.35));
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), var(--glow);
+    touch-action: none;
+  }
+
+  canvas#clockCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    cursor: grab;
+  }
+  canvas#clockCanvas:active { cursor: grabbing; }
+
+  .clock-sub-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mini-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mini-toggle.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* Right Column: Interactive Question / Set-Clock / Learn Panel */
+  .play-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  #qDotsWrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .q-dot {
+    width: 24px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    transition: all 0.22s;
+  }
+  .q-dot.active { width: 34px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+  .q-dot.ok { background: #22c55e; }
+  .q-dot.bad { background: #ef4444; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: var(--glow);
+    backdrop-filter: blur(10px);
+  }
+
+  .q-tier-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .q-tier-tag.boss { color: #ef4444; }
+
+  .q-text {
+    font-size: clamp(1.02rem, 2.5vw, 1.24rem);
+    font-weight: 900;
+    line-height: 1.42;
+    color: var(--text);
+  }
+
+  #feedbackBox {
+    margin-top: 9px;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    line-height: 1.45;
+  }
+  #feedbackBox.ok { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+  #feedbackBox.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+  #feedbackBox.hint { border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+
+  /* 4 Tactile 3D Option Cards */
+  #optionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .opt-btn {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 10px 13px 38px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1.18rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 6px 14px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s, border-color 0.15s, background 0.15s, opacity 0.2s;
+    text-align: center;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+  .opt-btn:active:not(:disabled) { transform: translateY(2px); }
+
+  .opt-key {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-btn.correct { background: #16a34a; border-color: #86efac; color: #fff; }
+  .opt-btn.wrong { background: #dc2626; border-color: #fca5a5; color: #fff; }
+  .opt-btn.eliminated { opacity: 0.18; pointer-events: none; }
+
+  /* Set-the-Clock & Learn Controls Panel */
+  .adjust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .adj-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .adj-btn:active { transform: scale(0.94); background: var(--accent); color: #fff; }
+
+  .learn-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .learn-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    padding: 9px 11px;
+  }
+  .learn-box.full { grid-column: span 2; }
+  .learn-box span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+  .learn-box strong { font-size: 1.05rem; font-weight: 900; color: var(--accent); }
+
+  /* Bottom Power-Up Dock */
+  #bottomDock {
+    position: relative;
+    z-index: 35;
+    padding: 6px 10px 9px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .pu-btn {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pu-btn:hover:not(:disabled) { border-color: var(--gold); }
+  .pu-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pu-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.67rem;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  /* Glassmorphic Overlays */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(4, 8, 22, 0.92);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+
+  .glass-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.6);
+    animation: popCard 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    margin: auto;
+  }
+  .glass-card.wide { max-width: 580px; }
+  @keyframes popCard { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .card-title { font-size: 1.55rem; font-weight: 900; color: var(--accent); line-height: 1.25; }
+  .card-sub { font-size: 0.85rem; color: var(--muted); margin: 7px 0 14px; line-height: 1.5; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px; }
+  .st-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 9px 6px; }
+  .st-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+  .st-box strong { font-size: 1.05rem; font-weight: 900; color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+  }
+  .btn-primary.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42); }
+  .btn-primary.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.42); }
+
+  .btn-ghost {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .star-showcase { font-size: 2.2rem; letter-spacing: 8px; margin: 4px 0 8px; }
+
+  /* Infinite Level Map Grid */
+  .lvl-nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 12px;
+    background: var(--surface-2);
+    padding: 7px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .lvl-cell {
+    background: var(--surface-2);
+    border: 1.8px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 4px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .lvl-cell.current { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.4); }
+  .lvl-cell.boss { border-color: rgba(239, 68, 68, 0.65); }
+  .lvl-cell.cleared { border-color: rgba(34, 197, 94, 0.7); }
+  .lvl-cell.locked { opacity: 0.35; cursor: not-allowed; }
+  .lvl-num { font-size: 0.96rem; font-weight: 900; }
+  .lvl-stars { font-size: 0.62rem; color: #f59e0b; }
+  .lvl-tag { font-size: 0.55rem; color: var(--muted); font-weight: 700; }
+
+  .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .pick-card {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .pick-card.active { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+  .pick-dot { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--border); }
+
+  /* Mobile Portrait Stacking */
+  @media (max-width: 760px) {
+    #arena {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-content: start;
+      padding: 4px 10px 8px;
+    }
+    .clock-shell { width: min(60vw, 224px); height: min(60vw, 224px); }
+    .question-card { padding: 11px 13px; }
+    .opt-btn { padding: 11px 8px 11px 34px; font-size: 1.05rem; }
+  }
+  @media (max-width: 480px) {
+    #topHud { padding: 6px 8px; }
+    .hud-pill { padding: 3px 8px; font-size: 0.7rem; }
+    .icon-btn { height: 29px; min-width: 29px; font-size: 0.72rem; padding: 0 7px; }
+    .mode-btn { padding: 5px 10px; font-size: 0.72rem; }
+    .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="appShell">
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Top Boss / Level Progress Strip -->
+  <div id="timerWrap"><div id="timerBar"></div></div>
+
+  <!-- Top HUD -->
+  <div id="topHud">
+    <div class="hud-group">
+      <button class="hud-pill lvl" id="btnLevels" title="અનંત લેવલ મેપ">🗺️ Lvl <b id="hudLevel">1</b> ▾</button>
+      <span class="hud-pill gold">🪙 <b id="hudCoins">60</b></span>
+      <span class="hud-pill">⭐ <b id="hudScore">0</b></span>
+      <span class="hud-pill lives" id="hudLives">❤️❤️❤️</span>
+      <span class="hud-pill combo" id="hudCombo">🔥 2x</span>
+      <span class="hud-pill boss-time" id="hudTimePill">⏱️ <b id="hudTime">45s</b></span>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="btnThemes" title="થીમ બદલો">🎨</button>
+      <button class="icon-btn" id="btnSound" title="અવાજ ચાલુ/બંધ">🔊</button>
+      <button class="icon-btn" id="btnFs" title="ફુલસ્ક્રીન">⛶</button>
+      <button class="icon-btn danger" id="btnHome" title="મુખ્ય મેનુ">🏠</button>
+    </div>
+  </div>
+
+  <!-- 3 Universal Modes Switcher -->
+  <div id="modeStrip">
+    <button class="mode-btn active" data-mode="levels">🏆 લેવલ સફર (1–∞)</button>
+    <button class="mode-btn" data-mode="set">✋ કાંટા સેટ કરો</button>
+    <button class="mode-btn" data-mode="learn">🧭 લાઇવ સમય લેબ</button>
+  </div>
+
+  <!-- Main Responsive Clock & Interaction Arena -->
+  <div id="arena">
+    <!-- Left: Luxury Analog Clock -->
+    <div class="clock-col">
+      <div class="clock-top-tags">
+        <span class="sky-badge" id="skyBadge">☀️ દિવસ • 12-કલાક</span>
+        <span class="sky-badge" id="dialStyleBadge" style="display:none;">🏛️ રોમન અંક</span>
+      </div>
+
+      <div class="clock-shell">
+        <canvas id="clockCanvas"></canvas>
+      </div>
+
+      <div class="clock-sub-bar">
+        <button class="mini-toggle active" id="toggleMinRing">🔢 મિનિટ રિંગ (5..60)</button>
+        <button class="mini-toggle" id="toggleRoman">🏛️ રોમન અંક</button>
+      </div>
+    </div>
+
+    <!-- Right: Mode-Specific Panel -->
+    <div class="play-col">
+      <!-- MODE 1: LEVEL JOURNEY PANEL -->
+      <div id="panelLevels" style="display:flex; flex-direction:column; gap:10px;">
+        <div id="qDotsWrap"></div>
+        <div class="question-card">
+          <div class="q-tier-tag" id="tierTag">🌱 લેવલ 1 • પૂરા અને અડધા કલાક</div>
+          <div class="q-text" id="qText">ઘડિયાળમાં કેટલા વાગ્યા છે?</div>
+          <div id="feedbackBox">💡 ઘડિયાળના નાના (કલાક) અને મોટા (મિનિટ) કાંટાને ધ્યાનથી જુઓ!</div>
+        </div>
+        <div id="optionsGrid"></div>
+      </div>
+
+      <!-- MODE 2: INTERACTIVE SET-THE-CLOCK GAME PANEL -->
+      <div id="panelSet" style="display:none; flex-direction:column; gap:10px;">
+        <div class="question-card">
+          <div class="q-tier-tag" id="setScoreTag">✋ કાંટા ફેરવો ચેલેન્જ • સ્ટ્રીક: 0 🔥</div>
+          <div class="q-text" id="setTargetText">ઘડિયાળમાં 3:15 (સવા ત્રણ) સેટ કરો!</div>
+          <div id="setFeedbackBox" style="margin-top:8px; font-size:0.8rem; color:var(--muted); font-weight:700;">
+            👆 ઘડિયાળના કાંટા પર આંગળી ફેરવો અથવા નીચેના બટનોથી સમય ગોઠવો:
+          </div>
+        </div>
+        <div class="adjust-grid">
+          <button class="adj-btn" onclick="nudgeUserClock(-60)">−1 કલાક</button>
+          <button class="adj-btn" onclick="nudgeUserClock(-5)">−5 મિનિટ</button>
+          <button class="adj-btn" onclick="nudgeUserClock(-1)">−1 મિનિટ</button>
+          <button class="adj-btn" onclick="nudgeUserClock(60)">+1 કલાક</button>
+          <button class="adj-btn" onclick="nudgeUserClock(5)">+5 મિનિટ</button>
+          <button class="adj-btn" onclick="nudgeUserClock(1)">+1 મિનિટ</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary green" id="btnCheckSetClock" style="padding:11px;">✅ સમય ચકાસો</button>
+          <button class="btn-ghost" id="btnNewSetTarget" style="margin:0; width:auto; padding:0 16px;">⏭️ બદલો</button>
+        </div>
+      </div>
+
+      <!-- MODE 3: LIVE LEARNING & ALL-AGES TIME EXPLORER -->
+      <div id="panelLearn" style="display:none; flex-direction:column; gap:9px;">
+        <div class="question-card" style="padding:12px 14px;">
+          <div class="q-tier-tag">🧭 લાઇવ સમય લેબ (બાળકો, વિદ્યાર્થીઓ અને પરીક્ષા માટે)</div>
+          <div class="q-text" id="learnGujarati" style="color:var(--accent);">ત્રણ વાગીને પંદર મિનિટ (સવા ત્રણ)</div>
+        </div>
+
+        <div class="learn-cards">
+          <div class="learn-box"><span>12-કલાક સમય (AM/PM)</span><strong id="learn12h">03:15 PM</strong></div>
+          <div class="learn-box"><span>24-કલાક (રેલવે સમય)</span><strong id="learn24h">15:15</strong></div>
+          <div class="learn-box"><span>કાંટા વચ્ચેનો ખૂણો (θ)</span><strong id="learnAngle">7.5°</strong></div>
+          <div class="learn-box"><span>અરીસામાં સમય (11:60−T)</span><strong id="learnMirror">08:45</strong></div>
+        </div>
+
+        <div class="adjust-grid">
+          <button class="adj-btn" onclick="nudgeUserClock(-60)">−1 કલાક</button>
+          <button class="adj-btn" onclick="nudgeUserClock(-5)">−5 મિનિટ</button>
+          <button class="adj-btn" onclick="nudgeUserClock(15)">+15 મિનિટ</button>
+          <button class="adj-btn" onclick="nudgeUserClock(60)">+1 કલાક</button>
+          <button class="adj-btn" id="btnToggleAmPm">☀️ AM / PM</button>
+          <button class="adj-btn" id="btnSyncLive" style="border-color:var(--green); color:var(--green);">🕒 લાઇવ સમય</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Power-Up Bar (Shown in Level Mode) -->
+  <div id="bottomDock">
+    <button class="pu-btn" id="puFifty" title="૨ ખોટા વિકલ્પો હટાવો (15 🪙)">
+      ✂️ 50-50 <span class="pu-badge" id="cntFifty">2</span>
+    </button>
+    <button class="pu-btn" id="puHint" title="સમય સમજવાની હિન્ટ / બોસમાં +10s (10 🪙)">
+      💡 હિન્ટ <span class="pu-badge" id="cntHint">3</span>
+    </button>
+    <button class="pu-btn" id="puSkip" title="આ પ્રશ્ન આપમેળે ઉકેલો (25 🪙)">
+      ⏩ ઓટો-સોલ્વ <span class="pu-badge" id="cntSkip">1</span>
+    </button>
+  </div>
+</div>
+
+<!-- 1. PREMIUM INTRO SPLASH OVERLAY -->
+<div class="overlay open" id="introOverlay">
+  <div class="glass-card">
+    <div style="font-size:3.2rem; margin-bottom:6px;">🕰️</div>
+    <h1 class="card-title">ટાઇમ માસ્ટર PRO</h1>
+    <p class="card-sub">
+      નાના બાળકો માટે ઘડિયાળ શીખવાથી લઈને મોટા લોકો અને સ્પર્ધાત્મક પરીક્ષા માટે <b>24-કલાક, સમય ગણતરી, અરીસાનો સમય અને કાંટાનો ખૂણો</b> — અનંત લેવલ્સ સાથે!
+    </p>
+    <div class="stats-row">
+      <div class="st-box"><span>અનલોક લેવલ</span><strong id="introMaxLvl">1</strong></div>
+      <div class="st-box"><span>કુલ સ્ટાર</span><strong id="introStars" style="color:#f59e0b;">0 ⭐</strong></div>
+      <div class="st-box"><span>શ્રેષ્ઠ સ્કોર</span><strong id="introBest" style="color:#22c55e;">0</strong></div>
+    </div>
+    <button class="btn-primary amber" id="btnPlayContinue">લેવલ 1 શરૂ કરો ▶️</button>
+    <button class="btn-ghost" id="btnIntroSetClock">✋ કાંટા સેટ કરો ગેમ રમો</button>
+    <button class="btn-ghost" id="btnIntroLearn">🧭 લાઇવ સમય લેબ ખોલો</button>
+    <button class="btn-ghost" id="btnIntroLevels">🗺️ અનંત લેવલ મેપ (1 થી ∞)</button>
+  </div>
+</div>
+
+<!-- 2. INFINITE LEVEL MAP OVERLAY -->
+<div class="overlay" id="levelOverlay">
+  <div class="glass-card wide">
+    <h2 class="card-title" style="font-size:1.35rem;">🗺️ અનંત લેવલ મેપ (દરેક ઉંમર માટે)</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">L1–9: સરળ ઘડિયાળ • L10–22: ૧-મિનિટ & 24-Hr • L23–30: સમય ગણતરી • L31+: રોમન, અરીસો & ખૂણો!</p>
+    <div class="lvl-nav-bar">
+      <button class="icon-btn" id="btnPrevPage">◀ પાછળ</button>
+      <span id="levelPageInfo">લેવલ 1 – 20 | ⭐ 0</span>
+      <button class="icon-btn" id="btnNextPage">આગળ ▶</button>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+    <button class="btn-ghost" id="btnCloseLevels">✕ બંધ કરો</button>
+  </div>
+</div>
+
+<!-- 3. LEVEL COMPLETE (WIN) OVERLAY -->
+<div class="overlay" id="winOverlay">
+  <div class="glass-card">
+    <div class="star-showcase" id="winStars">⭐⭐⭐</div>
+    <h2 class="card-title" style="color:#22c55e;" id="winTitle">લેવલ 1 પાર! 🎉</h2>
+    <p class="card-sub" id="winSub">અદ્ભુત સમયજ્ઞાન! આગળનું લેવલ અનલોક થઈને કેશમાં સેવ થઈ ગયું છે.</p>
+    <div class="stats-row">
+      <div class="st-box"><span>ચોકસાઈ</span><strong id="winAcc">100%</strong></div>
+      <div class="st-box"><span>બોનસ સિક્કા</span><strong id="winCoins" style="color:#f59e0b;">+25 🪙</strong></div>
+      <div class="st-box"><span>કુલ સ્કોર</span><strong id="winPts" style="color:#22c55e;">0</strong></div>
+    </div>
+    <button class="btn-primary green" id="btnNextLvl">આગળનું લેવલ ➔</button>
+    <button class="btn-ghost" id="btnReplayWin">🔄 ફરી રમી ૩ સ્ટાર મેળવો</button>
+    <button class="btn-ghost" id="btnMapFromWin">🗺️ લેવલ મેપ</button>
+  </div>
+</div>
+
+<!-- 4. LEVEL FAILED OVERLAY -->
+<div class="overlay" id="loseOverlay">
+  <div class="glass-card">
+    <div style="font-size:2.9rem; margin-bottom:4px;">⏰</div>
+    <h2 class="card-title" style="color:#ef4444;" id="loseTitle">લાઇફ પૂરી થઈ ગઈ!</h2>
+    <p class="card-sub">ચિંતા ન કરો! સમયની સમજૂતી વાંચીને ફરી પ્રયાસ કરો.</p>
+    <div class="stats-row">
+      <div class="st-box"><span>લેવલ</span><strong id="loseLvl">1</strong></div>
+      <div class="st-box"><span>સાચા જવાબ</span><strong id="loseSolved">0/5</strong></div>
+      <div class="st-box"><span>સ્કોર</span><strong id="loseScore" style="color:#f59e0b;">0</strong></div>
+    </div>
+    <button class="btn-primary amber" id="btnRetryLvl">આ લેવલ ફરી રમો 🔄</button>
+    <button class="btn-ghost" id="btnMapFromLose">🗺️ લેવલ મેપ</button>
+    <button class="btn-ghost" id="btnHomeLose">🏠 મુખ્ય સ્ક્રીન</button>
+  </div>
+</div>
+
+<!-- 5. LUXURY THEME & CACHE SETTINGS OVERLAY -->
+<div class="overlay" id="themeOverlay">
+  <div class="glass-card">
+    <h2 class="card-title" style="font-size:1.35rem;">🎨 ઘડિયાળ થીમ અને સેટિંગ્સ</h2>
+    <p class="card-sub" style="margin:4px 0 8px;">તમારી પસંદગીની લક્ઝરી થીમ પસંદ કરો:</p>
+    <div class="pick-grid" id="themeGrid"></div>
+    <button class="btn-primary" id="btnCloseThemes">✔ સાચવો અને બંધ કરો</button>
+    <button class="btn-ghost" id="btnResetSave" style="color:#ef4444; border-color:rgba(239,68,68,0.45);">🗑️ સેવ કરેલ પ્રોગ્રેસ રીસેટ કરો</button>
+  </div>
+</div>
+<script>
+// --- 1. 100% OFFLINE WEB AUDIO SYNTHESIZER (CLOCK TICK, CHIME, FANFARE) ---
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+const CHIME_NOTES = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+function initAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function playSound(type, step = 0) {
+  if (!saveData.soundOn) return;
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+
+    if (type === 'tick') {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(920, now);
+      o.frequency.exponentialRampToValueAtTime(320, now + 0.028);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+      o.start(now); o.stop(now + 0.035);
+    } else if (type === 'ok') {
+      const f = CHIME_NOTES[step % CHIME_NOTES.length];
+      [f, f * 1.25].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.055);
+        gn.gain.setValueAtTime(0.17, now + i * 0.055);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.28);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.3);
+      });
+    } else if (type === 'bad') {
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(190, now);
+      o.frequency.linearRampToValueAtTime(85, now + 0.24);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.25);
+      o.start(now); o.stop(now + 0.26);
+    } else if (type === 'power') {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(500, now);
+      o.frequency.exponentialRampToValueAtTime(1180, now + 0.18);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.2);
+      o.start(now); o.stop(now + 0.21);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+        gn.gain.setValueAtTime(0.17, now + i * 0.065);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.42);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.065); osc.stop(now + i * 0.065 + 0.44);
+      });
+    }
+  } catch (e) {}
+}
+
+// --- 2. 4 LUXURY WATCH THEMES ---
+const THEMES = [
+  {
+    id: 'cyber', cls: '', name: 'સાયબર નિયોન', sub: 'ડીપ બ્લુ & સાયન ડાયલ', dot: '#38bdf8',
+    dialBg1: '#0f1c3a', dialBg2: '#060c1d', ring: '#38bdf8', num: '#f8fafc', tick: '#64748b',
+    hourHand: '#f8fafc', minHand: '#38bdf8', secHand: '#facc15', center: '#facc15'
+  },
+  {
+    id: 'gold', cls: 'th-gold', name: 'રોયલ ગોલ્ડ', sub: 'લક્ઝરી સુવર્ણ ઘડિયાળ', dot: '#facc15',
+    dialBg1: '#231308', dialBg2: '#0f0702', ring: '#facc15', num: '#fef3c7', tick: '#92400e',
+    hourHand: '#fef08a', minHand: '#f59e0b', secHand: '#ef4444', center: '#facc15'
+  },
+  {
+    id: 'emerald', cls: 'th-emerald', name: 'એમેરાલ્ડ જેડ', sub: 'ક્રિસ્ટલ ગ્રીન ડાયલ', dot: '#34d399',
+    dialBg1: '#072b20', dialBg2: '#03120c', ring: '#34d399', num: '#ecfdf5', tick: '#047857',
+    hourHand: '#f8fafc', minHand: '#34d399', secHand: '#facc15', center: '#34d399'
+  },
+  {
+    id: 'classic', cls: 'th-classic', name: 'ક્લાસિક વ્હાઇટ', sub: 'સ્વચ્છ દિવસની ઘડિયાળ', dot: '#ffffff',
+    dialBg1: '#ffffff', dialBg2: '#e2e8f0', ring: '#1e293b', num: '#0f172a', tick: '#94a3b8',
+    hourHand: '#0f172a', minHand: '#2563eb', secHand: '#ef4444', center: '#ef4444'
+  }
+];
+
+function getTheme() {
+  return THEMES.find(t => t.id === saveData.themeId) || THEMES[0];
+}
+
+// --- 3. LOCALSTORAGE CACHE SAVE SYSTEM ---
+const CACHE_KEY = 'time_master_pro_infinite_v1';
+let saveData = {
+  maxUnlocked: 1,
+  currentLevel: 1,
+  stars: {},
+  bestScore: 0,
+  coins: 60,
+  powerups: { fifty: 2, hint: 3, skip: 1 },
+  themeId: 'cyber',
+  soundOn: true,
+  showMinRing: true,
+  forceRoman: false
+};
+
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      saveData = {
+        ...saveData, ...p,
+        powerups: { ...saveData.powerups, ...(p.powerups || {}) },
+        stars: p.stars || {}
+      };
+    }
+  } catch (e) {}
+  applyTheme();
+}
+
+function saveCache() {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(saveData)); } catch (e) {}
+}
+
+function getTotalStars() {
+  return Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+}
+
+// --- 4. GUJARATI SPOKEN TIME, MIRROR & ANGLE MATH UTILITIES ---
+const GU_NUMS = ['', 'એક', 'બે', 'ત્રણ', 'ચાર', 'પાંચ', 'છ', 'સાત', 'આઠ', 'નવ', 'દસ', 'અગિયાર', 'બાર'];
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+
+function fmt12(h, m) {
+  const hh = ((h % 12) + 12) % 12 || 12;
+  return `${hh}:${pad2(m)}`;
+}
+
+function fmt24(h24, m) {
+  return `${pad2(((h24 % 24) + 24) % 24)}:${pad2(m)}`;
+}
+
+function toGujaratiTimeWords(h, m) {
+  const hh = ((h % 12) + 12) % 12 || 12;
+  const nextH = (hh % 12) + 1;
+  if (m === 0) return `${GU_NUMS[hh]} વાગ્યા`;
+  if (m === 15) return `સવા ${GU_NUMS[hh]}`;
+  if (m === 30) {
+    if (hh === 1) return 'દોઢ વાગ્યો';
+    if (hh === 2) return 'અઢી વાગ્યા';
+    return `સાડા ${GU_NUMS[hh]}`;
+  }
+  if (m === 45) {
+    return nextH === 1 ? 'પોણો એક' : `પોણા ${GU_NUMS[nextH]}`;
+  }
+  return `${GU_NUMS[hh]} વાગીને ${m} મિનિટ`;
+}
+
+function calcClockAngle(h, m) {
+  const raw = Math.abs(30 * (h % 12) - 5.5 * m);
+  const ang = Math.min(raw, 360 - raw);
+  return Number(ang.toFixed(1));
+}
+
+function calcMirrorTime(h, m) {
+  const total = ((h % 12) * 60 + m) % 720;
+  const mir = (720 - total) % 720;
+  let mh = Math.floor(mir / 60);
+  if (mh === 0) mh = 12;
+  return { h: mh, m: mir % 60 };
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rInt(rng, min, max) {
+  return Math.floor(rng() * (max - min + 1)) + min;
+}
+
+// --- 5. ALL-AGES INFINITE LEVEL SPECIFICATION (LEVEL 1 TO ∞) ---
+function getLevelSpec(lvl) {
+  let tier, tierName, shortTag, qCount;
+  if (lvl <= 4) {
+    tier = 1; tierName = '🌱 પૂરા અને અડધા કલાક (બાળ વિભાગ)'; shortTag = 'સરળ'; qCount = 5;
+  } else if (lvl <= 9) {
+    tier = 2; tierName = '🕒 સવા, પોણા & ૫-મિનિટ અંતરાલ'; shortTag = '૫-મિનિટ'; qCount = 5;
+  } else if (lvl <= 15) {
+    tier = 3; tierName = '🎯 ચોક્કસ ૧-મિનિટ સમય વાંચન'; shortTag = '૧-મિનિટ'; qCount = 6;
+  } else if (lvl <= 22) {
+    tier = 4; tierName = '🚆 24-કલાક (રેલવે) & AM/PM સમય'; shortTag = '24-Hr'; qCount = 6;
+  } else if (lvl <= 30) {
+    tier = 5; tierName = '➕ સમય ગણતરી (પછી / પહેલાંનો સમય)'; shortTag = 'ગણતરી'; qCount = 6;
+  } else if (lvl <= 42) {
+    tier = 6; tierName = '🏛️ રોમન અંક & અરીસામાં ઘડિયાળ'; shortTag = 'રોમન/અરીસો'; qCount = 6;
+  } else {
+    tier = 7; tierName = '👑 કાંટાનો ખૂણો (θ) & ગ્રાન્ડમાસ્ટર મિક્સ'; shortTag = 'માસ્ટર'; qCount = 7;
+  }
+
+  const isBoss = lvl % 5 === 0;
+  const bossTimeSec = isBoss ? Math.max(40, qCount * 11 - Math.min(18, Math.floor(lvl / 5) * 2)) : 0;
+  return { level: lvl, tier, tierName, shortTag, qCount, isBoss, bossTimeSec };
+}
+// --- 6. MULTI-AGE SMART CLOCK QUESTION GENERATOR ---
+function makeTimeOptions12(h, m, minStep, rng) {
+  const ans = fmt12(h, m);
+  const set = new Set([ans]);
+  let guard = 0;
+  while (set.size < 4 && guard < 70) {
+    guard++;
+    const dh = rInt(rng, -2, 2);
+    const dm = rInt(rng, -3, 3) * minStep;
+    const total = ((h % 12) * 60 + m + dh * 60 + dm + 1440) % 720;
+    const wh = Math.floor(total / 60) || 12;
+    const wm = total % 60;
+    set.add(fmt12(wh, wm));
+  }
+  return shuffleWithRng(Array.from(set), rng);
+}
+
+function makeTimeOptions24(h24, m, rng) {
+  const ans = fmt24(h24, m);
+  const set = new Set([ans]);
+  // Include classic 12-hour confusion trap (e.g. 04:30 vs 16:30)
+  set.add(fmt24((h24 + 12) % 24, m));
+  let guard = 0;
+  while (set.size < 4 && guard < 60) {
+    guard++;
+    const wh = (h24 + rInt(rng, -3, 3) + 24) % 24;
+    const wm = (m + rInt(rng, -2, 2) * 5 + 60) % 60;
+    set.add(fmt24(wh, wm));
+  }
+  return shuffleWithRng(Array.from(set), rng);
+}
+
+function shuffleWithRng(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function generateClockQuestion(lvl, qNum, salt) {
+  const rng = mulberry32(lvl * 9973 + qNum * 6133 + salt * 49999 + 77);
+  const spec = getLevelSpec(lvl);
+  let pool = [];
+
+  if (spec.tier === 1) pool = ['read_easy'];
+  else if (spec.tier === 2) pool = ['read_quarter', 'read_5min', 'read_guj_words'];
+  else if (spec.tier === 3) pool = ['read_1min', 'read_5min', 'read_guj_words'];
+  else if (spec.tier === 4) pool = ['read_24h', 'read_1min'];
+  else if (spec.tier === 5) pool = ['elapsed_add', 'elapsed_sub', 'read_24h'];
+  else if (spec.tier === 6) pool = ['roman_read', 'mirror_clock', 'elapsed_add'];
+  else pool = ['clock_angle', 'mirror_clock', 'roman_read', 'elapsed_sub', 'read_24h'];
+
+  const kind = pool[rInt(rng, 0, pool.length - 1)];
+  let h = rInt(rng, 1, 12), m = 0, isPM = rng() < 0.5, roman = false;
+  let prompt = 'ઘડિયાળમાં કેટલા વાગ્યા છે?', ans = '', options = [], explain = '', hint = '', skyTxt = '☀️ દિવસ • 12-કલાક';
+
+  if (kind === 'read_easy') {
+    m = lvl <= 2 ? 0 : (rng() < 0.5 ? 0 : 30);
+    ans = fmt12(h, m);
+    options = makeTimeOptions12(h, m, m === 0 ? 60 : 30, rng);
+    prompt = 'ઘડિયાળમાં કેટલા વાગ્યા છે?';
+    hint = `નાનો કાંટો ${h} તરફ છે અને મોટો કાંટો ${m === 0 ? '12 (00 મિ.)' : '6 (30 મિ.)'} પર છે!`;
+    explain = `${ans} (${toGujaratiTimeWords(h, m)}).`;
+  }
+  else if (kind === 'read_quarter') {
+    const qs = [0, 15, 30, 45];
+    m = qs[rInt(rng, 0, 3)];
+    ans = fmt12(h, m);
+    options = makeTimeOptions12(h, m, 15, rng);
+    prompt = 'ઘડિયાળ જોઈને સાચો સમય પસંદ કરો:';
+    hint = `15 મિ.=3 પર, 30 મિ.=6 પર, 45 મિ.=9 પર હોય છે.`;
+    explain = `${ans} — ગુજરાતીમાં "${toGujaratiTimeWords(h, m)}" કહેવાય.`;
+  }
+  else if (kind === 'read_guj_words') {
+    const qs = [0, 15, 30, 45];
+    m = qs[rInt(rng, 0, 3)];
+    ans = toGujaratiTimeWords(h, m);
+    const set = new Set([ans]);
+    while (set.size < 4) {
+      set.add(toGujaratiTimeWords(rInt(rng, 1, 12), qs[rInt(rng, 0, 3)]));
+    }
+    options = shuffleWithRng(Array.from(set), rng);
+    prompt = 'આ ઘડિયાળનો સમય ગુજરાતીમાં શું વંચાય?';
+    hint = `અંકમાં સમય ${fmt12(h, m)} છે — સવા (15), સાડા (30), પોણા (45) યાદ રાખો!`;
+    explain = `${fmt12(h, m)} ને ગુજરાતીમાં "${ans}" કહેવાય.`;
+  }
+  else if (kind === 'read_5min') {
+    m = rInt(rng, 0, 11) * 5;
+    ans = fmt12(h, m);
+    options = makeTimeOptions12(h, m, 5, rng);
+    prompt = 'ઘડિયાળમાં કેટલા વાગ્યા છે? (૫-મિનિટ અંતરાલ)';
+    hint = `મોટો કાંટો જે અંક પર હોય તેને 5 વડે ગુણો (${m / 5} × 5 = ${m} મિનિટ).`;
+    explain = `કલાક = ${h}, મિનિટ = ${pad2(m)} ⇒ ${ans}.`;
+  }
+  else if (kind === 'read_1min') {
+    m = rInt(rng, 1, 59);
+    ans = fmt12(h, m);
+    options = makeTimeOptions12(h, m, 1, rng);
+    prompt = 'ઘડિયાળમાં ચોક્કસ કેટલા વાગ્યા છે? (૧-મિનિટ ચોકસાઈ)';
+    hint = `મોટા કાંટાની નજીકનો ૫ નો અંક જોઈને નાના કાપા ગણો (${Math.floor(m / 5) * 5} + ${m % 5}).`;
+    explain = `ચોક્કસ સમય = ${ans} (${toGujaratiTimeWords(h, m)}).`;
+  }
+  else if (kind === 'read_24h') {
+    m = rInt(rng, 0, 11) * 5;
+    const h24 = isPM ? (h === 12 ? 12 : h + 12) : (h === 12 ? 0 : h);
+    skyTxt = isPM ? '🌙 સાંજ / રાત (PM)' : '🌅 સવાર / બપોર (AM)';
+    ans = fmt24(h24, m);
+    options = makeTimeOptions24(h24, m, rng);
+    prompt = `${isPM ? 'સાંજ/રાત (PM)' : 'સવાર (AM)'} નો આ સમય 24-કલાક (રેલવે) ફોર્મેટમાં કેટલો થાય?`;
+    hint = isPM ? `PM માટે 12 થી 11 વચ્ચે કલાકમાં +12 ઉમેરો (${h} + 12).` : `AM માટે સવારના કલાક એ જ રહે (રાત્રે 12 AM = 00).`;
+    explain = `${fmt12(h, m)} ${isPM ? 'PM' : 'AM'} = 24-કલાકમાં ${ans}.`;
+  }
+  else if (kind === 'elapsed_add' || kind === 'elapsed_sub') {
+    m = rInt(rng, 0, 11) * 5;
+    const addH = rInt(rng, 0, 2);
+    const addM = rInt(rng, 1, 10) * 5;
+    const deltaTotal = addH * 60 + addM;
+    const sign = kind === 'elapsed_add' ? 1 : -1;
+    const baseTotal = (h % 12) * 60 + m;
+    const targetTotal = (baseTotal + sign * deltaTotal + 1440) % 720;
+    const th = Math.floor(targetTotal / 60) || 12;
+    const tm = targetTotal % 60;
+
+    ans = fmt12(th, tm);
+    options = makeTimeOptions12(th, tm, 5, rng);
+    const durTxt = `${addH > 0 ? addH + ' કલાક ' : ''}${addM} મિનિટ`;
+    prompt = `ઘડિયાળના અત્યારના સમય કરતાં ${durTxt} ${sign > 0 ? 'પછી' : 'પહેલાં'} કેટલા વાગશે?`;
+    hint = `અત્યારે ${fmt12(h, m)} વાગ્યા છે — તેમાં ${durTxt} ${sign > 0 ? 'ઉમેરો (+)' : 'બાદ કરો (−)'}!`;
+    explain = `${fmt12(h, m)} ${sign > 0 ? '+' : '−'} ${durTxt} = ${ans}.`;
+  }
+  else if (kind === 'roman_read') {
+    roman = true;
+    m = rInt(rng, 0, 11) * 5;
+    ans = fmt12(h, m);
+    options = makeTimeOptions12(h, m, 5, rng);
+    prompt = '🏛️ આ રોમન અંકની ઘડિયાળમાં કેટલા વાગ્યા છે?';
+    hint = `III = 3, VI = 6, IX = 9, XII = 12 (નાનો કાંટો કલાક બતાવે છે).`;
+    explain = `રોમન ઘડિયાળમાં સમય = ${ans} (${toGujaratiTimeWords(h, m)}).`;
+  }
+  else if (kind === 'mirror_clock') {
+    m = rInt(rng, 0, 11) * 5;
+    const mir = calcMirrorTime(h, m);
+    ans = fmt12(mir.h, mir.m);
+    options = makeTimeOptions12(mir.h, mir.m, 5, rng);
+    skyTxt = '🪞 અરીસા પ્રતિબિંબ ચેલેન્જ';
+    prompt = `🪞 આ ઘડિયાળને અરીસામાં જોતાં તેમાં કેટલા વાગેલા દેખાશે?`;
+    hint = `શોર્ટ ટ્રિક: અરીસાનો સમય = 11:60 − અત્યારનો સમય (${fmt12(h, m)})!`;
+    explain = `11:60 − ${fmt12(h, m)} = ${ans} (સ્પર્ધાત્મક પરીક્ષા IMP ટ્રિક!).`;
+  }
+  else {
+    // clock_angle (Competitive Exam Favourite — uses even minutes for crisp integer degrees!)
+    m = rInt(rng, 0, 29) * 2;
+    const ang = calcClockAngle(h, m);
+    ans = `${ang}°`;
+    const set = new Set([ans]);
+    const traps = [360 - ang, ang + 15, Math.abs(ang - 15), ang + 30, Math.abs(ang - 10), ang + 5];
+    for (const t of traps) {
+      if (set.size < 4 && t > 0 && t <= 180) set.add(`${Number(t.toFixed(1))}°`);
+    }
+    while (set.size < 4) set.add(`${rInt(rng, 10, 175)}°`);
+    options = shuffleWithRng(Array.from(set), rng);
+    skyTxt = '📐 કાંટા વચ્ચેનો ખૂણો (θ)';
+    prompt = `📐 ઘડિયાળમાં ${fmt12(h, m)} વાગ્યે કલાક અને મિનિટ કાંટા વચ્ચેનો નાનો ખૂણો કેટલો?`;
+    hint = `સૂત્ર: θ = |30H − 5.5M| (અહીં H = ${h}, M = ${m}).`;
+    explain = `|30(${h}) − 5.5(${m})| = ${Math.abs(30 * h - 5.5 * m)}° ⇒ નાનો ખૂણો = ${ang}°.`;
+  }
+
+  return { h, m, isPM, roman, skyTxt, prompt, ans, options, explain, hint, kind };
+}
+// --- 7. HIGH-DPI LUXURY ANALOG CLOCK RENDERER (SMOOTH ANIMATED HANDS) ---
+const clockCanvas = document.getElementById('clockCanvas');
+const cCtx = clockCanvas.getContext('2d');
+const CLOCK_LOGICAL = 420;
+const ROMAN_NUMS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+// Visual hands smoothly interpolate toward target hands!
+const clockAnim = {
+  curTotalMin: 195,    // Visual animated position (in minutes on 12h cycle)
+  targetTotalMin: 195, // Target position
+  secAngle: 0,
+  showSec: false,
+  romanOverride: false,
+  lastTs: 0
+};
+
+function setupClockCanvas() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  clockCanvas.width = CLOCK_LOGICAL * dpr;
+  clockCanvas.height = CLOCK_LOGICAL * dpr;
+  cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function setClockDisplayTime(h, m, instant = false) {
+  const target = ((h % 12) * 60 + m + 720) % 720;
+  clockAnim.targetTotalMin = target;
+  if (instant) clockAnim.curTotalMin = target;
+}
+
+function drawLuxuryClock(nowMs) {
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (clockAnim.lastTs || nowMs)) / 1000));
+  clockAnim.lastTs = nowMs;
+
+  // Shortest-path smooth interpolation around 720-minute circle
+  let diff = clockAnim.targetTotalMin - clockAnim.curTotalMin;
+  if (diff > 360) diff -= 720;
+  if (diff < -360) diff += 720;
+  clockAnim.curTotalMin = (clockAnim.curTotalMin + diff * Math.min(1, dt * 11) + 720) % 720;
+
+  const th = getTheme();
+  const cx = CLOCK_LOGICAL / 2, cy = CLOCK_LOGICAL / 2;
+  const R = 192;
+  const useRoman = clockAnim.romanOverride || saveData.forceRoman;
+
+  cCtx.clearRect(0, 0, CLOCK_LOGICAL, CLOCK_LOGICAL);
+
+  // 1. Metallic Outer Bezel Ring
+  const bezel = cCtx.createLinearGradient(20, 20, CLOCK_LOGICAL - 20, CLOCK_LOGICAL - 20);
+  bezel.addColorStop(0, th.ring);
+  bezel.addColorStop(0.5, 'rgba(255,255,255,0.28)');
+  bezel.addColorStop(1, th.ring);
+  cCtx.fillStyle = bezel;
+  cCtx.beginPath(); cCtx.arc(cx, cy, R + 12, 0, Math.PI * 2); cCtx.fill();
+
+  // 2. Dial Face Radial Gradient
+  const dial = cCtx.createRadialGradient(cx - 40, cy - 50, 20, cx, cy, R);
+  dial.addColorStop(0, th.dialBg1);
+  dial.addColorStop(1, th.dialBg2);
+  cCtx.fillStyle = dial;
+  cCtx.beginPath(); cCtx.arc(cx, cy, R, 0, Math.PI * 2); cCtx.fill();
+
+  // Subtle Inner Decorative Ring
+  cCtx.strokeStyle = th.ring;
+  cCtx.globalAlpha = 0.25;
+  cCtx.lineWidth = 1.6;
+  cCtx.beginPath(); cCtx.arc(cx, cy, R - 26, 0, Math.PI * 2); cCtx.stroke();
+  cCtx.globalAlpha = 1;
+
+  // 3. 60 Crisp Minute & 12 Bold Hour Tick Marks
+  for (let i = 0; i < 60; i++) {
+    const ang = (i * Math.PI) / 30 - Math.PI / 2;
+    const isHr = i % 5 === 0;
+    const rOut = R - 8;
+    const rIn = isHr ? R - 22 : R - 15;
+    cCtx.strokeStyle = isHr ? th.ring : th.tick;
+    cCtx.lineWidth = isHr ? 3.4 : 1.6;
+    cCtx.lineCap = 'round';
+    cCtx.beginPath();
+    cCtx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+    cCtx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+    cCtx.stroke();
+  }
+
+  // 4. Optional Outer 05..60 Minute Ring Helper (Great for Kids & Learners!)
+  if (saveData.showMinRing) {
+    cCtx.font = '800 12px system-ui, sans-serif';
+    cCtx.fillStyle = th.ring;
+    cCtx.globalAlpha = 0.72;
+    cCtx.textAlign = 'center';
+    cCtx.textBaseline = 'middle';
+    for (let m5 = 5; m5 <= 60; m5 += 5) {
+      const ang = (m5 * Math.PI) / 30 - Math.PI / 2;
+      const rm = R - 34;
+      cCtx.fillText(pad2(m5 === 60 ? 0 : m5), cx + Math.cos(ang) * rm, cy + Math.sin(ang) * rm);
+    }
+    cCtx.globalAlpha = 1;
+  }
+
+  // 5. Crisp 1..12 or Roman I..XII Dial Numbers
+  const numR = saveData.showMinRing ? R - 60 : R - 46;
+  cCtx.fillStyle = th.num;
+  cCtx.font = useRoman ? '900 22px Georgia, serif' : '900 26px system-ui, sans-serif';
+  cCtx.textAlign = 'center';
+  cCtx.textBaseline = 'middle';
+  for (let n = 1; n <= 12; n++) {
+    const ang = (n * Math.PI) / 6 - Math.PI / 2;
+    cCtx.fillText(useRoman ? ROMAN_NUMS[n] : String(n), cx + Math.cos(ang) * numR, cy + Math.sin(ang) * numR);
+  }
+
+  // Compute Exact Hour & Minute Hand Angles
+  const curH = clockAnim.curTotalMin / 60;
+  const curM = clockAnim.curTotalMin % 60;
+  const hourAng = (curH * Math.PI) / 6 - Math.PI / 2;
+  const minAng = (curM * Math.PI) / 30 - Math.PI / 2;
+
+  // In Learn Mode, highlight the Angle Wedge between hands visually!
+  if (app.mode === 'learn' || (app.mode === 'levels' && app.curQ && app.curQ.kind === 'clock_angle' && app.locked)) {
+    let a1 = hourAng, a2 = minAng;
+    let delta = ((a2 - a1) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const ccw = delta > Math.PI;
+    cCtx.save();
+    cCtx.fillStyle = th.ring;
+    cCtx.globalAlpha = 0.16;
+    cCtx.beginPath();
+    cCtx.moveTo(cx, cy);
+    cCtx.arc(cx, cy, 78, a1, a2, ccw);
+    cCtx.closePath();
+    cCtx.fill();
+    cCtx.restore();
+  }
+
+  // 6. Hour Hand (Bold Tapered)
+  drawWatchHand(cCtx, cx, cy, hourAng, R * 0.50, 10, th.hourHand, true);
+
+  // 7. Minute Hand (Sleek Glowing)
+  drawWatchHand(cCtx, cx, cy, minAng, R * 0.74, 6.5, th.minHand, true);
+
+  // 8. Live Second Hand (in Live Sync mode)
+  if (clockAnim.showSec) {
+    const d = new Date();
+    const sec = d.getSeconds() + d.getMilliseconds() / 1000;
+    const secAng = (sec * Math.PI) / 30 - Math.PI / 2;
+    drawWatchHand(cCtx, cx, cy, secAng, R * 0.80, 2.5, th.secHand, false);
+  }
+
+  // 9. Luxury Center Pivot Cap
+  cCtx.fillStyle = th.center;
+  cCtx.beginPath(); cCtx.arc(cx, cy, 10, 0, Math.PI * 2); cCtx.fill();
+  cCtx.fillStyle = th.dialBg2;
+  cCtx.beginPath(); cCtx.arc(cx, cy, 4, 0, Math.PI * 2); cCtx.fill();
+}
+
+function drawWatchHand(ctx, cx, cy, ang, len, width, color, shadow) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(ang);
+  if (shadow) {
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 3;
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-18, 0);
+  ctx.lineTo(len, 0);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// --- 8. 60FPS PARTICLE & CONFETTI FX ENGINE ---
+const fxCanvas = document.getElementById('fxCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+let particles = [];
+let floatTexts = [];
+let lastFxTs = 0;
+
+function resizeFxCanvas() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  fxCanvas.width = Math.round(window.innerWidth * dpr);
+  fxCanvas.height = Math.round(window.innerHeight * dpr);
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function spawnBurst(x, y, colors = ['#facc15', '#22c55e', '#38bdf8', '#a855f7'], count = 24) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 90 + Math.random() * 220;
+    particles.push({
+      x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 65,
+      size: 3 + Math.random() * 5, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 10,
+      color: colors[i % colors.length], life: 1
+    });
+  }
+}
+
+function spawnConfetti() {
+  const w = window.innerWidth;
+  const cols = ['#facc15', '#22c55e', '#38bdf8', '#ef4444', '#a855f7', '#fb923c'];
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: Math.random() * w, y: -15 - Math.random() * 140,
+      vx: (Math.random() - 0.5) * 150, vy: 150 + Math.random() * 230,
+      size: 4 + Math.random() * 6, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 12,
+      color: cols[i % cols.length], life: 1.6
+    });
+  }
+}
+
+function spawnFloatText(text, x, y, color = '#4ade80') {
+  floatTexts.push({ text, x, y, color, life: 1 });
+}
+
+function mainAnimLoop(nowMs) {
+  requestAnimationFrame(mainAnimLoop);
+  drawLuxuryClock(nowMs);
+
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (lastFxTs || nowMs)) / 1000));
+  lastFxTs = nowMs;
+
+  if (!particles.length && !floatTexts.length) {
+    fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    return;
+  }
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.rot += p.vrot * dt; p.life -= dt * 1.15;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.min(1, p.life);
+    fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+    fxCtx.fillStyle = p.color;
+    fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+    fxCtx.restore();
+  }
+
+  for (let i = floatTexts.length - 1; i >= 0; i--) {
+    const ft = floatTexts[i];
+    ft.y -= 55 * dt; ft.life -= dt * 1.05;
+    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.min(1, ft.life);
+    fxCtx.fillStyle = ft.color;
+    fxCtx.font = '900 22px system-ui, sans-serif';
+    fxCtx.textAlign = 'center';
+    fxCtx.shadowColor = '#000'; fxCtx.shadowBlur = 8;
+    fxCtx.fillText(ft.text, ft.x, ft.y);
+    fxCtx.restore();
+  }
+}
+// --- 9. CORE APP STATE (3 MODES) ---
+const app = {
+  mode: 'levels', // 'levels', 'set', 'learn'
+  phase: 'INTRO', // INTRO, PLAY, WIN, LOSE
+  spec: null,
+  qIndex: 0,
+  qStatuses: [],
+  curQ: null,
+  salt: 1,
+  locked: false,
+  lives: 3,
+  corrects: 0,
+  mistakes: 0,
+  usedPUInLvl: false,
+  usedFifty: false,
+  usedHint: false,
+  combo: 0,
+  score: 0,
+  bossTimer: null,
+  bossTimeLeft: 0,
+  nextTimer: null,
+  liveSyncTimer: null,
+  levelPage: 0,
+
+  // Set-Clock & Learn Shared User Clock (0..1439 minutes in 24h day)
+  userMin24: 15 * 60 + 15,
+  setTarget: { h: 3, m: 15 },
+  setStreak: 0
+};
+
+function clearTimers() {
+  if (app.bossTimer) { clearInterval(app.bossTimer); app.bossTimer = null; }
+  if (app.nextTimer) { clearTimeout(app.nextTimer); app.nextTimer = null; }
+  if (app.liveSyncTimer) { clearInterval(app.liveSyncTimer); app.liveSyncTimer = null; }
+  clockAnim.showSec = false;
+}
+
+function closeOverlays() {
+  ['introOverlay', 'levelOverlay', 'winOverlay', 'loseOverlay', 'themeOverlay'].forEach(id => {
+    document.getElementById(id).classList.remove('open');
+  });
+}
+
+function updateHUD() {
+  const lvl = app.spec ? app.spec.level : saveData.currentLevel;
+  document.getElementById('hudLevel').textContent = lvl;
+  document.getElementById('hudCoins').textContent = saveData.coins;
+  document.getElementById('hudScore').textContent = app.score;
+  document.getElementById('hudLives').textContent = '❤️'.repeat(Math.max(0, app.lives)) + '🖤'.repeat(Math.max(0, 3 - app.lives));
+
+  const cEl = document.getElementById('hudCombo');
+  cEl.style.display = (app.mode === 'levels' && app.combo >= 2) ? 'inline-flex' : 'none';
+  cEl.textContent = `🔥 ${app.combo}x`;
+
+  const tPill = document.getElementById('hudTimePill');
+  tPill.style.display = (app.mode === 'levels' && app.spec && app.spec.isBoss) ? 'inline-flex' : 'none';
+  document.getElementById('hudTime').textContent = `${app.bossTimeLeft}s`;
+
+  // Power-Up Dock only active in Levels mode
+  document.getElementById('bottomDock').style.display = app.mode === 'levels' ? 'flex' : 'none';
+  const active = app.mode === 'levels' && app.phase === 'PLAY' && !app.locked;
+  document.getElementById('cntFifty').textContent = saveData.powerups.fifty > 0 ? saveData.powerups.fifty : '15🪙';
+  document.getElementById('cntHint').textContent = saveData.powerups.hint > 0 ? saveData.powerups.hint : '10🪙';
+  document.getElementById('cntSkip').textContent = saveData.powerups.skip > 0 ? saveData.powerups.skip : '25🪙';
+
+  document.getElementById('puFifty').disabled = !active || app.usedFifty || (saveData.powerups.fifty <= 0 && saveData.coins < 15);
+  document.getElementById('puHint').disabled = !active || app.usedHint || (saveData.powerups.hint <= 0 && saveData.coins < 10);
+  document.getElementById('puSkip').disabled = !active || (saveData.powerups.skip <= 0 && saveData.coins < 25);
+}
+
+// --- 10. MODE 1: INFINITE LEVEL JOURNEY ---
+function startLevel(lvlNum) {
+  initAudio();
+  clearTimers();
+  closeOverlays();
+  app.mode = 'levels';
+  syncModeUI();
+
+  saveData.currentLevel = lvlNum;
+  saveCache();
+
+  const spec = getLevelSpec(lvlNum);
+  app.spec = spec;
+  app.qIndex = 0;
+  app.qStatuses = Array(spec.qCount).fill('pending');
+  app.salt++;
+  app.lives = 3;
+  app.corrects = 0;
+  app.mistakes = 0;
+  app.usedPUInLvl = false;
+  app.combo = 0;
+  app.bossTimeLeft = spec.bossTimeSec;
+  app.phase = 'PLAY';
+
+  const tag = document.getElementById('tierTag');
+  if (spec.isBoss) {
+    tag.className = 'q-tier-tag boss';
+    tag.textContent = `👑 બોસ લેવલ ${lvlNum} (${spec.bossTimeSec}s • 2x 🪙) — ${spec.tierName}`;
+    startBossTimer();
+  } else {
+    tag.className = 'q-tier-tag';
+    tag.textContent = `લેવલ ${lvlNum} • ${spec.tierName}`;
+    document.getElementById('timerBar').style.background = 'linear-gradient(90deg, #22c55e, #38bdf8, #a855f7)';
+  }
+  loadNextLevelQuestion();
+}
+
+function startBossTimer() {
+  const total = app.spec.bossTimeSec;
+  const bar = document.getElementById('timerBar');
+  bar.style.background = 'linear-gradient(90deg, #facc15, #f97316)';
+  bar.style.width = '100%';
+  app.bossTimer = setInterval(() => {
+    if (app.phase !== 'PLAY') { clearTimers(); return; }
+    app.bossTimeLeft--;
+    const pct = Math.max(0, (app.bossTimeLeft / total) * 100);
+    bar.style.width = `${pct.toFixed(1)}%`;
+    if (pct < 30) bar.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+    updateHUD();
+    if (app.bossTimeLeft <= 0) handleLevelLose('⏱️ બોસ લેવલનો સમય પૂર્ણ!');
+  }, 1000);
+}
+
+function renderDots() {
+  document.getElementById('qDotsWrap').innerHTML = app.qStatuses.map((s, i) => {
+    const cls = s === 'ok' ? 'ok' : (s === 'bad' ? 'bad' : (i === app.qIndex ? 'active' : ''));
+    return `<span class="q-dot ${cls}"></span>`;
+  }).join('');
+}
+
+function loadNextLevelQuestion() {
+  if (app.qIndex >= app.spec.qCount) { handleLevelWin(); return; }
+  app.locked = false;
+  app.usedFifty = false;
+  app.usedHint = false;
+
+  const q = generateClockQuestion(app.spec.level, app.qIndex + 1, app.salt);
+  app.curQ = q;
+  clockAnim.romanOverride = q.roman;
+  setClockDisplayTime(q.h, q.m, false);
+  playSound('tick');
+
+  if (!app.spec.isBoss) {
+    document.getElementById('timerBar').style.width = `${Math.round((app.qIndex / app.spec.qCount) * 100)}%`;
+  }
+
+  document.getElementById('skyBadge').textContent = q.skyTxt;
+  document.getElementById('dialStyleBadge').style.display = q.roman ? 'inline-block' : 'none';
+  document.getElementById('qText').textContent = q.prompt;
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = '';
+  fb.textContent = '💡 ઘડિયાળના કાંટા ધ્યાનથી જોઈને સાચો વિકલ્પ પસંદ કરો!';
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const keys = ['A', 'B', 'C', 'D'];
+  q.options.forEach((val, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.dataset.val = val;
+    b.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${val}</span>`;
+    b.onclick = () => checkLevelAnswer(b, val);
+    grid.appendChild(b);
+  });
+
+  renderDots();
+  updateHUD();
+}
+
+function checkLevelAnswer(btn, chosen, autoSolved = false) {
+  if (app.phase !== 'PLAY' || app.locked) return;
+  app.locked = true;
+
+  const q = app.curQ;
+  const allBtns = Array.from(document.querySelectorAll('#optionsGrid .opt-btn'));
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('feedbackBox');
+
+  if (chosen === q.ans) {
+    app.corrects++;
+    app.qStatuses[app.qIndex] = 'ok';
+    if (!autoSolved) app.combo++;
+    playSound('ok', Math.max(0, app.combo - 1));
+    if (btn) btn.classList.add('correct');
+
+    const pts = autoSolved ? 15 : 20 * Math.min(5, Math.max(1, app.combo));
+    app.score += pts;
+
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, ['#22c55e', '#facc15', '#38bdf8'], 20);
+      spawnFloatText(app.combo >= 2 && !autoSolved ? `🔥 ${app.combo}x +${pts}` : `+${pts} ✔`, r.left + r.width / 2, r.top, '#22c55e');
+    }
+
+    fb.className = 'ok';
+    fb.innerHTML = `✅ <b>સાચો જવાબ!</b> &nbsp;${q.explain}`;
+    renderDots();
+    updateHUD();
+
+    app.nextTimer = setTimeout(() => { app.qIndex++; loadNextLevelQuestion(); }, 1300);
+  } else {
+    app.mistakes++;
+    app.lives--;
+    app.combo = 0;
+    app.qStatuses[app.qIndex] = 'bad';
+    playSound('bad');
+
+    if (btn) btn.classList.add('wrong');
+    allBtns.forEach(b => { if (b.dataset.val === q.ans) b.classList.add('correct'); });
+    fb.className = 'bad';
+    fb.innerHTML = `❌ <b>સાચો જવાબ: ${q.ans}</b> — ${q.explain}`;
+    renderDots();
+    updateHUD();
+
+    if (app.lives <= 0) {
+      app.nextTimer = setTimeout(() => handleLevelLose('💔 બધી ૩ લાઇફ પૂરી થઈ ગઈ!'), 1450);
+    } else {
+      app.nextTimer = setTimeout(() => { app.qIndex++; loadNextLevelQuestion(); }, 1850);
+    }
+  }
+}
+
+function handleLevelWin() {
+  clearTimers();
+  app.phase = 'WIN';
+  playSound('win');
+  spawnConfetti();
+
+  const spec = app.spec;
+  if (!spec.isBoss) document.getElementById('timerBar').style.width = '100%';
+  const acc = Math.round((app.corrects / spec.qCount) * 100);
+  let stars = 1;
+  if (app.mistakes === 0 && !app.usedPUInLvl) stars = 3;
+  else if (app.mistakes <= 1) stars = 2;
+
+  const coinsWon = (12 + stars * 6) * (spec.isBoss ? 2 : 1);
+  app.score += 40 + spec.level * 12 + stars * 25;
+  saveData.coins += coinsWon;
+
+  const prev = saveData.stars[String(spec.level)] || 0;
+  if (stars > prev) saveData.stars[String(spec.level)] = stars;
+  if (spec.level >= saveData.maxUnlocked) saveData.maxUnlocked = spec.level + 1;
+  if (app.score > saveData.bestScore) saveData.bestScore = app.score;
+  if (spec.level % 5 === 0 && prev === 0) saveData.powerups.hint++;
+  saveCache();
+  updateHUD();
+
+  document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('winTitle').textContent = spec.isBoss ? `👑 બોસ લેવલ ${spec.level} જીત્યું!` : `લેવલ ${spec.level} પાર! 🎉`;
+  document.getElementById('winSub').textContent = `લેવલ ${spec.level + 1} અનલોક થઈને કેશમાં સેવ થઈ ગયું છે!`;
+  document.getElementById('winAcc').textContent = `${acc}%`;
+  document.getElementById('winCoins').textContent = `+${coinsWon} 🪙`;
+  document.getElementById('winPts').textContent = app.score;
+  document.getElementById('winOverlay').classList.add('open');
+}
+
+function handleLevelLose(title) {
+  clearTimers();
+  app.phase = 'LOSE';
+  app.locked = true;
+  if (app.score > saveData.bestScore) { saveData.bestScore = app.score; saveCache(); }
+  document.getElementById('loseTitle').textContent = title;
+  document.getElementById('loseLvl').textContent = app.spec.level;
+  document.getElementById('loseSolved').textContent = `${app.corrects} / ${app.spec.qCount}`;
+  document.getElementById('loseScore').textContent = app.score;
+  document.getElementById('loseOverlay').classList.add('open');
+}
+
+// --- 11. MODE 2: INTERACTIVE SET-THE-CLOCK GAME ---
+function newSetClockTarget() {
+  const h = Math.floor(Math.random() * 12) + 1;
+  const m = app.setStreak >= 4 ? Math.floor(Math.random() * 60) : Math.floor(Math.random() * 12) * 5;
+  app.setTarget = { h, m };
+  clockAnim.romanOverride = false;
+
+  document.getElementById('setScoreTag').textContent = `✋ કાંટા ફેરવો ચેલેન્જ • સ્ટ્રીક: ${app.setStreak} 🔥`;
+  document.getElementById('setTargetText').textContent = `ઘડિયાળમાં ${fmt12(h, m)} (${toGujaratiTimeWords(h, m)}) સેટ કરો!`;
+  document.getElementById('setFeedbackBox').innerHTML = '👆 ઘડિયાળના કાંટાને આંગળીથી ફેરવો અથવા નીચેના બટનો વાપરો!';
+  document.getElementById('skyBadge').textContent = '✋ કાંટા ફેરવી સમય ગોઠવો';
+  document.getElementById('dialStyleBadge').style.display = 'none';
+}
+
+function checkSetClockAnswer() {
+  const uh = Math.floor((app.userMin24 % 720) / 60) || 12;
+  const um = app.userMin24 % 60;
+  const fb = document.getElementById('setFeedbackBox');
+
+  if (uh === app.setTarget.h && um === app.setTarget.m) {
+    app.setStreak++;
+    const pts = 25 + Math.min(25, (app.setStreak - 1) * 5);
+    app.score += pts;
+    saveData.coins += 10;
+    if (app.score > saveData.bestScore) saveData.bestScore = app.score;
+    saveCache();
+    playSound('ok', app.setStreak);
+    const r = clockCanvas.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, ['#22c55e', '#facc15', '#38bdf8'], 28);
+    spawnFloatText(`✅ પરફેક્ટ! +${pts}`, r.left + r.width / 2, r.top + 30, '#22c55e');
+    fb.innerHTML = `<b style="color:#22c55e;">🎉 એકદમ પરફેક્ટ! ${fmt12(uh, um)} સાચો સમય સેટ કર્યો (+10 🪙)!</b>`;
+    updateHUD();
+    setTimeout(newSetClockTarget, 1200);
+  } else {
+    app.setStreak = 0;
+    playSound('bad');
+    fb.innerHTML = `<b style="color:#ef4444;">❌ અત્યારે ઘડિયાળમાં ${fmt12(uh, um)} છે — તમારે ${fmt12(app.setTarget.h, app.setTarget.m)} સેટ કરવાનું છે!</b>`;
+    document.getElementById('setScoreTag').textContent = `✋ કાંટા ફેરવો ચેલેન્જ • સ્ટ્રીક: 0 🔥`;
+  }
+}
+
+// --- 12. MODE 3: LIVE LEARNING & ALL-AGES TIME EXPLORER ---
+function updateLearnDashboard() {
+  const m24 = ((app.userMin24 % 1440) + 1440) % 1440;
+  const h24 = Math.floor(m24 / 60);
+  const m = m24 % 60;
+  const h12 = (h24 % 12) || 12;
+  const isPM = h24 >= 12;
+  const ang = calcClockAngle(h12, m);
+  const mir = calcMirrorTime(h12, m);
+
+  setClockDisplayTime(h12, m, false);
+  document.getElementById('skyBadge').textContent = isPM ? '🌙 સાંજ / રાત (PM)' : '☀️ સવાર / બપોર (AM)';
+  document.getElementById('learnGujarati').textContent = `🕰️ ${toGujaratiTimeWords(h12, m)}`;
+  document.getElementById('learn12h').textContent = `${pad2(h12)}:${pad2(m)} ${isPM ? 'PM' : 'AM'}`;
+  document.getElementById('learn24h').textContent = fmt24(h24, m);
+  document.getElementById('learnAngle').textContent = `${ang}°`;
+  document.getElementById('learnMirror').textContent = fmt12(mir.h, mir.m);
+}
+
+function nudgeUserClock(deltaMin) {
+  if (app.liveSyncTimer) { clearInterval(app.liveSyncTimer); app.liveSyncTimer = null; clockAnim.showSec = false; }
+  app.userMin24 = (app.userMin24 + deltaMin + 1440) % 1440;
+  playSound('tick');
+  const h12 = Math.floor((app.userMin24 % 720) / 60) || 12;
+  const m = app.userMin24 % 60;
+  setClockDisplayTime(h12, m, false);
+  if (app.mode === 'learn') updateLearnDashboard();
+}
+
+function syncToRealWorldClock() {
+  clearTimers();
+  const applyNow = () => {
+    const d = new Date();
+    app.userMin24 = d.getHours() * 60 + d.getMinutes();
+    clockAnim.showSec = true;
+    updateLearnDashboard();
+  };
+  applyNow();
+  app.liveSyncTimer = setInterval(applyNow, 1000);
+}
+// --- 13. INTERACTIVE TOUCH/MOUSE CLOCK-HAND DRAGGING (MODES: SET & LEARN) ---
+let draggingHand = false;
+let prevDragMin = null;
+
+function pointerToMinute(clientX, clientY) {
+  const rect = clockCanvas.getBoundingClientRect();
+  const dx = clientX - (rect.left + rect.width / 2);
+  const dy = clientY - (rect.top + rect.height / 2);
+  let ang = Math.atan2(dy, dx) + Math.PI / 2;
+  if (ang < 0) ang += Math.PI * 2;
+  return Math.round((ang / (Math.PI * 2)) * 60) % 60;
+}
+
+clockCanvas.addEventListener('pointerdown', (e) => {
+  if (app.mode === 'levels') return;
+  e.preventDefault();
+  clockCanvas.setPointerCapture(e.pointerId);
+  if (app.liveSyncTimer) { clearInterval(app.liveSyncTimer); app.liveSyncTimer = null; clockAnim.showSec = false; }
+  draggingHand = true;
+  prevDragMin = app.userMin24 % 60;
+  handleClockDrag(e.clientX, e.clientY);
+});
+
+clockCanvas.addEventListener('pointermove', (e) => {
+  if (!draggingHand) return;
+  e.preventDefault();
+  handleClockDrag(e.clientX, e.clientY);
+});
+
+function handleClockDrag(cx, cy) {
+  const newMin = pointerToMinute(cx, cy);
+  if (newMin === prevDragMin) return;
+  let delta = newMin - prevDragMin;
+  // Detect smooth 12-o'clock wrap-around!
+  if (delta > 30) delta -= 60;
+  if (delta < -30) delta += 60;
+  prevDragMin = newMin;
+
+  app.userMin24 = (app.userMin24 + delta + 1440) % 1440;
+  const h12 = Math.floor((app.userMin24 % 720) / 60) || 12;
+  setClockDisplayTime(h12, app.userMin24 % 60, true);
+  if (app.mode === 'learn') updateLearnDashboard();
+  if (Math.abs(delta) >= 2) playSound('tick');
+}
+
+clockCanvas.addEventListener('pointerup', () => { draggingHand = false; });
+clockCanvas.addEventListener('pointercancel', () => { draggingHand = false; });
+
+// --- 14. 3 POWER-UPS ENGINE (50-50, HINT/+10s, AUTO-SOLVE) ---
+function consumePU(key, cost) {
+  if (saveData.powerups[key] > 0) { saveData.powerups[key]--; saveCache(); return true; }
+  if (saveData.coins >= cost) { saveData.coins -= cost; saveCache(); return true; }
+  return false;
+}
+
+document.getElementById('puFifty').onclick = () => {
+  if (app.mode !== 'levels' || app.phase !== 'PLAY' || app.locked || app.usedFifty) return;
+  if (!consumePU('fifty', 15)) return;
+  app.usedFifty = true; app.usedPUInLvl = true;
+  playSound('power');
+  const wrongs = Array.from(document.querySelectorAll('#optionsGrid .opt-btn')).filter(b => b.dataset.val !== app.curQ.ans);
+  wrongs.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => { b.classList.add('eliminated'); b.disabled = true; });
+  updateHUD();
+};
+
+document.getElementById('puHint').onclick = () => {
+  if (app.mode !== 'levels' || app.phase !== 'PLAY' || app.locked || app.usedHint) return;
+  if (!consumePU('hint', 10)) return;
+  app.usedHint = true; app.usedPUInLvl = true;
+  playSound('power');
+  if (app.spec && app.spec.isBoss) {
+    app.bossTimeLeft += 10;
+    spawnFloatText('⏱️ +10s બોનસ!', window.innerWidth / 2, 110, '#38bdf8');
+  }
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'hint';
+  fb.innerHTML = `💡 <b>હિન્ટ:</b> &nbsp;${app.curQ.hint}`;
+  updateHUD();
+};
+
+document.getElementById('puSkip').onclick = () => {
+  if (app.mode !== 'levels' || app.phase !== 'PLAY' || app.locked) return;
+  if (!consumePU('skip', 25)) return;
+  app.usedPUInLvl = true;
+  playSound('power');
+  const rightBtn = Array.from(document.querySelectorAll('#optionsGrid .opt-btn')).find(b => b.dataset.val === app.curQ.ans);
+  checkLevelAnswer(rightBtn, app.curQ.ans, true);
+};
+
+// --- 15. MODE SWITCHING, INFINITE LEVEL MAP & THEME STUDIO ---
+function syncModeUI() {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === app.mode));
+  document.getElementById('panelLevels').style.display = app.mode === 'levels' ? 'flex' : 'none';
+  document.getElementById('panelSet').style.display = app.mode === 'set' ? 'flex' : 'none';
+  document.getElementById('panelLearn').style.display = app.mode === 'learn' ? 'flex' : 'none';
+  updateHUD();
+}
+
+function switchAppMode(newMode) {
+  clearTimers();
+  closeOverlays();
+  app.mode = newMode;
+  clockAnim.romanOverride = false;
+  syncModeUI();
+  if (newMode === 'levels') {
+    startLevel(saveData.currentLevel || saveData.maxUnlocked);
+  } else if (newMode === 'set') {
+    document.getElementById('timerBar').style.width = '0%';
+    setClockDisplayTime(12, 0, false);
+    app.userMin24 = 12 * 60;
+    newSetClockTarget();
+  } else {
+    document.getElementById('timerBar').style.width = '0%';
+    updateLearnDashboard();
+  }
+}
+
+document.querySelectorAll('.mode-btn').forEach(b => {
+  b.onclick = () => switchAppMode(b.dataset.mode);
+});
+
+const PAGE_SIZE = 20;
+function openLevelMap() {
+  app.levelPage = Math.floor((saveData.maxUnlocked - 1) / PAGE_SIZE);
+  renderLevelMap();
+  document.getElementById('levelOverlay').classList.add('open');
+}
+
+function renderLevelMap() {
+  const sL = app.levelPage * PAGE_SIZE + 1, eL = sL + PAGE_SIZE - 1;
+  const maxP = Math.floor((saveData.maxUnlocked + 19) / PAGE_SIZE);
+  document.getElementById('levelPageInfo').textContent = `લેવલ ${sL} – ${eL}  |  ⭐ ${getTotalStars()}`;
+  document.getElementById('btnPrevPage').disabled = app.levelPage <= 0;
+  document.getElementById('btnNextPage').disabled = app.levelPage >= maxP;
+
+  const grid = document.getElementById('levelGrid');
+  grid.innerHTML = '';
+  for (let l = sL; l <= eL; l++) {
+    const unlocked = l <= saveData.maxUnlocked;
+    const st = saveData.stars[String(l)] || 0;
+    const sp = getLevelSpec(l);
+    const cell = document.createElement('button');
+    cell.className = `lvl-cell ${!unlocked ? 'locked' : ''} ${sp.isBoss ? 'boss' : ''} ${st > 0 ? 'cleared' : ''} ${l === saveData.maxUnlocked ? 'current' : ''}`;
+    cell.innerHTML = `
+      <span class="lvl-num">${unlocked ? (sp.isBoss ? `👑${l}` : l) : '🔒'}</span>
+      <span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span>
+      <span class="lvl-tag">${sp.shortTag}</span>
+    `;
+    if (unlocked) cell.onclick = () => startLevel(l);
+    grid.appendChild(cell);
+  }
+}
+
+function applyTheme() {
+  document.body.className = getTheme().cls;
+}
+
+function renderThemes() {
+  const g = document.getElementById('themeGrid');
+  g.innerHTML = THEMES.map(t => `
+    <button class="pick-card ${saveData.themeId === t.id ? 'active' : ''}" data-tid="${t.id}">
+      <span class="pick-dot" style="background:${t.dot};"></span>
+      <div><div style="font-size:0.82rem;font-weight:800;">${t.name}</div><div style="font-size:0.66rem;color:var(--muted);">${t.sub}</div></div>
+    </button>
+  `).join('');
+  g.querySelectorAll('.pick-card').forEach(c => {
+    c.onclick = () => { saveData.themeId = c.dataset.tid; saveCache(); applyTheme(); renderThemes(); };
+  });
+}
+
+function syncIntro() {
+  document.getElementById('introMaxLvl').textContent = saveData.maxUnlocked;
+  document.getElementById('introStars').textContent = `${getTotalStars()} ⭐`;
+  document.getElementById('introBest').textContent = saveData.bestScore;
+  document.getElementById('btnPlayContinue').textContent = saveData.maxUnlocked > 1 ? `લેવલ ${saveData.maxUnlocked} ચાલુ રાખો ▶️` : 'લેવલ 1 શરૂ કરો ▶️';
+}
+
+// --- 16. FULLSCREEN, BUTTONS & INITIALIZATION ---
+function tryFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+document.getElementById('btnFs').onclick = () => {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) tryFullscreen();
+  else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+};
+
+document.getElementById('btnSound').onclick = () => {
+  saveData.soundOn = !saveData.soundOn; saveCache();
+  document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+};
+
+document.getElementById('toggleMinRing').onclick = (e) => {
+  saveData.showMinRing = !saveData.showMinRing; saveCache();
+  e.target.classList.toggle('active', saveData.showMinRing);
+};
+
+document.getElementById('toggleRoman').onclick = (e) => {
+  saveData.forceRoman = !saveData.forceRoman; saveCache();
+  e.target.classList.toggle('active', saveData.forceRoman);
+};
+
+document.getElementById('btnCheckSetClock').onclick = checkSetClockAnswer;
+document.getElementById('btnNewSetTarget').onclick = newSetClockTarget;
+document.getElementById('btnToggleAmPm').onclick = () => nudgeUserClock(720);
+document.getElementById('btnSyncLive').onclick = syncToRealWorldClock;
+
+document.getElementById('btnLevels').onclick = openLevelMap;
+document.getElementById('btnIntroLevels').onclick = openLevelMap;
+document.getElementById('btnPrevPage').onclick = () => { if (app.levelPage > 0) { app.levelPage--; renderLevelMap(); } };
+document.getElementById('btnNextPage').onclick = () => { app.levelPage++; renderLevelMap(); };
+document.getElementById('btnCloseLevels').onclick = () => document.getElementById('levelOverlay').classList.remove('open');
+
+document.getElementById('btnThemes').onclick = () => { renderThemes(); document.getElementById('themeOverlay').classList.add('open'); };
+document.getElementById('btnCloseThemes').onclick = () => document.getElementById('themeOverlay').classList.remove('open');
+
+document.getElementById('btnHome').onclick = () => { clearTimers(); app.phase = 'INTRO'; closeOverlays(); syncIntro(); document.getElementById('introOverlay').classList.add('open'); };
+document.getElementById('btnPlayContinue').onclick = () => { tryFullscreen(); setTimeout(() => startLevel(saveData.maxUnlocked), 140); };
+document.getElementById('btnIntroSetClock').onclick = () => { tryFullscreen(); setTimeout(() => switchAppMode('set'), 140); };
+document.getElementById('btnIntroLearn').onclick = () => { tryFullscreen(); setTimeout(() => switchAppMode('learn'), 140); };
+
+document.getElementById('btnNextLvl').onclick = () => startLevel(app.spec.level + 1);
+document.getElementById('btnReplayWin').onclick = () => startLevel(app.spec.level);
+document.getElementById('btnMapFromWin').onclick = () => { closeOverlays(); openLevelMap(); };
+document.getElementById('btnRetryLvl').onclick = () => startLevel(app.spec.level);
+document.getElementById('btnMapFromLose').onclick = () => { closeOverlays(); openLevelMap(); };
+document.getElementById('btnHomeLose').onclick = () => { clearTimers(); app.phase = 'INTRO'; closeOverlays(); syncIntro(); document.getElementById('introOverlay').classList.add('open'); };
+
+document.getElementById('btnResetSave').onclick = () => {
+  if (confirm('શું તમે ખરેખર તમારા બધા સેવ કરેલા લેવલ, સ્ટાર અને સિક્કા રીસેટ કરવા માંગો છો?')) {
+    try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+    saveData = { maxUnlocked: 1, currentLevel: 1, stars: {}, bestScore: 0, coins: 60, powerups: { fifty: 2, hint: 3, skip: 1 }, themeId: 'cyber', soundOn: true, showMinRing: true, forceRoman: false };
+    app.score = 0; applyTheme(); renderThemes(); syncIntro(); updateHUD();
+    closeOverlays(); document.getElementById('introOverlay').classList.add('open');
+  }
+};
+
+window.addEventListener('resize', resizeFxCanvas);
+
+// Init
+loadCache();
+setupClockCanvas();
+resizeFxCanvas();
+document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+document.getElementById('toggleMinRing').classList.toggle('active', saveData.showMinRing);
+document.getElementById('toggleRoman').classList.toggle('active', saveData.forceRoman);
+syncIntro();
+updateHUD();
+requestAnimationFrame(mainAnimLoop);
+</script>
+</body>
+</html>
