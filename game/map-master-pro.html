@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Map Master PRO - નકશાનો જાદુગર</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --neon-cyan: #00f2fe;
+      --neon-blue: #4facfe;
+      --neon-pink: #ff2a85;
+      --neon-gold: #ffd700;
+      --neon-green: #00ffaa;
+      --neon-purple: #b84dff;
+      --bg-dark: #060916;
+      --glass: rgba(11, 17, 38, 0.86);
+      --glass-soft: rgba(16, 24, 52, 0.78);
+      --border: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+      overscroll-behavior: none;
+    }
+
+    #map {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: #070c1c;
+      z-index: 1;
+    }
+
+    .leaflet-container {
+      background: #070c1c !important;
+      font-family: 'Noto Sans Gujarati', sans-serif !important;
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(6, 9, 22, 0.55) !important;
+      color: rgba(255, 255, 255, 0.45) !important;
+      font-size: 9px !important;
+      padding: 1px 5px !important;
+    }
+
+    .leaflet-control-attribution a {
+      color: rgba(0, 242, 254, 0.65) !important;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Clean Floating Top HUD */
+    #top-bar {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      max-width: 540px;
+      margin: 0 auto;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .hud-strip {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .hud-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .hud-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hud-chip.cyan { color: var(--neon-cyan); }
+    .hud-chip.gold { color: var(--neon-gold); }
+    .hud-chip.pink { color: var(--neon-pink); }
+
+    /* Target Prompt Banner */
+    #prompt-card {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(12, 22, 52, 0.94), rgba(8, 12, 30, 0.94));
+      border: 1px solid rgba(0, 242, 254, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 242, 254, 0.16);
+      text-align: center;
+    }
+
+    #prompt-card.active { display: flex; }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .prompt-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 242, 254, 0.15);
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    #prompt-text {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    #prompt-sub {
+      font-size: 0.74rem;
+      color: var(--neon-gold);
+      min-height: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-gold));
+      transition: width 0.3s ease;
+    }
+    /* Single-Click Expandable Floating Action Menu (FAB) */
+    #fab-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 16, 0.45);
+      z-index: 28;
+      display: none;
+    }
+
+    #fab-backdrop.open { display: block; }
+
+    #fab-wrap {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      z-index: 32;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    #fab-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(10, 16, 38, 0.96);
+      border: 1px solid rgba(0, 242, 254, 0.38);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+      min-width: 196px;
+      animation: popUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #fab-wrap.open #fab-menu { display: flex; }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .fab-item:active { transform: scale(0.96); }
+    .fab-item.hi { border-color: rgba(0, 255, 170, 0.45); color: var(--neon-green); }
+    .fab-item.cy { border-color: rgba(0, 242, 254, 0.45); color: var(--neon-cyan); }
+    .fab-item.go { border-color: rgba(255, 215, 0, 0.45); color: var(--neon-gold); }
+
+    #fab-main {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-cyan);
+      background: linear-gradient(135deg, #0d224a, #08122b);
+      color: #fff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 242, 254, 0.4), inset 0 0 12px rgba(0, 242, 254, 0.25);
+      transition: transform 0.22s ease, background 0.2s ease;
+    }
+
+    #fab-wrap.open #fab-main {
+      transform: rotate(45deg);
+      border-color: var(--neon-pink);
+      box-shadow: 0 6px 24px rgba(255, 42, 133, 0.5);
+    }
+
+    /* Quick Hint Pill on Bottom-Left (Minimal, only during play) */
+    #quick-left {
+      position: fixed;
+      left: 14px;
+      bottom: 22px;
+      z-index: 25;
+      display: none;
+      gap: 8px;
+    }
+
+    #quick-left.active { display: flex; }
+
+    .mini-fab {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 170, 0.55);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      color: var(--neon-green);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Custom Neon Map Markers */
+    .nm-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nm-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--m-col, #00f2fe);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 12px var(--m-col, #00f2fe), 0 0 22px rgba(0, 0, 0, 0.7);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nm-ring {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--m-col, #00f2fe);
+      opacity: 0.55;
+      animation: pulseRing 2s infinite ease-out;
+    }
+
+    .nm-wrap.solved .nm-dot {
+      background: #00ffaa;
+      box-shadow: 0 0 14px #00ffaa;
+    }
+
+    .nm-wrap.solved .nm-ring {
+      animation: none;
+      opacity: 0.25;
+      border-color: #00ffaa;
+    }
+
+    .nm-wrap.wrong .nm-dot {
+      background: #ff2a85;
+      transform: scale(1.3);
+      box-shadow: 0 0 20px #ff2a85;
+    }
+
+    .nm-wrap.hinted .nm-ring {
+      width: 42px;
+      height: 42px;
+      border-width: 3px;
+      border-color: #ffd700;
+      animation: pulseFast 0.8s infinite ease-out;
+    }
+
+    .nm-wrap.quiz-focus .nm-dot {
+      width: 19px;
+      height: 19px;
+      background: #ffd700;
+      box-shadow: 0 0 22px #ffd700;
+    }
+
+    .nm-wrap.quiz-focus .nm-ring {
+      width: 44px;
+      height: 44px;
+      border-width: 3px;
+      border-color: #ffd700;
+      animation: pulseFast 0.9s infinite ease-out;
+    }
+
+    .nm-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 12, 28, 0.92);
+      border: 1px solid rgba(0, 255, 170, 0.6);
+      color: #eafff7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.65); opacity: 0.8; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    @keyframes pulseFast {
+      0% { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* Slide-Up Educational Info Sheet */
+    #info-sheet {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+      z-index: 35;
+      background: linear-gradient(160deg, rgba(14, 24, 54, 0.97), rgba(7, 11, 26, 0.98));
+      border: 1px solid rgba(0, 242, 254, 0.48);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.75);
+      transform: translateY(130%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 58dvh;
+      overflow-y: auto;
+    }
+
+    #info-sheet.open { transform: translateY(0); }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+    }
+
+    .sheet-sub {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sheet-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 0.74rem;
+    }
+
+    .info-box b {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--neon-gold);
+      margin-bottom: 2px;
+    }
+
+    .fact-pill {
+      background: rgba(0, 255, 170, 0.1);
+      border: 1px solid rgba(0, 255, 170, 0.35);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #e9fff7;
+    }
+
+    /* MCQ Quiz Bottom Panel */
+    #quiz-panel {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 82px;
+      max-width: 520px;
+      margin: 0 auto;
+      z-index: 26;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    #quiz-panel.active { display: grid; }
+
+    .mcq-btn {
+      padding: 11px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 242, 254, 0.38);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .mcq-btn:active { transform: scale(0.96); }
+    .mcq-btn.ok { background: rgba(0, 255, 170, 0.28); border-color: var(--neon-green); }
+    .mcq-btn.bad { background: rgba(255, 42, 133, 0.28); border-color: var(--neon-pink); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 138px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(8, 14, 34, 0.95);
+      border: 1px solid var(--neon-cyan);
+      color: #fff;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 18, 0.84);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(18, 28, 60, 0.98), rgba(8, 12, 28, 0.98));
+      border: 1px solid rgba(0, 242, 254, 0.36);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 4px 0 12px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: var(--neon-gold);
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      margin-bottom: 12px;
+    }
+
+    .s-lbl { font-size: 0.65rem; color: rgba(255, 255, 255, 0.68); }
+    .s-val { font-size: 1.02rem; font-weight: 900; margin-top: 2px; }
+    .s-val.c { color: var(--neon-cyan); }
+    .s-val.g { color: var(--neon-gold); }
+    .s-val.gr { color: var(--neon-green); }
+
+    .mode-card {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-card.c1 { border-color: rgba(0, 242, 254, 0.55); background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(14, 22, 48, 0.8)); }
+    .mode-card.c2 { border-color: rgba(184, 77, 255, 0.55); background: linear-gradient(135deg, rgba(184, 77, 255, 0.18), rgba(14, 22, 48, 0.8)); }
+    .mode-card.c3 { border-color: rgba(0, 255, 170, 0.55); background: linear-gradient(135deg, rgba(0, 255, 170, 0.16), rgba(14, 22, 48, 0.8)); }
+    .mode-card.c4 { border-color: rgba(255, 215, 0, 0.55); background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(14, 22, 48, 0.8)); }
+
+    .m-t { font-size: 0.92rem; font-weight: 900; }
+    .m-d { font-size: 0.71rem; color: rgba(255, 255, 255, 0.74); margin-top: 2px; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+      color: #060916;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-sec {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Level Grid */
+    .chapter-head {
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      margin: 12px 0 6px;
+      padding-left: 4px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .lvl-card {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 242, 254, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lvl-card.locked {
+      opacity: 0.45;
+      border-color: rgba(255, 255, 255, 0.12);
+      cursor: not-allowed;
+    }
+
+    .lvl-card.done {
+      border-color: rgba(0, 255, 170, 0.55);
+      background: rgba(0, 255, 170, 0.09);
+    }
+
+    .lvl-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--neon-gold);
+    }
+
+    .lvl-name { font-size: 0.76rem; font-weight: 800; line-height: 1.25; }
+
+    /* Atlas Search & Tabs */
+    .atlas-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tab-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--neon-cyan);
+      color: #060916;
+      border-color: var(--neon-cyan);
+    }
+
+    #atlas-search {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    #atlas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 46dvh;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .atlas-row {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .atlas-row b { font-size: 0.84rem; color: var(--neon-cyan); display: block; }
+    .atlas-row span { font-size: 0.7rem; color: rgba(255, 255, 255, 0.72); }
+
+    .stars-big {
+      font-size: 2rem;
+      letter-spacing: 5px;
+      color: var(--neon-gold);
+      margin: 4px 0;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Minimal Floating Top HUD -->
+  <div id="top-bar">
+    <div class="hud-strip">
+      <div class="hud-brand" onclick="openModal('modal-home')">🗺️ Map Master PRO</div>
+      <div class="hud-chips">
+        <div class="hud-chip cyan">🏆 <span id="hud-lvl">1</span></div>
+        <div class="hud-chip gold">⭐ <span id="hud-score">0</span></div>
+        <div class="hud-chip pink" id="hud-hearts">❤️❤️❤️</div>
+      </div>
+    </div>
+
+    <div id="prompt-card">
+      <div class="prompt-meta">
+        <span id="prompt-tag" class="prompt-tag">ગુજરાત જિલ્લો</span>
+        <span id="prompt-progress">0 / 6</span>
+      </div>
+      <div id="prompt-text">નકશામાં જામનગર શોધો</div>
+      <div id="prompt-sub"></div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Minimal Left Quick Hint Button (Only active during play) -->
+  <div id="quick-left">
+    <button id="btn-quick-hint" class="mini-fab" onclick="useHint()">💡 હિન્ટ (<span id="hint-left">3</span>)</button>
+  </div>
+
+  <!-- Single-Click Expandable Floating Tool Menu (FAB) -->
+  <div id="fab-backdrop" onclick="toggleFab(false)"></div>
+  <div id="fab-wrap">
+    <div id="fab-menu">
+      <button class="fab-item hi" onclick="fabAction('hint')"><span>💡 સ્માર્ટ હિન્ટ</span><span id="fab-hint-cnt">3</span></button>
+      <button class="fab-item cy" onclick="fabAction('recenter')"><span>🔭 નકશો રીસેટ કરો</span><span>◎</span></button>
+      <button class="fab-item go" onclick="fabAction('theme')"><span>🎨 મેપ થીમ બદલો</span><span id="fab-theme-lbl">ડાર્ક</span></button>
+      <button class="fab-item" onclick="fabAction('atlas')"><span>📚 એટલાસ શોધ (125+)</span><span>🔍</span></button>
+      <button class="fab-item" onclick="fabAction('levels')"><span>🗺️ તમામ 25 લેવલ</span><span>▶</span></button>
+      <button class="fab-item" onclick="fabAction('stats')"><span>🏅 પ્રોફાઇલ અને કેશ</span><span>📊</span></button>
+      <button class="fab-item" onclick="fabAction('sound')"><span>🔊 સાઉન્ડ</span><span id="fab-sound-lbl">ચાલુ</span></button>
+      <button class="fab-item" onclick="fabAction('home')"><span>🏠 મુખ્ય મેનુ</span><span>↩</span></button>
+    </div>
+    <button id="fab-main" aria-label="ટૂલ્સ" onclick="toggleFab()">⚡</button>
+  </div>
+
+  <!-- MCQ Quiz Buttons (Quiz Mode) -->
+  <div id="quiz-panel"></div>
+
+  <!-- Slide-Up Educational Info Sheet -->
+  <div id="info-sheet">
+    <div class="sheet-head">
+      <div>
+        <div id="sheet-title" class="sheet-title">જામનગર</div>
+        <div id="sheet-sub" class="sheet-sub">Jamnagar • સૌરાષ્ટ્ર</div>
+      </div>
+      <button class="sheet-close" onclick="closeInfoSheet()">✕</button>
+    </div>
+    <div id="sheet-grid" class="info-grid"></div>
+    <div id="sheet-fact" class="fact-pill"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- HOME MODAL -->
+  <div id="modal-home" class="modal-overlay open">
+    <div class="modal-card">
+      <div class="hero-title">🗺️ Map Master PRO</div>
+      <div class="hero-sub">ગુજરાત • ભારત • નદીઓ • વારસો • વિશ્વનો રિયલ નકશો</div>
+      <div id="home-rank" class="rank-badge">🏅 રેન્ક: પ્રવાસી</div>
+
+      <div class="stat-row">
+        <div>
+          <div class="s-lbl">લેવલ અનલોક</div>
+          <div id="home-lvl" class="s-val c">1 / 25</div>
+        </div>
+        <div>
+          <div class="s-lbl">એટલાસ જ્ઞાન</div>
+          <div id="home-mastery" class="s-val gr">0%</div>
+        </div>
+        <div>
+          <div class="s-lbl">કુલ XP</div>
+          <div id="home-xp" class="s-val g">0</div>
+        </div>
+      </div>
+
+      <button class="mode-card c1" onclick="continueCampaign()">
+        <div>
+          <div class="m-t">🚀 લેવલ મિશન શરૂ કરો (25 લેવલ)</div>
+          <div id="home-next-lbl" class="m-d">લેવલ 1 થી આગળ વધો — દરેક લેવલ સેવ રહેશે</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c2" onclick="openLevelModal()">
+        <div>
+          <div class="m-t">🗺️ લેવલ મેપ અને પ્રકરણો</div>
+          <div class="m-d">ગુજરાત (33) • ભારત (36) • નદી-વારસો • વિશ્વ • રડાર</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c3" onclick="startEndlessQuiz()">
+        <div>
+          <div class="m-t">⚡ મેપ MCQ ક્વિઝ બેટલ</div>
+          <div class="m-d">નકશા પર ઝૂમ થતી જગ્યા ઓળખી ઝડપથી જવાબ આપો</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c4" onclick="startAtlasMode()">
+        <div>
+          <div class="m-t">📚 ઇન્ટરેક્ટિવ એટલાસ (125+ સ્થળો)</div>
+          <div class="m-d">નકશા પર કોઈપણ સ્થળ ટચ કરી સંપૂર્ણ માહિતી વાંચો</div>
+        </div>
+        <span>▶</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT MODAL -->
+  <div id="modal-levels" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🗺️ 25 મિશન લેવલ્સ</div>
+      <div class="hero-sub">દરેક લેવલ પૂરું કરતાં આગળનું લેવલ અનલોક અને સેવ થશે</div>
+      <div id="levels-container"></div>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- ATLAS EXPLORER MODAL -->
+  <div id="modal-atlas" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">📚 વિશાળ એટલાસ (125+)</div>
+      <div class="hero-sub">સ્થળ પસંદ કરો — નકશો સીધો ત્યાં ઝૂમ થશે</div>
+      <div class="atlas-tabs" id="atlas-tabs"></div>
+      <input id="atlas-search" type="text" placeholder="🔍 જિલ્લો, રાજ્ય, નદી, રાજધાની શોધો..." oninput="renderAtlasList()">
+      <div id="atlas-list"></div>
+      <button class="btn-sec" onclick="closeAllModals()">🗺️ નકશા પર પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div id="modal-win" class="modal-overlay">
+    <div class="modal-card">
+      <div id="win-stars" class="stars-big">⭐⭐⭐</div>
+      <div id="win-title" class="hero-title">લેવલ પૂર્ણ!</div>
+      <div id="win-sub" class="hero-sub">તમારી પ્રગતિ લોકલ કેશમાં સેવ થઈ ગઈ છે!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">સ્કોર</div><div id="win-score" class="s-val g">0</div></div>
+        <div><div class="s-lbl">ચોકસાઈ</div><div id="win-acc" class="s-val gr">100%</div></div>
+        <div><div class="s-lbl">XP બોનસ</div><div id="win-xp" class="s-val c">+50</div></div>
+      </div>
+      <button id="btn-next-lvl" class="btn-primary">આગળનું લેવલ ▶</button>
+      <button class="btn-sec" onclick="openLevelModal()">🗺️ તમામ લેવલ્સ</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="modal-over" class="modal-overlay">
+    <div class="modal-card">
+      <div style="font-size:2.3rem;">🧭</div>
+      <div class="hero-title">લાઇફ પૂરી થઈ ગઈ!</div>
+      <div id="over-sub" class="hero-sub">ફરી પ્રયાસ કરો — નકશો હવે વધુ યાદ રહેશે!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">સ્કોર</div><div id="over-score" class="s-val g">0</div></div>
+        <div><div class="s-lbl">સાચા જવાબ</div><div id="over-ok" class="s-val gr">0</div></div>
+        <div><div class="s-lbl">બેસ્ટ સ્ટ્રીક</div><div id="over-streak" class="s-val c">0x</div></div>
+      </div>
+      <button id="btn-retry-lvl" class="btn-primary">🔄 આ લેવલ ફરીથી રમો</button>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 મુખ્ય મેનુ</button>
+    </div>
+  </div>
+
+  <!-- PROFILE / STATS MODAL -->
+  <div id="modal-stats" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🏅 તમારી પ્રોફાઇલ</div>
+      <div id="st-rank" class="rank-badge">🏅 રેન્ક: પ્રવાસી</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">કુલ XP</div><div id="st-xp" class="s-val g">0</div></div>
+        <div><div class="s-lbl">કુલ સ્ટાર્સ</div><div id="st-stars" class="s-val c">0 / 75</div></div>
+        <div><div class="s-lbl">બેસ્ટ સ્ટ્રીક</div><div id="st-streak" class="s-val gr">0x</div></div>
+      </div>
+      <div id="st-mastery-box" class="fact-pill" style="text-align:left; margin-bottom:10px;"></div>
+      <button class="btn-sec" style="border-color:rgba(255,42,133,0.5); color:#ff7aa8;" onclick="confirmResetCache()">🗑️ લોકલ સેવ ડેટા રીસેટ કરો</button>
+      <button class="btn-primary" onclick="closeAllModals()">બંધ કરો</button>
+    </div>
+  </div>
+  <script>
+    // ===== PART 4/10: MASSIVE DATABASE A - ALL 33 DISTRICTS OF GUJARAT =====
+    const DB_GUJARAT = [
+      { id:'gj_kutch', cat:'gujarat', name:'કચ્છ', en:'Kutch', hq:'ભુજ', zone:'કચ્છ', lat:23.242, lng:69.667, famous:'સફેદ રણ, ધોળાવીરા, માતાનો મઢ, માંડવી બીચ', river:'ખારી, રુકમાવતી, ભૂખી', eco:'કંડલા-મુંદ્રા બંદર, ખારેક, હસ્તકલા', fact:'વિસ્તારની દ્રષ્ટિએ ભારતનો સૌથી મોટો જિલ્લો છે; અહીં સિંધુ સંસ્કૃતિનું UNESCO સ્થળ ધોળાવીરા આવેલું છે.' },
+      { id:'gj_jamnagar', cat:'gujarat', name:'જામનગર', en:'Jamnagar', hq:'જામનગર', zone:'સૌરાષ્ટ્ર', lat:22.471, lng:70.058, famous:'લાખોટા તળાવ, બાલા હનુમાન મંદિર, મરીન નેશનલ પાર્ક', river:'રંગમતી, નાગમતી, ઊંડ', eco:'બ્રાસ સિટી, વિશ્વની સૌથી મોટી રિલાયન્સ રિફાઇનરી, બાંધણી', fact:'જામનગરને "છોટી કાશી" અને "બ્રાસ સિટી" કહેવાય છે; અહીં ભારતનો પ્રથમ દરિયાઈ રાષ્ટ્રીય ઉદ્યાન આવેલો છે.' },
+      { id:'gj_dwarka', cat:'gujarat', name:'દેવભૂમિ દ્વારકા', en:'Devbhumi Dwarka', hq:'ખંભાળિયા', zone:'સૌરાષ્ટ્ર', lat:22.207, lng:69.654, famous:'દ્વારકાધીશ મંદિર, નાગેશ્વર જ્યોતિર્લિંગ, બેટ દ્વારકા, શિવરાજપુર બીચ', river:'ગોમતી, ઘી', eco:'પ્રવાસન, મીઠાપુર (ટાટા કેમિકલ્સ), મત્સ્યોદ્યોગ', fact:'અહીંનું શિવરાજપુર બીચ આંતરરાષ્ટ્રીય "બ્લુ ફ્લેગ" પ્રમાણપત્ર ધરાવે છે અને સુદર્શન સેતુ બેટ દ્વારકાને જોડે છે.' },
+      { id:'gj_porbandar', cat:'gujarat', name:'પોરબંદર', en:'Porbandar', hq:'પોરબંદર', zone:'સૌરાષ્ટ્ર', lat:21.642, lng:69.629, famous:'કીર્તિ મંદિર, સુદામા મંદિર, માધવપુર બીચ, બરડા ડુંગર', river:'ભાદર, મીણસાર', eco:'સિમેન્ટ ઉદ્યોગ, મત્સ્યોદ્યોગ, ચૂનાનો પથ્થર', fact:'મહાત્મા ગાંધીજીનું જન્મસ્થળ કીર્તિ મંદિર અહીં છે; પૌરાણિક કાળમાં આ નગર "સુદામાપુરી" તરીકે ઓળખાતું હતું.' },
+      { id:'gj_junagadh', cat:'gujarat', name:'જૂનાગઢ', en:'Junagadh', hq:'જૂનાગઢ', zone:'સૌરાષ્ટ્ર', lat:21.522, lng:70.458, famous:'ગિરનાર પર્વત, ઉપરકોટ કિલ્લો, અશોકનો શિલાલેખ, સક્કરબાગ', river:'સોનરખ, ઓઝત', eco:'કેસર કેરી, મગફળી, પ્રવાસન', fact:'ગુજરાતનું સૌથી ઊંચું શિખર ગોરખનાથ (1117 મી.) ગિરનાર પર છે; એશિયાનો સૌથી લાંબો રોપ-વે પણ અહીં છે.' },
+      { id:'gj_girsomnath', cat:'gujarat', name:'ગીર સોમનાથ', en:'Gir Somnath', hq:'વેરાવળ', zone:'સૌરાષ્ટ્ર', lat:20.916, lng:70.363, famous:'સોમનાથ જ્યોતિર્લિંગ, સાસણ ગીર, ભાલકા તીર્થ, ત્રિવેણી સંગમ', river:'હિરણ, કપિલા, સરસ્વતી', eco:'ગીર કેસર કેરી, મત્સ્યોદ્યોગ (વેરાવળ), સિમેન્ટ', fact:'બાર જ્યોતિર્લિંગમાં પ્રથમ સોમનાથ મંદિર અને એશિયાઈ સિંહોનું એકમાત્ર નિવાસસ્થાન સાસણ ગીર અહીં છે.' },
+      { id:'gj_rajkot', cat:'gujarat', name:'રાજકોટ', en:'Rajkot', hq:'રાજકોટ', zone:'સૌરાષ્ટ્ર', lat:22.304, lng:70.802, famous:'કબા ગાંધીનો ડેલો, વોટસન મ્યુઝિયમ, વીરપુર, ખોડલધામ', river:'આજી, ન્યારી, ભાદર', eco:'એન્જિનિયરિંગ, ડીઝલ એન્જિન, ચાંદીકામ, સોનાના દાગીના', fact:'રાજકોટ સૌરાષ્ટ્રનું મુખ્ય વ્યાપારી અને ઔદ્યોગિક કેન્દ્ર છે; અહીં "રંગીલું રાજકોટ" અને ઇમિટેશન જ્વેલરી પ્રખ્યાત છે.' },
+      { id:'gj_morbi', cat:'gujarat', name:'મોરબી', en:'Morbi', hq:'મોરબી', zone:'સૌરાષ્ટ્ર', lat:22.817, lng:70.837, famous:'મણિ મંદિર, વાંકાનેર રણજીત વિલાસ પેલેસ, ટંકારા', river:'મચ્છુ', eco:'વિશ્વ પ્રસિદ્ધ સિરામિક ટાઇલ્સ, ઘડિયાળ ઉદ્યોગ, નળિયા', fact:'ભારતની 80% થી વધુ સિરામિક ટાઇલ્સ મોરબીમાં બને છે; સ્વામી દયાનંદ સરસ્વતીનું જન્મસ્થળ ટંકારા અહીં છે.' },
+      { id:'gj_surendranagar', cat:'gujarat', name:'સુરેન્દ્રનગર', en:'Surendranagar', hq:'સુરેન્દ્રનગર', zone:'સૌરાષ્ટ્ર', lat:22.728, lng:71.637, famous:'ચોટીલા ચામુંડા માતાજી, તરણેતર મેળો, ઝિંઝુવાડા કિલ્લો', river:'ભોગાવો, બ્રાહ્મણી', eco:'કપાસ (વઢવાણ), મીઠા ઉદ્યોગ (ખારાઘોડા)', fact:'વિશ્વ પ્રસિદ્ધ તરણેતરનો લોકમેળો અને ભારતનું મોટામાં મોટું અંતરિયાળ મીઠાનું ઉત્પાદન કેન્દ્ર ખારાઘોડા અહીં છે.' },
+      { id:'gj_botad', cat:'gujarat', name:'બોટાદ', en:'Botad', hq:'બોટાદ', zone:'સૌરાષ્ટ્ર', lat:22.170, lng:71.666, famous:'સાળંગપુર કષ્ટભંજન હનુમાનજી, ગઢડા સ્વામિનારાયણ મંદિર', river:'ઘેલો, સુખભાદર, ઉતાવળી', eco:'કપાસ, હીરા ઘસવાનો ઉદ્યોગ, કૃષિ', fact:'પ્રસિદ્ધ કવિ ઝવેરચંદ મેઘાણીની કર્મભૂમિ રાણપુર અને પવિત્ર સાળંગપુર ધામ બોટાદ જિલ્લામાં આવેલા છે.' },
+      { id:'gj_amreli', cat:'gujarat', name:'અમરેલી', en:'Amreli', hq:'અમરેલી', zone:'સૌરાષ્ટ્ર', lat:21.603, lng:71.222, famous:'પીપાવાવ બંદર, તુલસીશ્યામ ગરમ પાણીના કુંડ, ગીર પૂર્વ', river:'શેત્રુંજી, ધાતરવડી', eco:'કપાસ, મગફળી, શિપબિલ્ડિંગ (પીપાવાવ)', fact:'ભારતનું પ્રથમ ખાનગી બંદર "પીપાવાવ" અને પ્રથમ ફરજિયાત પ્રાથમિક શિક્ષણ શરૂ કરનાર જિલ્લો અમરેલી છે.' },
+      { id:'gj_bhavnagar', cat:'gujarat', name:'ભાવનગર', en:'Bhavnagar', hq:'ભાવનગર', zone:'સૌરાષ્ટ્ર', lat:21.765, lng:72.152, famous:'પાલિતાણા જૈન મંદિરો, વેળાવદર કાળિયાર ઉદ્યાન, અલંગ, નિષ્કલંક મહાદેવ', river:'શેત્રુંજી, કાળુભાર', eco:'અલંગ શિપબ્રેકિંગ યાર્ડ, ડુંગળી, હીરા, મીઠું', fact:'એશિયાનું સૌથી મોટું શિપબ્રેકિંગ યાર્ડ અલંગ અને 863 થી વધુ જૈન મંદિરોનું તીર્થ પાલિતાણા અહીં છે.' },
+      { id:'gj_banaskantha', cat:'gujarat', name:'બનાસકાંઠા', en:'Banaskantha', hq:'પાલનપુર', zone:'ઉત્તર ગુજરાત', lat:24.172, lng:72.435, famous:'અંબાજી શક્તિપીઠ, નડાબેટ સીમાદર્શન, જેસોર રીંછ અભયારણ્ય', river:'બનાસ, સરસ્વતી', eco:'બનાસ ડેરી (એશિયાની સૌથી મોટી), બટાકા, દાડમ, હીરા', fact:'બટાકા અને દૂધ ઉત્પાદનમાં ગુજરાતમાં અગ્રેસર; અહીં નડાબેટ ખાતે ભારત-પાકિસ્તાન સીમાદર્શન કેન્દ્ર છે.' },
+      { id:'gj_patan', cat:'gujarat', name:'પાટણ', en:'Patan', hq:'પાટણ', zone:'ઉત્તર ગુજરાત', lat:23.849, lng:72.127, famous:'રાણીની વાવ (UNESCO), સહસ્ત્રલિંગ તળાવ, સિદ્ધપુર રુદ્રમહાલય', river:'સરસ્વતી, રૂપેણ', eco:'વિશ્વ પ્રસિદ્ધ પાટણના પટોળા, જીરું, ઇસબગુલ', fact:'ગુજરાતની પ્રાચીન રાજધાની અણહિલપુર પાટણ હતી; ₹100 ની નોટ પર પાટણની "રાણીની વાવ" નું ચિત્ર છે.' },
+      { id:'gj_mehsana', cat:'gujarat', name:'મહેસાણા', en:'Mehsana', hq:'મહેસાણા', zone:'ઉત્તર ગુજરાત', lat:23.588, lng:72.369, famous:'મોઢેરા સૂર્યમંદિર, વડનગર કીર્તિતોરણ, ઊંઝા ઉમિયાધામ, બહુચરાજી', river:'પુષ્પાવતી, સાબરમતી', eco:'દૂધસાગર ડેરી, ઊંઝા જીરું-ઇસબગુલ બજાર, ONGC તેલ', fact:'મોઢેરા ભારતનું પ્રથમ 24x7 સોલાર ગામ છે અને ઊંઝા એશિયાનું સૌથી મોટું જીરું-વરીયાળી બજાર છે.' },
+      { id:'gj_sabarkantha', cat:'gujarat', name:'સાબરકાંઠા', en:'Sabarkantha', hq:'હિંમતનગર', zone:'ઉત્તર ગુજરાત', lat:23.597, lng:72.963, famous:'પોળો ફોરેસ્ટ, ઇડરિયો ગઢ, ખેડબ્રહ્મા બ્રહ્માજી મંદિર', river:'સાબરમતી, હાથમતી, હરણાવ', eco:'સિરામિક, સાબર ડેરી, મકાઈ, કપાસ', fact:'ઇડરના રમકડાં અને પ્રાચીન જંગલ-મંદિરો માટે જાણીતું "પોળો ફોરેસ્ટ" સાબરકાંઠામાં આવેલું છે.' },
+      { id:'gj_aravalli', cat:'gujarat', name:'અરવલ્લી', en:'Aravalli', hq:'મોડાસા', zone:'ઉત્તર ગુજરાત', lat:23.464, lng:73.298, famous:'શામળાજી વિષ્ણુ મંદિર, દેવની મોરી બૌદ્ધ સ્તૂપ, ઝાંઝરી ધોધ', river:'મેશ્વો, માઝમ, વાત્રક', eco:'કૃષિ, મકાઈ, સોયાબીન, પશુપાલન', fact:'મેશ્વો નદીના કિનારે આવેલું પ્રસિદ્ધ શામળાજી મંદિર ("કાળિયા ઠાકર") અને શામળાજીનો મેળો અહીં યોજાય છે.' },
+      { id:'gj_gandhinagar', cat:'gujarat', name:'ગાંધીનગર', en:'Gandhinagar', hq:'ગાંધીનગર', zone:'ઉત્તર ગુજરાત', lat:23.216, lng:72.637, famous:'અક્ષરધામ, અડાલજની વાવ, દાંડી કુટીર, GIFT City, મહાત્મા મંદિર', river:'સાબરમતી', eco:'રાજ્ય વહીવટ, IT પાર્ક, ફિનટેક (GIFT City)', fact:'ગુજરાતનું પાટનગર અને ભારતનું સૌથી હરિયાળું (Green City) આયોજિત શહેર ગાંધીનગર છે.' },
+      { id:'gj_ahmedabad', cat:'gujarat', name:'અમદાવાદ', en:'Ahmedabad', hq:'અમદાવાદ', zone:'મધ્ય ગુજરાત', lat:23.023, lng:72.571, famous:'સાબરમતી આશ્રમ, સીદી સૈયદની જાળી, નરેન્દ્ર મોદી સ્ટેડિયમ, લોથલ, નળ સરોવર', river:'સાબરમતી, ભોગાવો', eco:'ટેક્સટાઇલ, ઓટોમોબાઇલ (સાણંદ), ફાર્મા, IIM', fact:'ભારતનું પ્રથમ UNESCO વર્લ્ડ હેરિટેજ સિટી; વિશ્વનું સૌથી મોટું ક્રિકેટ સ્ટેડિયમ અને સિંધુ બંદર લોથલ અહીં છે.' },
+      { id:'gj_anand', cat:'gujarat', name:'આણંદ', en:'Anand', hq:'આણંદ', zone:'મધ્ય ગુજરાત', lat:22.565, lng:72.929, famous:'અમૂલ ડેરી, સરદાર પટેલ મેમોરિયલ (કરમસદ), વિદ્યાનગર', river:'મહી, સાબરમતી', eco:'શ્વેત ક્રાંતિ (અમૂલ), તમાકુ, કેળાં, શિક્ષણ', fact:'આણંદને ભારતની "મિલ્ક કેપિટલ" કહેવાય છે; ડૉ. વર્ગીસ કુરિયનના નેતૃત્વમાં અહીંથી શ્વેત ક્રાંતિ થઈ હતી.' },
+      { id:'gj_kheda', cat:'gujarat', name:'ખેડા', en:'Kheda', hq:'નડિયાદ', zone:'મધ્ય ગુજરાત', lat:22.692, lng:72.863, famous:'ડાકોર રણછોડરાયજી મંદિર, વડતાલ, સંતરામ મંદિર, ગળતેશ્વર', river:'મહી, શેઢી, વાત્રક', eco:'તમાકુ (ચરોતર), ડાંગર, શાકભાજી', fact:'ગુજરાતનું "સુવર્ણ પર્ણ ભૂમિ" ચરોતર અહીં છે; નડિયાદને "સાક્ષર ભૂમિ" તરીકે ઓળખવામાં આવે છે.' },
+      { id:'gj_mahisagar', cat:'gujarat', name:'મહીસાગર', en:'Mahisagar', hq:'લુણાવાડા', zone:'મધ્ય ગુજરાત', lat:23.133, lng:73.613, famous:'રૈયોલી ડાયનાસોર ફોસિલ પાર્ક, કડાણા ડેમ, માનગઢ હિલ', river:'મહી, પાનમ', eco:'કૃષિ, મકાઈ, જળવિદ્યુત (કડાણા)', fact:'બાલાસિનોર પાસે રૈયોલીમાં ભારતનો પ્રથમ અને વિશ્વનો ત્રીજો સૌથી મોટો ડાયનાસોર ફોસિલ પાર્ક આવેલો છે.' },
+      { id:'gj_panchmahal', cat:'gujarat', name:'પંચમહાલ', en:'Panchmahal', hq:'ગોધરા', zone:'મધ્ય ગુજરાત', lat:22.779, lng:73.614, famous:'પાવાગઢ મહાકાળી શક્તિપીઠ, ચાંપાનેર (UNESCO), જાંબુઘોડા અભયારણ્ય', river:'પાનમ, કરાડ, મેસરી', eco:'મકાઈ, કૃષિ, હાલોલ ઔદ્યોગિક ક્ષેત્ર', fact:'ચાંપાનેર-પાવાગઢ પુરાતત્ત્વીય ઉદ્યાન ગુજરાતનું પ્રથમ UNESCO વર્લ્ડ હેરિટેજ સ્થળ બન્યું હતું (2004).' },
+      { id:'gj_dahod', cat:'gujarat', name:'દાહોદ', en:'Dahod', hq:'દાહોદ', zone:'મધ્ય ગુજરાત', lat:22.839, lng:74.253, famous:'રતનમહાલ રીંછ અભયારણ્ય, દેવગઢ બારિયા, છાબ તળાવ', river:'દૂધીમતી, અનાસ, પાનમ', eco:'મકાઈ, ચણા, રેલવે લોકોમોટિવ વર્કશોપ', fact:'ગુજરાતમાં સૂર્યોદય સૌથી પહેલાં દાહોદ જિલ્લામાં થાય છે; તે રાજસ્થાન અને મધ્ય પ્રદેશ બંનેની સરહદને અડે છે.' },
+      { id:'gj_vadodara', cat:'gujarat', name:'વડોદરા', en:'Vadodara', hq:'વડોદરા', zone:'મધ્ય ગુજરાત', lat:22.307, lng:73.181, famous:'લક્ષ્મી વિલાસ પેલેસ, સયાજીબાગ, MS યુનિવર્સિટી, ડભોઈ કિલ્લો', river:'વિશ્વામિત્રી, મહી, ઢાઢર', eco:'કેમિકલ, ફાર્મા, એન્જિનિયરિંગ, GSFC', fact:'વડોદરાને ગુજરાતની "સંસ્કાર નગરી" અને "કલા નગરી" કહેવાય છે; અહીંની વિશ્વામિત્રી નદીમાં મગરો વસે છે.' },
+      { id:'gj_chhotaudepur', cat:'gujarat', name:'છોટા ઉદેપુર', en:'Chhota Udaipur', hq:'છોટા ઉદેપુર', zone:'મધ્ય ગુજરાત', lat:22.305, lng:74.013, famous:'આંબાડુંગર ફ્લોરસ્પાર ખાણ, હાફેશ્વર, પીઠોરા આદિવાસી ચિત્રકલા', river:'ઓરસંગ, નર્મદા, હેરણ', eco:'ડોલોમાઇટ, ફ્લોરસ્પાર ખનિજ, વનપેદાશો', fact:'એશિયાનો સૌથી મોટો ફ્લોરસ્પારનો જથ્થો અહીં કડીપાણી ખાતે છે અને રાઠવા આદિવાસીઓની પીઠોરા કલા વિશ્વપ્રસિદ્ધ છે.' },
+      { id:'gj_narmada', cat:'gujarat', name:'નર્મદા', en:'Narmada', hq:'રાજપીપળા', zone:'દક્ષિણ ગુજરાત', lat:21.869, lng:73.503, famous:'સ્ટેચ્યુ ઓફ યુનિટી, સરદાર સરોવર ડેમ, શૂળપાણેશ્વર, પોઇચા', river:'નર્મદા, કરજણ', eco:'પ્રવાસન, જળવિદ્યુત, કેળાં, વાંસ', fact:'વિશ્વની સૌથી ઊંચી પ્રતિમા સ્ટેચ્યુ ઓફ યુનિટી (182 મીટર — સરદાર વલ્લભભાઈ પટેલ) એકતાનગર ખાતે છે.' },
+      { id:'gj_bharuch', cat:'gujarat', name:'ભરૂચ', en:'Bharuch', hq:'ભરૂચ', zone:'દક્ષિણ ગુજરાત', lat:21.705, lng:72.996, famous:'કબીરવડ, ગોલ્ડન બ્રિજ, શુક્લતીર્થ, સ્તંભેશ્વર મહાદેવ', river:'નર્મદા, ઢાઢર, કીમ', eco:'અંકલેશ્વર-દહેજ કેમિકલ હબ, ખારી શીંગ, કપાસ', fact:'પ્રાચીન "ભૃગુકચ્છ" બંદર; ભરૂચની ખારી શીંગ અને નર્મદાના બેટ પર આવેલો વિશાળ કબીરવડ જગવિખ્યાત છે.' },
+      { id:'gj_surat', cat:'gujarat', name:'સુરત', en:'Surat', hq:'સુરત', zone:'દક્ષિણ ગુજરાત', lat:21.170, lng:72.831, famous:'ડુમસ બીચ, સુરત ડાયમંડ બુર્સ, દાંડી સ્મારક નજીક, ગોપી તળાવ', river:'તાપી, કીમ, મીંઢોળા', eco:'ડાયમંડ સિટી (વિશ્વના 90% હીરા), ટેક્સટાઇલ, હજીરા બંદર', fact:'સુરતને "ડાયમંડ સિટી" અને "સિલ્ક સિટી" કહેવાય છે; અહીં વિશ્વની સૌથી મોટી ઓફિસ બિલ્ડિંગ સુરત ડાયમંડ બુર્સ છે.' },
+      { id:'gj_tapi', cat:'gujarat', name:'તાપી', en:'Tapi', hq:'વ્યારા', zone:'દક્ષિણ ગુજરાત', lat:21.111, lng:73.395, famous:'ઉકાઈ ડેમ, સોનગઢનો કિલ્લો, ઉનાઈ ગરમ પાણીના કુંડ', river:'તાપી, પૂર્ણા, મીંઢોળા', eco:'જળવિદ્યુત (ઉકાઈ), કાગળ ઉદ્યોગ, શેરડી, સુમુલ ડેરી', fact:'ગુજરાતનો બીજો સૌથી મોટો બંધ "ઉકાઈ ડેમ" (વલ્લભસાગર) તાપી નદી પર તાપી જિલ્લામાં આવેલો છે.' },
+      { id:'gj_dang', cat:'gujarat', name:'ડાંગ', en:'Dang', hq:'આહવા', zone:'દક્ષિણ ગુજરાત', lat:20.757, lng:73.688, famous:'સાપુતારા હિલ સ્ટેશન, ગીરા ધોધ, શબરી ધામ, પંપા સરોવર', river:'પૂર્ણા, અંબિકા, ખાપરી', eco:'ઇકો-ટુરિઝમ, વાંસ, સાગનું લાકડું, નાગલી', fact:'ગુજરાતનું એકમાત્ર હિલ સ્ટેશન સાપુતારા અને સૌથી વધુ ટકાવારીમાં જંગલ વિસ્તાર ધરાવતો પ્રાકૃતિક જિલ્લો ડાંગ છે.' },
+      { id:'gj_navsari', cat:'gujarat', name:'નવસારી', en:'Navsari', hq:'નવસારી', zone:'દક્ષિણ ગુજરાત', lat:20.947, lng:72.952, famous:'દાંડી મીઠાનો સત્યાગ્રહ સ્મારક, વાંસદા નેશનલ પાર્ક, ઉભરાટ બીચ', river:'પૂર્ણા, અંબિકા, કાવેરી', eco:'ચીકુ, કેરી, ફૂલોની ખેતી, હીરા', fact:'1930 ની ઐતિહાસિક દાંડી કૂચ નવસારીના દાંડી ખાતે પૂર્ણ થઈ હતી; દાદાભાઈ નવરોજી અને જમશેદજી તાતાની જન્મભૂમિ છે.' },
+      { id:'gj_valsad', cat:'gujarat', name:'વલસાડ', en:'Valsad', hq:'વલસાડ', zone:'દક્ષિણ ગુજરાત', lat:20.599, lng:72.934, famous:'તીથલ બીચ, ઉદવાડા પારસી અગિયારી, વિલ્સન હિલ, ધરમપુર', river:'ઔરંગા, પાર, દમણગંગા, કોલક', eco:'હાફૂસ કેરી, વાપી GIDC કેમિકલ ઉદ્યોગ, અતુલ રંગ', fact:'ગુજરાતમાં સૌથી વધુ વરસાદ ધરમપુર-કપરાડા (વલસાડ) માં પડે છે; ઉદવાડાને પારસીઓનું કાશી કહેવાય છે.' }
+    ];
+    // ===== PART 5/10: MASSIVE DATABASE B - ALL 28 STATES & 8 UTs OF INDIA =====
+    const DB_INDIA = [
+      { id:'in_gj', cat:'india', name:'ગુજરાત', en:'Gujarat', hq:'ગાંધીનગર', zone:'પશ્ચિમ ભારત', lat:22.65, lng:71.60, famous:'સ્ટેચ્યુ ઓફ યુનિટી, ગીર, સોમનાથ, સફેદ રણ', river:'નર્મદા, તાપી, સાબરમતી', dance:'ગરબા, દાંડિયા રાસ', fact:'ભારતમાં સૌથી લાંબો દરિયાકિનારો (1600+ કિમી) ધરાવતું રાજ્ય અને મીઠું-કપાસ-હીરા ઉત્પાદનમાં પ્રથમ છે.' },
+      { id:'in_mh', cat:'india', name:'મહારાષ્ટ્ર', en:'Maharashtra', hq:'મુંબઈ', zone:'પશ્ચિમ ભારત', lat:19.65, lng:75.71, famous:'ગેટવે ઓફ ઇન્ડિયા, અજંતા-ઇલોરા, શિરડી, લોનાર સરોવર', river:'ગોદાવરી, કૃષ્ણા, તાપી', dance:'લાવણી, કોળી નૃત્ય', fact:'મુંબઈ ભારતની આર્થિક રાજધાની અને બોલિવૂડનું કેન્દ્ર છે; નાસિક દ્રાક્ષ અને નાગપુર સંતરા માટે પ્રખ્યાત છે.' },
+      { id:'in_rj', cat:'india', name:'રાજસ્થાન', en:'Rajasthan', hq:'જયપુર', zone:'પશ્ચિમ ભારત', lat:26.92, lng:73.80, famous:'હવામહેલ, ઉદયપુર તળાવ, જેસલમેર રણ, માઉન્ટ આબુ', river:'ચંબલ, લૂણી, બનાસ', dance:'ઘૂમર, કાલબેલિયા', fact:'ક્ષેત્રફળની દ્રષ્ટિએ ભારતનું સૌથી મોટું રાજ્ય છે; જયપુરને "પિંક સિટી" અને ઉદયપુરને "તળાવોનું શહેર" કહેવાય છે.' },
+      { id:'in_ga', cat:'india', name:'ગોવા', en:'Goa', hq:'પણજી', zone:'પશ્ચિમ ભારત', lat:15.35, lng:74.05, famous:'બાગા-કલંગુટ બીચ, દૂધસાગર ધોધ, ઓલ્ડ ગોવા ચર્ચ', river:'માંડોવી, ઝુઆરી', dance:'ફુગડી, દેખણી', fact:'ક્ષેત્રફળની દ્રષ્ટિએ ભારતનું સૌથી નાનું રાજ્ય છે; 1961 માં પોર્ટુગીઝ શાસનથી મુક્ત થયું હતું.' },
+      { id:'in_mp', cat:'india', name:'મધ્ય પ્રદેશ', en:'Madhya Pradesh', hq:'ભોપાલ', zone:'મધ્ય ભારત', lat:23.47, lng:77.94, famous:'ખજુરાહો, સાંચી સ્તૂપ, ઉજ્જૈન મહાકાલેશ્વર, કાન્હા-કુનો પાર્ક', river:'નર્મદા, ચંબલ, બેતવા', dance:'મટકી, જવારા', fact:'"ભારતનું હૃદય" અને "ટાઇગર સ્ટેટ" કહેવાય છે; ભારતમાં સૌથી વધુ જંગલ વિસ્તાર અને હીરાની ખાણ (પન્ના) અહીં છે.' },
+      { id:'in_cg', cat:'india', name:'છત્તીસગઢ', en:'Chhattisgarh', hq:'રાયપુર', zone:'મધ્ય ભારત', lat:21.27, lng:81.86, famous:'ચિત્રકોટ ધોધ (ભારતનો નાયગ્રા), ભિલાઈ સ્ટીલ પ્લાન્ટ', river:'મહાનદી, ઇન્દ્રાવતી', dance:'પંથી, રાઉત નાચા', fact:'છત્તીસગઢને "ભારતનો ડાંગરનો કટોરો" (Rice Bowl) કહેવાય છે અને કોલસા-લોખંડના વિશાળ ભંડાર છે.' },
+      { id:'in_up', cat:'india', name:'ઉત્તર પ્રદેશ', en:'Uttar Pradesh', hq:'લખનઉ', zone:'ઉત્તર ભારત', lat:26.85, lng:80.95, famous:'તાજમહેલ (આગ્રા), અયોધ્યા રામમંદિર, વારાણસી, પ્રયાગરાજ', river:'ગંગા, યમુના, ગોમતી', dance:'કથક, રાસલીલા', fact:'વસ્તીની દ્રષ્ટિએ ભારતનું સૌથી મોટું રાજ્ય; શેરડી, ઘઉં અને બટાકાના ઉત્પાદનમાં દેશમાં પ્રથમ છે.' },
+      { id:'in_uk', cat:'india', name:'ઉત્તરાખંડ', en:'Uttarakhand', hq:'દેહરાદૂન', zone:'ઉત્તર ભારત', lat:30.07, lng:79.02, famous:'કેદારનાથ, બદ્રીનાથ, હરિદ્વાર, ઋષિકેશ, જિમ કોર્બેટ, નૈનીતાલ', river:'ગંગા (ભાગીરથી), અલકનંદા, યમુના', dance:'ગઢવાલી, છૌલિયા', fact:'"દેવભૂમિ" તરીકે જાણીતું છે; ગંગોત્રી અને યમુનોત્રી તેમજ ભારતનો સૌથી ઊંચો ટિહરી ડેમ અહીં આવેલા છે.' },
+      { id:'in_hp', cat:'india', name:'હિમાચલ પ્રદેશ', en:'Himachal Pradesh', hq:'શિમલા', zone:'ઉત્તર ભારત', lat:31.95, lng:77.17, famous:'મનાલી, શિમલા, ધર્મશાળા, અટલ ટનલ, સ્પીતિ વેલી', river:'સતલજ, બિયાસ, રાવી, ચિનાબ', dance:'નાટી, ઝોરા', fact:'સફરજનના ઉત્પાદન માટે "એપલ સ્ટેટ" અને હિમાલયની ગોદમાં વસેલા સુંદર હિલ સ્ટેશનો માટે પ્રસિદ્ધ છે.' },
+      { id:'in_pb', cat:'india', name:'પંજાબ', en:'Punjab', hq:'ચંદીગઢ', zone:'ઉત્તર ભારત', lat:31.15, lng:75.34, famous:'સુવર્ણ મંદિર (અમૃતસર), જલિયાંવાલા બાગ, વાઘા બોર્ડર', river:'સતલજ, બિયાસ, રાવી', dance:'ભાંગડા, ગિદ્દા', fact:'"પાંચ નદીઓની ભૂમિ" અને "ભારતનો અન્નભંડાર"; હરિયાળી ક્રાંતિમાં પંજાબનો સૌથી મોટો ફાળો રહ્યો છે.' },
+      { id:'in_hr', cat:'india', name:'હરિયાણા', en:'Haryana', hq:'ચંદીગઢ', zone:'ઉત્તર ભારત', lat:29.06, lng:76.08, famous:'કુરુક્ષેત્ર, પાણીપત, સુલતાનપુર પક્ષી અભયારણ્ય, ગુરુગ્રામ', river:'યમુના, ઘગ્ગર', dance:'ફાગ, ધમાલ', fact:'મહાભારતનું યુદ્ધ કુરુક્ષેત્રમાં થયું હતું; ભારતને સૌથી વધુ ઓલિમ્પિક મેડલ અપાવતા ખેલાડીઓ અહીંના છે.' },
+      { id:'in_br', cat:'india', name:'બિહાર', en:'Bihar', hq:'પટના', zone:'પૂર્વ ભારત', lat:25.60, lng:85.60, famous:'બોધગયા (UNESCO), નાલંદા વિશ્વવિદ્યાલય, રાજગીર, વૈશાલી', river:'ગંગા, કોસી, ગંડક, સોન', dance:'જાટ-જટિન, વિદેશિયા', fact:'ગૌતમ બુદ્ધને બોધગયામાં જ્ઞાન પ્રાપ્ત થયું હતું અને પ્રાચીન વિશ્વની મહાન નાલંદા યુનિવર્સિટી અહીં હતી.' },
+      { id:'in_jh', cat:'india', name:'ઝારખંડ', en:'Jharkhand', hq:'રાંચી', zone:'પૂર્વ ભારત', lat:23.61, lng:85.28, famous:'જમશેદપુર (ટાટા સ્ટીલ), દેવઘર વૈદ્યનાથ, હુન્ડ્રુ ધોધ, બેતલા પાર્ક', river:'દામોદર, સુવર્ણરેખા', dance:'છઉ, કર્મા', fact:'ભારતનું 40% જેટલું ખનિજ સંસાધન (કોલસો, અબરખ, યુરેનિયમ-જાદુગોડા) ઝારખંડમાંથી મળે છે.' },
+      { id:'in_wb', cat:'india', name:'પશ્ચિમ બંગાળ', en:'West Bengal', hq:'કોલકાતા', zone:'પૂર્વ ભારત', lat:22.98, lng:87.85, famous:'હાવડા બ્રિજ, વિક્ટોરિયા મેમોરિયલ, સુંદરવન, દાર્જિલિંગ, શાંતિનિકેતન', river:'હુગલી (ગંગા), તીસ્તા, દામોદર', dance:'બાઉલ, છઉ, ધુનુચી', fact:'વિશ્વનો સૌથી મોટો મેન્ગ્રુવ ડેલ્ટા "સુંદરવન" (રોયલ બેંગાલ ટાઇગર) અને ભારતની પ્રથમ મેટ્રો ટ્રેન કોલકાતામાં શરૂ થઈ.' },
+      { id:'in_od', cat:'india', name:'ઓડિશા', en:'Odisha', hq:'ભુવનેશ્વર', zone:'પૂર્વ ભારત', lat:20.45, lng:84.85, famous:'જગન્નાથ પુરી, કોણાર્ક સૂર્યમંદિર, ચિલ્કા સરોવર, હીરાકુંડ ડેમ', river:'મહાનદી, બ્રાહ્મણી, વૈતરણી', dance:'ઓડિસી (શાસ્ત્રીય)', fact:'ભારતનું સૌથી મોટું ખારા પાણીનું લઘુન સરોવર ચિલ્કા અને સૌથી લાંબો માટીનો બંધ હીરાકુંડ અહીં છે.' },
+      { id:'in_ka', cat:'india', name:'કર્ણાટક', en:'Karnataka', hq:'બેંગલુરુ', zone:'દક્ષિણ ભારત', lat:15.32, lng:75.71, famous:'હમ્પી (UNESCO), મૈસુર પેલેસ, જોગ ધોધ, બાંદીપુર, ISRO મુખ્યાલય', river:'કાવેરી, કૃષ્ણા, તુંગભદ્રા', dance:'યક્ષગાન', fact:'બેંગલુરુ ભારતની "સિલિકોન વેલી" અને અંતરિક્ષ શહેર છે; કર્ણાટક ભારતનું સૌથી વધુ કોફી અને ચંદન ઉત્પન્ન કરે છે.' },
+      { id:'in_kl', cat:'india', name:'કેરળ', en:'Kerala', hq:'તિરુવનંતપુરમ', zone:'દક્ષિણ ભારત', lat:10.35, lng:76.45, famous:'અલેપ્પી બેકવોટર્સ, મુન્નાર, પેરિયાર પાર્ક, પદ્મનાભસ્વામી મંદિર', river:'પેરિયાર, ભારતપુઝા', dance:'કથકલી, મોહિનીઅટ્ટમ', fact:'"ઈશ્વરનો પોતાનો દેશ" (God\'s Own Country); ભારતમાં સૌથી વધુ સાક્ષરતા દર અને મરી-મસાલા-રબરમાં પ્રથમ છે.' },
+      { id:'in_tn', cat:'india', name:'તમિલનાડુ', en:'Tamil Nadu', hq:'ચેન્નાઈ', zone:'દક્ષિણ ભારત', lat:11.13, lng:78.66, famous:'મીનાક્ષી મંદિર (મદુરાઈ), રામેશ્વરમ, કન્યાકુમારી, ઊટી, મહાબલિપુરમ', river:'કાવેરી, વૈગાઈ', dance:'ભરતનાટ્યમ (શાસ્ત્રીય)', fact:'ભારતની મુખ્ય ભૂમિનો દક્ષિણતમ છેડો "કન્યાકુમારી" અહીં છે; તે મંદિરોની ભૂમિ અને ઓટોમોબાઇલ હબ છે.' },
+      { id:'in_ap', cat:'india', name:'આંધ્ર પ્રદેશ', en:'Andhra Pradesh', hq:'અમરાવતી', zone:'દક્ષિણ ભારત', lat:15.91, lng:79.74, famous:'તિરુપતિ બાલાજી, શ્રીહરિકોટા (ISRO લોન્ચપેડ), વિશાખાપટ્ટનમ, અરાકુ વેલી', river:'ગોદાવરી, કૃષ્ણા, પેન્નાર', dance:'કુચીપુડી (શાસ્ત્રીય)', fact:'ભાષાના આધારે રચાયેલું ભારતનું પ્રથમ રાજ્ય (1953); ભારતના રોકેટ શ્રીહરિકોટા (સતીશ ધવન સ્પેસ સેન્ટર) થી લોન્ચ થાય છે.' },
+      { id:'in_ts', cat:'india', name:'તેલંગાણા', en:'Telangana', hq:'હૈદરાબાદ', zone:'દક્ષિણ ભારત', lat:17.85, lng:79.10, famous:'ચારમિનાર, ગોલકોંડા કિલ્લો, રામોજી ફિલ્મ સિટી, રામપ્પા મંદિર', river:'ગોદાવરી, કૃષ્ણા, મૂસી', dance:'પેરિની શિવતાંડવમ', fact:'2 જૂન 2014 ના રોજ બનેલું ભારતનું સૌથી નવું રાજ્ય; હૈદરાબાદને "મોતીનું શહેર" અને ફાર્મા-IT હબ કહેવાય છે.' },
+      { id:'in_as', cat:'india', name:'આસામ', en:'Assam', hq:'દિસપુર', zone:'ઉત્તર-પૂર્વ', lat:26.20, lng:92.94, famous:'કાઝીરંગા પાર્ક, કામાખ્યા મંદિર, માજુલી નદી ટાપુ, માનસ પાર્ક', river:'બ્રહ્મપુત્રા, બરાક', dance:'બિહુ, સત્તરિયા', fact:'ભારતની સૌથી વધુ ચા (Tea), વિશ્વનો સૌથી મોટો નદી ટાપુ "માજુલી" અને એકશિંગી ગેંડા માટે કાઝીરંગા પ્રસિદ્ધ છે.' },
+      { id:'in_ar', cat:'india', name:'અરુણાચલ પ્રદેશ', en:'Arunchal Pradesh', hq:'ઇટાનગર', zone:'ઉત્તર-પૂર્વ', lat:28.22, lng:94.73, famous:'તવાંગ મઠ (ભારતનો સૌથી મોટો), ઝીરો વેલી, નામદાફા પાર્ક', river:'સિયાંગ (બ્રહ્મપુત્રા), લોહિત', dance:'અજી લામુ, પોનુંગ', fact:'ભારતમાં સૌથી પહેલાં સૂર્યોદય અહીંના ડોંગ ગામમાં થાય છે, તેથી તેને "ઊગતા સૂર્યની ભૂમિ" કહેવાય છે.' },
+      { id:'in_ml', cat:'india', name:'મેઘાલય', en:'Meghalaya', hq:'શિલોંગ', zone:'ઉત્તર-પૂર્વ', lat:25.47, lng:91.37, famous:'મૌસિનરામ, ચેરાપુંજી, લિવિંગ રૂટ બ્રિજ, ડાવકી સ્વચ્છ નદી', river:'ઉમિયમ, સિમસાંગ', dance:'નોંગક્રેમ, લાહો', fact:'"વાદળોનું ઘર"; વિશ્વમાં સૌથી વધુ વરસાદ મેઘાલયના મૌસિનરામ અને ચેરાપુંજીમાં પડે છે; માવલિનોંગ એશિયાનું સૌથી સ્વચ્છ ગામ છે.' },
+      { id:'in_mn', cat:'india', name:'મણિપુર', en:'Manipur', hq:'ઇમ્ફાલ', zone:'ઉત્તર-પૂર્વ', lat:24.66, lng:93.91, famous:'લોકટક સરોવર, કૈબુલ લામજાઓ (વિશ્વનો એકમાત્ર તરતો પાર્ક)', river:'ઇમ્ફાલ, બરાક', dance:'મણિપુરી (શાસ્ત્રીય)', fact:'લોકટક સરોવર પર આવેલો "કૈબુલ લામજાઓ" વિશ્વનો એકમાત્ર તરતો રાષ્ટ્રીય ઉદ્યાન છે, જ્યાં સાંગાઈ હરણ મળે છે.' },
+      { id:'in_mz', cat:'india', name:'મિઝોરમ', en:'Mizoram', hq:'આઇઝોલ', zone:'ઉત્તર-પૂર્વ', lat:23.16, lng:92.94, famous:'ફાવંગપુઈ બ્લુ માઉન્ટેન, વાંતાવંગ ધોધ, રેઇક હિલ્સ', river:'તલાવંગ, કલાદાન', dance:'ચેરાવ (વાંસ નૃત્ય)', fact:'"પર્વતીય લોકોની ભૂમિ"; વાંસની લાકડીઓ પર થતું ચેરાવ નૃત્ય અને ઊંચા સાક્ષરતા દર માટે જાણીતું છે.' },
+      { id:'in_nl', cat:'india', name:'નાગાલેન્ડ', en:'Nagaland', hq:'કોહિમા', zone:'ઉત્તર-પૂર્વ', lat:26.16, lng:94.56, famous:'હોર્નબિલ ફેસ્ટિવલ, ઝુકોઉ વેલી, કોહિમા યુદ્ધ સ્મારક', river:'ધનસિરી, દોયાંગ', dance:'ચાંગ લો, વાર ડાન્સ', fact:'દર વર્ષે ડિસેમ્બરમાં ઉજવાતો "હોર્નબિલ ફેસ્ટિવલ" ઉત્સવોના ઉત્સવ તરીકે વિશ્વભરમાં પ્રખ્યાત છે.' },
+      { id:'in_tr', cat:'india', name:'ત્રિપુરા', en:'Tripura', hq:'અગરતલા', zone:'ઉત્તર-પૂર્વ', lat:23.84, lng:91.45, famous:'નીરમહેલ (જળમહેલ), ઉજ્જયંત પેલેસ, ઉનાકોટી શિલ્પો', river:'ગોમતી, હાવરા', dance:'હોજાગીરી', fact:'ત્રણ બાજુથી બાંગ્લાદેશથી ઘેરાયેલું ભારતીય રાજ્ય છે; રબર અને વાંસના ઉત્પાદનમાં અગ્રેસર છે.' },
+      { id:'in_sk', cat:'india', name:'સિક્કિમ', en:'Sikkim', hq:'ગંગટોક', zone:'ઉત્તર-પૂર્વ', lat:27.53, lng:88.51, famous:'કંચનજંગા શિખર, નાથુલા પાસ, ત્સોમગો સરોવર, રુમટેક મઠ', river:'તીસ્તા, રંગીત', dance:'સિંઘી છામ', fact:'ભારતનું પ્રથમ 100% ઓર્ગેનિક (જૈવિક ખેતી) રાજ્ય અને ભારતનું સૌથી ઊંચું હિમાલયી શિખર કંચનજંગા અહીં છે.' },
+      { id:'in_dl', cat:'india', name:'દિલ્હી (NCT)', en:'Delhi', hq:'નવી દિલ્હી', zone:'કેન્દ્રશાસિત', lat:28.61, lng:77.21, famous:'લાલ કિલ્લો, કુતુબમિનાર, ઇન્ડિયા ગેટ, નવું સંસદ ભવન, લોટસ ટેમ્પલ', river:'યમુના', dance:'બહુસાંસ્કૃતિક', fact:'ભારતની રાષ્ટ્રીય રાજધાની; ત્રણ UNESCO વર્લ્ડ હેરિટેજ સ્થળો (લાલ કિલ્લો, કુતુબમિનાર, હુમાયુનો મકબરો) અહીં છે.' },
+      { id:'in_jk', cat:'india', name:'જમ્મુ અને કાશ્મીર', en:'Jammu & Kashmir', hq:'શ્રીનગર / જમ્મુ', zone:'કેન્દ્રશાસિત', lat:33.78, lng:75.15, famous:'દાલ સરોવર, વુલર સરોવર, વૈષ્ણોદેવી, ગુલમર્ગ, અમરનાથ', river:'ઝેલમ, ચિનાબ, તાવી', dance:'રૌફ, ડુમ્હલ', fact:'"પૃથ્વીનું સ્વર્ગ"; ભારતનું સૌથી મોટું મીઠા પાણીનું સરોવર "વુલર" અને વિશ્વપ્રસિદ્ધ કેસર-અખરોટ અહીં થાય છે.' },
+      { id:'in_la', cat:'india', name:'લદાખ', en:'Ladakh', hq:'લેહ', zone:'કેન્દ્રશાસિત', lat:34.22, lng:77.65, famous:'પેંગોંગ ત્સો સરોવર, નુબ્રા વેલી, હેમિસ પાર્ક, ખારદુંગલા પાસ', river:'સિંધુ, શ્યોક, ઝાંસ્કર', dance:'જબરો, શાન્ડોલ', fact:'ભારતનું ઠંડું રણ; ક્ષેત્રફળમાં સૌથી મોટો કેન્દ્રશાસિત પ્રદેશ અને ભારતનો સૌથી મોટો નેશનલ પાર્ક હેમિસ અહીં છે.' },
+      { id:'in_ch', cat:'india', name:'ચંદીગઢ', en:'Chandigarh', hq:'ચંદીગઢ', zone:'કેન્દ્રશાસિત', lat:30.73, lng:76.78, famous:'રોક ગાર્ડન (નેકચંદ), સુખના તળાવ, રોઝ ગાર્ડન', river:'ઘગ્ગર નજીક', dance:'ભાંગડા, ગિદ્દા', fact:'પંજાબ અને હરિયાણા બંનેની સંયુક્ત રાજધાની; ફ્રેન્ચ આર્કિટેક્ટ લે કોર્બુઝિયરે ડિઝાઇન કરેલું પ્રથમ આયોજિત શહેર છે.' },
+      { id:'in_dn', cat:'india', name:'દમણ-દીવ અને દાદરા-નગર હવેલી', en:'DNH & DD', hq:'દમણ', zone:'કેન્દ્રશાસિત', lat:20.41, lng:72.83, famous:'દીવ કિલ્લો, નાગોઆ બીચ, જમ્પોર બીચ, સિલવાસા વનગંગા', river:'દમણગંગા', dance:'તારપા, ઢોલ', fact:'26 જાન્યુઆરી 2020 ના રોજ બંને કેન્દ્રશાસિત પ્રદેશોને એક કરીને એક પ્રદેશ બનાવવામાં આવ્યો, જેનું મુખ્ય મથક દમણ છે.' },
+      { id:'in_py', cat:'india', name:'પુડુચેરી', en:'Puducherry', hq:'પુડુચેરી', zone:'કેન્દ્રશાસિત', lat:11.94, lng:79.81, famous:'ઓરોવિલે (માતૃમંદિર), અરવિંદ આશ્રમ, ફ્રેન્ચ કોલોની, પ્રોમેનેડ બીચ', river:'ગિંજી, પેન્નૈયાર', dance:'ગરાડી', fact:'ફ્રેન્ચ વારસા માટે જાણીતું; તેના 4 જિલ્લાઓ (પુડુચેરી, કરાઈકલ, માહે, યાનમ) ભારતના ત્રણ અલગ-અલગ રાજ્યોમાં ફેલાયેલા છે.' },
+      { id:'in_ld', cat:'india', name:'લક્ષદ્વીપ', en:'Lakshadweep', hq:'કવરત્તી', zone:'કેન્દ્રશાસિત', lat:10.57, lng:72.64, famous:'અગત્તી, બંગારામ, મિનિકોય ટાપુ, પરવાળાના ખડકો', river:'અરબી સમુદ્ર ટાપુ', dance:'કોલકલી, લાવા', fact:'ભારતનો સૌથી નાનો કેન્દ્રશાસિત પ્રદેશ (36 પરવાળાના ટાપુઓ); અહીં નાળિયેર અને પર્યાવરણ પ્રવાસન મુખ્ય છે.' },
+      { id:'in_an', cat:'india', name:'આંદામાન અને નિકોબાર', en:'Andaman & Nicobar', hq:'શ્રી વિજય પુરમ', zone:'કેન્દ્રશાસિત', lat:11.62, lng:92.73, famous:'સેલ્યુલર જેલ (કાળા પાણી), રાધાનગર બીચ, બેરેન આઇલેન્ડ જ્વાળામુખી', river:'બંગાળની ખાડી ટાપુ', dance:'નિકોબારી નૃત્ય', fact:'ભારતનો દક્ષિણતમ બિંદુ "ઇન્દિરા પોઇન્ટ" અને ભારતનો એકમાત્ર સક્રિય જ્વાળામુખી "બેરેન આઇલેન્ડ" અહીં આવેલા છે.' }
+    ];
+    // ===== PART 6/10: MASSIVE DATABASE C - RIVERS, HERITAGE & WORLD =====
+    const DB_RIVERS = [
+      { id:'rv_ganga', cat:'rivers', name:'ગંગા નદી', en:'Ganga River', hq:'ગંગોત્રી → બંગાળની ખાડી', zone:'ઉત્તર-પૂર્વ ભારત', lat:25.32, lng:83.01, famous:'હરિદ્વાર, પ્રયાગરાજ, વારાણસી, ટિહરી ડેમ', river:'લંબાઈ: 2525 કિમી', eco:'ભારતની રાષ્ટ્રીય નદી', fact:'ભારતની સૌથી લાંબી નદી; ઉત્તરાખંડના દેવપ્રયાગમાં ભાગીરથી અને અલકનંદા મળીને ગંગા બને છે.' },
+      { id:'rv_yamuna', cat:'rivers', name:'યમુના નદી', en:'Yamuna River', hq:'યમુનોત્રી → પ્રયાગરાજ', zone:'ઉત્તર ભારત', lat:27.18, lng:78.04, famous:'દિલ્હી, આગ્રા (તાજમહેલ), મથુરા, ત્રિવેણી સંગમ', river:'લંબાઈ: 1376 કિમી', eco:'ગંગાની સૌથી મોટી સહાયક નદી', fact:'તાજમહેલ યમુના નદીના કિનારે આવેલો છે; પ્રયાગરાજમાં યમુના ગંગામાં ભળી જાય છે.' },
+      { id:'rv_brahma', cat:'rivers', name:'બ્રહ્મપુત્રા નદી', en:'Brahmaputra River', hq:'માનસરોવર → બંગાળની ખાડી', zone:'ઉત્તર-પૂર્વ', lat:26.19, lng:91.74, famous:'માજુલી ટાપુ, ગુવાહાટી, બોગીબીલ બ્રિજ', river:'લંબાઈ: 2900 કિમી', eco:'તિબેટમાં "ત્સાંગપો" કહેવાય', fact:'પાણીના જથ્થાની દ્રષ્ટિએ ભારતની સૌથી વિશાળ નદી; અરુણાચલમાં દિહાંગ અને બાંગ્લાદેશમાં જમુના કહેવાય છે.' },
+      { id:'rv_narmada', cat:'rivers', name:'નર્મદા નદી (સરદાર સરોવર)', en:'Narmada River', hq:'અમરકંટક → ખંભાતનો અખાત', zone:'મધ્ય-પશ્ચિમ ભારત', lat:21.83, lng:73.75, famous:'સરદાર સરોવર ડેમ, ધુઆંધાર ધોધ, સ્ટેચ્યુ ઓફ યુનિટી', river:'લંબાઈ: 1312 કિમી', eco:'ગુજરાતની જીવાદોરી', fact:'પશ્ચિમ તરફ વહેતી ભારતની સૌથી લાંબી નદી; ભરૂચ પાસે ખંભાતના અખાતને મળે છે અને ફાટખીણમાં વહે છે.' },
+      { id:'rv_tapi', cat:'rivers', name:'તાપી નદી (ઉકાઈ ડેમ)', en:'Tapi River', hq:'મુલતાઈ (MP) → સુરત', zone:'પશ્ચિમ ભારત', lat:21.25, lng:73.58, famous:'ઉકાઈ ડેમ (વલ્લભસાગર), કાકરાપાર ડેમ, સુરત', river:'લંબાઈ: 724 કિમી', eco:'સૂર્યપુત્રી તરીકે ઓળખાય', fact:'નર્મદાને સમાંતર પશ્ચિમ તરફ વહેતી બીજી મુખ્ય નદી; સુરત શહેર તાપી નદીના કિનારે વસેલું છે.' },
+      { id:'rv_sabar', cat:'rivers', name:'સાબરમતી નદી (ધરોઈ ડેમ)', en:'Sabarmati River', hq:'ઢેબર સરોવર → ખંભાતનો અખાત', zone:'ગુજરાત', lat:23.04, lng:72.58, famous:'અમદાવાદ રિવરફ્રન્ટ, સાબરમતી આશ્રમ, ધરોઈ ડેમ', river:'લંબાઈ: 371 કિમી', eco:'ગુજરાતની સૌથી લાંબી નદી (રાજ્યમાં)', fact:'રાજસ્થાનના અરવલ્લીમાંથી નીકળી ગાંધીનગર અને અમદાવાદ થઈને કોપાળીની ખાડીમાં મળે છે.' },
+      { id:'rv_mahi', cat:'rivers', name:'મહી નદી (કડાણા ડેમ)', en:'Mahi River', hq:'વિંધ્યાચળ → ખંભાતનો અખાત', zone:'ગુજરાત-રાજસ્થાન', lat:23.30, lng:73.83, famous:'કડાણા ડેમ, વણાકબોરી, મહીસાગર', river:'લંબાઈ: 583 કિમી', eco:'કર્કવૃત્તને બે વાર પાર કરે', fact:'ભારતની એકમાત્ર એવી નદી છે જે કર્કવૃત્ત (Tropic of Cancer) ને બે વખત ઓળંગે છે!' },
+      { id:'rv_godavari', cat:'rivers', name:'ગોદાવરી નદી', en:'Godavari River', hq:'ત્ર્યંબકેશ્વર → બંગાળની ખાડી', zone:'દક્ષિણ ભારત', lat:17.00, lng:81.78, famous:'નાસિક, રાજામુંદરી, પોલાવરમ ડેમ', river:'લંબાઈ: 1465 કિમી', eco:'"દક્ષિણ ગંગા" / વૃદ્ધ ગંગા', fact:'દ્વીપકલ્પીય (દક્ષિણ) ભારતની સૌથી લાંબી નદી છે અને ભારતની બીજી સૌથી લાંબી નદી છે.' },
+      { id:'rv_krishna', cat:'rivers', name:'કૃષ્ણા નદી (નાગાર્જુન સાગર)', en:'Krishna River', hq:'મહાબળેશ્વર → બંગાળની ખાડી', zone:'દક્ષિણ ભારત', lat:16.57, lng:79.31, famous:'નાગાર્જુન સાગર ડેમ, શ્રીશૈલમ, વિજયવાડા', river:'લંબાઈ: 1400 કિમી', eco:'મહારાષ્ટ્ર, કર્ણાટક, તેલંગાણા, આંધ્ર', fact:'દક્ષિણ ભારતની બીજી સૌથી લાંબી નદી; વિશ્વના સૌથી મોટા ચણતરના બંધોમાંનો એક નાગાર્જુન સાગર તેના પર છે.' },
+      { id:'rv_kaveri', cat:'rivers', name:'કાવેરી નદી (મેટ્ટુર ડેમ)', en:'Kaveri River', hq:'તલકાવેરી → બંગાળની ખાડી', zone:'દક્ષિણ ભારત', lat:11.79, lng:77.80, famous:'કૃષ્ણરાજસાગર (KRS), મેટ્ટુર ડેમ, શિવસમુદ્રમ ધોધ', river:'લંબાઈ: 805 કિમી', eco:'"દક્ષિણ ભારતની ગંગા"', fact:'દક્ષિણ ભારતની બારેમાસ વહેતી પવિત્ર નદી; તમિલનાડુનો તંજાવુર ડેલ્ટા ડાંગરનો ભંડાર છે.' },
+      { id:'rv_mahanadi', cat:'rivers', name:'મહાનદી (હીરાકુંડ ડેમ)', en:'Mahanadi River', hq:'સિહાવા → બંગાળની ખાડી', zone:'પૂર્વ ભારત', lat:21.53, lng:83.87, famous:'હીરાકુંડ ડેમ (સંબલપુર), કટક', river:'લંબાઈ: 851 કિમી', eco:'ઓડિશાની જીવાદોરી', fact:'ભારતનો સૌથી લાંબો બંધ "હીરાકુંડ ડેમ" (25.8 કિમી કુલ લંબાઈ) ઓડિશામાં મહાનદી પર બાંધેલો છે.' },
+      { id:'rv_satluj', cat:'rivers', name:'સતલજ નદી (ભાખરા-નાંગલ)', en:'Satluj River', hq:'રાક્ષસતાલ → સિંધુ નદી', zone:'ઉત્તર ભારત', lat:31.41, lng:76.43, famous:'ભાખરા-નાંગલ ડેમ, ગોવિંદસાગર સરોવર', river:'લંબાઈ: 1450 કિમી', eco:'ભારતનો સૌથી ઊંચો ગુરુત્વાકર્ષણ બંધ', fact:'હિમાચલ-પંજાબ સરહદ પર આવેલો ભાખરા ડેમ (226 મી.) ભારતના પ્રથમ વડાપ્રધાને "આધુનિક ભારતનું મંદિર" કહ્યો હતો.' },
+      { id:'rv_sindhu', cat:'rivers', name:'સિંધુ નદી', en:'Indus River', hq:'માનસરોવર → અરબી સમુદ્ર', zone:'લદાખ / ઉત્તર', lat:34.15, lng:77.58, famous:'લેહ, ઝાંસ્કર સંગમ, સિંધુ ખીણ સંસ્કૃતિ', river:'લંબાઈ: 2880 કિમી', eco:'ભારત (India) નામનું મૂળ', fact:'ભારતમાં લદાખમાંથી વહે છે; સિંધુ, ઝેલમ, ચિનાબ, રાવી, બિયાસ અને સતલજ સિંધુ જળ સંધિનો ભાગ છે.' },
+      { id:'rv_chambal', cat:'rivers', name:'ચંબલ નદી (ગાંધીસાગર)', en:'Chambal River', hq:'જાનાપાવ → યમુના', zone:'મધ્ય-પશ્ચિમ ભારત', lat:25.18, lng:75.83, famous:'કોટા, ગાંધીસાગર-રાણાપ્રતાપ સાગર, ઘડિયાળ અભયારણ્ય', river:'લંબાઈ: 965 કિમી', eco:'ઘડિયાળ મગરનું રક્ષિત ઘર', fact:'યમુનાની મુખ્ય સહાયક નદી; ઊંડી કોતરો (Ravines) અને સ્વચ્છ પાણીના ઘડિયાળ અભયારણ્ય માટે જાણીતી છે.' },
+      { id:'rv_luni', cat:'rivers', name:'લૂણી નદી (કુવારિકા)', en:'Luni River', hq:'અજમેર → કચ્છનું રણ', zone:'રાજસ્થાન-ગુજરાત', lat:25.45, lng:72.25, famous:'થારના રણની એકમાત્ર મુખ્ય નદી', river:'લંબાઈ: 495 કિમી', eco:'સમુદ્રને મળતી નથી (અંતઃસ્થ)', fact:'આ નદી સમુદ્ર સુધી પહોંચતી નથી, પરંતુ કચ્છના રણમાં જ સમાઈ જાય છે (કુવારિકા નદી).' },
+      { id:'rv_tunga', cat:'rivers', name:'તુંગભદ્રા નદી', en:'Tungabhadra River', hq:'પશ્ચિમ ઘાટ → કૃષ્ણા નદી', zone:'દક્ષિણ ભારત', lat:15.33, lng:76.46, famous:'હમ્પી (વિજયનગર સામ્રાજ્ય), તુંગભદ્રા ડેમ', river:'લંબાઈ: 531 કિમી', eco:'તુંગા અને ભદ્રા નદીનો સંગમ', fact:'ઐતિહાસિક વિજયનગર સામ્રાજ્યની રાજધાની હમ્પી તુંગભદ્રા નદીના કિનારે વસેલી હતી.' }
+    ];
+
+    const DB_HERITAGE = [
+      { id:'ht_gir', cat:'heritage', name:'ગીર નેશનલ પાર્ક', en:'Gir National Park', hq:'જૂનાગઢ / ગીર સોમનાથ', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:21.12, lng:70.82, famous:'એશિયાઈ સિંહ (Asiatic Lion), કમલેશ્વર ડેમ', river:'હિરણ, શેત્રુંજી', eco:'1965 માં સ્થાપિત', fact:'સમગ્ર વિશ્વમાં એશિયાઈ સિંહોનું એકમાત્ર કુદરતી રહેઠાણ ગુજરાતનું સાસણ ગીર છે.' },
+      { id:'ht_kazi', cat:'heritage', name:'કાઝીરંગા નેશનલ પાર્ક', en:'Kaziranga National Park', hq:'આસામ (UNESCO)', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:26.58, lng:93.17, famous:'એકશિંગી ગેંડો (One-horned Rhino)', river:'બ્રહ્મપુત્રા', eco:'વિશ્વના 2/3 ગેંડા અહીં', fact:'વિશ્વમાં સૌથી વધુ એકશિંગી ભારતીય ગેંડા આસામના કાઝીરંગા રાષ્ટ્રીય ઉદ્યાનમાં વસે છે.' },
+      { id:'ht_corbett', cat:'heritage', name:'જિમ કોર્બેટ નેશનલ પાર્ક', en:'Jim Corbett National Park', hq:'ઉત્તરાખંડ (નૈનીતાલ)', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:29.53, lng:78.77, famous:'ભારતનો પ્રથમ નેશનલ પાર્ક, પ્રોજેક્ટ ટાઇગર', river:'રામગંગા', eco:'1936 માં હેલી પાર્ક તરીકે સ્થાપિત', fact:'ભારતનો સૌથી જૂનો નેશનલ પાર્ક; 1973 માં અહીંથી "પ્રોજેક્ટ ટાઇગર" ની શરૂઆત થઈ હતી.' },
+      { id:'ht_sundar', cat:'heritage', name:'સુંદરવન નેશનલ પાર્ક', en:'Sundarbans National Park', hq:'પશ્ચિમ બંગાળ (UNESCO)', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:21.95, lng:88.90, famous:'રોયલ બેંગાલ ટાઇગર, સુન્દરી વૃક્ષો', river:'ગંગા-બ્રહ્મપુત્રા ડેલ્ટા', eco:'વિશ્વનું સૌથી મોટું મેન્ગ્રુવ જંગલ', fact:'અહીં જોવા મળતા "સુન્દરી" નામના મેન્ગ્રુવ વૃક્ષો પરથી આ વિસ્તારનું નામ સુંદરવન પડ્યું છે.' },
+      { id:'ht_rantham', cat:'heritage', name:'રણથંભોર નેશનલ પાર્ક', en:'Ranthambore National Park', hq:'સવાઈ માધોપુર, રાજસ્થાન', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:26.02, lng:76.50, famous:'રોયલ બેંગાલ ટાઇગર, રણથંભોર કિલ્લો', river:'બનાસ અને ચંબલ વચ્ચે', eco:'ટાઇગર સફારી માટે વિશ્વપ્રસિદ્ધ', fact:'ઉત્તર ભારતનું સૌથી પ્રખ્યાત વાઘ અભયારણ્ય; તેની અંદર UNESCO હેરિટેજ રણથંભોર કિલ્લો છે.' },
+      { id:'ht_kanha', cat:'heritage', name:'કાન્હા નેશનલ પાર્ક', en:'Kanha National Park', hq:'મધ્ય પ્રદેશ', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:22.33, lng:80.61, famous:'બારસિંગા હરણ, વાઘ, જંગલ બુક પ્રેરણા', river:'બંજર, હાલોન', eco:'મધ્ય પ્રદેશનો સૌથી મોટો પાર્ક', fact:'રુડયાર્ડ કિપલિંગની પ્રસિદ્ધ "ધ જંગલ બુક" (મોગલી) ની પ્રેરણા કાન્હાના જંગલોમાંથી મળી હતી.' },
+      { id:'ht_periyar', cat:'heritage', name:'પેરિયાર નેશનલ પાર્ક', en:'Periyar National Park', hq:'ઇડુક્કી, કેરળ', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:9.46, lng:77.24, famous:'જંગલી હાથી, વાઘ, પેરિયાર સરોવર બોટિંગ', river:'પેરિયાર, પંબા', eco:'પશ્ચિમ ઘાટ જૈવવિવિધતા', fact:'કેરળના કાર્ડેમમ હિલ્સમાં આવેલો આ પાર્ક ભારતીય હાથીઓ અને વાઘના સંરક્ષણ માટે પ્રસિદ્ધ છે.' },
+      { id:'ht_velavadar', cat:'heritage', name:'વેળાવદર કાળિયાર ઉદ્યાન', en:'Blackbuck National Park', hq:'ભાવનગર, ગુજરાત', zone:'રાષ્ટ્રીય ઉદ્યાન', lat:22.04, lng:72.02, famous:'કાળિયાર હરણ (Blackbuck), ખડમોર પક્ષી', river:'ભાલ વિસ્તાર ઘાસિયા મેદાન', eco:'વિશ્વનું સૌથી મોટું હેરિયર પક્ષી ઘર', fact:'ભાવનગરના ભાલ પ્રદેશમાં આવેલો આ ઉદ્યાન કાળિયાર હરણ અને શિયાળામાં આવતા વિદેશી પક્ષીઓ માટે પ્રખ્યાત છે.' },
+      { id:'ht_taj', cat:'heritage', name:'તાજમહેલ', en:'Taj Mahal', hq:'આગ્રા, ઉત્તર પ્રદેશ (UNESCO)', zone:'વિશ્વ વારસો', lat:27.175, lng:78.042, famous:'વિશ્વની 7 અજાયબીઓમાંની એક', river:'યમુના કિનારે', eco:'મુઘલ સમ્રાટ શાહજહાં દ્વારા નિર્મિત', fact:'સફેદ આરસપહાણથી 1632–1653 દરમિયાન મુમતાઝ મહલની યાદમાં બનેલો તાજમહેલ વિશ્વની અજાયબી છે.' },
+      { id:'ht_dholavira', cat:'heritage', name:'ધોળાવીરા (હડપ્પીય નગર)', en:'Dholavira', hq:'કચ્છ, ગુજરાત (UNESCO)', zone:'વિશ્વ વારસો', lat:23.886, lng:70.213, famous:'4500 વર્ષ જૂની જળસંચય વ્યવસ્થા, સાઇનબોર્ડ', river:'ખદીર બેટ (મનસર-મનહર)', eco:'2021 માં UNESCO યાદીમાં', fact:'સિંધુ ખીણ સંસ્કૃતિનું ભારતનું પ્રથમ UNESCO વર્લ્ડ હેરિટેજ સ્થળ; તેના 3 ભાગમાં નગર રચના અજોડ હતી.' },
+      { id:'ht_ranivav', cat:'heritage', name:'રાણીની વાવ', en:'Rani ki Vav', hq:'પાટણ, ગુજરાત (UNESCO)', zone:'વિશ્વ વારસો', lat:23.859, lng:72.102, famous:'7 માળની શિલ્પ-સ્થાપત્ય વાવ, ₹100 ની નોટ', river:'સરસ્વતી નદી નજીક', eco:'રાણી ઉદયમતી દ્વારા 11મી સદીમાં નિર્મિત', fact:'સોલંકી વંશની રાણી ઉદયમતીએ રાજા ભીમદેવ પહેલાની યાદમાં બનાવેલી આ વાવ "વાવોની રાણી" કહેવાય છે.' },
+      { id:'ht_ajanta', cat:'heritage', name:'અજંતા અને ઇલોરા ગુફાઓ', en:'Ajanta & Ellora Caves', hq:'છત્રપતિ સંભાજીનગર, મહારાષ્ટ્ર', zone:'વિશ્વ વારસો', lat:20.55, lng:75.70, famous:'કૈલાસ મંદિર (એક જ પથ્થરમાંથી), બૌદ્ધ ચિત્રો', river:'વાઘોરા નદી', eco:'1983 માં ભારતના પ્રથમ UNESCO સ્થળો', fact:'ઇલોરાનું કૈલાસ મંદિર એક જ પર્વતને ઉપરથી નીચે કોતરીને બનાવેલું વિશ્વનું અદભુત સ્થાપત્ય છે.' },
+      { id:'ht_konark', cat:'heritage', name:'કોણાર્ક સૂર્યમંદિર', en:'Konark Sun Temple', hq:'પુરી, ઓડિશા (UNESCO)', zone:'વિશ્વ વારસો', lat:19.888, lng:86.095, famous:'24 પૈડાંનો રથ, ₹10 ની નોટ પર ચિત્ર', river:'ચંદ્રભાગા કિનારે', eco:'"બ્લેક પેગોડા" તરીકે પ્રખ્યાત', fact:'13મી સદીમાં રાજા નરસિંહદેવ પહેલાએ સૂર્યના રથ આકારમાં બનાવેલું મંદિર; તેના પૈડાં સૂર્યઘડિયાળનું કામ કરે છે.' },
+      { id:'ht_hampi', cat:'heritage', name:'હમ્પી સ્મારક સમૂહ', en:'Hampi Monuments', hq:'કર્ણાટક (UNESCO)', zone:'વિશ્વ વારસો', lat:15.335, lng:76.460, famous:'પથ્થરનો રથ (₹50 ની નોટ), વિરુપાક્ષ મંદિર', river:'તુંગભદ્રા કિનારે', eco:'વિજયનગર સામ્રાજ્યની રાજધાની', fact:'₹50 ની ભારતીય નોટ પર હમ્પીના વિઠ્ઠલ મંદિરનો પ્રસિદ્ધ પથ્થરનો રથ (Stone Chariot) છપાયેલો છે.' },
+      { id:'ht_khajuraho', cat:'heritage', name:'ખજુરાહો મંદિરો', en:'Khajuraho Temples', hq:'છતરપુર, મધ્ય પ્રદેશ', zone:'વિશ્વ વારસો', lat:24.85, lng:79.92, famous:'કંદરિયા મહાદેવ મંદિર, નાગર શૈલી શિલ્પો', river:'કેન નદી નજીક', eco:'ચંદેલ રાજવંશ દ્વારા નિર્મિત', fact:'950 થી 1050 ઈ.સ. વચ્ચે ચંદેલ રાજાઓએ બનાવેલા હિંદુ અને જૈન મંદિરો ઉત્કૃષ્ટ કોતરણી માટે જગપ્રસિદ્ધ છે.' },
+      { id:'ht_kanchen', cat:'heritage', name:'કંચનજંગા શિખર', en:'Mount Kanchenjunga', hq:'સિક્કિમ (ઊંચાઈ: 8586 મી.)', zone:'પર્વત શિખર', lat:27.70, lng:88.15, famous:'વિશ્વનું 3જું અને ભારતનું સૌથી ઊંચું શિખર', river:'તીસ્તા ઉદ્ગમ ક્ષેત્ર', eco:'UNESCO મિશ્ર હેરિટેજ પાર્ક', fact:'માઉન્ટ એવરેસ્ટ અને K2 પછી વિશ્વનું ત્રીજું સૌથી ઊંચું પર્વત શિખર ભારત-નેપાળ સરહદે સિક્કિમમાં છે.' },
+      { id:'ht_gurushikhar', cat:'heritage', name:'ગુરુશિખર (માઉન્ટ આબુ)', en:'Guru Shikhar', hq:'સિરોહી, રાજસ્થાન (1722 મી.)', zone:'પર્વત શિખર', lat:24.65, lng:72.78, famous:'અરવલ્લી પર્વતમાળાનું સૌથી ઊંચું શિખર, દિલવાડા મંદિર', river:'પશ્ચિમ બનાસ', eco:'અરવલ્લી વિશ્વની સૌથી પ્રાચીન પર્વતમાળા', fact:'વિશ્વની સૌથી જૂની ગેડ પર્વતમાળા અરવલ્લીનું સર્વોચ્ચ શિખર ગુરુશિખર (1722 મી.) છે.' },
+      { id:'ht_isro', cat:'heritage', name:'શ્રીહરિકોટા (ISRO લોન્ચપેડ)', en:'Sriharikota SDSC', hq:'આંધ્ર પ્રદેશ', zone:'વિજ્ઞાન અને અંતરિક્ષ', lat:13.72, lng:80.23, famous:'ચંદ્રયાન-3, આદિત્ય-L1, મંગળયાન લોન્ચ સ્થળ', river:'પુલિકટ સરોવર ટાપુ', eco:'સતીશ ધવન સ્પેસ સેન્ટર', fact:'ભારતના તમામ મહાન રોકેટ (PSLV, LVM3) અને ચંદ્રયાન મિશન આંધ્ર પ્રદેશના શ્રીહરિકોટાથી લોન્ચ થાય છે.' },
+      { id:'ht_kandla', cat:'heritage', name:'કંડલા (દીનદયાળ બંદર)', en:'Deendayal Port Kandla', hq:'કચ્છ, ગુજરાત', zone:'મહાબંદર', lat:23.03, lng:70.22, famous:'ભારતનું પ્રથમ મુક્ત વ્યાપાર ક્ષેત્ર (SEZ)', river:'કચ્છનો અખાત', eco:'કાર્ગો હેન્ડલિંગમાં દેશમાં મોખરે', fact:'1947 માં કરાચી બંદર પાકિસ્તાનમાં ગયા બાદ કચ્છના અખાતમાં કંડલા મહાબંદર વિકસાવવામાં આવ્યું હતું.' },
+      { id:'ht_mumbaiport', cat:'heritage', name:'મુંબઈ & JNPT બંદર', en:'Mumbai & Nhava Sheva Port', hq:'મહારાષ્ટ્ર', zone:'મહાબંદર', lat:18.95, lng:72.95, famous:'ભારતનું સૌથી મોટું કુદરતી અને કન્ટેનર બંદર', river:'અરબી સમુદ્ર', eco:'ભારતનો સૌથી મોટો દરિયાઈ વ્યાપાર', fact:'જવાહરલાલ નેહરુ પોર્ટ (JNPT) ભારતનું સૌથી મોટું કન્ટેનર બંદર છે.' }
+    ];
+
+    const DB_WORLD = [
+      { id:'wd_in', cat:'world', name:'ભારત', en:'India', hq:'નવી દિલ્હી', zone:'એશિયા', lat:22.5, lng:79.0, famous:'તાજમહેલ, હિમાલય, ISRO, યોગ', river:'ગંગા, બ્રહ્મપુત્રા', eco:'વિશ્વની સૌથી મોટી લોકશાહી', fact:'ક્ષેત્રફળમાં વિશ્વમાં 7મો ક્રમ અને ચંદ્રના દક્ષિણ ધ્રુવ પર ઉતરનાર વિશ્વનો પ્રથમ દેશ ભારત છે.' },
+      { id:'wd_jp', cat:'world', name:'જાપાન', en:'Japan', hq:'ટોક્યો', zone:'એશિયા', lat:36.2, lng:138.2, famous:'માઉન્ટ ફુજી, બુલેટ ટ્રેન (શિંકાન્સેન), રોબોટિક્સ', river:'શિનાનો', eco:'"ઊગતા સૂર્યનો દેશ" (નિપ્પોન)', fact:'ચાર મુખ્ય ટાપુઓ પર વસેલો દેશ; ટેક્નોલોજી, શિસ્ત અને ચેરી બ્લોસમ માટે વિશ્વપ્રસિદ્ધ છે.' },
+      { id:'wd_cn', cat:'world', name:'ચીન', en:'China', hq:'બેઇજિંગ', zone:'એશિયા', lat:35.8, lng:104.1, famous:'ચીનની મહાન દીવાલ, ફોરબિડન સિટી, પાંડા', river:'યાંગત્સે (એશિયાની સૌથી લાંબી)', eco:'વિશ્વનું મેન્યુફેક્ચરિંગ હબ', fact:'કાગળ, છાપકામ, હોકાયંત્ર અને દારૂગોળાની શોધ પ્રાચીન ચીનમાં થઈ હતી.' },
+      { id:'wd_np', cat:'world', name:'નેપાળ', en:'Nepal', hq:'કાઠમંડુ', zone:'એશિયા', lat:28.39, lng:84.12, famous:'માઉન્ટ એવરેસ્ટ (8848.86 મી.), લુંબિની, પશુપતિનાથ', river:'કોસી, ગંડકી, કર્નાલી', eco:'હિમાલયનો દેશ', fact:'વિશ્વનું સૌથી ઊંચું શિખર માઉન્ટ એવરેસ્ટ (સાગરમાથા) નેપાળમાં છે; તેનો રાષ્ટ્રધ્વજ લંબચોરસ નથી (બે ત્રિકોણ છે).' },
+      { id:'wd_lk', cat:'world', name:'શ્રીલંકા', en:'Sri Lanka', hq:'શ્રી જયવર્ધનેપુરા કોટ્ટે / કોલંબો', zone:'એશિયા', lat:7.87, lng:80.77, famous:'સિગિરિયા, કેન્ડી, રામસેતુ, સિલોન ચા', river:'મહાવલી ગંગા', eco:'"હિંદ મહાસાગરનું મોતી"', fact:'પાલ્કની સામુદ્રધુની (Palk Strait) ભારત અને શ્રીલંકાને અલગ કરે છે; વિશ્વની પ્રથમ મહિલા PM અહીંના હતા.' },
+      { id:'wd_sg', cat:'world', name:'સિંગાપોર', en:'Singapore', hq:'સિંગાપોર', zone:'એશિયા', lat:1.35, lng:103.82, famous:'મરિના બે સેન્ડ્સ, ગાર્ડન્સ બાય ધ બે, મર્લાયન', river:'સિંગાપોર નદી', eco:'એશિયાનું સ્વચ્છ ફાઇનાન્સિયલ હબ', fact:'વિશ્વના સૌથી સ્વચ્છ અને વિકસિત સિટી-સ્ટેટ દેશોમાંનો એક, જેને "લાયન સિટી" કહેવાય છે.' },
+      { id:'wd_ae', cat:'world', name:'સંયુક્ત આરબ અમીરાત (UAE)', en:'UAE / Dubai', hq:'અબુ ધાબી', zone:'એશિયા (મધ્ય-પૂર્વ)', lat:24.2, lng:54.5, famous:'બુર્જ ખલીફા (828 મી.), પામ જુમેરાહ, BAPS મંદિર અબુ ધાબી', river:'ફારસનો અખાત', eco:'તેલ, પ્રવાસન, આંતરરાષ્ટ્રીય વ્યાપાર', fact:'વિશ્વની સૌથી ઊંચી ઇમારત બુર્જ ખલીફા (દુબઈ) અહીં આવેલી છે; 7 અમીરાતોનો બનેલો દેશ છે.' },
+      { id:'wd_ru', cat:'world', name:'રશિયા', en:'Russia', hq:'મોસ્કો', zone:'યુરોપ-એશિયા', lat:61.5, lng:96.0, famous:'ક્રેમલિન, રેડ સ્ક્વેર, બૈકલ સરોવર, ટ્રાન્સ-સાઇબેરિયન રેલવે', river:'વોલ્ગા, લેના, યેનિસેઈ', eco:'ક્ષેત્રફળમાં વિશ્વનો સૌથી મોટો દેશ', fact:'રશિયા 11 ટાઇમ ઝોનમાં ફેલાયેલું છે અને વિશ્વનું સૌથી ઊંડું મીઠા પાણીનું સરોવર "બૈકલ" અહીં છે.' },
+      { id:'wd_uk', cat:'world', name:'યુનાઇટેડ કિંગડમ (બ્રિટન)', en:'United Kingdom', hq:'લંડન', zone:'યુરોપ', lat:54.5, lng:-2.5, famous:'બિગ બેન, બકિંગહામ પેલેસ, સ્ટોનહેન્જ, ઓક્સફર્ડ-કેમ્બ્રિજ', river:'થેમ્સ નદી', eco:'ગ્રીનવિચ મેરીડિયન (0° રેખાંશ)', fact:'વિશ્વનો પ્રમાણભૂત સમય (GMT / 0° રેખાંશ) લંડનના ગ્રીનવિચમાંથી પસાર થાય છે.' },
+      { id:'wd_fr', cat:'world', name:'ફ્રાન્સ', en:'France', hq:'પેરિસ', zone:'યુરોપ', lat:46.6, lng:2.2, famous:'એફિલ ટાવર, લૂવર મ્યુઝિયમ (મોનાલિસા), આલ્પ્સ', river:'સીન (Seine), લોઇર', eco:'વિશ્વમાં સૌથી વધુ પ્રવાસીઓ આવતો દેશ', fact:'પેરિસને "સિટી ઓફ લાઇટ" અને ફેશનનું પાટનગર કહેવાય છે; અહીં પ્રખ્યાત એફિલ ટાવર છે.' },
+      { id:'wd_de', cat:'world', name:'જર્મની', en:'Germany', hq:'બર્લિન', zone:'યુરોપ', lat:51.1, lng:10.4, famous:'બ્રાન્ડેનબર્ગ ગેટ, બ્લેક ફોરેસ્ટ, ઓટોબાહ્ન હાઇવે', river:'રાઇન, ડેન્યુબ, એલ્બે', eco:'ઓટોમોબાઇલ (BMW, મર્સિડીઝ) અને એન્જિનિયરિંગ', fact:'યુરોપનું સૌથી મોટું અર્થતંત્ર; આલ્બર્ટ આઇન્સ્ટાઇન અને કારના શોધક કાર્લ બેન્ઝની જન્મભૂમિ.' },
+      { id:'wd_it', cat:'world', name:'ઇટાલી', en:'Italy', hq:'રોમ', zone:'યુરોપ', lat:42.8, lng:12.6, famous:'કોલોસિયમ, પીસાનો ઝૂકતો મિનારો, વેનિસ નહેરો, વેટિકન', river:'પો, ટાઇબર', eco:'વિશ્વમાં સૌથી વધુ UNESCO હેરિટેજ સ્થળો', fact:'વિશ્વનો સૌથી નાનો દેશ "વેટિકન સિટી" રોમ શહેરની અંદર આવેલો છે; પિઝા-પાસ્તાનું ઉદ્ગમ સ્થાન.' },
+      { id:'wd_ch', cat:'world', name:'સ્વિટ્ઝર્લેન્ડ', en:'Switzerland', hq:'બર્ન', zone:'યુરોપ', lat:46.8, lng:8.2, famous:'આલ્પ્સ પર્વત, જિનીવા (WHO/રેડ ક્રોસ), ઝ્યુરિખ, CERN', river:'રાઇન, રોન', eco:'ઘડિયાળ, ચોકલેટ, બેંકિંગ', fact:'"યુરોપનું રમતનું મેદાન"; વિશ્વની સૌથી મોટી વિજ્ઞાન પ્રયોગશાળા CERN અહીં જિનીવામાં છે.' },
+      { id:'wd_us', cat:'world', name:'અમેરિકા (USA)', en:'United States', hq:'વોશિંગ્ટન ડી.સી.', zone:'ઉત્તર અમેરિકા', lat:39.8, lng:-98.5, famous:'સ્ટેચ્યુ ઓફ લિબર્ટી, ગ્રાન્ડ કેન્યોન, NASA, સિલિકોન વેલી', river:'મિસિસિપી, મિઝોરી', eco:'વિશ્વનું સૌથી મોટું અર્થતંત્ર અને ટેક હબ', fact:'50 રાજ્યોનો બનેલો દેશ; 1969 માં એપોલો-11 દ્વારા પ્રથમ માનવીને ચંદ્ર પર મોકલનાર દેશ.' },
+      { id:'wd_ca', cat:'world', name:'કેનેડા', en:'Canada', hq:'ઓટાવા', zone:'ઉત્તર અમેરિકા', lat:56.1, lng:-106.3, famous:'નાયગ્રા ધોધ, CN ટાવર, રોકી પર્વતમાળા, મેપલ લીફ', river:'મેકેન્ઝી, સેન્ટ લોરેન્સ', eco:'વિશ્વમાં સૌથી વધુ સરોવરો અને બીજું સૌથી મોટું ક્ષેત્રફળ', fact:'વિશ્વના કુલ કુદરતી સરોવરોમાંથી અડધાથી વધુ સરોવરો અને સૌથી લાંબો દરિયાકિનારો કેનેડામાં છે.' },
+      { id:'wd_br', cat:'world', name:'બ્રાઝિલ', en:'Brazil', hq:'બ્રાઝિલિયા', zone:'દક્ષિણ અમેરિકા', lat:-14.2, lng:-51.9, famous:'એમેઝોન વર્ષાવન, ક્રાઇસ્ટ ધ રિડીમર (રિયો), ફૂટબોલ', river:'એમેઝોન નદી', eco:'કોફી ઉત્પાદનમાં વિશ્વમાં પ્રથમ', fact:'"પૃથ્વીના ફેફસાં" ગણાતું એમેઝોનનું જંગલ (20% ઓક્સિજન) મોટે ભાગે બ્રાઝિલમાં આવેલું છે.' },
+      { id:'wd_eg', cat:'world', name:'ઇજિપ્ત (મિસર)', en:'Egypt', hq:'કૈરો', zone:'આફ્રિકા', lat:26.8, lng:30.8, famous:'ગીઝાના પિરામિડ, સ્ફિન્ક્સ, સુએઝ નહેર', river:'નાઇલ નદી (વિશ્વની સૌથી લાંબી)', eco:'"નાઇલ નદીની ભેટ"', fact:'વિશ્વની સૌથી લાંબી નદી નાઇલ (6650 કિમી) અને 4500 વર્ષ જૂના મહાન પિરામિડ ઇજિપ્તમાં છે.' },
+      { id:'wd_za', cat:'world', name:'દક્ષિણ આફ્રિકા', en:'South Africa', hq:'પ્રિટોરિયા / કેપટાઉન', zone:'આફ્રિકા', lat:-30.5, lng:22.9, famous:'ટેબલ માઉન્ટેન, ક્રુગર નેશનલ પાર્ક, કેપ ઓફ ગુડ હોપ', river:'ઓરેન્જ, લિમ્પોપો', eco:'સોનું, હીરા અને પ્લેટિનમની ખાણો', fact:'વિશ્વનો એકમાત્ર દેશ જેની ત્રણ રાજધાની છે; ગાંધીજીએ પ્રથમ સત્યાગ્રહ દક્ષિણ આફ્રિકામાં કર્યો હતો.' },
+      { id:'wd_au', cat:'world', name:'ઓસ્ટ્રેલિયા', en:'Australia', hq:'કેનબેરા', zone:'ઓસ્ટ્રેલિયા ખંડ', lat:-25.2, lng:133.7, famous:'સિડની ઓપેરા હાઉસ, ગ્રેટ બેરિયર રીફ, કાંગારૂ', river:'મરે-ડાર્લિંગ', eco:'એકમાત્ર ખંડ-દેશ (Island Continent)', fact:'વિશ્વનો સૌથી નાનો ખંડ અને 6ઠ્ઠો સૌથી મોટો દેશ; અહીં વિશ્વની સૌથી મોટી પરવાળાની ભીંત ગ્રેટ બેરિયર રીફ છે.' },
+      { id:'wd_nz', cat:'world', name:'ન્યુઝીલેન્ડ', en:'New Zealand', hq:'વેલિંગ્ટન', zone:'ઓશનિયા', lat:-41.5, lng:172.5, famous:'મિલફોર્ડ સાઉન્ડ, ઓકલેન્ડ, કિવી પક્ષી', river:'વાઇકાટો', eco:'ડેરી ઉદ્યોગ, ઊન, સાહસિક પ્રવાસન', fact:'મહિલાઓને મતાધિકાર આપનાર વિશ્વનો પ્રથમ દેશ (1893); એવરેસ્ટ સર કરનાર સર એડમન્ડ હિલેરી અહીંના હતા.' }
+    ];
+
+    const ALL_PLACES = [...DB_GUJARAT, ...DB_INDIA, ...DB_RIVERS, ...DB_HERITAGE, ...DB_WORLD];
+    const PLACE_MAP = Object.fromEntries(ALL_PLACES.map(p => [p.id, p]));
+        // ===== PART 7/10: 25 LEVELS, LOCAL CACHE, SFX & PARTICLES =====
+    const LEVELS = [
+      // પ્રકરણ 1: ગુજરાત દર્શન (1-6)
+      { id:1, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'પશ્ચિમ સૌરાષ્ટ્ર', mode:'pin', cat:'gujarat',
+        ids:['gj_jamnagar','gj_dwarka','gj_porbandar','gj_junagadh','gj_girsomnath','gj_rajkot'],
+        bounds:[[20.6,68.8],[23.0,71.4]] },
+      { id:2, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'કચ્છ અને પૂર્વ સૌરાષ્ટ્ર', mode:'pin', cat:'gujarat',
+        ids:['gj_kutch','gj_morbi','gj_surendranagar','gj_botad','gj_amreli','gj_bhavnagar'],
+        bounds:[[21.0,68.5],[24.4,72.6]] },
+      { id:3, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'ઉત્તર ગુજરાત', mode:'pin', cat:'gujarat',
+        ids:['gj_banaskantha','gj_patan','gj_mehsana','gj_sabarkantha','gj_aravalli','gj_gandhinagar'],
+        bounds:[[22.9,71.4],[24.7,73.9]] },
+      { id:4, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'મધ્ય ગુજરાત', mode:'pin', cat:'gujarat',
+        ids:['gj_ahmedabad','gj_anand','gj_kheda','gj_mahisagar','gj_panchmahal','gj_dahod','gj_vadodara','gj_chhotaudepur'],
+        bounds:[[21.9,71.9],[23.5,74.6]] },
+      { id:5, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'દક્ષિણ ગુજરાત', mode:'pin', cat:'gujarat',
+        ids:['gj_narmada','gj_bharuch','gj_surat','gj_tapi','gj_dang','gj_navsari','gj_valsad'],
+        bounds:[[20.2,72.4],[22.2,74.1]] },
+      { id:6, ch:'પ્રકરણ 1: ગુજરાત દર્શન (33 જિલ્લા)', title:'ગુજરાત મુખ્ય મથક ચેલેન્જ', mode:'clue', cat:'gujarat',
+        ids:['gj_kutch','gj_dwarka','gj_girsomnath','gj_banaskantha','gj_sabarkantha','gj_aravalli','gj_kheda','gj_mahisagar','gj_panchmahal','gj_narmada','gj_tapi','gj_dang'],
+        bounds:[[20.2,68.6],[24.6,74.5]] },
+
+      // પ્રકરણ 2: ભારત દર્શન (7-14)
+      { id:7, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'પશ્ચિમ અને મધ્ય ભારત', mode:'pin', cat:'india',
+        ids:['in_gj','in_mh','in_rj','in_ga','in_mp','in_cg'],
+        bounds:[[14.5,68.5],[29.5,84.0]] },
+      { id:8, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'ઉત્તર ભારત', mode:'pin', cat:'india',
+        ids:['in_up','in_uk','in_hp','in_pb','in_hr','in_br','in_jh'],
+        bounds:[[22.0,73.5],[33.2,88.0]] },
+      { id:9, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'દક્ષિણ ભારત', mode:'pin', cat:'india',
+        ids:['in_ka','in_kl','in_tn','in_ap','in_ts'],
+        bounds:[[8.0,73.8],[19.5,83.5]] },
+      { id:10, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'પૂર્વ અને સેવન સિસ્ટર્સ', mode:'pin', cat:'india',
+        ids:['in_wb','in_od','in_as','in_sk','in_ar','in_ml','in_mn','in_mz','in_nl','in_tr'],
+        bounds:[[19.0,83.0],[29.5,97.2]] },
+      { id:11, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'8 કેન્દ્રશાસિત પ્રદેશો', mode:'pin', cat:'india',
+        ids:['in_dl','in_jk','in_la','in_ch','in_dn','in_py','in_ld','in_an'],
+        bounds:[[7.5,68.5],[36.0,94.5]] },
+      { id:12, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'રાજધાની એક્સપ્રેસ', mode:'clue', cat:'india',
+        ids:['in_rj','in_mp','in_up','in_br','in_wb','in_od','in_ka','in_kl','in_tn','in_ts','in_as','in_sk'],
+        bounds:[[8.2,69.0],[33.0,95.5]] },
+      { id:13, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'લોકનૃત્ય અને ઓળખ', mode:'famous', cat:'india',
+        ids:['in_gj','in_mh','in_pb','in_kl','in_tn','in_ap','in_as','in_od','in_rj','in_ml'],
+        bounds:[[8.2,69.0],[33.0,95.5]] },
+      { id:14, ch:'પ્રકરણ 2: ભારત દર્શન (28 રાજ્યો + 8 UT)', title:'અખંડ ભારત મેગા ટેસ્ટ', mode:'pin', cat:'india',
+        ids:['in_gj','in_rj','in_jk','in_la','in_up','in_mp','in_mh','in_ka','in_tn','in_wb','in_as','in_an'],
+        bounds:[[7.5,68.5],[36.0,96.0]] },
+
+      // પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો (15-19)
+      { id:15, ch:'પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો', title:'ગુજરાત-પશ્ચિમની નદીઓ', mode:'pin', cat:'rivers',
+        ids:['rv_narmada','rv_tapi','rv_sabar','rv_mahi','rv_luni','rv_chambal'],
+        bounds:[[20.2,69.0],[27.0,77.5]] },
+      { id:16, ch:'પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો', title:'ભારતની મહાન નદીઓ-બંધો', mode:'pin', cat:'rivers',
+        ids:['rv_ganga','rv_yamuna','rv_brahma','rv_godavari','rv_krishna','rv_kaveri','rv_mahanadi','rv_satluj','rv_sindhu','rv_tunga'],
+        bounds:[[9.5,72.0],[35.0,95.0]] },
+      { id:17, ch:'પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો', title:'રાષ્ટ્રીય ઉદ્યાનો', mode:'pin', cat:'heritage',
+        ids:['ht_gir','ht_velavadar','ht_kazi','ht_corbett','ht_sundar','ht_rantham','ht_kanha','ht_periyar'],
+        bounds:[[8.5,69.0],[31.0,95.0]] },
+      { id:18, ch:'પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો', title:'UNESCO વારસો & શિખરો', mode:'pin', cat:'heritage',
+        ids:['ht_taj','ht_dholavira','ht_ranivav','ht_ajanta','ht_konark','ht_hampi','ht_khajuraho','ht_kanchen','ht_gurushikhar'],
+        bounds:[[13.5,69.0],[30.0,90.5]] },
+      { id:19, ch:'પ્રકરણ 3: નદીઓ, ઉદ્યાનો અને વારસો', title:'વારસો, ISRO અને બંદરો', mode:'famous', cat:'heritage',
+        ids:['ht_gir','ht_kazi','ht_taj','ht_dholavira','ht_ranivav','ht_konark','ht_hampi','ht_isro','ht_kandla','ht_mumbaiport'],
+        bounds:[[10.5,69.0],[29.5,94.5]] },
+
+      // પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર (20-25)
+      { id:20, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'એશિયા અને પડોશી દેશો', mode:'pin', cat:'world',
+        ids:['wd_in','wd_np','wd_lk','wd_cn','wd_jp','wd_sg','wd_ae','wd_ru'],
+        bounds:[[-2.0,45.0],[66.0,145.0]] },
+      { id:21, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'યુરોપ અને અમેરિકા', mode:'pin', cat:'world',
+        ids:['wd_uk','wd_fr','wd_de','wd_it','wd_ch','wd_us','wd_ca','wd_br'],
+        bounds:[[-25.0,-125.0],[65.0,25.0]] },
+      { id:22, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'વિશ્વની રાજધાનીઓ', mode:'clue', cat:'world',
+        ids:['wd_jp','wd_fr','wd_uk','wd_us','wd_ru','wd_eg','wd_au','wd_br','wd_ch','wd_nz'],
+        bounds:[[-45.0,-120.0],[68.0,178.0]] },
+      { id:23, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'🎯 ગુજરાત રડાર ચેલેન્જ', mode:'radar', cat:'gujarat',
+        ids:['gj_jamnagar','gj_kutch','gj_ahmedabad','gj_surat','gj_junagadh','gj_vadodara','gj_bhavnagar'],
+        bounds:[[20.2,68.6],[24.6,74.5]] },
+      { id:24, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'🎯 ભારત રડાર ચેલેન્જ', mode:'radar', cat:'india',
+        ids:['in_gj','in_dl','in_mh','in_tn','in_wb','in_as','in_rj','in_jk'],
+        bounds:[[7.8,68.5],[35.8,96.5]] },
+      { id:25, ch:'પ્રકરણ 4: વિશ્વ દર્શન અને પ્રો રડાર', title:'👑 વર્લ્ડ ગ્રાન્ડમાસ્ટર ફાઇનલ', mode:'famous', cat:'world',
+        ids:['wd_in','wd_jp','wd_eg','wd_au','wd_br','wd_us','wd_fr','wd_it','wd_ch','wd_za','wd_ca','wd_nz'],
+        bounds:[[-44.0,-125.0],[66.0,178.0]] }
+    ];
+
+    const RANKS = [
+      { xp: 0,    name: 'પ્રવાસી 🧭' },
+      { xp: 180,  name: 'નકશા ખોજી 🗺️' },
+      { xp: 450,  name: 'ગુજરાત વિદ્વાન 🦁' },
+      { xp: 850,  name: 'ભારત રત્ન 🇮🇳' },
+      { xp: 1400, name: 'ભૂગોળ નિન્જા 🥷' },
+      { xp: 2200, name: 'ગ્લોબલ માસ્ટર 🌍' },
+      { xp: 3400, name: 'નકશાનો જાદુગર 👑' }
+    ];
+
+    const CACHE_KEY = 'map_master_pro_cache_v1';
+    const save = {
+      unlockedLevel: 1,
+      levels: {},
+      discovered: [],
+      xp: 0,
+      bestStreak: 0,
+      soundOn: true,
+      theme: 'dark'
+    };
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.unlockedLevel === 'number') save.unlockedLevel = Math.min(LEVELS.length, Math.max(1, d.unlockedLevel));
+        if (d.levels && typeof d.levels === 'object') save.levels = d.levels;
+        if (Array.isArray(d.discovered)) save.discovered = d.discovered;
+        if (typeof d.xp === 'number') save.xp = d.xp;
+        if (typeof d.bestStreak === 'number') save.bestStreak = d.bestStreak;
+        if (typeof d.soundOn === 'boolean') save.soundOn = d.soundOn;
+        if (d.theme) save.theme = d.theme;
+      } catch (e) {}
+    }
+
+    function persistCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(save));
+      } catch (e) {}
+    }
+
+    function markDiscovered(placeId) {
+      if (!save.discovered.includes(placeId)) {
+        save.discovered.push(placeId);
+        persistCache();
+      }
+    }
+
+    function getRank(xp) {
+      let r = RANKS[0].name;
+      for (const item of RANKS) if (xp >= item.xp) r = item.name;
+      return r;
+    }
+
+    function getTotalStars() {
+      return Object.values(save.levels).reduce((acc, v) => acc + (v.stars || 0), 0);
+    }
+
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, d, type = 'sine', vol = 0.13, slide = null) {
+        if (!save.soundOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, now);
+        if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + d);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start(now);
+        o.stop(now + d);
+      },
+      ok(streak) {
+        const notes = [440, 523, 587, 659, 784, 880, 1046];
+        const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+        this.tone(f, 0.16, 'triangle', 0.15, f * 1.25);
+      },
+      bad() { this.tone(170, 0.2, 'sawtooth', 0.12, 95); },
+      hint() { this.tone(640, 0.14, 'sine', 0.12, 920); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.14), i * 85)); },
+      over() { [290, 220, 160].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.11), i * 110)); }
+    };
+
+    const FX = {
+      canvas: null, ctx: null, list: [],
+      init() {
+        this.canvas = document.getElementById('fx-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame(() => this.loop());
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+      burst(x, y, color = '#00ffaa', n = 18) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const s = 2 + Math.random() * 4.5;
+          this.list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.5 + Math.random() * 3, life: 1, dec: 0.028 + Math.random() * 0.02, color });
+        }
+      },
+      loop() {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.list.length - 1; i >= 0; i--) {
+            const p = this.list[i];
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= p.dec;
+            if (p.life <= 0) { this.list.splice(i, 1); continue; }
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+    // ===== PART 8/10: REAL MAP ENGINE, THEMES, MARKERS & RADAR =====
+    const MAP_THEMES = {
+      dark: {
+        name: 'ડાર્ક',
+        url: 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',
+        attr: '© OpenStreetMap © CARTO'
+      },
+      light: {
+        name: 'લાઇટ',
+        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',
+        attr: '© OpenStreetMap © CARTO'
+      },
+      sat: {
+        name: 'સેટેલાઇટ',
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attr: '© Esri World Imagery'
+      },
+      atlas: {
+        name: 'લેબલ',
+        url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+        attr: '© OpenStreetMap © CARTO'
+      }
+    };
+
+    const ZONE_COLOR = {
+      'કચ્છ': '#ffd700', 'સૌરાષ્ટ્ર': '#00f2fe', 'ઉત્તર ગુજરાત': '#b84dff',
+      'મધ્ય ગુજરાત': '#00ffaa', 'દક્ષિણ ગુજરાત': '#ff6b9d',
+      'પશ્ચિમ ભારત': '#00f2fe', 'મધ્ય ભારત': '#ffd700', 'ઉત્તર ભારત': '#4facfe',
+      'દક્ષિણ ભારત': '#00ffaa', 'પૂર્વ ભારત': '#ff9f43', 'ઉત્તર-પૂર્વ': '#b84dff',
+      'કેન્દ્રશાસિત': '#ff2a85'
+    };
+
+    let map = null;
+    let baseTileLayer = null;
+    let markerLayer = null;
+    let radarLayer = null;
+    const activeMarkers = {};
+
+    function initMap() {
+      map = L.map('map', {
+        center: [22.4, 71.8],
+        zoom: 7,
+        minZoom: 2,
+        maxZoom: 12,
+        zoomControl: false,
+        worldCopyJump: true
+      });
+
+      markerLayer = L.layerGroup().addTo(map);
+      radarLayer = L.layerGroup().addTo(map);
+      applyMapTheme(save.theme || 'dark');
+
+      map.on('click', (e) => {
+        if (game.activity === 'level' && game.levelObj && game.levelObj.mode === 'radar' && !game.locked) {
+          handleRadarTap(e.latlng);
+        }
+      });
+    }
+
+    function applyMapTheme(key) {
+      const t = MAP_THEMES[key] || MAP_THEMES.dark;
+      if (baseTileLayer) map.removeLayer(baseTileLayer);
+      baseTileLayer = L.tileLayer(t.url, {
+        attribution: t.attr,
+        subdomains: 'abcd',
+        maxZoom: 18
+      }).addTo(map);
+      const lbl = document.getElementById('fab-theme-lbl');
+      if (lbl) lbl.textContent = t.name;
+    }
+
+    function cycleMapTheme() {
+      const order = ['dark', 'sat', 'light'];
+      const idx = order.indexOf(save.theme);
+      save.theme = order[(idx + 1) % order.length];
+      persistCache();
+      applyMapTheme(save.theme);
+      showToast('🎨 મેપ થીમ: ' + MAP_THEMES[save.theme].name);
+    }
+
+    function clearMapLayers() {
+      markerLayer.clearLayers();
+      radarLayer.clearLayers();
+      Object.keys(activeMarkers).forEach(k => delete activeMarkers[k]);
+    }
+
+    function makeNeonIcon(place, stateCls = '', showLabel = false) {
+      const col = ZONE_COLOR[place.zone] || '#00f2fe';
+      const lblHtml = showLabel ? `<div class="nm-label">${place.name}</div>` : '';
+      return L.divIcon({
+        className: '',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+        html: `<div class="nm-wrap ${stateCls}" style="--m-col:${col}"><div class="nm-ring"></div><div class="nm-dot"></div>${lblHtml}</div>`
+      });
+    }
+
+    function addPlaceMarker(place, onClick, showLabel = false, stateCls = '') {
+      const m = L.marker([place.lat, place.lng], {
+        icon: makeNeonIcon(place, stateCls, showLabel)
+      }).addTo(markerLayer);
+      m.on('click', (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        onClick(place, m, ev);
+      });
+      activeMarkers[place.id] = m;
+      return m;
+    }
+
+    function fitViewBounds(bounds, animate = true) {
+      if (!bounds) return;
+      map.fitBounds(bounds, {
+        paddingTopLeft: [24, 138],
+        paddingBottomRight: [24, 70],
+        animate,
+        duration: 0.75
+      });
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+    // ===== PART 9/10: GAMEPLAY, RADAR, QUIZ, HINTS & INFO SHEET =====
+    const game = {
+      activity: 'idle', // 'level' | 'quiz' | 'atlas'
+      levelObj: null,
+      queue: [],
+      qIndex: 0,
+      score: 0,
+      hearts: 3,
+      hints: 3,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      attempts: 0,
+      locked: false,
+      currentBounds: null,
+      toastTimer: null
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-lvl').textContent = game.activity === 'quiz' ? 'QUIZ' : (game.activity === 'atlas' ? 'ATLAS' : (game.levelObj ? game.levelObj.id : save.unlockedLevel));
+      document.getElementById('hud-score').textContent = game.score;
+      document.getElementById('hud-hearts').textContent = game.activity === 'atlas'
+        ? '📚'
+        : ('❤️'.repeat(Math.max(0, game.hearts)) + '🖤'.repeat(Math.max(0, 3 - game.hearts)));
+      document.getElementById('hint-left').textContent = game.hints;
+      document.getElementById('fab-hint-cnt').textContent = game.hints;
+      document.getElementById('fab-sound-lbl').textContent = save.soundOn ? 'ચાલુ' : 'બંધ';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(game.toastTimer);
+      game.toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function showInfoSheet(place, badge = '') {
+      markDiscovered(place.id);
+      document.getElementById('sheet-title').textContent = (badge ? badge + ' ' : '') + place.name;
+      document.getElementById('sheet-sub').textContent = `${place.en} • ${place.zone}`;
+      const isStateOrDist = place.cat === 'gujarat' || place.cat === 'india';
+      const hqLabel = place.cat === 'gujarat' ? 'મુખ્ય મથક' : (place.cat === 'rivers' ? 'ઉદ્ગમ → અંત' : (place.cat === 'heritage' ? 'સ્થાન' : 'રાજધાની'));
+      const extraLabel = place.dance ? 'લોકનૃત્ય / સંસ્કૃતિ' : 'વિશેષતા / ઉદ્યોગ';
+      const extraVal = place.dance || place.eco;
+
+      document.getElementById('sheet-grid').innerHTML = `
+        <div class="info-box"><b>🏛️ ${hqLabel}</b>${place.hq}</div>
+        <div class="info-box"><b>🌊 ભૂગોળ / નદી</b>${place.river}</div>
+        <div class="info-box"><b>⭐ પ્રખ્યાત સ્થળ</b>${place.famous}</div>
+        <div class="info-box"><b>✨ ${extraLabel}</b>${extraVal}</div>
+      `;
+      document.getElementById('sheet-fact').innerHTML = `<b>💡 પરીક્ષાલક્ષી GK:</b> ${place.fact}`;
+      document.getElementById('info-sheet').classList.add('open');
+    }
+
+    function closeInfoSheet() {
+      document.getElementById('info-sheet').classList.remove('open');
+    }
+
+    function startLevel(levelId) {
+      SFX.init();
+      const lvl = LEVELS.find(l => l.id === levelId) || LEVELS[0];
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.activity = 'level';
+      game.levelObj = lvl;
+      game.queue = shuffle(lvl.ids);
+      game.qIndex = 0;
+      game.score = 0;
+      game.hearts = 3;
+      game.hints = 3;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+      game.currentBounds = lvl.bounds;
+
+      document.getElementById('quiz-panel').classList.remove('active');
+      document.getElementById('prompt-card').classList.add('active');
+      document.getElementById('quick-left').classList.add('active');
+
+      applyMapTheme(save.theme === 'atlas' ? 'dark' : save.theme);
+      clearMapLayers();
+      fitViewBounds(lvl.bounds);
+
+      if (lvl.mode !== 'radar') {
+        lvl.ids.forEach(pid => {
+          const p = PLACE_MAP[pid];
+          if (p) addPlaceMarker(p, handlePinTap, false, '');
+        });
+      }
+
+      updateHUD();
+      showNextPrompt();
+      showToast(`🚀 લેવલ ${lvl.id}: ${lvl.title}`);
+    }
+
+    function showNextPrompt() {
+      const total = game.queue.length;
+      if (game.qIndex >= total) {
+        onLevelWin();
+        return;
+      }
+
+      const target = PLACE_MAP[game.queue[game.qIndex]];
+      const mode = game.levelObj.mode;
+      const pct = Math.round((game.qIndex / total) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('prompt-progress').textContent = `${game.qIndex + 1} / ${total}`;
+
+      let tag = game.levelObj.title;
+      let qText = `નકશામાં "${target.name}" શોધો`;
+      let sub = '';
+
+      if (mode === 'clue') {
+        tag = '🏛️ રાજધાની / મુખ્ય મથક';
+        qText = `મુખ્ય મથક / રાજધાની "${target.hq}" ક્યાં છે?`;
+        sub = `વિસ્તાર: ${target.zone}`;
+      } else if (mode === 'famous') {
+        tag = '✨ ઓળખ પરથી શોધો';
+        const cue = target.dance ? `લોકનૃત્ય: ${target.dance} • ` : '';
+        qText = `${cue}${target.famous.split(',')[0]}`;
+        sub = 'નકશામાં સાચું સ્થળ ટચ કરો';
+      } else if (mode === 'radar') {
+        tag = '🎯 રડાર ફ્રી-ટેપ';
+        qText = `ખાલી નકશામાં "${target.name}" પર સીધું ટચ કરો!`;
+        sub = 'પિન છુપાયેલા છે — અંદાજથી સાચી જગ્યાએ ટચ કરો';
+      }
+
+      document.getElementById('prompt-tag').textContent = tag;
+      document.getElementById('prompt-text').textContent = qText;
+      document.getElementById('prompt-sub').textContent = sub;
+    }
+
+    function handlePinTap(clickedPlace, marker, ev) {
+      if (game.activity !== 'level' || game.locked) return;
+      const targetId = game.queue[game.qIndex];
+      const target = PLACE_MAP[targetId];
+      if (!target) return;
+
+      // Already solved earlier in this level -> show its info sheet cleanly
+      if (game.queue.slice(0, game.qIndex).includes(clickedPlace.id)) {
+        showInfoSheet(clickedPlace, '📘');
+        return;
+      }
+
+      game.attempts++;
+      if (clickedPlace.id === targetId) {
+        game.locked = true;
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        const pts = 25 + game.streak * 5;
+        game.score += pts;
+
+        marker.setIcon(makeNeonIcon(target, 'solved', true));
+        SFX.ok(game.streak);
+        if (navigator.vibrate) navigator.vibrate(15);
+        const pt = map.latLngToContainerPoint([target.lat, target.lng]);
+        FX.burst(pt.x, pt.y, '#00ffaa', 20);
+
+        showInfoSheet(target, '✅');
+        game.qIndex++;
+        updateHUD();
+
+        setTimeout(() => {
+          game.locked = false;
+          if (game.qIndex >= game.queue.length) {
+            closeInfoSheet();
+            onLevelWin();
+          } else {
+            showNextPrompt();
+          }
+        }, 1250);
+      } else {
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+
+        marker.setIcon(makeNeonIcon(clickedPlace, 'wrong', true));
+        setTimeout(() => {
+          if (activeMarkers[clickedPlace.id] && !game.queue.slice(0, game.qIndex).includes(clickedPlace.id)) {
+            marker.setIcon(makeNeonIcon(clickedPlace, '', false));
+          }
+        }, 900);
+
+        showToast(`❌ તે "${clickedPlace.name}" છે! ફરી પ્રયાસ કરો`);
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function handleRadarTap(latlng) {
+      const targetId = game.queue[game.qIndex];
+      const target = PLACE_MAP[targetId];
+      if (!target) return;
+
+      game.locked = true;
+      game.attempts++;
+      const km = haversineKm(latlng.lat, latlng.lng, target.lat, target.lng);
+      const maxAllow = target.cat === 'gujarat' ? 140 : 480;
+
+      radarLayer.clearLayers();
+      L.circleMarker(latlng, { radius: 7, color: '#00f2fe', fillColor: '#00f2fe', fillOpacity: 0.9 }).addTo(radarLayer);
+      L.polyline([latlng, [target.lat, target.lng]], { color: km <= maxAllow ? '#00ffaa' : '#ff2a85', weight: 3, dashArray: '6,6' }).addTo(radarLayer);
+      const realM = L.marker([target.lat, target.lng], { icon: makeNeonIcon(target, 'solved', true) }).addTo(markerLayer);
+
+      if (km <= maxAllow) {
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        const bonus = Math.max(15, Math.round(60 - (km / maxAllow) * 40));
+        game.score += bonus;
+        SFX.ok(game.streak);
+        const pt = map.latLngToContainerPoint([target.lat, target.lng]);
+        FX.burst(pt.x, pt.y, '#ffd700', 22);
+        showToast(`🎯 અંતર માત્ર ${km} કિમી! +${bonus} સ્કોર`);
+      } else {
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        showToast(`📍 ${km} કિમી દૂર પડ્યું! (-1 લાઇફ)`);
+      }
+
+      showInfoSheet(target, km <= maxAllow ? '🎯' : '📍');
+      game.qIndex++;
+      updateHUD();
+
+      setTimeout(() => {
+        game.locked = false;
+        if (game.hearts <= 0) {
+          closeInfoSheet();
+          onGameOver();
+        } else if (game.qIndex >= game.queue.length) {
+          closeInfoSheet();
+          onLevelWin();
+        } else {
+          showNextPrompt();
+        }
+      }, 1650);
+    }
+
+    function useHint() {
+      if (game.activity !== 'level' || game.locked) {
+        showToast('હિન્ટ માત્ર લેવલ રમતી વખતે ઉપલબ્ધ છે');
+        return;
+      }
+      if (game.hints <= 0) {
+        showToast('આ લેવલની હિન્ટ પૂરી થઈ ગઈ છે!');
+        SFX.bad();
+        return;
+      }
+
+      const target = PLACE_MAP[game.queue[game.qIndex]];
+      if (!target) return;
+      game.hints--;
+      updateHUD();
+      SFX.hint();
+
+      document.getElementById('prompt-sub').textContent = `💡 હિન્ટ: ${target.zone} • મુખ્ય મથક: ${target.hq}`;
+      map.panTo([target.lat, target.lng], { animate: true, duration: 0.6 });
+
+      if (game.levelObj.mode === 'radar') {
+        const rad = target.cat === 'gujarat' ? 45000 : 180000;
+        L.circle([target.lat, target.lng], { radius: rad, color: '#ffd700', fillColor: '#ffd700', fillOpacity: 0.14, weight: 2 }).addTo(radarLayer);
+      } else if (activeMarkers[target.id]) {
+        activeMarkers[target.id].setIcon(makeNeonIcon(target, 'hinted', false));
+      }
+      showToast('💡 પીળું રડાર વર્તુળ જુઓ!');
+    }
+
+    function onLevelWin() {
+      const lvl = game.levelObj;
+      const acc = game.attempts ? Math.round((game.correctCount / game.attempts) * 100) : 100;
+      const stars = game.hearts === 3 ? 3 : (game.hearts === 2 ? 2 : 1);
+      const xpGain = 35 + stars * 20 + lvl.id * 4;
+
+      save.xp += xpGain;
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      if (lvl.id >= save.unlockedLevel && lvl.id < LEVELS.length) {
+        save.unlockedLevel = lvl.id + 1;
+      }
+      const prev = save.levels[lvl.id] || { stars: 0, bestScore: 0, bestAcc: 0 };
+      save.levels[lvl.id] = {
+        completed: true,
+        stars: Math.max(prev.stars, stars),
+        bestScore: Math.max(prev.bestScore, game.score),
+        bestAcc: Math.max(prev.bestAcc, acc)
+      };
+      persistCache();
+
+      SFX.win();
+      FX.burst(window.innerWidth * 0.3, window.innerHeight * 0.35, '#00f2fe', 26);
+      FX.burst(window.innerWidth * 0.7, window.innerHeight * 0.35, '#ffd700', 26);
+
+      document.getElementById('win-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('win-title').textContent = `લેવલ ${lvl.id} પૂર્ણ!`;
+      document.getElementById('win-sub').textContent = `${lvl.title} — લોકલ કેશમાં સેવ થઈ ગયું!`;
+      document.getElementById('win-score').textContent = game.score;
+      document.getElementById('win-acc').textContent = acc + '%';
+      document.getElementById('win-xp').textContent = '+' + xpGain;
+
+      const nextBtn = document.getElementById('btn-next-lvl');
+      if (lvl.id < LEVELS.length) {
+        nextBtn.textContent = `લેવલ ${lvl.id + 1} શરૂ કરો ▶`;
+        nextBtn.onclick = () => startLevel(lvl.id + 1);
+      } else {
+        nextBtn.textContent = '👑 તમામ 25 લેવલ પૂર્ણ! મેનુ પર જાઓ';
+        nextBtn.onclick = () => openModal('modal-home');
+      }
+      openModal('modal-win');
+    }
+
+    function onGameOver() {
+      SFX.over();
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      persistCache();
+
+      document.getElementById('over-score').textContent = game.score;
+      document.getElementById('over-ok').textContent = game.correctCount;
+      document.getElementById('over-streak').textContent = game.maxStreak + 'x';
+      document.getElementById('btn-retry-lvl').onclick = () => {
+        if (game.activity === 'quiz') startEndlessQuiz();
+        else startLevel(game.levelObj.id);
+      };
+      openModal('modal-over');
+    }
+
+    // ===== ENDLESS MAP MCQ QUIZ MODE =====
+    function startEndlessQuiz() {
+      SFX.init();
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.activity = 'quiz';
+      game.levelObj = null;
+      game.score = 0;
+      game.hearts = 3;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.locked = false;
+
+      document.getElementById('prompt-card').classList.add('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.add('active');
+      applyMapTheme(save.theme === 'atlas' ? 'dark' : save.theme);
+      updateHUD();
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearMapLayers();
+      const target = ALL_PLACES[Math.floor(Math.random() * ALL_PLACES.length)];
+      const sameCat = ALL_PLACES.filter(p => p.cat === target.cat && p.id !== target.id);
+      const options = shuffle([target, ...shuffle(sameCat).slice(0, 3)]);
+
+      const zoom = target.cat === 'gujarat' ? 8 : (target.cat === 'world' ? 4 : 6);
+      map.flyTo([target.lat, target.lng], zoom, { duration: 0.75 });
+      addPlaceMarker(target, () => {}, false, 'quiz-focus');
+
+      document.getElementById('prompt-tag').textContent = '⚡ મેપ MCQ બેટલ';
+      document.getElementById('prompt-progress').textContent = `સ્ટ્રીક: ${game.streak}x`;
+      document.getElementById('prompt-text').textContent = 'નકશામાં ચમકતું આ સ્થળ કયું છે?';
+      document.getElementById('prompt-sub').textContent = `હિન્ટ: ${target.zone} • ${target.famous.split(',')[0]}`;
+      document.getElementById('progress-fill').style.width = Math.min(100, game.correctCount * 10) + '%';
+
+      const panel = document.getElementById('quiz-panel');
+      panel.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'mcq-btn';
+        b.textContent = opt.name;
+        b.onclick = () => {
+          if (game.locked) return;
+          game.locked = true;
+          if (opt.id === target.id) {
+            b.classList.add('ok');
+            game.streak++;
+            game.maxStreak = Math.max(game.maxStreak, game.streak);
+            game.correctCount++;
+            game.score += 20 + game.streak * 4;
+            save.xp += 10;
+            markDiscovered(target.id);
+            persistCache();
+            SFX.ok(game.streak);
+            FX.burst(window.innerWidth / 2, window.innerHeight / 2, '#00ffaa', 18);
+            showToast(`✅ સાચું! ${target.name} (${target.hq})`);
+          } else {
+            b.classList.add('bad');
+            game.streak = 0;
+            game.hearts--;
+            SFX.bad();
+            showToast(`❌ સાચો જવાબ: ${target.name}`);
+          }
+          updateHUD();
+          setTimeout(() => {
+            game.locked = false;
+            if (game.hearts <= 0) {
+              document.getElementById('quiz-panel').classList.remove('active');
+              onGameOver();
+            } else {
+              nextQuizQuestion();
+            }
+          }, 1150);
+        };
+        panel.appendChild(b);
+      });
+    }
+    // ===== PART 10/10: ATLAS, LEVELS UI, FAB CONTROLLER & INIT =====
+    let atlasCat = 'gujarat';
+    const ATLAS_CATS = [
+      { key: 'gujarat',  label: '🦁 ગુજરાત (33)' },
+      { key: 'india',    label: '🇮🇳 ભારત (36)' },
+      { key: 'rivers',   label: '🌊 નદીઓ (16)' },
+      { key: 'heritage', label: '🏛️ વારસો (20)' },
+      { key: 'world',    label: '🌍 વિશ્વ (20)' }
+    ];
+
+    function startAtlasMode() {
+      SFX.init();
+      closeAllModals();
+      toggleFab(false);
+      game.activity = 'atlas';
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.remove('active');
+
+      applyMapTheme('atlas');
+      renderAtlasMapPins(atlasCat);
+      updateHUD();
+      openAtlasModal();
+    }
+
+    function renderAtlasMapPins(cat) {
+      clearMapLayers();
+      const list = ALL_PLACES.filter(p => p.cat === cat);
+      const pts = [];
+      list.forEach(p => {
+        pts.push([p.lat, p.lng]);
+        addPlaceMarker(p, (place) => {
+          map.flyTo([place.lat, place.lng], cat === 'gujarat' ? 8 : (cat === 'world' ? 4 : 6), { duration: 0.6 });
+          showInfoSheet(place, '📘');
+        }, true, 'solved');
+      });
+      if (pts.length) fitViewBounds(pts);
+    }
+
+    function openAtlasModal() {
+      const tabs = document.getElementById('atlas-tabs');
+      tabs.innerHTML = '';
+      ATLAS_CATS.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'tab-pill' + (atlasCat === c.key ? ' active' : '');
+        b.textContent = c.label;
+        b.onclick = () => {
+          atlasCat = c.key;
+          openAtlasModal();
+          if (game.activity === 'atlas') renderAtlasMapPins(atlasCat);
+        };
+        tabs.appendChild(b);
+      });
+      renderAtlasList();
+      openModal('modal-atlas');
+    }
+
+    function renderAtlasList() {
+      const q = (document.getElementById('atlas-search').value || '').trim().toLowerCase();
+      const listEl = document.getElementById('atlas-list');
+      const source = q ? ALL_PLACES : ALL_PLACES.filter(p => p.cat === atlasCat);
+      const filtered = source.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.en.toLowerCase().includes(q) ||
+        p.hq.toLowerCase().includes(q) ||
+        p.famous.toLowerCase().includes(q)
+      );
+
+      listEl.innerHTML = filtered.map(p => `
+        <div class="atlas-row" onclick="focusAtlasPlace('${p.id}')">
+          <div>
+            <b>${p.name} (${p.hq})</b>
+            <span>${p.zone} • ${p.famous.split(',')[0]}</span>
+          </div>
+          <span>📍</span>
+        </div>
+      `).join('') || '<div style="padding:14px; color:#aaa; text-align:center;">કોઈ પરિણામ મળ્યું નથી</div>';
+    }
+
+    function focusAtlasPlace(id) {
+      const p = PLACE_MAP[id];
+      if (!p) return;
+      closeAllModals();
+      game.activity = 'atlas';
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.remove('active');
+      applyMapTheme('atlas');
+      clearMapLayers();
+      addPlaceMarker(p, () => showInfoSheet(p, '📘'), true, 'quiz-focus');
+      const z = p.cat === 'gujarat' ? 9 : (p.cat === 'world' ? 4 : 6);
+      map.flyTo([p.lat, p.lng], z, { duration: 0.75 });
+      showInfoSheet(p, '📘');
+      updateHUD();
+    }
+
+    function openLevelModal() {
+      const wrap = document.getElementById('levels-container');
+      wrap.innerHTML = '';
+      const chapters = [...new Set(LEVELS.map(l => l.ch))];
+
+      chapters.forEach(ch => {
+        const h = document.createElement('div');
+        h.className = 'chapter-head';
+        h.textContent = ch;
+        wrap.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'level-grid';
+        LEVELS.filter(l => l.ch === ch).forEach(lvl => {
+          const rec = save.levels[lvl.id];
+          const unlocked = lvl.id <= save.unlockedLevel;
+          const btn = document.createElement('button');
+          btn.className = 'lvl-card' + (!unlocked ? ' locked' : (rec && rec.completed ? ' done' : ''));
+          const starsTxt = rec && rec.stars ? '⭐'.repeat(rec.stars) : (unlocked ? '▶ ખુલ્લું' : '🔒 લોક');
+          btn.innerHTML = `<div class="lvl-top"><span>Lv ${lvl.id}</span><span>${starsTxt}</span></div><div class="lvl-name">${lvl.title}</div>`;
+          btn.onclick = () => {
+            if (!unlocked) {
+              showToast(`🔒 પહેલાં લેવલ ${lvl.id - 1} પૂરું કરો!`);
+              SFX.bad();
+              return;
+            }
+            startLevel(lvl.id);
+          };
+          grid.appendChild(btn);
+        });
+        wrap.appendChild(grid);
+      });
+      openModal('modal-levels');
+    }
+
+    function updateHomeStats() {
+      const mastery = Math.round((save.discovered.length / ALL_PLACES.length) * 100);
+      document.getElementById('home-rank').textContent = '🏅 રેન્ક: ' + getRank(save.xp);
+      document.getElementById('home-lvl').textContent = `${save.unlockedLevel} / ${LEVELS.length}`;
+      document.getElementById('home-mastery').textContent = mastery + '%';
+      document.getElementById('home-xp').textContent = save.xp;
+      const curLvl = LEVELS.find(l => l.id === save.unlockedLevel) || LEVELS[0];
+      document.getElementById('home-next-lbl').textContent = `લેવલ ${curLvl.id}: ${curLvl.title} (સેવ ચાલુ)`;
+    }
+
+    function openStatsModal() {
+      const mastery = Math.round((save.discovered.length / ALL_PLACES.length) * 100);
+      document.getElementById('st-rank').textContent = '🏅 રેન્ક: ' + getRank(save.xp);
+      document.getElementById('st-xp').textContent = save.xp;
+      document.getElementById('st-stars').textContent = `${getTotalStars()} / ${LEVELS.length * 3}`;
+      document.getElementById('st-streak').textContent = save.bestStreak + 'x';
+      document.getElementById('st-mastery-box').innerHTML =
+        `<b>💾 લોકલ કેશ સ્ટેટસ:</b><br>` +
+        `• અનલોક લેવલ: <b>${save.unlockedLevel} / ${LEVELS.length}</b><br>` +
+        `• શીખેલા સ્થળો: <b>${save.discovered.length} / ${ALL_PLACES.length} (${mastery}%)</b><br>` +
+        `• કુલ ડેટાબેસ: ગુજરાત (33) + ભારત (36) + નદી (16) + વારસો (20) + વિશ્વ (20)`;
+      openModal('modal-stats');
+    }
+
+    function confirmResetCache() {
+      if (confirm('શું તમે ખરેખર તમામ સેવ કરેલા લેવલ્સ અને સ્કોર રીસેટ કરવા માંગો છો?')) {
+        localStorage.removeItem(CACHE_KEY);
+        save.unlockedLevel = 1;
+        save.levels = {};
+        save.discovered = [];
+        save.xp = 0;
+        save.bestStreak = 0;
+        updateHomeStats();
+        showToast('🗑️ લોકલ કેશ રીસેટ થઈ ગયો!');
+        openModal('modal-home');
+      }
+    }
+
+    function continueCampaign() {
+      startLevel(save.unlockedLevel);
+    }
+
+    function openModal(id) {
+      toggleFab(false);
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      if (id === 'modal-home') updateHomeStats();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function toggleFab(forceState) {
+      const wrap = document.getElementById('fab-wrap');
+      const bg = document.getElementById('fab-backdrop');
+      const willOpen = typeof forceState === 'boolean' ? forceState : !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      bg.classList.toggle('open', willOpen);
+    }
+
+    function fabAction(act) {
+      toggleFab(false);
+      if (act === 'hint') useHint();
+      else if (act === 'recenter') {
+        if (game.currentBounds) fitViewBounds(game.currentBounds);
+        else map.setView([22.4, 71.8], 7, { animate: true });
+      }
+      else if (act === 'theme') cycleMapTheme();
+      else if (act === 'atlas') openAtlasModal();
+      else if (act === 'levels') openLevelModal();
+      else if (act === 'stats') openStatsModal();
+      else if (act === 'sound') {
+        save.soundOn = !save.soundOn;
+        persistCache();
+        updateHUD();
+        showToast(save.soundOn ? '🔊 સાઉન્ડ ચાલુ છે' : '🔇 સાઉન્ડ બંધ છે');
+      }
+      else if (act === 'home') {
+        closeInfoSheet();
+        openModal('modal-home');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCache();
+      initMap();
+      FX.init();
+      updateHUD();
+      updateHomeStats();
+      window.addEventListener('resize', () => { if (map) map.invalidateSize(); });
+    });
+  </script>
+</body>
+</html>
