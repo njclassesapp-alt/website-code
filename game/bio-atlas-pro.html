@@ -2433,3 +2433,812 @@
       ...DB_EYE, ...DB_EAR, ...DB_NEPHRON_LUNG, ...DB_CELL_NEURON
     ];
     const PART_MAP = Object.fromEntries(ALL_PARTS.map(p => [p.id, p]));
+        // ===== PART 10/12: 30 GRADE-WISE LEVELS, LOCAL CACHE, SFX & FX =====
+    const LEVELS = [
+      // પ્રકરણ 1: ધોરણ 6-7 — પાયાના અંગો અને કંકાલ (લેવલ 1-6)
+      { id:1, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'મુખ્ય આંતરિક અંગો', view:'body_organs', mode:'pin',
+        ids:['bo_brain','bo_heart','bo_rlung','bo_llung','bo_liver','bo_stomach','bo_kidney'] },
+      { id:2, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'પાચનતંત્રની સફર', view:'body_organs', mode:'pin',
+        ids:['bo_pharynx','bo_esophagus','bo_stomach','bo_liver','bo_gallbladder','bo_pancreas','bo_small_int','bo_large_int','bo_rectum'] },
+      { id:3, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'શ્વસન અને ઉત્સર્જન પરિચય', view:'body_organs', mode:'pin',
+        ids:['bo_larynx','bo_trachea','bo_rlung','bo_llung','bo_diaphragm','bo_kidney','bo_bladder'] },
+      { id:4, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'હાડપિંજરના મુખ્ય હાડકાં', view:'skeleton', mode:'pin',
+        ids:['sk_cranium','sk_mandible','sk_ribs','sk_spine','sk_pelvis','sk_humerus','sk_femur','sk_patella'] },
+      { id:5, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'આંખ અને કાનનો પ્રારંભ', view:'eye', mode:'pin',
+        ids:['ey_cornea','ey_iris','ey_pupil','ey_lens','ey_retina','ey_optic'] },
+      { id:6, ch:'પ્રકરણ 1: ધોરણ 6-7 (પાયાનો પરિચય)', gr:'ધોરણ 6-7', title:'કોણ શું કામ કરે? (કાર્ય પરીક્ષા)', view:'body_organs', mode:'func',
+        ids:['bo_brain','bo_heart','bo_rlung','bo_liver','bo_stomach','bo_kidney','bo_small_int','bo_bladder'] },
+
+      // પ્રકરણ 2: ધોરણ 8-9 — કોષ, કાન, હાડકાં અને ગ્રંથિઓ (લેવલ 7-13)
+      { id:7, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'પ્રાણી કોષની અંગિકાઓ', view:'cell_neuron', mode:'pin',
+        ids:['cn_membrane','cn_cytoplasm','cn_nucleus','cn_mito','cn_er','cn_golgi','cn_lyso','cn_ribo','cn_vacuole'] },
+      { id:8, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'કોષના ઉપનામો (શક્તિઘર & આત્મઘાતી)', view:'cell_neuron', mode:'func',
+        ids:['cn_nucleus','cn_nucleolus','cn_mito','cn_golgi','cn_lyso','cn_ribo','cn_centro','cn_membrane'] },
+      { id:9, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'ચેતાકોષની રચના', view:'cell_neuron', mode:'pin',
+        ids:['cn_dendrite','cn_soma','cn_axon','cn_myelin','cn_synapse'] },
+      { id:10, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'માનવ કાન અને 3 અસ્થિઓ', view:'ear', mode:'pin',
+        ids:['er_pinna','er_canal','er_eardrum','er_malleus','er_incus','er_stapes','er_cochlea','er_nerve'] },
+      { id:11, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'સંપૂર્ણ અક્ષીય અને ઉપાંગીય કંકાલ', view:'skeleton', mode:'pin',
+        ids:['sk_cervical','sk_clavicle','sk_scapula','sk_sternum','sk_shoulder','sk_radius','sk_ulna','sk_carpals','sk_tibia','sk_fibula'] },
+      { id:12, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'અંતઃસ્રાવી ગ્રંથિઓ (હોર્મોન્સ)', view:'body_organs', mode:'pin',
+        ids:['bo_pituitary','bo_thyroid','bo_parathyroid','bo_thymus','bo_pancreas','bo_adrenal'] },
+      { id:13, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, કાન અને કંકાલ)', gr:'ધોરણ 8-9', title:'સાંધા અને હાડકાંનું કાર્ય', view:'skeleton', mode:'func',
+        ids:['sk_cranium','sk_mandible','sk_ribs','sk_spine','sk_shoulder','sk_femur','sk_patella','sk_tarsals'] },
+
+      // પ્રકરણ 3: ધોરણ 10 NCERT — બોર્ડ પરીક્ષા સ્પેશિયલ (લેવલ 14-21)
+      { id:14, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'હૃદયના 4 ખંડો અને નળીઓ', view:'heart', mode:'pin',
+        ids:['ht_ra','ht_rv','ht_la','ht_lv','ht_svc','ht_ivc','ht_aorta','ht_pulm_art','ht_pulm_vein'] },
+      { id:15, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'હૃદયના વાલ્વ, સેપ્ટમ & પેસમેકર', view:'heart', mode:'pin',
+        ids:['ht_tricuspid','ht_bicuspid','ht_semilunar','ht_septum','ht_sanode','ht_pericardium'] },
+      { id:16, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'બેવડું પરિવહન (કાર્ય ચેલેન્જ)', view:'heart', mode:'func',
+        ids:['ht_ra','ht_lv','ht_aorta','ht_pulm_art','ht_pulm_vein','ht_tricuspid','ht_bicuspid','ht_septum','ht_sanode'] },
+      { id:17, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'માનવ મગજ (NCERT સંપૂર્ણ)', view:'brain', mode:'pin',
+        ids:['br_frontal','br_hypothalamus','br_pituitary','br_midbrain','br_pons','br_medulla','br_cerebellum','br_spinal'] },
+      { id:18, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'મગજના કાર્યો (અનૈચ્છિક vs સંતુલન)', view:'brain', mode:'func',
+        ids:['br_frontal','br_hypothalamus','br_pituitary','br_medulla','br_cerebellum','br_spinal','br_meninges'] },
+      { id:19, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'માનવ આંખ (સંપૂર્ણ 13 ભાગ)', view:'eye', mode:'pin',
+        ids:['ey_cornea','ey_aqueous','ey_iris','ey_pupil','ey_lens','ey_ciliary','ey_sclera','ey_choroid','ey_retina','ey_vitreous','ey_fovea','ey_blindspot','ey_optic'] },
+      { id:20, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'નેફ્રોન અને મૂત્રનિર્માણ', view:'nephron_lung', mode:'pin',
+        ids:['nl_cortex','nl_medulla','nl_pelvis','nl_ureter','nl_bowman','nl_glomerulus','nl_pct','nl_henle','nl_dct','nl_collecting'] },
+      { id:21, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધોરણ 10 NCERT', title:'શ્વસનવૃક્ષ અને વાયુકોષ્ઠ', view:'nephron_lung', mode:'pin',
+        ids:['nl_trachea','nl_bronchi','nl_bronchioles','nl_alveoli','nl_bowman','nl_glomerulus','nl_pct','nl_henle'] },
+
+      // પ્રકરણ 4: ધોરણ 11-12, NEET & ડૉક્ટર નિદાન (લેવલ 22-30)
+      { id:22, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'ધો. 11-12 / NEET', title:'મગજના તમામ 4 ખંડો & ઊંડી રચના', view:'brain', mode:'pin',
+        ids:['br_frontal','br_parietal','br_occipital','br_temporal','br_corpus','br_thalamus','br_pineal','br_meninges'] },
+      { id:23, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'ધો. 11-12 / NEET', title:'કાનની ઊંડી રચના & સંતુલન', view:'ear', mode:'func',
+        ids:['er_pinna','er_eardrum','er_malleus','er_stapes','er_oval','er_eustachian','er_semi','er_cochlea','er_nerve'] },
+      { id:24, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'ધો. 11-12 / NEET', title:'આંખની ઊંડી કાર્યપદ્ધતિ', view:'eye', mode:'func',
+        ids:['ey_cornea','ey_aqueous','ey_iris','ey_ciliary','ey_choroid','ey_retina','ey_fovea','ey_blindspot','ey_optic'] },
+      { id:25, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'ધો. 11-12 / NEET', title:'નેફ્રોન અને શ્વસન ઊંડું વિજ્ઞાન', view:'nephron_lung', mode:'func',
+        ids:['nl_cortex','nl_bowman','nl_glomerulus','nl_pct','nl_henle','nl_dct','nl_collecting','nl_trachea','nl_alveoli'] },
+      { id:26, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'🩺 ડૉક્ટર મોડ', title:'🩺 ડૉક્ટર નિદાન: રોગ પરથી અંગ', view:'body_organs', mode:'doctor',
+        ids:['bo_thyroid','bo_pancreas','bo_liver','bo_gallbladder','bo_stomach','bo_spleen','bo_appendix','bo_kidney','bo_adrenal','bo_rlung'] },
+      { id:27, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'🩺 ડૉક્ટર મોડ', title:'🩺 ડૉક્ટર નિદાન: મગજ અને આંખ', view:'eye', mode:'doctor',
+        ids:['ey_cornea','ey_aqueous','ey_lens','ey_ciliary','ey_sclera','ey_retina','ey_optic'] },
+      { id:28, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'🩻 X-Ray રડાર', title:'🩻 X-Ray રડાર: અંગો શોધો (પિન વગર)', view:'body_organs', mode:'radar',
+        ids:['bo_heart','bo_liver','bo_stomach','bo_rlung','bo_kidney','bo_pancreas','bo_bladder'] },
+      { id:29, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'🩻 X-Ray રડાર', title:'🩻 X-Ray રડાર: હાડપિંજર (પિન વગર)', view:'skeleton', mode:'radar',
+        ids:['sk_cranium','sk_clavicle','sk_sternum','sk_pelvis','sk_humerus','sk_femur','sk_patella','sk_tibia'] },
+      { id:30, ch:'પ્રકરણ 4: ધોરણ 11-12 & ડૉક્ટર ચેલેન્જ', gr:'👑 ગ્રાન્ડમાસ્ટર', title:'👑 મેડિકલ ગ્રાન્ડમાસ્ટર ફાઇનલ', view:'cell_neuron', mode:'func',
+        ids:['cn_membrane','cn_nucleus','cn_nucleolus','cn_mito','cn_er','cn_golgi','cn_lyso','cn_ribo','cn_centro','cn_dendrite','cn_soma','cn_axon','cn_myelin','cn_synapse'] }
+    ];
+
+    const RANKS = [
+      { xp: 0,    name: 'બાયો પ્રવાસી 🧬' },
+      { xp: 200,  name: 'વિજ્ઞાન સાધક 🔬' },
+      { xp: 520,  name: 'જુનિયર ડૉક્ટર 🩺' },
+      { xp: 950,  name: 'એનાટોમી સ્ટાર ⭐' },
+      { xp: 1550, name: 'મેડિકલ નિન્જા 🥷' },
+      { xp: 2400, name: 'સર્જન માસ્ટર 🩻' },
+      { xp: 3600, name: 'શરીરનો જાદુગર 👑' }
+    ];
+
+    const CACHE_KEY = 'bio_atlas_pro_cache_v1';
+    const save = {
+      unlockedLevel: 1,
+      levels: {},
+      discovered: [],
+      xp: 0,
+      bestStreak: 0,
+      soundOn: true,
+      vision: 'normal'
+    };
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.unlockedLevel === 'number') save.unlockedLevel = Math.min(LEVELS.length, Math.max(1, d.unlockedLevel));
+        if (d.levels && typeof d.levels === 'object') save.levels = d.levels;
+        if (Array.isArray(d.discovered)) save.discovered = d.discovered;
+        if (typeof d.xp === 'number') save.xp = d.xp;
+        if (typeof d.bestStreak === 'number') save.bestStreak = d.bestStreak;
+        if (typeof d.soundOn === 'boolean') save.soundOn = d.soundOn;
+        if (d.vision) save.vision = d.vision;
+      } catch (e) {}
+    }
+
+    function persistCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(save)); } catch (e) {}
+    }
+
+    function markDiscovered(id) {
+      if (!save.discovered.includes(id)) {
+        save.discovered.push(id);
+        persistCache();
+      }
+    }
+
+    function getRank(xp) {
+      let cur = RANKS[0].name;
+      for (const r of RANKS) if (xp >= r.xp) cur = r.name;
+      return cur;
+    }
+
+    function getTotalStars() {
+      return Object.values(save.levels).reduce((s, v) => s + (v.stars || 0), 0);
+    }
+
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, d, type = 'sine', vol = 0.13, slide = null) {
+        if (!save.soundOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, now);
+        if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + d);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d);
+        o.connect(g);
+        g.connect(this.ctx.destination);
+        o.start(now);
+        o.stop(now + d);
+      },
+      ok(streak) {
+        const notes = [440, 523, 587, 659, 784, 880, 1046];
+        const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+        this.tone(f, 0.16, 'triangle', 0.15, f * 1.25);
+      },
+      bad() { this.tone(165, 0.2, 'sawtooth', 0.12, 90); },
+      hint() { this.tone(660, 0.14, 'sine', 0.12, 920); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.14), i * 85)); },
+      over() { [290, 220, 160].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.11), i * 110)); }
+    };
+
+    const FX = {
+      canvas: null, ctx: null, list: [],
+      init() {
+        this.canvas = document.getElementById('fx-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame(() => this.loop());
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+      burst(x, y, color = '#00ffaa', n = 18) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const s = 2 + Math.random() * 4.5;
+          this.list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.4 + Math.random() * 3, life: 1, dec: 0.028 + Math.random() * 0.02, color });
+        }
+      },
+      loop() {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.list.length - 1; i >= 0; i--) {
+            const p = this.list[i];
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= p.dec;
+            if (p.life <= 0) { this.list.splice(i, 1); continue; }
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+    // ===== PART 11/12: INTERACTIVE ZOOM/PAN STAGE & CORE GAMEPLAY =====
+    const stage = {
+      viewKey: 'body_organs',
+      w: 600, h: 860,
+      scale: 1, tx: 0, ty: 0,
+      minScale: 0.42, maxScale: 3.4,
+      pointers: new Map(),
+      dragging: false,
+      movedDist: 0,
+      lastX: 0, lastY: 0,
+      pinchDist: 0,
+      pinchScale: 1
+    };
+
+    const game = {
+      activity: 'idle', // 'level' | 'quiz' | 'atlas'
+      levelObj: null,
+      queue: [],
+      qIndex: 0,
+      score: 0,
+      hearts: 3,
+      hints: 3,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      attempts: 0,
+      locked: false,
+      toastTimer: null
+    };
+
+    const SYS_COLOR = {
+      'ચેતાતંત્ર': '#b84dff', 'મધ્યસ્થ ચેતાતંત્ર': '#b84dff', 'અંતઃસ્રાવી તંત્ર': '#ffd700',
+      'શ્વસનતંત્ર': '#00f2fe', 'રુધિરાભિસરણ તંત્ર': '#ff385c', 'પાચનતંત્ર': '#ff9f43',
+      'ઉત્સર્જનતંત્ર': '#00ffaa', 'કંકાલતંત્ર (અક્ષીય)': '#fff3c4', 'કંકાલતંત્ર (ઉપાંગીય)': '#7ceeff',
+      'જ્ઞાનેન્દ્રિય (આંખ)': '#00f2fe', 'શ્રવણતંત્ર (મધ્ય કર્ણ)': '#ffd700', 'કોષ જીવવિજ્ઞાન': '#00ffaa'
+    };
+
+    function applyStageTransform(smooth = false) {
+      const canvas = document.getElementById('stage-canvas');
+      canvas.style.transition = smooth ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      canvas.style.transform = `translate(${stage.tx}px, ${stage.ty}px) scale(${stage.scale})`;
+      const pinZoom = Math.max(0.85, Math.min(2.6, stage.scale));
+      document.documentElement.style.setProperty('--zoom', pinZoom.toFixed(3));
+    }
+
+    function fitDiagram(smooth = false) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const topPad = game.activity === 'atlas' ? 76 : 156;
+      const botPad = game.activity === 'quiz' ? 148 : 76;
+      const usableW = Math.max(220, vw - 24);
+      const usableH = Math.max(220, vh - topPad - botPad);
+      const s = Math.min(usableW / stage.w, usableH / stage.h, 1.35);
+      stage.scale = Math.max(stage.minScale, s);
+      stage.tx = (vw - stage.w * stage.scale) / 2;
+      stage.ty = topPad + (usableH - stage.h * stage.scale) / 2;
+      applyStageTransform(smooth);
+    }
+
+    function stageZoom(factor, cx = window.innerWidth / 2, cy = window.innerHeight / 2) {
+      const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.scale * factor));
+      const ratio = next / stage.scale;
+      stage.tx = cx - (cx - stage.tx) * ratio;
+      stage.ty = cy - (cy - stage.ty) * ratio;
+      stage.scale = next;
+      applyStageTransform(true);
+    }
+
+    function focusPoint(x, y, targetScale = 1.45) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      stage.scale = Math.max(stage.minScale, Math.min(stage.maxScale, targetScale));
+      stage.tx = vw / 2 - x * stage.scale;
+      stage.ty = vh * 0.48 - y * stage.scale;
+      applyStageTransform(true);
+    }
+
+    function loadView(viewKey, shouldFit = true) {
+      const v = SVG_VIEWS[viewKey] || SVG_VIEWS.body_organs;
+      stage.viewKey = viewKey;
+      stage.w = v.w;
+      stage.h = v.h;
+      const box = document.getElementById('diagram-box');
+      box.style.width = v.w + 'px';
+      box.style.height = v.h + 'px';
+      document.getElementById('svg-host').innerHTML = v.svg;
+      document.getElementById('pin-layer').innerHTML = '';
+      if (shouldFit) fitDiagram(false);
+    }
+
+    function initStageGestures() {
+      const vp = document.getElementById('stage-viewport');
+
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.bio-pin')) return;
+        vp.setPointerCapture(e.pointerId);
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1) {
+          stage.dragging = true;
+          stage.movedDist = 0;
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+        } else if (stage.pointers.size === 2) {
+          stage.dragging = false;
+          const pts = [...stage.pointers.values()];
+          stage.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          stage.pinchScale = stage.scale;
+        }
+      });
+
+      vp.addEventListener('pointermove', (e) => {
+        if (!stage.pointers.has(e.pointerId)) return;
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1 && stage.dragging) {
+          const dx = e.clientX - stage.lastX;
+          const dy = e.clientY - stage.lastY;
+          stage.movedDist += Math.hypot(dx, dy);
+          stage.tx += dx;
+          stage.ty += dy;
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+          applyStageTransform(false);
+        } else if (stage.pointers.size === 2) {
+          const pts = [...stage.pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          if (stage.pinchDist > 10) {
+            const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.pinchScale * (dist / stage.pinchDist)));
+            const ratio = next / stage.scale;
+            stage.tx = midX - (midX - stage.tx) * ratio;
+            stage.ty = midY - (midY - stage.ty) * ratio;
+            stage.scale = next;
+            applyStageTransform(false);
+          }
+        }
+      });
+
+      const endPtr = (e) => {
+        if (stage.pointers.size === 1 && stage.dragging && stage.movedDist < 10) {
+          if (game.activity === 'level' && game.levelObj && game.levelObj.mode === 'radar' && !game.locked) {
+            const svgX = (e.clientX - stage.tx) / stage.scale;
+            const svgY = (e.clientY - stage.ty) / stage.scale;
+            if (svgX >= 0 && svgX <= stage.w && svgY >= 0 && svgY <= stage.h) {
+              handleRadarTap(svgX, svgY, e.clientX, e.clientY);
+            }
+          }
+        }
+        stage.pointers.delete(e.pointerId);
+        if (stage.pointers.size < 2) stage.pinchDist = 0;
+        if (stage.pointers.size === 0) stage.dragging = false;
+      };
+
+      vp.addEventListener('pointerup', endPtr);
+      vp.addEventListener('pointercancel', endPtr);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stageZoom(e.deltaY < 0 ? 1.16 : 0.86, e.clientX, e.clientY);
+      }, { passive: false });
+    }
+
+    function applyVisionMode(mode) {
+      save.vision = mode;
+      document.body.classList.remove('mode-xray', 'mode-blueprint');
+      if (mode === 'xray') document.body.classList.add('mode-xray');
+      else if (mode === 'blueprint') document.body.classList.add('mode-blueprint');
+      const labels = { normal: 'નોર્મલ', xray: 'X-Ray', blueprint: 'બ્લુપ્રિન્ટ' };
+      const el = document.getElementById('fab-vision-lbl');
+      if (el) el.textContent = labels[mode] || 'નોર્મલ';
+    }
+
+    function cycleVisionMode() {
+      const order = ['normal', 'xray', 'blueprint'];
+      const next = order[(order.indexOf(save.vision) + 1) % order.length];
+      applyVisionMode(next);
+      persistCache();
+      showToast('🩻 વિઝન મોડ: ' + document.getElementById('fab-vision-lbl').textContent);
+    }
+
+    function addPin(part, onTap, showLabel = false, cls = '') {
+      const layer = document.getElementById('pin-layer');
+      const el = document.createElement('div');
+      el.id = 'pin_' + part.id;
+      el.className = 'bio-pin' + (cls ? ' ' + cls : '');
+      el.style.left = part.x + 'px';
+      el.style.top = part.y + 'px';
+      const col = SYS_COLOR[part.sys] || '#00f2fe';
+      el.style.setProperty('--p-col', col);
+      el.innerHTML = `<div class="pin-ring"></div><div class="pin-dot"></div>${showLabel ? `<div class="pin-lbl">${part.name}</div>` : ''}`;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        onTap(part, el, e);
+      });
+      layer.appendChild(el);
+      return el;
+    }
+
+    function setPinState(part, cls = '', showLabel = false) {
+      const el = document.getElementById('pin_' + part.id);
+      if (!el) return;
+      el.className = 'bio-pin' + (cls ? ' ' + cls : '');
+      let lbl = el.querySelector('.pin-lbl');
+      if (showLabel && !lbl) {
+        lbl = document.createElement('div');
+        lbl.className = 'pin-lbl';
+        lbl.textContent = part.name;
+        el.appendChild(lbl);
+      } else if (!showLabel && lbl) {
+        lbl.remove();
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-lvl').textContent = game.activity === 'quiz' ? 'QUIZ' : (game.activity === 'atlas' ? 'ATLAS' : (game.levelObj ? game.levelObj.id : save.unlockedLevel));
+      document.getElementById('hud-score').textContent = game.score;
+      document.getElementById('hud-hearts').textContent = game.activity === 'atlas'
+        ? '📚'
+        : ('❤️'.repeat(Math.max(0, game.hearts)) + '🖤'.repeat(Math.max(0, 3 - game.hearts)));
+      document.getElementById('hint-left').textContent = game.hints;
+      document.getElementById('fab-hint-cnt').textContent = game.hints;
+      document.getElementById('fab-sound-lbl').textContent = save.soundOn ? 'ચાલુ' : 'બંધ';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(game.toastTimer);
+      game.toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function showInfoSheet(part, badge = '') {
+      markDiscovered(part.id);
+      document.getElementById('sheet-title').textContent = (badge ? badge + ' ' : '') + part.name;
+      document.getElementById('sheet-sub').textContent = `${part.en} • ${part.sys} • ${part.gr}`;
+      document.getElementById('sheet-grid').innerHTML = `
+        <div class="info-box"><b>📍 ચોક્કસ સ્થાન</b>${part.loc}</div>
+        <div class="info-box"><b>⚙️ મુખ્ય કાર્ય</b>${part.fn}</div>
+      `;
+      document.getElementById('sheet-detail').innerHTML =
+        `<b>🔬 ઊંડાણપૂર્વક વિગત:</b> ${part.detail}<br><b>🩺 રોગ અને કાળજી:</b> ${part.care}`;
+      document.getElementById('sheet-fact').innerHTML = `<b>💡 NCERT / પરીક્ષાલક્ષી તથ્ય:</b> ${part.fact}`;
+      document.getElementById('info-sheet').classList.add('open');
+    }
+
+    function closeInfoSheet() {
+      document.getElementById('info-sheet').classList.remove('open');
+    }
+
+    function startLevel(levelId) {
+      SFX.init();
+      const lvl = LEVELS.find(l => l.id === levelId) || LEVELS[0];
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.activity = 'level';
+      game.levelObj = lvl;
+      game.queue = shuffle(lvl.ids);
+      game.qIndex = 0;
+      game.score = 0;
+      game.hearts = 3;
+      game.hints = 3;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+
+      document.getElementById('quiz-panel').classList.remove('active');
+      document.getElementById('prompt-card').classList.add('active');
+      document.getElementById('quick-left').classList.add('active');
+
+      if (lvl.mode === 'radar') applyVisionMode('xray');
+      else applyVisionMode(save.vision);
+
+      loadView(lvl.view, true);
+      if (lvl.mode !== 'radar') {
+        lvl.ids.forEach(pid => {
+          const p = PART_MAP[pid];
+          if (p) addPin(p, handlePinTap, false, '');
+        });
+      }
+
+      updateHUD();
+      showNextPrompt();
+      showToast(`🚀 લેવલ ${lvl.id}: ${lvl.title}`);
+    }
+
+    function showNextPrompt() {
+      const total = game.queue.length;
+      if (game.qIndex >= total) { onLevelWin(); return; }
+      const target = PART_MAP[game.queue[game.qIndex]];
+      const mode = game.levelObj.mode;
+
+      document.getElementById('progress-fill').style.width = Math.round((game.qIndex / total) * 100) + '%';
+      document.getElementById('prompt-tag').textContent = game.levelObj.title;
+      document.getElementById('prompt-grade').textContent = game.levelObj.gr;
+      document.getElementById('prompt-progress').textContent = `${game.qIndex + 1} / ${total}`;
+
+      let qText = `આકૃતિમાં "${target.name}" (${target.en}) શોધો`;
+      let sub = `તંત્ર: ${target.sys}`;
+
+      if (mode === 'func') {
+        qText = `કાર્ય: ${target.fn}`;
+        sub = 'આ કાર્ય કરતો સાચો ભાગ આકૃતિમાં ટચ કરો';
+      } else if (mode === 'doctor') {
+        qText = `🩺 નિદાન: ${target.care}`;
+        sub = 'આ રોગ/લક્ષણ કયા અંગ સાથે સંબંધિત છે? ટચ કરો';
+      } else if (mode === 'radar') {
+        qText = `🩻 પિન વગર "${target.name}" પર સીધું ટચ કરો!`;
+        sub = `અંદાજિત સ્થાન: ${target.loc}`;
+      }
+
+      document.getElementById('prompt-text').textContent = qText;
+      document.getElementById('prompt-sub').textContent = sub;
+    }
+
+    function handlePinTap(clickedPart, el, ev) {
+      if (game.activity !== 'level' || game.locked) return;
+      const targetId = game.queue[game.qIndex];
+      const target = PART_MAP[targetId];
+      if (!target) return;
+
+      if (game.queue.slice(0, game.qIndex).includes(clickedPart.id)) {
+        showInfoSheet(clickedPart, '📘');
+        return;
+      }
+
+      game.attempts++;
+      if (clickedPart.id === targetId) {
+        game.locked = true;
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        game.score += 25 + game.streak * 5;
+
+        setPinState(target, 'solved', true);
+        SFX.ok(game.streak);
+        if (navigator.vibrate) navigator.vibrate(15);
+        FX.burst(ev.clientX, ev.clientY, '#00ffaa', 20);
+
+        showInfoSheet(target, '✅');
+        game.qIndex++;
+        updateHUD();
+
+        setTimeout(() => {
+          game.locked = false;
+          if (game.qIndex >= game.queue.length) {
+            closeInfoSheet();
+            onLevelWin();
+          } else {
+            showNextPrompt();
+          }
+        }, 1350);
+      } else {
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+
+        setPinState(clickedPart, 'wrong', true);
+        setTimeout(() => {
+          if (!game.queue.slice(0, game.qIndex).includes(clickedPart.id)) {
+            setPinState(clickedPart, '', false);
+          }
+        }, 900);
+
+        showToast(`❌ તે "${clickedPart.name}" છે! ફરી પ્રયાસ કરો`);
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function handleRadarTap(svgX, svgY, clientX, clientY) {
+      const targetId = game.queue[game.qIndex];
+      const target = PART_MAP[targetId];
+      if (!target) return;
+
+      game.locked = true;
+      game.attempts++;
+      const dist = Math.hypot(svgX - target.x, svgY - target.y);
+      const maxAllow = 78;
+
+      const layer = document.getElementById('pin-layer');
+      layer.querySelectorAll('.radar-tap-dot, .radar-ring').forEach(n => n.remove());
+
+      const tapDot = document.createElement('div');
+      tapDot.className = 'radar-tap-dot';
+      tapDot.style.left = svgX + 'px';
+      tapDot.style.top = svgY + 'px';
+      layer.appendChild(tapDot);
+
+      addPin(target, (p) => showInfoSheet(p, '📘'), true, 'solved');
+
+      if (dist <= maxAllow) {
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        const bonus = Math.max(20, Math.round(70 - (dist / maxAllow) * 45));
+        game.score += bonus;
+        SFX.ok(game.streak);
+        FX.burst(clientX, clientY, '#ffd700', 22);
+        showToast(`🎯 એકદમ સચોટ! +${bonus} સ્કોર`);
+      } else {
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        showToast(`🩻 થોડું દૂર પડ્યું! (-1 લાઇફ)`);
+      }
+
+      showInfoSheet(target, dist <= maxAllow ? '🎯' : '📍');
+      game.qIndex++;
+      updateHUD();
+
+      setTimeout(() => {
+        game.locked = false;
+        if (game.hearts <= 0) {
+          closeInfoSheet();
+          onGameOver();
+        } else if (game.qIndex >= game.queue.length) {
+          closeInfoSheet();
+          onLevelWin();
+        } else {
+          showNextPrompt();
+        }
+      }, 1700);
+    }
+
+    function useHint() {
+      if (game.activity !== 'level' || game.locked) {
+        showToast('હિન્ટ માત્ર લેવલ રમતી વખતે ઉપલબ્ધ છે');
+        return;
+      }
+      if (game.hints <= 0) {
+        showToast('આ લેવલની હિન્ટ પૂરી થઈ ગઈ છે!');
+        SFX.bad();
+        return;
+      }
+
+      const target = PART_MAP[game.queue[game.qIndex]];
+      if (!target) return;
+      game.hints--;
+      updateHUD();
+      SFX.hint();
+
+      document.getElementById('prompt-sub').textContent = `💡 હિન્ટ: ${target.loc}`;
+      if (game.levelObj.mode === 'radar') {
+        const layer = document.getElementById('pin-layer');
+        const ring = document.createElement('div');
+        ring.className = 'radar-ring';
+        ring.style.left = target.x + 'px';
+        ring.style.top = target.y + 'px';
+        ring.style.width = '110px';
+        ring.style.height = '110px';
+        layer.appendChild(ring);
+      } else {
+        setPinState(target, 'hinted', false);
+      }
+      showToast('💡 પીળો ચમકતો વિસ્તાર જુઓ!');
+    }
+
+    function onLevelWin() {
+      const lvl = game.levelObj;
+      const acc = game.attempts ? Math.round((game.correctCount / game.attempts) * 100) : 100;
+      const stars = game.hearts === 3 ? 3 : (game.hearts === 2 ? 2 : 1);
+      const xpGain = 40 + stars * 20 + lvl.id * 4;
+
+      save.xp += xpGain;
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      if (lvl.id >= save.unlockedLevel && lvl.id < LEVELS.length) save.unlockedLevel = lvl.id + 1;
+      const prev = save.levels[lvl.id] || { stars: 0, bestScore: 0, bestAcc: 0 };
+      save.levels[lvl.id] = {
+        completed: true,
+        stars: Math.max(prev.stars, stars),
+        bestScore: Math.max(prev.bestScore, game.score),
+        bestAcc: Math.max(prev.bestAcc, acc)
+      };
+      persistCache();
+
+      SFX.win();
+      FX.burst(window.innerWidth * 0.3, window.innerHeight * 0.35, '#00f2fe', 26);
+      FX.burst(window.innerWidth * 0.7, window.innerHeight * 0.35, '#ffd700', 26);
+
+      document.getElementById('win-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('win-title').textContent = `લેવલ ${lvl.id} પૂર્ણ!`;
+      document.getElementById('win-sub').textContent = `${lvl.title} (${lvl.gr}) — લોકલ કેશમાં સેવ!`;
+      document.getElementById('win-score').textContent = game.score;
+      document.getElementById('win-acc').textContent = acc + '%';
+      document.getElementById('win-xp').textContent = '+' + xpGain;
+
+      const nextBtn = document.getElementById('btn-next-lvl');
+      if (lvl.id < LEVELS.length) {
+        nextBtn.textContent = `લેવલ ${lvl.id + 1} શરૂ કરો ▶`;
+        nextBtn.onclick = () => startLevel(lvl.id + 1);
+      } else {
+        nextBtn.textContent = '👑 તમામ 30 લેવલ પૂર્ણ! મેનુ પર જાઓ';
+        nextBtn.onclick = () => openModal('modal-home');
+      }
+      openModal('modal-win');
+    }
+
+    function onGameOver() {
+      SFX.over();
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      persistCache();
+      document.getElementById('over-score').textContent = game.score;
+      document.getElementById('over-ok').textContent = game.correctCount;
+      document.getElementById('over-streak').textContent = game.maxStreak + 'x';
+      document.getElementById('btn-retry-lvl').onclick = () => {
+        if (game.activity === 'quiz') startEndlessQuiz();
+        else startLevel(game.levelObj.id);
+      };
+      openModal('modal-over');
+    }
+
+    // ===== ENDLESS BIO SCANNER MCQ QUIZ =====
+    function startEndlessQuiz() {
+      SFX.init();
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.activity = 'quiz';
+      game.levelObj = null;
+      game.score = 0;
+      game.hearts = 3;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.locked = false;
+
+      document.getElementById('prompt-card').classList.add('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.add('active');
+      updateHUD();
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      const target = ALL_PARTS[Math.floor(Math.random() * ALL_PARTS.length)];
+      const sameView = ALL_PARTS.filter(p => p.v === target.v && p.id !== target.id);
+      const options = shuffle([target, ...shuffle(sameView).slice(0, 3)]);
+
+      loadView(target.v, true);
+      addPin(target, () => {}, false, 'quiz-focus');
+
+      document.getElementById('prompt-tag').textContent = '⚡ બાયો MCQ સ્કેનર';
+      document.getElementById('prompt-grade').textContent = target.gr;
+      document.getElementById('prompt-progress').textContent = `સ્ટ્રીક: ${game.streak}x`;
+      document.getElementById('prompt-text').textContent = 'આકૃતિમાં ચમકતો આ ભાગ કયો છે?';
+      document.getElementById('prompt-sub').textContent = `કાર્ય: ${target.fn}`;
+      document.getElementById('progress-fill').style.width = Math.min(100, game.correctCount * 10) + '%';
+
+      const panel = document.getElementById('quiz-panel');
+      panel.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'mcq-btn';
+        b.textContent = opt.name;
+        b.onclick = () => {
+          if (game.locked) return;
+          game.locked = true;
+          if (opt.id === target.id) {
+            b.classList.add('ok');
+            game.streak++;
+            game.maxStreak = Math.max(game.maxStreak, game.streak);
+            game.correctCount++;
+            game.score += 20 + game.streak * 4;
+            save.xp += 12;
+            markDiscovered(target.id);
+            persistCache();
+            SFX.ok(game.streak);
+            FX.burst(window.innerWidth / 2, window.innerHeight * 0.45, '#00ffaa', 18);
+            showToast(`✅ સાચું! ${target.name} (${target.en})`);
+          } else {
+            b.classList.add('bad');
+            game.streak = 0;
+            game.hearts--;
+            SFX.bad();
+            showToast(`❌ સાચો જવાબ: ${target.name}`);
+          }
+          updateHUD();
+          setTimeout(() => {
+            game.locked = false;
+            if (game.hearts <= 0) {
+              document.getElementById('quiz-panel').classList.remove('active');
+              onGameOver();
+            } else {
+              nextQuizQuestion();
+            }
+          }, 1150);
+        };
+        panel.appendChild(b);
+      });
+    }
