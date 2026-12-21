@@ -3242,3 +3242,229 @@
         panel.appendChild(b);
       });
     }
+    // ===== PART 12/12: ATLAS EXPLORER, LEVELS UI, FAB & INIT =====
+    let atlasView = 'body_organs';
+    const ATLAS_TABS = [
+      { key:'body_organs',  label:'🫁 અંગતંત્રો (27)' },
+      { key:'skeleton',     label:'🦴 હાડપિંજર (20)' },
+      { key:'brain',        label:'🧠 મગજ (15)' },
+      { key:'heart',        label:'❤️ હૃદય (15)' },
+      { key:'eye',          label:'👁️ આંખ (13)' },
+      { key:'ear',          label:'👂 કાન (11)' },
+      { key:'nephron_lung', label:'🫘 નેફ્રોન-શ્વસન (14)' },
+      { key:'cell_neuron',  label:'🔬 કોષ-ચેતા (16)' }
+    ];
+
+    function startAtlasMode() {
+      SFX.init();
+      closeAllModals();
+      toggleFab(false);
+      game.activity = 'atlas';
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.remove('active');
+      renderAtlasDiagram(atlasView);
+      updateHUD();
+      openAtlasModal();
+    }
+
+    function renderAtlasDiagram(viewKey) {
+      loadView(viewKey, true);
+      const list = ALL_PARTS.filter(p => p.v === viewKey);
+      list.forEach(p => {
+        addPin(p, (part) => {
+          focusPoint(part.x, part.y, Math.max(stage.scale, 1.35));
+          showInfoSheet(part, '📘');
+        }, true, 'solved');
+      });
+    }
+
+    function openAtlasModal() {
+      const tabs = document.getElementById('atlas-tabs');
+      tabs.innerHTML = '';
+      ATLAS_TABS.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'tab-pill' + (atlasView === t.key ? ' active' : '');
+        b.textContent = t.label;
+        b.onclick = () => {
+          atlasView = t.key;
+          openAtlasModal();
+          if (game.activity === 'atlas') renderAtlasDiagram(atlasView);
+        };
+        tabs.appendChild(b);
+      });
+      renderAtlasList();
+      openModal('modal-atlas');
+    }
+
+    function renderAtlasList() {
+      const q = (document.getElementById('atlas-search').value || '').trim().toLowerCase();
+      const listEl = document.getElementById('atlas-list');
+      const source = q ? ALL_PARTS : ALL_PARTS.filter(p => p.v === atlasView);
+      const filtered = source.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.en.toLowerCase().includes(q) ||
+        p.sys.toLowerCase().includes(q) ||
+        p.fn.toLowerCase().includes(q)
+      );
+
+      listEl.innerHTML = filtered.map(p => `
+        <div class="atlas-row" onclick="focusAtlasPart('${p.id}')">
+          <div>
+            <b>${p.name} (${p.en})</b>
+            <span>${p.gr} • ${p.sys}</span>
+          </div>
+          <span>🔬</span>
+        </div>
+      `).join('') || '<div style="padding:14px; color:#aaa; text-align:center;">કોઈ અંગ મળ્યું નથી</div>';
+    }
+
+    function focusAtlasPart(id) {
+      const p = PART_MAP[id];
+      if (!p) return;
+      closeAllModals();
+      game.activity = 'atlas';
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('quick-left').classList.remove('active');
+      document.getElementById('quiz-panel').classList.remove('active');
+      atlasView = p.v;
+      loadView(p.v, true);
+      ALL_PARTS.filter(x => x.v === p.v).forEach(x => {
+        addPin(x, (part) => {
+          focusPoint(part.x, part.y, 1.45);
+          showInfoSheet(part, '📘');
+        }, x.id === p.id, x.id === p.id ? 'quiz-focus' : 'solved');
+      });
+      focusPoint(p.x, p.y, 1.45);
+      showInfoSheet(p, '📘');
+      updateHUD();
+    }
+
+    function openLevelModal() {
+      const wrap = document.getElementById('levels-container');
+      wrap.innerHTML = '';
+      const chapters = [...new Set(LEVELS.map(l => l.ch))];
+
+      chapters.forEach(ch => {
+        const h = document.createElement('div');
+        h.className = 'chapter-head';
+        h.textContent = ch;
+        wrap.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'level-grid';
+        LEVELS.filter(l => l.ch === ch).forEach(lvl => {
+          const rec = save.levels[lvl.id];
+          const unlocked = lvl.id <= save.unlockedLevel;
+          const btn = document.createElement('button');
+          btn.className = 'lvl-card' + (!unlocked ? ' locked' : (rec && rec.completed ? ' done' : ''));
+          const starsTxt = rec && rec.stars ? '⭐'.repeat(rec.stars) : (unlocked ? '▶ ખુલ્લું' : '🔒 લોક');
+          btn.innerHTML = `<div class="lvl-top"><span>Lv ${lvl.id}</span><span>${starsTxt}</span></div><div class="lvl-name">${lvl.title}</div>`;
+          btn.onclick = () => {
+            if (!unlocked) {
+              showToast(`🔒 પહેલાં લેવલ ${lvl.id - 1} પૂરું કરો!`);
+              SFX.bad();
+              return;
+            }
+            startLevel(lvl.id);
+          };
+          grid.appendChild(btn);
+        });
+        wrap.appendChild(grid);
+      });
+      openModal('modal-levels');
+    }
+
+    function updateHomeStats() {
+      const mastery = Math.round((save.discovered.length / ALL_PARTS.length) * 100);
+      document.getElementById('home-rank').textContent = '🏅 રેન્ક: ' + getRank(save.xp);
+      document.getElementById('home-lvl').textContent = `${save.unlockedLevel} / ${LEVELS.length}`;
+      document.getElementById('home-mastery').textContent = mastery + '%';
+      document.getElementById('home-xp').textContent = save.xp;
+      const curLvl = LEVELS.find(l => l.id === save.unlockedLevel) || LEVELS[0];
+      document.getElementById('home-next-lbl').textContent = `લેવલ ${curLvl.id} (${curLvl.gr}): ${curLvl.title}`;
+    }
+
+    function openStatsModal() {
+      const mastery = Math.round((save.discovered.length / ALL_PARTS.length) * 100);
+      document.getElementById('st-rank').textContent = '🏅 રેન્ક: ' + getRank(save.xp);
+      document.getElementById('st-xp').textContent = save.xp;
+      document.getElementById('st-stars').textContent = `${getTotalStars()} / ${LEVELS.length * 3}`;
+      document.getElementById('st-streak').textContent = save.bestStreak + 'x';
+      document.getElementById('st-mastery-box').innerHTML =
+        `<b>💾 લોકલ કેશ સ્ટેટસ:</b><br>` +
+        `• અનલોક લેવલ: <b>${save.unlockedLevel} / ${LEVELS.length}</b><br>` +
+        `• શીખેલા અંગો: <b>${save.discovered.length} / ${ALL_PARTS.length} (${mastery}%)</b><br>` +
+        `• 8 એનાટોમી લેયર્સ: અંગતંત્રો (27) • હાડપિંજર (20) • મગજ (15) • હૃદય (15) • આંખ (13) • કાન (11) • નેફ્રોન-શ્વસન (14) • કોષ-ચેતા (16)`;
+      openModal('modal-stats');
+    }
+
+    function confirmResetCache() {
+      if (confirm('શું તમે ખરેખર તમામ સેવ કરેલા લેવલ્સ અને પ્રગતિ રીસેટ કરવા માંગો છો?')) {
+        localStorage.removeItem(CACHE_KEY);
+        save.unlockedLevel = 1;
+        save.levels = {};
+        save.discovered = [];
+        save.xp = 0;
+        save.bestStreak = 0;
+        updateHomeStats();
+        showToast('🗑️ લોકલ કેશ રીસેટ થઈ ગયો!');
+        openModal('modal-home');
+      }
+    }
+
+    function continueCampaign() { startLevel(save.unlockedLevel); }
+
+    function openModal(id) {
+      toggleFab(false);
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      if (id === 'modal-home') updateHomeStats();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function toggleFab(force) {
+      const wrap = document.getElementById('fab-wrap');
+      const bg = document.getElementById('fab-backdrop');
+      const willOpen = typeof force === 'boolean' ? force : !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      bg.classList.toggle('open', willOpen);
+    }
+
+    function fabAction(act) {
+      toggleFab(false);
+      if (act === 'hint') useHint();
+      else if (act === 'vision') cycleVisionMode();
+      else if (act === 'atlas') openAtlasModal();
+      else if (act === 'levels') openLevelModal();
+      else if (act === 'stats') openStatsModal();
+      else if (act === 'sound') {
+        save.soundOn = !save.soundOn;
+        persistCache();
+        updateHUD();
+        showToast(save.soundOn ? '🔊 સાઉન્ડ ચાલુ છે' : '🔇 સાઉન્ડ બંધ છે');
+      }
+      else if (act === 'home') {
+        closeInfoSheet();
+        openModal('modal-home');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCache();
+      applyVisionMode(save.vision || 'normal');
+      initStageGestures();
+      FX.init();
+      loadView('body_organs', true);
+      updateHUD();
+      updateHomeStats();
+      window.addEventListener('resize', () => fitDiagram(false));
+    });
+  </script>
+</body>
+</html>
