@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="author" content="Nitesh Jogal - NJ Classes">
+  <title>Cosmos Atlas PRO - બ્રહ્માંડ યાત્રી | NJ Classes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #00f2fe;
+      --accent-2: #4facfe;
+      --gold: #ffd700;
+      --green: #00ffaa;
+      --pink: #ff2a85;
+      --purple: #b84dff;
+      --bg-main: #040614;
+      --bg-neb1: rgba(94, 28, 178, 0.28);
+      --bg-neb2: rgba(0, 180, 255, 0.18);
+      --bg-neb3: rgba(255, 42, 133, 0.14);
+      --glass: rgba(10, 14, 38, 0.88);
+      --glass-soft: rgba(12, 18, 46, 0.82);
+      --border: rgba(255, 255, 255, 0.15);
+      --text: #f8fafc;
+      --muted: #9eb1cf;
+      --zoom: 1;
+      --ad-h: 0px;
+    }
+
+    /* Unlockable Theme 1: Solar Flare Gold */
+    body.theme-solar {
+      --accent: #ffd700;
+      --accent-2: #ff7b00;
+      --bg-main: #0f0704;
+      --bg-neb1: rgba(255, 115, 0, 0.25);
+      --bg-neb2: rgba(255, 215, 0, 0.16);
+      --bg-neb3: rgba(255, 42, 95, 0.16);
+      --glass: rgba(28, 13, 8, 0.90);
+      --glass-soft: rgba(34, 16, 10, 0.84);
+      --border: rgba(255, 215, 0, 0.28);
+    }
+
+    /* Unlockable Theme 2: Northern Aurora Emerald */
+    body.theme-aurora {
+      --accent: #00ffaa;
+      --accent-2: #00d4ff;
+      --bg-main: #031110;
+      --bg-neb1: rgba(0, 255, 170, 0.22);
+      --bg-neb2: rgba(0, 170, 255, 0.18);
+      --bg-neb3: rgba(154, 77, 255, 0.16);
+      --glass: rgba(6, 26, 24, 0.90);
+      --glass-soft: rgba(8, 32, 28, 0.84);
+      --border: rgba(0, 255, 170, 0.28);
+    }
+
+    /* Unlockable Theme 3: Supernova Magenta */
+    body.theme-supernova {
+      --accent: #ff55b8;
+      --accent-2: #b84dff;
+      --bg-main: #0d0416;
+      --bg-neb1: rgba(255, 42, 133, 0.26);
+      --bg-neb2: rgba(154, 77, 255, 0.24);
+      --bg-neb3: rgba(0, 242, 254, 0.14);
+      --glass: rgba(24, 9, 40, 0.90);
+      --glass-soft: rgba(30, 12, 48, 0.84);
+      --border: rgba(255, 85, 184, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    /* 100% STEALTH TOP BANNER AD SLOT (Invisible until app activates NJAdBridge) */
+    #ad-banner-slot {
+      display: none !important;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 0;
+      background: #03050c;
+      border-bottom: 1px solid rgba(0, 242, 254, 0.24);
+      z-index: 95;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    body.ad-active #ad-banner-slot {
+      display: flex !important;
+      height: var(--ad-h, 56px);
+    }
+
+    /* 100% STEALTH INTERSTITIAL AD SLOT (Completely Hidden Until App Triggers) */
+    #ad-interstitial-slot {
+      display: none !important;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 12, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 120;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body.interstitial-active #ad-interstitial-slot {
+      display: flex !important;
+    }
+    .inter-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 82dvh;
+      background: #0b1126;
+      border: 1.5px solid rgba(0, 242, 254, 0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    }
+    .inter-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    #inter-close-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #inter-close-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #inter-body {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* Animated Deep Space Starfield Background */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 22%, var(--bg-neb1) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 76%, var(--bg-neb2) 0%, transparent 50%),
+        radial-gradient(ellipse at 52% 48%, var(--bg-neb3) 0%, transparent 56%),
+        var(--bg-main);
+    }
+
+    /* Full-Screen Smooth Left-Right / Up-Down Pan + Pinch-Zoom Cosmic Stage */
+    #stage-viewport {
+      position: fixed;
+      top: var(--ad-h, 0px);
+      left: 0; right: 0; bottom: 0;
+      overflow: hidden;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+    }
+    #stage-viewport:active { cursor: grabbing; }
+
+    #stage-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .diagram-box {
+      position: relative;
+      display: block;
+    }
+
+    #svg-host, #svg-host svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #pin-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+    /* Floating Colorful Top HUD */
+    #top-bar {
+      position: fixed;
+      top: calc(var(--ad-h, 0px) + 8px);
+      left: 8px; right: 8px;
+      max-width: 680px;
+      margin: 0 auto;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-strip {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .hud-chips { display: flex; align-items: center; gap: 5px; }
+    .hud-chip {
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      font-size: 0.71rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .hud-chip.c { color: var(--accent); }
+    .hud-chip.g { color: var(--gold); }
+    .hud-chip.p { color: var(--pink); }
+    .hud-chip.auto-btn { border-color: rgba(0, 255, 170, 0.5); color: var(--green); }
+    .hud-chip.auto-btn.running {
+      background: rgba(255, 42, 133, 0.24);
+      border-color: var(--pink);
+      color: #ff99c2;
+    }
+
+    /* Scrollable 5-Stage Cosmic Tabs */
+    .pill-scroll {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+
+    .view-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.14s ease;
+    }
+    .view-pill:active { transform: scale(0.95); }
+    .view-pill.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #040614;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(0, 242, 254, 0.38);
+    }
+
+    /* Mission Prompt Card */
+    #prompt-card {
+      pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1.5px solid var(--accent);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    #prompt-card.active { display: flex; }
+
+    .pm-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.67rem; color: var(--muted); }
+    .pm-tag { padding: 2px 8px; border-radius: 999px; background: rgba(0, 242, 254, 0.16); color: var(--accent); font-weight: 800; }
+    .pm-grade { padding: 2px 8px; border-radius: 999px; background: rgba(255, 215, 0, 0.16); color: var(--gold); font-weight: 800; }
+    #prompt-text { font-size: 0.94rem; font-weight: 900; line-height: 1.3; }
+    #prompt-sub { font-size: 0.71rem; color: var(--gold); }
+    .prog-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--green), var(--gold)); transition: width 0.3s ease; }
+
+    /* Interactive Cosmic Hotspot Pins */
+    .cos-pin {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(calc(1 / var(--zoom)));
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 6;
+    }
+    .pin-ring {
+      position: absolute;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--p-col, var(--accent));
+      opacity: 0.7;
+      animation: pinPulse 2.1s infinite ease-out;
+    }
+    .pin-dot {
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--p-col, var(--accent));
+      border: 2.2px solid #fff;
+      box-shadow: 0 0 14px var(--p-col, var(--accent)), 0 0 18px rgba(0, 0, 0, 0.85);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .cos-pin:active .pin-dot { transform: scale(1.32); }
+    .cos-pin.solved .pin-dot { background: var(--green); box-shadow: 0 0 14px var(--green); }
+    .cos-pin.solved .pin-ring { animation: none; opacity: 0.28; border-color: var(--green); }
+    .cos-pin.wrong .pin-dot { background: var(--pink); transform: scale(1.35); box-shadow: 0 0 20px var(--pink); }
+    .cos-pin.hinted { z-index: 12; }
+    .cos-pin.hinted .pin-ring { width: 46px; height: 46px; border-width: 3px; border-color: var(--gold); animation: pinFast 0.75s infinite ease-out; }
+    .cos-pin.hinted .pin-dot { background: var(--gold); }
+    .cos-pin.quiz-focus { z-index: 14; }
+    .cos-pin.quiz-focus .pin-dot { width: 18px; height: 18px; background: var(--gold); box-shadow: 0 0 24px var(--gold); }
+    .cos-pin.quiz-focus .pin-ring { width: 48px; height: 48px; border-width: 3px; border-color: var(--gold); animation: pinFast 0.85s infinite ease-out; }
+
+    .pin-lbl {
+      position: absolute;
+      top: -22px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(4, 8, 24, 0.94);
+      border: 1px solid rgba(0, 242, 254, 0.6);
+      color: #f0faff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes pinPulse { 0% { transform: scale(0.65); opacity: 0.85; } 100% { transform: scale(1.55); opacity: 0; } }
+    @keyframes pinFast { 0% { transform: scale(0.55); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+
+    /* Subtle Horizontal Pan Indicator */
+    #pan-hint {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(6, 12, 32, 0.76);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--accent);
+      font-size: 0.69rem;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 18;
+      white-space: nowrap;
+      transition: opacity 0.35s ease;
+    }
+    #pan-hint.hide { opacity: 0; }
+
+    /* Bottom Compact Live Dock */
+    #live-dock {
+      position: fixed;
+      left: 10px;
+      right: 74px;
+      bottom: 14px;
+      max-width: 580px;
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dock-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 8px 11px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--accent);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .dock-info { min-width: 0; flex: 1; }
+    #dock-tag { font-size: 0.66rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dock-summary { font-size: 0.76rem; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .dock-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .dock-act {
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #040614;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dock-act.alt { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid var(--border); }
+    .dock-act.alt.active { border-color: var(--gold); color: var(--gold); background: rgba(255, 215, 0, 0.16); }
+    .dock-act.shield.armed { background: rgba(255, 215, 0, 0.25); border-color: var(--gold); color: var(--gold); }
+    .dock-act.submit {
+      width: 100%; padding: 9px 14px; font-size: 0.84rem;
+      background: linear-gradient(90deg, var(--green), var(--accent));
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 255, 170, 0.35);
+    }
+    .dock-act.submit.active { display: block; }
+
+    /* Compact Live Lab Controls Drawer (Eclipse Angle / Season Date / Orbit Speed) */
+    #lab-drawer {
+      position: fixed;
+      left: 10px; right: 10px;
+      bottom: 76px;
+      max-width: 540px;
+      margin: 0 auto;
+      z-index: 33;
+      background: var(--glass-soft);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 10px 12px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: popUp 0.18s ease;
+    }
+    #lab-drawer.open { display: flex; }
+
+    .sl-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 800; }
+    .sl-row { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .q-chip {
+      padding: 4px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-family: inherit; font-size: 0.69rem; font-weight: 800; cursor: pointer;
+    }
+    .q-chip:active { transform: scale(0.95); }
+
+    /* Single-Click Expandable FAB Menu */
+    #fab-backdrop { position: fixed; inset: 0; background: rgba(2, 4, 14, 0.48); z-index: 28; display: none; }
+    #fab-backdrop.open { display: block; }
+    #fab-wrap {
+      position: fixed; right: 10px; bottom: 14px; z-index: 32;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    #fab-menu {
+      display: none; flex-direction: column; gap: 6px; padding: 11px;
+      border-radius: 20px; background: var(--glass); border: 1px solid var(--accent);
+      backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+      min-width: 218px; animation: popUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #fab-wrap.open #fab-menu { display: flex; }
+    @keyframes popUp { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .fab-zoom-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .fab-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      color: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .fab-item.center { justify-content: center; padding: 7px 4px; }
+    .fab-item.hi { border-color: rgba(0, 255, 170, 0.45); color: var(--green); }
+    .fab-item.cy { border-color: rgba(0, 242, 254, 0.45); color: var(--accent); }
+    .fab-item.go { border-color: rgba(255, 215, 0, 0.45); color: var(--gold); }
+
+    #fab-main {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, #121f54, #070d26);
+      color: #fff; font-size: 1.32rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 242, 254, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #fab-wrap.open #fab-main { transform: rotate(45deg); border-color: var(--pink); }
+    /* Deep Slide-Up Cosmic Info Sheet */
+    #info-sheet {
+      position: fixed;
+      left: 10px; right: 10px; bottom: 10px;
+      max-width: 560px; margin: 0 auto; z-index: 38;
+      background: var(--glass);
+      border: 1.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 14px 15px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.82);
+      transform: translateY(135%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 60dvh;
+      overflow-y: auto;
+    }
+    #info-sheet.open { transform: translateY(0); }
+
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .sheet-title { font-size: 1.08rem; font-weight: 900; color: var(--accent); }
+    .sheet-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .sheet-close {
+      border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; flex-shrink: 0;
+    }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 0.72rem;
+      line-height: 1.38;
+    }
+    .info-box b { display: block; font-size: 0.63rem; color: var(--gold); margin-bottom: 2px; }
+
+    /* Interactive Planet Weight Calculator inside Info Sheet */
+    .weight-box {
+      display: none;
+      background: rgba(255, 215, 0, 0.11);
+      border: 1px solid rgba(255, 215, 0, 0.42);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+    }
+    .weight-box.show { display: block; }
+    .weight-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    #earth-weight-in {
+      width: 74px; padding: 5px 8px; border-radius: 9px;
+      border: 1px solid var(--gold); background: rgba(0, 0, 0, 0.45);
+      color: #fff; font-family: inherit; font-size: 0.82rem; font-weight: 800; outline: none;
+    }
+
+    .detail-card {
+      background: rgba(0, 242, 254, 0.08);
+      border: 1px solid rgba(0, 242, 254, 0.28);
+      border-radius: 13px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      line-height: 1.48;
+      margin-bottom: 7px;
+      color: #edfaff;
+    }
+    .fact-pill {
+      background: rgba(0, 255, 170, 0.1);
+      border: 1px solid rgba(0, 255, 170, 0.36);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: #ebfff8;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: calc(var(--ad-h, 0px) + 126px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(6, 11, 30, 0.96);
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 65;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(3, 5, 16, 0.86);
+      backdrop-filter: blur(10px);
+      z-index: 55;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%; max-width: 470px; max-height: 89dvh; overflow-y: auto;
+      background: var(--glass);
+      border: 1.5px solid var(--accent);
+      border-radius: 24px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-title {
+      font-size: 1.44rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--green), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { font-size: 0.77rem; color: var(--muted); margin: 4px 0 10px; }
+    .rank-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14); border: 1px solid rgba(255, 215, 0, 0.5);
+      color: var(--gold); font-size: 0.73rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      border-radius: 15px; padding: 10px 6px; margin-bottom: 12px;
+    }
+    .s-lbl { font-size: 0.64rem; color: var(--muted); }
+    .s-val { font-size: 0.96rem; font-weight: 900; margin-top: 2px; }
+    .s-val.c { color: var(--accent); }
+    .s-val.g { color: var(--gold); }
+    .s-val.gr { color: var(--green); }
+
+    .mode-card {
+      width: 100%; text-align: left; padding: 11px 13px; margin-bottom: 8px;
+      border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-family: inherit;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .mode-card.c1 { border-color: rgba(0, 242, 254, 0.55); background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(14, 22, 48, 0.5)); }
+    .mode-card.c2 { border-color: rgba(0, 255, 170, 0.55); background: linear-gradient(135deg, rgba(0, 255, 170, 0.16), rgba(14, 22, 48, 0.5)); }
+    .mode-card.c3 { border-color: rgba(184, 77, 255, 0.55); background: linear-gradient(135deg, rgba(184, 77, 255, 0.18), rgba(14, 22, 48, 0.5)); }
+    .mode-card.c4 { border-color: rgba(255, 215, 0, 0.55); background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(28, 22, 12, 0.5)); }
+    .mode-card.c5 { border-color: rgba(255, 42, 133, 0.55); background: linear-gradient(135deg, rgba(255, 42, 133, 0.18), rgba(28, 10, 32, 0.5)); }
+    .m-t { font-size: 0.89rem; font-weight: 900; }
+    .m-d { font-size: 0.69rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-primary {
+      width: 100%; padding: 11px 14px; border: none; border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #040614; font-family: inherit; font-size: 0.89rem; font-weight: 900; cursor: pointer; margin-top: 8px;
+    }
+    .btn-sec {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+
+    .chapter-head { text-align: left; font-size: 0.75rem; font-weight: 900; color: var(--accent); margin: 11px 0 6px; }
+    .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .lvl-card {
+      text-align: left; padding: 9px 10px; border-radius: 14px;
+      border: 1px solid rgba(0, 242, 254, 0.35); background: rgba(255, 255, 255, 0.06);
+      color: #fff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .lvl-card.locked { opacity: 0.44; }
+    .lvl-card.done { border-color: var(--green); background: rgba(0, 255, 170, 0.1); }
+    .lvl-top { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 900; color: var(--gold); }
+    .lvl-name { font-size: 0.74rem; font-weight: 800; line-height: 1.25; }
+
+    .q-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .q-opt {
+      text-align: left; padding: 10px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: rgba(255, 255, 255, 0.07);
+      color: #fff; font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+    }
+    .q-opt.ok { background: rgba(0, 255, 170, 0.22); border-color: var(--green); }
+    .q-opt.bad { background: rgba(255, 42, 133, 0.22); border-color: var(--pink); }
+
+    .shop-grid { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .shop-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+    }
+    .shop-item b { font-size: 0.82rem; display: block; }
+    .shop-item span { font-size: 0.69rem; color: var(--muted); }
+    .buy-btn {
+      padding: 7px 11px; border-radius: 11px; border: none;
+      background: linear-gradient(90deg, var(--gold), #ff9f43); color: #140c02;
+      font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .buy-btn.owned { background: rgba(0, 255, 170, 0.2); color: var(--green); border: 1px solid var(--green); }
+
+    #atlas-search {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--accent); background: rgba(0, 0, 0, 0.4);
+      color: #fff; font-family: inherit; font-size: 0.82rem; margin: 8px 0; outline: none;
+    }
+    #atlas-list { display: flex; flex-direction: column; gap: 6px; max-height: 44dvh; overflow-y: auto; text-align: left; }
+    .atlas-row {
+      padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .atlas-row b { font-size: 0.82rem; color: var(--accent); display: block; }
+    .atlas-row span { font-size: 0.68rem; color: var(--muted); }
+    .stars-big { font-size: 2rem; letter-spacing: 5px; color: var(--gold); margin: 4px 0; }
+    .nj-credit { font-size: 0.7rem; color: var(--muted); margin-top: 10px; }
+    .nj-credit a { color: var(--accent); font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!-- 100% Stealth App-Controlled Top Banner Ad Slot -->
+  <div id="ad-banner-slot" aria-hidden="true"></div>
+
+  <!-- 100% Stealth App-Controlled Interstitial Ad Slot -->
+  <div id="ad-interstitial-slot" aria-hidden="true">
+    <div class="inter-card">
+      <div class="inter-top">
+        <span>Sponsored</span>
+        <button id="inter-close-btn" onclick="NJAdBridge.hideInterstitial()">✕ બંધ કરો</button>
+      </div>
+      <div id="inter-body"></div>
+    </div>
+  </div>
+
+  <!-- Animated Twinkling Deep Space Starfield -->
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- Interactive Left-Right / Up-Down Pan & Pinch-Zoom Stage -->
+  <div id="stage-viewport">
+    <div id="stage-canvas">
+      <div id="diagram-box" class="diagram-box">
+        <div id="svg-host"></div>
+        <div id="pin-layer"></div>
+      </div>
+    </div>
+  </div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Clean Top HUD -->
+  <div id="top-bar">
+    <div class="hud-strip">
+      <div class="hud-brand" onclick="openModal('modal-home')">🚀 બ્રહ્માંડ યાત્રી</div>
+      <div class="hud-chips">
+        <button class="hud-chip auto-btn" id="hud-auto-btn" onclick="toggleAutoMotion()">▶ ઓટો</button>
+        <div class="hud-chip c" id="hud-mode-badge" onclick="openLevelModal()">🪐 LAB</div>
+        <div class="hud-chip g" onclick="openShopModal()">🪙 <span id="hud-coins">60</span></div>
+        <div class="hud-chip p" id="hud-hearts">❤️❤️❤️</div>
+      </div>
+    </div>
+
+    <!-- Scrollable 5-Stage Cosmic Selector -->
+    <div class="pill-scroll" id="view-pills"></div>
+
+    <!-- Mission Prompt Card -->
+    <div id="prompt-card">
+      <div class="pm-meta">
+        <span id="prompt-tag" class="pm-tag">સૂર્યમંડળ</span>
+        <span id="prompt-grade" class="pm-grade">ધો. 1-5</span>
+        <span id="prompt-progress">0 / 6</span>
+      </div>
+      <div id="prompt-text">બ્રહ્માંડમાં "શનિ" શોધો</div>
+      <div id="prompt-sub"></div>
+      <div class="prog-track"><div id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Subtle Pan Guidance -->
+  <div id="pan-hint">👆 આંગળીથી ડાબે-જમણે ખસેડો • બે આંગળીથી ઝૂમ કરો</div>
+
+  <!-- Compact Bottom Live Dock -->
+  <div id="live-dock">
+    <button id="btn-submit-sim" class="dock-act submit" onclick="submitSimMission()">✓ આ ગોઠવણી લોક કરો અને ચકાસો</button>
+    <div class="dock-pill">
+      <div class="dock-info" onclick="openInfoSheetIfReady()">
+        <div id="dock-tag">🪐 લાઇવ સૂર્યમંડળ (સ્ક્રોલ કરો)</div>
+        <div id="dock-summary">કોઈપણ ગ્રહ પર ટચ કરો — સંપૂર્ણ માહિતી & વજન કેલ્ક્યુલેટર!</div>
+      </div>
+      <div class="dock-btns">
+        <button id="btn-shield" class="dock-act alt shield" style="display:none;" onclick="armShield()">🛡️ <span id="shield-cnt">1</span></button>
+        <button id="btn-hint" class="dock-act alt" style="display:none;" onclick="useHint()">💡 <span id="hint-cnt">3</span></button>
+        <button id="btn-lab-ctrl" class="dock-act alt" onclick="toggleLabDrawer()">🎛️ કંટ્રોલ</button>
+        <button class="dock-act" onclick="openAtlasModal()">📚 એટલાસ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Lab Controls Drawer (Solar Orbit / Eclipse Angle / Season Orbit) -->
+  <div id="lab-drawer">
+    <div class="sl-head">
+      <span id="drawer-title" style="color:var(--accent);">🎛️ લાઇવ બ્રહ્માંડ કંટ્રોલ</span>
+      <button class="sheet-close" onclick="toggleLabDrawer(false)">✕</button>
+    </div>
+    <div id="drawer-body"></div>
+  </div>
+
+  <!-- Single-Click Expandable FAB Menu -->
+  <div id="fab-backdrop" onclick="toggleFab(false)"></div>
+  <div id="fab-wrap">
+    <div id="fab-menu">
+      <div class="fab-zoom-row">
+        <button class="fab-item center cy" onclick="zoomStage(1.26)">🔍 +</button>
+        <button class="fab-item center cy" onclick="zoomStage(0.79)">🔎 −</button>
+        <button class="fab-item center go" onclick="fitStage(true)">◎ ફિટ</button>
+      </div>
+      <button class="fab-item hi" onclick="fabAction('auto')"><span>🪐 ઓટો-ગતિ (ઓર્બિટ)</span><span id="fab-auto-lbl">ચાલુ</span></button>
+      <button class="fab-item cy" onclick="fabAction('labels')"><span>🏷️ નામ લેબલ્સ</span><span id="fab-lbl-txt">ચાલુ</span></button>
+      <button class="fab-item go" onclick="fabAction('shop')"><span>🪙 સ્પેસ સ્ટોર & થીમ</span><span id="fab-coins-lbl">60 🪙</span></button>
+      <button class="fab-item" onclick="fabAction('missions')"><span>🎯 28 ધોરણવાઈઝ મિશન</span><span>▶</span></button>
+      <button class="fab-item" onclick="fabAction('daily')"><span>🔥 દૈનિક મિશન (+50🪙)</span><span>⭐</span></button>
+      <button class="fab-item" onclick="fabAction('quiz')"><span>🧠 20 અંતરિક્ષ & ISRO ક્વિઝ</span><span>⚡</span></button>
+      <button class="fab-item" onclick="fabAction('atlas')"><span>📚 બ્રહ્માંડ એટલાસ (60)</span><span>🔍</span></button>
+      <button class="fab-item" onclick="fabAction('sound')"><span>🔊 સાઉન્ડ</span><span id="fab-sound-lbl">ચાલુ</span></button>
+      <button class="fab-item" onclick="fabAction('home')"><span>🏠 મુખ્ય મેનુ</span><span>↩</span></button>
+    </div>
+    <button id="fab-main" aria-label="ટૂલ્સ" onclick="toggleFab()">⚡</button>
+  </div>
+
+  <!-- Deep Slide-Up Cosmic Info Sheet -->
+  <div id="info-sheet">
+    <div class="sheet-head">
+      <div>
+        <div id="sheet-title" class="sheet-title">પૃથ્વી</div>
+        <div id="sheet-sub" class="sheet-sub">Earth • સૂર્યમંડળ • ધો. 1-12</div>
+      </div>
+      <button class="sheet-close" onclick="closeInfoSheet()">✕</button>
+    </div>
+    <div id="sheet-grid" class="info-grid"></div>
+
+    <!-- Interactive Weight Calculator on Selected Planet/Moon -->
+    <div id="sheet-weight-box" class="weight-box">
+      <div style="font-weight:900; color:var(--gold);">⚖️ આ ગ્રહ/ઉપગ્રહ પર તમારું વજન કેટલું થાય?</div>
+      <div class="weight-row">
+        <span>પૃથ્વી પર વજન (kg):</span>
+        <input id="earth-weight-in" type="number" min="5" max="250" value="45" oninput="updateWeightCalc()">
+        <span id="planet-weight-out" style="font-weight:900; color:var(--green);">45.0 kg</span>
+      </div>
+    </div>
+
+    <div id="sheet-detail" class="detail-card"></div>
+    <div id="sheet-fact" class="fact-pill"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- HOME MODAL -->
+  <div id="modal-home" class="modal-overlay open">
+    <div class="modal-card">
+      <div class="hero-title">🚀 Cosmos Atlas PRO</div>
+      <div class="hero-sub">બ્રહ્માંડ યાત્રી • સૂર્યમંડળ • ગ્રહણ • ઋતુઓ • ISRO • ધો. 1 થી 12</div>
+      <div id="home-rank" class="rank-badge">🏅 પદવી: તારા પ્રવાસી</div>
+
+      <div class="stat-row">
+        <div><div class="s-lbl">મિશન લેવલ</div><div id="home-lvl" class="s-val c">1 / 28</div></div>
+        <div><div class="s-lbl">સુવર્ણ મુદ્રા</div><div id="home-coins" class="s-val g">60 🪙</div></div>
+        <div><div class="s-lbl">બ્રહ્માંડ જ્ઞાન</div><div id="home-mastery" class="s-val gr">0%</div></div>
+      </div>
+
+      <button class="mode-card c1" onclick="enterExploreMode('solar')">
+        <div>
+          <div class="m-t">🪐 ફુલ-સ્ક્રીન બ્રહ્માંડ સિમ્યુલેટર (5 લેબ)</div>
+          <div class="m-d">ડાબે-જમણે સ્ક્રોલ • પિંચ-ઝૂમ • લાઇવ ગ્રહણ, ઋતુ & વજન કેલ્ક્યુલેટર</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c2" onclick="continueMission()">
+        <div>
+          <div class="m-t">🎯 28 ધોરણવાઈઝ મિશન લેવલ્સ</div>
+          <div id="home-next-lbl" class="m-d">ધો. 1-5 → 6-8 → 9-10 → 11-12 & ISRO (લોકલ કેશ સેવ)</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c5" onclick="startDailyChallenge()">
+        <div>
+          <div class="m-t">🔥 દૈનિક અંતરિક્ષ ચેલેન્જ (+50 🪙)</div>
+          <div id="home-daily-lbl" class="m-d">આજના 5 કોસ્મિક મિશન પૂરા કરી બોનસ મુદ્રા જીતો</div>
+        </div>
+        <span>⭐</span>
+      </button>
+
+      <button class="mode-card c3" onclick="openQuizModal()">
+        <div>
+          <div class="m-t">🧠 20 બ્રહ્માંડ & ISRO મેગા ક્વિઝ</div>
+          <div class="m-d">દરેક સાચા જવાબ પર મુદ્રા + એક ક્લિકમાં લાઇવ આકૃતિ</div>
+        </div>
+        <span>⚡</span>
+      </button>
+
+      <button class="mode-card c4" onclick="openShopModal()">
+        <div>
+          <div class="m-t">🪙 સ્પેસ સ્ટોર & પ્રીમિયમ લાભ</div>
+          <div class="m-d">કમાયેલી મુદ્રાથી થીમ, 🛡️ કવચ, 💡 હિન્ટ અને ⚡ 2x બૂસ્ટર લો</div>
+        </div>
+        <span>🛍️</span>
+      </button>
+
+      <div class="nj-credit">
+        👨‍🏫 Developed by <b>Nitesh Jogal</b> • <a href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener">📲 NJ Classes App</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 28-LEVEL MISSION MAP MODAL -->
+  <div id="modal-levels" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🎯 28 ધોરણવાઈઝ મિશન</div>
+      <div class="hero-sub">ધોરણ 1 થી 12 & ISRO — દરેક લેવલ લોકલ કેશમાં સેવ થશે</div>
+      <div id="levels-container"></div>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- SPACE SHOP MODAL -->
+  <div id="modal-shop" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🪙 સ્પેસ સ્ટોર & લાભ</div>
+      <div class="hero-sub">મુદ્રા વાપરી કલરફુલ કોસ્મિક થીમ્સ અને પાવર-અપ્સ અનલોક કરો</div>
+      <div class="rank-badge" id="shop-balance">તમારી પાસે: 60 🪙</div>
+      <div id="shop-list" class="shop-grid"></div>
+      <button class="btn-sec" style="border-color:rgba(255,42,133,0.45); color:#ff7aa8;" onclick="confirmResetCache()">🗑️ લોકલ સેવ રીસેટ કરો</button>
+      <button class="btn-primary" onclick="closeAllModals()">બંધ કરો</button>
+    </div>
+  </div>
+
+  <!-- COSMOS ATLAS SEARCH MODAL -->
+  <div id="modal-atlas" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">📚 બ્રહ્માંડ એટલાસ (60 વિષયો)</div>
+      <div class="hero-sub">કોઈપણ ગ્રહ, ગ્રહણ, સ્તર કે ISRO મિશન પસંદ કરો — સીધું ઝૂમ થશે</div>
+      <div class="pill-scroll" id="atlas-tabs"></div>
+      <input id="atlas-search" type="text" placeholder="🔍 શનિ, સૂર્યગ્રહણ, ઓઝોન, બ્લેક હોલ, ચંદ્રયાન-3..." oninput="renderAtlasList()">
+      <div id="atlas-list"></div>
+      <button class="btn-sec" onclick="closeAllModals()">🪐 બ્રહ્માંડ પર પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div id="modal-quiz" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🧠 બ્રહ્માંડ & ISRO ક્વિઝ</div>
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:var(--accent); margin:8px 0;">
+        <span id="q-prog">પ્રશ્ન 1 / 20</span>
+        <span id="q-score">સ્કોર: 0</span>
+      </div>
+      <div id="q-text" style="font-size:0.93rem; font-weight:900; text-align:left; line-height:1.45;"></div>
+      <div id="q-opts" class="q-opts"></div>
+      <div id="q-fb" class="fact-pill" style="display:none; text-align:left; margin-top:10px;"></div>
+      <button id="q-see-btn" class="btn-sec" style="display:none; border-color:var(--gold); color:var(--gold);" onclick="seeQuizTarget()">👁️ બ્રહ્માંડમાં લાઇવ જુઓ</button>
+      <button id="q-next-btn" class="btn-primary" style="display:none;" onclick="nextQuiz()">આગળનો પ્રશ્ન ▶</button>
+      <button id="q-restart-btn" class="btn-primary" style="display:none;" onclick="openQuizModal()">🔄 ફરીથી રમો</button>
+      <button class="btn-sec" onclick="closeAllModals()">બંધ કરો</button>
+    </div>
+  </div>
+
+  <!-- MISSION WIN MODAL -->
+  <div id="modal-win" class="modal-overlay">
+    <div class="modal-card">
+      <div id="win-stars" class="stars-big">⭐⭐⭐</div>
+      <div id="win-title" class="hero-title">મિશન સફળ!</div>
+      <div id="win-sub" class="hero-sub">તમારી પ્રગતિ લોકલ કેશમાં સેવ થઈ ગઈ છે!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">મળેલી મુદ્રા</div><div id="win-coins" class="s-val g">+45 🪙</div></div>
+        <div><div class="s-lbl">ચોકસાઈ</div><div id="win-acc" class="s-val gr">100%</div></div>
+        <div><div class="s-lbl">XP બોનસ</div><div id="win-xp" class="s-val c">+60</div></div>
+      </div>
+      <button id="btn-next-lvl" class="btn-primary">આગળનું મિશન ▶</button>
+      <button class="btn-sec" onclick="openShopModal()">🛍️ મુદ્રા વાપરો (સ્પેસ સ્ટોર)</button>
+      <button class="btn-sec" onclick="openLevelModal()">🎯 તમામ 28 મિશન</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="modal-over" class="modal-overlay">
+    <div class="modal-card">
+      <div style="font-size:2.3rem;">☄️</div>
+      <div class="hero-title">લાઇફ પૂરી થઈ ગઈ!</div>
+      <div class="hero-sub">સ્પેસ સ્ટોરમાંથી 🛡️ કવચ લઈને ફરી પ્રયાસ કરો!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">કમાયેલી મુદ્રા</div><div id="over-coins" class="s-val g">+0 🪙</div></div>
+        <div><div class="s-lbl">સાચા જવાબ</div><div id="over-ok" class="s-val gr">0</div></div>
+        <div><div class="s-lbl">બેસ્ટ સ્ટ્રીક</div><div id="over-streak" class="s-val c">0x</div></div>
+      </div>
+      <button id="btn-retry-lvl" class="btn-primary">🔄 ફરીથી પ્રયાસ કરો</button>
+      <button class="btn-sec" onclick="openShopModal()">🛡️ સ્પેસ સ્ટોર ખોલો</button>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 મુખ્ય મેનુ</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== PART 5/12: COLORFUL COSMIC SVG GENERATORS A (SOLAR, ECLIPSE, SEASONS) =====
+    const SVG_VIEWS = {
+      solar:     { w: 1320, h: 600, title: '🪐 લાઇવ સૂર્યમંડળ' },
+      eclipse:   { w: 920,  h: 600, title: '🌑 ગ્રહણ & ચંદ્ર કળા લેબ' },
+      seasons:   { w: 920,  h: 600, title: '🌍 ઋતુ પરિવર્તન & અક્ષીય નમન' },
+      layers:    { w: 980,  h: 620, title: '🔥 સૂર્ય & પૃથ્વીના સ્તરો' },
+      deepspace: { w: 1080, h: 640, title: '🚀 તારા, તારામંડળ & ISRO' }
+    };
+
+    // Dynamic Panoramic Solar System (Wide 1320px for smooth left-right scrolling!)
+    function buildSolarSVG(phase = 0) {
+      // Gentle realistic orbital bob/drift along sweeping curved arcs
+      const dy = (spd, amp) => Math.sin(phase * spd) * amp;
+      const pMer = { x: 210, y: 315 + dy(2.6, 22) };
+      const pVen = { x: 285, y: 270 + dy(1.9, 26) };
+      const pEar = { x: 375, y: 318 + dy(1.4, 28) };
+      const pMoo = { x: pEar.x + Math.cos(phase * 3.5) * 36, y: pEar.y + Math.sin(phase * 3.5) * 26 };
+      const pMar = { x: 470, y: 262 + dy(1.1, 24) };
+      const pJup = { x: 650, y: 306 + dy(0.7, 22) };
+      const pSat = { x: 825, y: 272 + dy(0.55, 24) };
+      const pUra = { x: 985, y: 322 + dy(0.42, 20) };
+      const pNep = { x: 1110, y: 276 + dy(0.32, 20) };
+      const pPlu = { x: 1218, y: 332 + dy(0.25, 16) };
+      const pCom = { x: 925 + Math.cos(phase * 0.6) * 28, y: 128 + Math.sin(phase * 0.6) * 14 };
+
+      // Store dynamic coordinates so pins stay perfectly locked to planets
+      const coords = {
+        sol_sun: { x: 64, y: 300 }, sol_mercury: pMer, sol_venus: pVen,
+        sol_earth: pEar, sol_moon: pMoo, sol_mars: pMar,
+        sol_asteroid: { x: 545, y: 214 }, sol_jupiter: pJup, sol_saturn: pSat,
+        sol_uranus: pUra, sol_neptune: pNep, sol_pluto: pPlu,
+        sol_kuiper: { x: 1235, y: 196 }, sol_comet: pCom
+      };
+
+      // Generate Asteroid Belt & Kuiper Belt dots deterministically
+      let asteroids = '';
+      for (let i = 0; i < 65; i++) {
+        const ang = -0.62 + (i / 65) * 1.24;
+        const rad = 528 + ((i * 37) % 34);
+        const ax = Math.cos(ang) * rad + 20;
+        const ay = 300 + Math.sin(ang) * (rad * 0.68);
+        const r = 1.4 + (i % 3) * 0.8;
+        asteroids += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${r}" fill="#b8a898" opacity="0.72"/>`;
+      }
+      let kuiper = '';
+      for (let i = 0; i < 75; i++) {
+        const ang = -0.45 + (i / 75) * 0.9;
+        const rad = 1190 + ((i * 43) % 72);
+        const kx = Math.cos(ang) * rad;
+        const ky = 300 + Math.sin(ang) * (rad * 0.52);
+        kuiper += `<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="${1.3 + (i % 2)}" fill="#7ee8ff" opacity="0.58"/>`;
+      }
+
+      const svg = `<svg viewBox="0 0 1320 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunG" cx="35%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#fffce0"/><stop offset="42%" stop-color="#ffbb00"/>
+            <stop offset="78%" stop-color="#ff5500"/><stop offset="100%" stop-color="#ff2200" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="merG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#d8d4cc"/><stop offset="100%" stop-color="#6b645c"/></radialGradient>
+          <radialGradient id="venG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe59e"/><stop offset="60%" stop-color="#e39c44"/><stop offset="100%" stop-color="#8c4814"/></radialGradient>
+          <radialGradient id="earG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#5cd6ff"/><stop offset="60%" stop-color="#1a75ff"/><stop offset="100%" stop-color="#072866"/></radialGradient>
+          <radialGradient id="marG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff8c66"/><stop offset="60%" stop-color="#d94426"/><stop offset="100%" stop-color="#6e170a"/></radialGradient>
+          <linearGradient id="jupG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d9b38c"/><stop offset="22%" stop-color="#f7e4c8"/><stop offset="44%" stop-color="#c97d4b"/>
+            <stop offset="64%" stop-color="#f2d6b3"/><stop offset="82%" stop-color="#b86b3e"/><stop offset="100%" stop-color="#6e3c22"/>
+          </linearGradient>
+          <linearGradient id="satG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5e3b3"/><stop offset="50%" stop-color="#d9b468"/><stop offset="100%" stop-color="#87662c"/>
+          </linearGradient>
+          <radialGradient id="uraG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#b8ffff"/><stop offset="65%" stop-color="#4fd6e8"/><stop offset="100%" stop-color="#156b85"/></radialGradient>
+          <radialGradient id="nepG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#6ba8ff"/><stop offset="65%" stop-color="#2457d6"/><stop offset="100%" stop-color="#0c1d6b"/></radialGradient>
+          <linearGradient id="comTail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f2fe" stop-opacity="0.9"/><stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/></linearGradient>
+        </defs>
+
+        <!-- Sweeping Orbital Path Arcs -->
+        <g fill="none" stroke="rgba(140, 210, 255, 0.2)" stroke-width="1.3" stroke-dasharray="5 5">
+          <ellipse cx="10" cy="300" rx="200" ry="155"/><ellipse cx="10" cy="300" rx="278" ry="205"/>
+          <ellipse cx="10" cy="300" rx="366" ry="255"/><ellipse cx="10" cy="300" rx="462" ry="298"/>
+          <ellipse cx="10" cy="300" rx="642" ry="370"/><ellipse cx="10" cy="300" rx="816" ry="430"/>
+          <ellipse cx="10" cy="300" rx="976" ry="485"/><ellipse cx="10" cy="300" rx="1102" ry="525"/>
+          <ellipse cx="10" cy="300" rx="1210" ry="560"/>
+        </g>
+
+        <!-- Asteroid Belt & Kuiper Belt -->
+        <g>${asteroids}</g>
+        <g>${kuiper}</g>
+        <text x="545" y="102" text-anchor="middle" fill="#c9baaa" font-size="12" font-weight="800" opacity="0.82">☄️ લઘુગ્રહ પટ્ટો (Asteroid Belt)</text>
+        <text x="1225" y="95" text-anchor="middle" fill="#7ee8ff" font-size="12" font-weight="800" opacity="0.82">❄️ ક્યુપર પટ્ટો (Kuiper Belt)</text>
+
+        <!-- Blazing Sun on Left Edge -->
+        <circle cx="-10" cy="300" r="178" fill="url(#sunG)" opacity="0.55"/>
+        <circle cx="-10" cy="300" r="134" fill="url(#sunG)"/>
+        <path d="M 118 242 Q 154 226 144 268 M 114 358 Q 148 378 134 338" fill="none" stroke="#ffae00" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
+
+        <!-- 1. Mercury -->
+        <circle cx="${pMer.x}" cy="${pMer.y}" r="11" fill="url(#merG)" stroke="#eee" stroke-width="0.8"/>
+        <circle cx="${pMer.x - 3}" cy="${pMer.y - 2}" r="2.2" fill="#524c46" opacity="0.6"/>
+
+        <!-- 2. Venus -->
+        <circle cx="${pVen.x}" cy="${pVen.y}" r="17" fill="url(#venG)" stroke="#ffe8a6" stroke-width="1"/>
+        <path d="M ${pVen.x - 13} ${pVen.y - 3} Q ${pVen.x} ${pVen.y - 9} ${pVen.x + 13} ${pVen.y - 2}" fill="none" stroke="#fff3c4" stroke-width="2" opacity="0.45"/>
+
+        <!-- 3. Earth + Orbiting Moon -->
+        <circle cx="${pEar.x}" cy="${pEar.y}" r="36" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="${pEar.x}" cy="${pEar.y}" r="20" fill="url(#earG)" stroke="#8aeaff" stroke-width="1.4"/>
+        <!-- Earth Continents -->
+        <path d="M ${pEar.x - 10} ${pEar.y - 8} Q ${pEar.x - 2} ${pEar.y - 12} ${pEar.x + 4} ${pEar.y - 4} Q ${pEar.x - 1} ${pEar.y + 4} ${pEar.x - 10} ${pEar.y + 1} Z
+                 M ${pEar.x + 5} ${pEar.y + 2} Q ${pEar.x + 13} ${pEar.y + 1} ${pEar.x + 11} ${pEar.y + 10} Q ${pEar.x + 4} ${pEar.y + 10} ${pEar.x + 5} ${pEar.y + 2} Z"
+              fill="#22e07a" opacity="0.88"/>
+        <!-- Moon -->
+        <circle cx="${pMoo.x.toFixed(1)}" cy="${pMoo.y.toFixed(1)}" r="6.5" fill="#e6e9f0" stroke="#99a3b8" stroke-width="1"/>
+
+        <!-- 4. Mars -->
+        <circle cx="${pMar.x}" cy="${pMar.y}" r="15" fill="url(#marG)" stroke="#ffad94" stroke-width="1"/>
+        <ellipse cx="${pMar.x}" cy="${pMar.y - 12}" rx="5" ry="2.2" fill="#fff" opacity="0.85"/>
+
+        <!-- 5. Jupiter (Largest Planet with Bands & Great Red Spot) -->
+        <circle cx="${pJup.x}" cy="${pJup.y}" r="48" fill="url(#jupG)" stroke="#ffe0bd" stroke-width="1.4"/>
+        <ellipse cx="${pJup.x + 16}" cy="${pJup.y + 14}" rx="12" ry="7" fill="#d94426" stroke="#ff9c7a" stroke-width="1.2" opacity="0.9"/>
+
+        <!-- 6. Saturn (Back Rings + Planet + Front Rings) -->
+        <g transform="translate(${pSat.x}, ${pSat.y}) rotate(-18)">
+          <ellipse cx="0" cy="0" rx="76" ry="20" fill="none" stroke="#f0d394" stroke-width="10" opacity="0.72"/>
+          <ellipse cx="0" cy="0" rx="64" ry="15" fill="none" stroke="#b88e44" stroke-width="4" opacity="0.65"/>
+          <circle cx="0" cy="0" r="37" fill="url(#satG)" stroke="#fff0c4" stroke-width="1.2"/>
+          <path d="M -76 0 A 76 20 0 0 0 76 0" fill="none" stroke="#ffe7a8" stroke-width="9" opacity="0.86"/>
+        </g>
+
+        <!-- 7. Uranus (98-deg Tilted Ring!) -->
+        <g transform="translate(${pUra.x}, ${pUra.y}) rotate(78)">
+          <ellipse cx="0" cy="0" rx="38" ry="9" fill="none" stroke="#a6f7ff" stroke-width="2.4" opacity="0.72"/>
+          <circle cx="0" cy="0" r="24" fill="url(#uraG)" stroke="#d4fdff" stroke-width="1.2"/>
+          <path d="M -38 0 A 38 9 0 0 0 38 0" fill="none" stroke="#d4fdff" stroke-width="2.4" opacity="0.85"/>
+        </g>
+
+        <!-- 8. Neptune -->
+        <circle cx="${pNep.x}" cy="${pNep.y}" r="23" fill="url(#nepG)" stroke="#99c7ff" stroke-width="1.2"/>
+        <ellipse cx="${pNep.x - 6}" cy="${pNep.y + 5}" rx="7" ry="4" fill="#102b8c" opacity="0.75"/>
+
+        <!-- 9. Pluto (Dwarf Planet) -->
+        <circle cx="${pPlu.x}" cy="${pPlu.y}" r="8" fill="#d9c0a8" stroke="#fff" stroke-width="0.9"/>
+
+        <!-- Halley's Comet with Glowing Tail pointing away from Sun -->
+        <g transform="translate(${pCom.x.toFixed(1)}, ${pCom.y.toFixed(1)}) rotate(-12)">
+          <path d="M 0 -8 L 118 -24 L 110 18 L 0 8 Z" fill="url(#comTail)"/>
+          <circle cx="0" cy="0" r="9" fill="#e0fbff" stroke="#00f2fe" stroke-width="2"/>
+        </g>
+
+        <!-- Zone Divider Guides -->
+        <text x="335" y="556" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="900">◄ આંતરિક ખડકાળ ગ્રહો (Terrestrial) ►</text>
+        <text x="895" y="556" text-anchor="middle" fill="#00f2fe" font-size="13" font-weight="900">◄ બાહ્ય વાયુમય મહાકાય ગ્રહો (Gas &amp; Ice Giants) ►</text>
+      </svg>`;
+      return { svg, coords };
+    }
+
+    // Dynamic Interactive Earth–Moon–Sun Eclipse & 8 Moon Phases Lab
+    function buildEclipseSVG(moonAngleDeg = 180) {
+      const sunX = 118, sunY = 310;
+      const earX = 530, earY = 310, orbitR = 192;
+      const rad = (moonAngleDeg * Math.PI) / 180;
+      const mooX = earX + Math.cos(rad) * orbitR;
+      const mooY = earY + Math.sin(rad) * orbitR;
+
+      // Determine exact astronomical event & Moon phase
+      const norm = ((moonAngleDeg % 360) + 360) % 360;
+      const isSolarEclipse = Math.abs(norm - 180) <= 10;
+      const isLunarEclipse = norm <= 10 || norm >= 350;
+
+      let phaseName = 'અમાસ (New Moon)';
+      let eventBadge = '🌙 સામાન્ય કક્ષા સ્થિતિ';
+      let eventCol = '#00f2fe';
+      if (isSolarEclipse) { phaseName = 'અમાસ — સૂર્યગ્રહણ!'; eventBadge = '🌑 પૂર્ણ સૂર્યગ્રહણ (Solar Eclipse) — ચંદ્ર વચ્ચે!'; eventCol = '#ffd700'; }
+      else if (isLunarEclipse) { phaseName = 'પૂનમ — ચંદ્રગ્રહણ!'; eventBadge = '🌕 પૂર્ણ ચંદ્રગ્રહણ (Blood Moon) — પૃથ્વી વચ્ચે!'; eventCol = '#ff4d6d'; }
+      else if (norm > 10 && norm < 80) phaseName = 'વદ પક્ષ (Waning Gibbous)';
+      else if (norm >= 80 && norm <= 100) phaseName = 'વદ અષ્ટમી (Third Quarter)';
+      else if (norm > 100 && norm < 170) phaseName = 'વદ કળા (Waning Crescent)';
+      else if (norm > 190 && norm < 260) phaseName = 'સુદ બીજ-ચોથ (Waxing Crescent)';
+      else if (norm >= 260 && norm <= 280) phaseName = 'સુદ અષ્ટમી (First Quarter)';
+      else if (norm > 280 && norm < 350) phaseName = 'સુદ તેરસ (Waxing Gibbous)';
+
+      // Mini Phase View (How Moon looks from Earth)
+      // Fraction illuminated: 0 at 180° (New Moon), 1 at 0° (Full Moon)
+      const illum = (1 + Math.cos(rad)) / 2;
+      const phaseCx = 790, phaseCy = 104, pr = 36;
+      const rxTerm = Math.abs(Math.cos(rad)) * pr;
+      const rightLit = norm > 180;
+      const litColor = isLunarEclipse ? '#d93829' : '#fff8d6';
+      let phasePath = '';
+      if (illum < 0.03) {
+        phasePath = `<circle cx="${phaseCx}" cy="${phaseCy}" r="${pr}" fill="#141a30" stroke="#ffd700" stroke-width="2"/>`;
+      } else if (illum > 0.97) {
+        phasePath = `<circle cx="${phaseCx}" cy="${phaseCy}" r="${pr}" fill="${litColor}" stroke="#fff" stroke-width="1.5"/>`;
+      } else {
+        const s1 = rightLit ? 1 : 0;
+        const s2 = illum > 0.5 ? (rightLit ? 1 : 0) : (rightLit ? 0 : 1);
+        phasePath = `<circle cx="${phaseCx}" cy="${phaseCy}" r="${pr}" fill="#141a30" stroke="#4c5c85" stroke-width="1.5"/>
+          <path d="M ${phaseCx} ${phaseCy - pr} A ${pr} ${pr} 0 0 ${s1} ${phaseCx} ${phaseCy + pr} A ${rxTerm.toFixed(1)} ${pr} 0 0 ${s2} ${phaseCx} ${phaseCy - pr} Z" fill="${litColor}"/>`;
+      }
+
+      // Dynamic Shadow Cones (Umbra & Penumbra)
+      let shadows = '';
+      if (isSolarEclipse) {
+        // Moon casts dark Umbra & soft Penumbra onto Earth
+        shadows = `
+          <polygon points="${mooX},${mooY - 17} ${earX + 10},${earY - 56} ${earX + 10},${earY + 56} ${mooX},${mooY + 17}" fill="rgba(184,77,255,0.22)"/>
+          <polygon points="${mooX},${mooY - 17} ${earX - 36},${earY - 6} ${earX - 36},${earY + 6} ${mooX},${mooY + 17}" fill="rgba(2,4,14,0.92)" stroke="#ffd700" stroke-width="1.2"/>
+          <circle cx="${earX - 42}" cy="${earY}" r="9" fill="#000" stroke="#ffd700" stroke-width="2"/>`;
+      } else {
+        // Earth always casts Umbra & Penumbra to the right (away from Sun)
+        shadows = `
+          <polygon points="${earX},${earY - 46} 890,${earY - 115} 890,${earY + 115} ${earX},${earY + 46}" fill="rgba(184,77,255,0.14)"/>
+          <polygon points="${earX},${earY - 46} 825,${earY - 14} 825,${earY + 14} ${earX},${earY + 46}" fill="rgba(4,6,18,0.82)" stroke="rgba(255,77,109,0.5)" stroke-width="1.2"/>`;
+      }
+
+      const svg = `<svg viewBox="0 0 920 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ecSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe0"/><stop offset="55%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#ff3300" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ecEar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38d9ff"/><stop offset="48%" stop-color="#1765d6"/><stop offset="52%" stop-color="#081330"/><stop offset="100%" stop-color="#050816"/></linearGradient>
+        </defs>
+
+        <!-- Sunlight Parallel Rays from Sun -->
+        <g stroke="#ffd700" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.45">
+          <line x1="205" y1="220" x2="860" y2="220"/><line x1="205" y1="265" x2="860" y2="265"/>
+          <line x1="205" y1="310" x2="860" y2="310"/><line x1="205" y1="355" x2="860" y2="355"/>
+          <line x1="205" y1="400" x2="860" y2="400"/>
+        </g>
+
+        <!-- Live Event Banner inside Stage -->
+        <rect x="24" y="20" width="610" height="44" rx="14" fill="rgba(10,16,40,0.88)" stroke="${eventCol}" stroke-width="1.8"/>
+        <text x="329" y="48" text-anchor="middle" fill="${eventCol}" font-size="16" font-weight="900">${eventBadge}</text>
+
+        <!-- Mini Telescope View of Live Moon Phase -->
+        <rect x="692" y="20" width="196" height="162" rx="18" fill="rgba(10,16,40,0.9)" stroke="#00f2fe" stroke-width="1.6"/>
+        <text x="790" y="46" text-anchor="middle" fill="#00f2fe" font-size="12.5" font-weight="900">🔭 પૃથ્વી પરથી ચંદ્રનું દ્રશ્ય</text>
+        ${phasePath}
+        <text x="790" y="166" text-anchor="middle" fill="#ffd700" font-size="12" font-weight="900">${phaseName}</text>
+
+        <!-- Shadow Cones (Umbra & Penumbra) -->
+        ${shadows}
+
+        <!-- Sun -->
+        <circle cx="${sunX}" cy="${sunY}" r="96" fill="url(#ecSun)" opacity="0.65"/>
+        <circle cx="${sunX}" cy="${sunY}" r="70" fill="url(#ecSun)"/>
+        <text x="${sunX}" y="${sunY + 95}" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="900">☀️ સૂર્ય (Sun)</text>
+
+        <!-- Moon Orbit Ring with 4 Key Phase Positions -->
+        <circle cx="${earX}" cy="${earY}" r="${orbitR}" fill="none" stroke="rgba(0,242,254,0.45)" stroke-width="2" stroke-dasharray="7 5"/>
+        <text x="${earX - orbitR}" y="${earY - 26}" text-anchor="middle" fill="#ffd700" font-size="11.5" font-weight="800">અમાસ / સૂર્યગ્રહણ</text>
+        <text x="${earX + orbitR}" y="${earY - 26}" text-anchor="middle" fill="#ff6b8b" font-size="11.5" font-weight="800">પૂનમ / ચંદ્રગ્રહણ</text>
+        <text x="${earX}" y="${earY - orbitR - 14}" text-anchor="middle" fill="#9eb1cf" font-size="11.5" font-weight="800">સુદ અષ્ટમી (90°)</text>
+        <text x="${earX}" y="${earY + orbitR + 24}" text-anchor="middle" fill="#9eb1cf" font-size="11.5" font-weight="800">વદ અષ્ટમી (270°)</text>
+
+        <!-- Earth (Day Left / Night Right) -->
+        <circle cx="${earX}" cy="${earY}" r="46" fill="url(#ecEar)" stroke="#6beeff" stroke-width="2"/>
+        <path d="M ${earX - 24} ${earY - 18} Q ${earX - 6} ${earY - 26} ${earX - 2} ${earY - 4} Q ${earX - 18} ${earY + 8} ${earX - 28} ${earY - 4} Z" fill="#00e676" opacity="0.82"/>
+        <text x="${earX}" y="${earY + 68}" text-anchor="middle" fill="#00f2fe" font-size="14.5" font-weight="900">🌍 પૃથ્વી (Earth)</text>
+
+        <!-- Live Orbiting Moon -->
+        <circle cx="${mooX.toFixed(1)}" cy="${mooY.toFixed(1)}" r="19" fill="${isLunarEclipse ? '#d93829' : '#e8ecf5'}" stroke="${isSolarEclipse ? '#ffd700' : '#ffffff'}" stroke-width="2.2"/>
+        <circle cx="${(mooX - 5).toFixed(1)}" cy="${(mooY - 4).toFixed(1)}" r="4" fill="rgba(0,0,0,0.22)"/>
+        <circle cx="${(mooX + 6).toFixed(1)}" cy="${(mooY + 5).toFixed(1)}" r="3" fill="rgba(0,0,0,0.2)"/>
+      </svg>`;
+
+      const coords = {
+        ec_sun: { x: sunX, y: sunY },
+        ec_solar: { x: earX - orbitR, y: earY },
+        ec_umbra: { x: 645, y: 310 },
+        ec_penumbra: { x: 690, y: 245 },
+        ec_earth: { x: earX, y: earY },
+        ec_lunar: { x: earX + orbitR, y: earY },
+        ec_waxing: { x: earX, y: earY - orbitR },
+        ec_waning: { x: earX, y: earY + orbitR }
+      };
+      return { svg, coords, phaseName, isSolarEclipse, isLunarEclipse };
+    }
+
+     // Dynamic Earth 23.5° Axial Tilt & 4 Seasons Lab
+    function buildSeasonsSVG(seasonDeg = 180) {
+      const cx = 460, cy = 305, rx = 295, ry = 172;
+      const rad = (seasonDeg * Math.PI) / 180;
+      const ex = cx + Math.cos(rad) * rx;
+      const ey = cy + Math.sin(rad) * ry;
+      const norm = ((seasonDeg % 360) + 360) % 360;
+
+      let seasonLabel = '☀️ 21 જૂન: ઉનાળુ અયન (ઉત્તર ગોળાર્ધમાં સૌથી લાંબો દિવસ)';
+      if (norm >= 145 && norm <= 215) seasonLabel = '☀️ 21 જૂન: ઉનાળુ અયન (ભારતમાં ઉનાળો • કર્કવૃત્ત પર સીધો સૂર્ય)';
+      else if (norm > 215 && norm < 325) seasonLabel = '🍂 23 સપ્ટેમ્બર: શરદ સંપાત (સમગ્ર પૃથ્વી પર 12 કલાક દિવસ = રાત)';
+      else if (norm >= 325 || norm <= 35) seasonLabel = '❄️ 22 ડિસેમ્બર: શિયાળુ અયન (ભારતમાં શિયાળો • મકરવૃત્ત પર સીધો સૂર્ય)';
+      else seasonLabel = '🌸 21 માર્ચ: વસંત સંપાત (સમગ્ર પૃથ્વી પર 12 કલાક દિવસ = રાત)';
+
+      const drawTiltedEarth = (x, y, r, active = false) => `
+        <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          <circle cx="0" cy="0" r="${r}" fill="#1a75ff" stroke="${active ? '#ffd700' : '#6beeff'}" stroke-width="${active ? 3 : 1.6}"/>
+          <path d="M ${-r*0.55} ${-r*0.35} Q 0 ${-r*0.65} ${r*0.4} ${-r*0.15} Q 0 ${r*0.2} ${-r*0.5} ${r*0.1} Z" fill="#00e676" opacity="0.82"/>
+          <!-- Constant 23.5 deg Tilted Axis (North Pole pointing upper-right) -->
+          <line x1="${-r*0.52}" y1="${r*1.22}" x2="${r*0.52}" y2="${-r*1.22}" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Equator Tilted Line -->
+          <line x1="${-r*0.92}" y1="${-r*0.38}" x2="${r*0.92}" y2="${r*0.38}" stroke="#ff6b9d" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="${r*0.62}" y="${-r*1.12}" fill="#ffd700" font-size="11" font-weight="900">N</text>
+        </g>`;
+
+      const svg = `<svg viewBox="0 0 920 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="seSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffce0"/><stop offset="55%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#ff4400" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <rect x="28" y="18" width="864" height="44" rx="14" fill="rgba(10,16,40,0.88)" stroke="#00ffaa" stroke-width="1.6"/>
+        <text x="460" y="46" text-anchor="middle" fill="#00ffaa" font-size="15" font-weight="900">${seasonLabel}</text>
+
+        <!-- Elliptical Orbit -->
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="rgba(0,242,254,0.45)" stroke-width="2.4" stroke-dasharray="8 6"/>
+
+        <!-- Central Glowing Sun -->
+        <circle cx="${cx}" cy="${cy}" r="88" fill="url(#seSun)" opacity="0.72"/>
+        <circle cx="${cx}" cy="${cy}" r="58" fill="url(#seSun)"/>
+        <text x="${cx}" y="${cy + 78}" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="900">☀️ સૂર્ય (23.5° અક્ષીય નમન)</text>
+
+        <!-- 4 Cardinal Season Ghost Markers -->
+        ${drawTiltedEarth(cx - rx, cy, 24, false)}
+        ${drawTiltedEarth(cx + rx, cy, 24, false)}
+        ${drawTiltedEarth(cx, cy - ry, 24, false)}
+        ${drawTiltedEarth(cx, cy + ry, 24, false)}
+
+        <text x="${cx - rx}" y="${cy + 50}" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="900">21 જૂન • ઉનાળુ અયન</text>
+        <text x="${cx + rx}" y="${cy + 50}" text-anchor="middle" fill="#6beeff" font-size="13" font-weight="900">22 ડિસેમ્બર • શિયાળુ અયન</text>
+        <text x="${cx}" y="${cy - ry - 38}" text-anchor="middle" fill="#ff9f43" font-size="13" font-weight="900">23 સપ્ટેમ્બર • શરદ સંપાત</text>
+        <text x="${cx}" y="${cy + ry + 54}" text-anchor="middle" fill="#00ffaa" font-size="13" font-weight="900">21 માર્ચ • વસંત સંપાત</text>
+
+        <!-- Active Moving Earth with Sunlight Beam -->
+        <line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 4" opacity="0.75"/>
+        ${drawTiltedEarth(ex, ey, 34, true)}
+      </svg>`;
+
+      const coords = {
+        se_summer: { x: cx - rx, y: cy },
+        se_winter: { x: cx + rx, y: cy },
+        se_autumn: { x: cx, y: cy - ry },
+        se_spring: { x: cx, y: cy + ry },
+        se_tilt: { x: cx, y: cy },
+        se_daynight: { x: ex, y: ey }
+      };
+      return { svg, coords, seasonLabel };
+    }
+        // ===== PART 6/12: COLORFUL COSMIC SVG GENERATORS B (LAYERS + DEEPSPACE/ISRO) =====
+    function buildLayersSVG() {
+      return `<svg viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lyCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ffea55"/></radialGradient>
+          <radialGradient id="lyRad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#ff5e00"/></radialGradient>
+          <radialGradient id="lyConv" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff4800"/><stop offset="100%" stop-color="#b81d00"/></radialGradient>
+        </defs>
+
+        <!-- Dual Panel Cards -->
+        <rect x="16" y="16" width="462" height="588" rx="22" fill="rgba(255,140,0,0.05)" stroke="rgba(255,200,0,0.34)" stroke-width="1.6"/>
+        <rect x="502" y="16" width="462" height="588" rx="22" fill="rgba(0,242,254,0.05)" stroke="rgba(0,242,254,0.34)" stroke-width="1.6"/>
+        <text x="247" y="48" text-anchor="middle" fill="#ffd700" font-size="16" font-weight="900">☀️ સૂર્યની આંતરિક &amp; બાહ્ય રચના</text>
+        <text x="733" y="48" text-anchor="middle" fill="#00f2fe" font-size="16" font-weight="900">🌍 પૃથ્વીનું અંતરાળ &amp; વાતાવરણના 5 સ્તરો</text>
+
+        <!-- LEFT PANEL: SUN CUTAWAY (Center 247, 330) -->
+        <!-- Corona Outer Halo -->
+        <circle cx="247" cy="330" r="206" fill="rgba(255, 220, 90, 0.14)" stroke="#ffe066" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <!-- Chromosphere -->
+        <circle cx="247" cy="330" r="172" fill="#ff2a55" opacity="0.72"/>
+        <!-- Photosphere (Visible Surface) -->
+        <circle cx="247" cy="330" r="158" fill="#ff9900" stroke="#fff3b0" stroke-width="2.2"/>
+        <!-- Cutaway Wedge (Top-Right Quarter Exposed) -->
+        <!-- Convective Zone -->
+        <path d="M 247 330 L 247 172 A 158 158 0 0 1 405 330 Z" fill="url(#lyConv)" stroke="#ffd700" stroke-width="1.5"/>
+        <!-- Radiative Zone -->
+        <path d="M 247 330 L 247 224 A 106 106 0 0 1 353 330 Z" fill="url(#lyRad)" stroke="#fff3b0" stroke-width="1.5"/>
+        <!-- Nuclear Fusion Core -->
+        <path d="M 247 330 L 247 278 A 52 52 0 0 1 299 330 Z" fill="url(#lyCore)" stroke="#fff" stroke-width="2"/>
+        <!-- Solar Prominence Loop & Dark Sunspots -->
+        <path d="M 96 286 C 48 242 66 196 122 222" fill="none" stroke="#ff5522" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="176" cy="382" r="11" fill="#3a0d04" stroke="#ffae00" stroke-width="2"/>
+        <circle cx="196" cy="400" r="6" fill="#3a0d04" stroke="#ffae00" stroke-width="1.5"/>
+
+        <!-- RIGHT PANEL: EARTH INTERIOR + 5 ATMOSPHERIC SHELLS (Center 733, 345) -->
+        <!-- 5. Exosphere -->
+        <circle cx="733" cy="345" r="218" fill="rgba(184,77,255,0.08)" stroke="#b84dff" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <!-- 4. Thermosphere (Aurora & ISS) -->
+        <circle cx="733" cy="345" r="186" fill="rgba(0,255,170,0.09)" stroke="#00ffaa" stroke-width="1.5"/>
+        <!-- 3. Mesosphere (Meteors Burn) -->
+        <circle cx="733" cy="345" r="156" fill="rgba(79,172,254,0.12)" stroke="#4facfe" stroke-width="1.5"/>
+        <!-- 2. Stratosphere (Ozone Shield Ring) -->
+        <circle cx="733" cy="345" r="130" fill="rgba(0,242,254,0.16)" stroke="#00f2fe" stroke-width="2.4"/>
+        <!-- 1. Troposphere (Weather & Clouds) -->
+        <circle cx="733" cy="345" r="106" fill="rgba(120,220,255,0.22)" stroke="#a8f6ff" stroke-width="1.5"/>
+
+        <!-- Earth Crust & Oceans -->
+        <circle cx="733" cy="345" r="88" fill="#1765d6" stroke="#22e07a" stroke-width="4"/>
+        <!-- Cutaway Interior (Bottom-Right Quarter) -->
+        <!-- Mantle -->
+        <path d="M 733 345 L 821 345 A 88 88 0 0 1 733 433 Z" fill="#e64d19" stroke="#ffd700" stroke-width="1.4"/>
+        <!-- Outer Liquid Core -->
+        <path d="M 733 345 L 785 345 A 52 52 0 0 1 733 397 Z" fill="#ffae00" stroke="#fff3b0" stroke-width="1.4"/>
+        <!-- Inner Solid Iron Core -->
+        <path d="M 733 345 L 758 345 A 25 25 0 0 1 733 370 Z" fill="#fffce0" stroke="#fff" stroke-width="1.6"/>
+
+        <!-- Visual Atmospheric Icons: Satellite, Meteor, Ozone Shield, Cloud -->
+        <rect x="850" y="156" width="16" height="10" rx="2" fill="#ffd700"/><line x1="836" y1="161" x2="880" y2="161" stroke="#00f2fe" stroke-width="3"/>
+        <path d="M 596 244 L 622 264" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function buildDeepSpaceSVG() {
+      return `<svg viewBox="0 0 1080 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="dsNeb" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff55b8"/><stop offset="55%" stop-color="#7c3aed" stop-opacity="0.72"/><stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/></radialGradient>
+          <radialGradient id="dsSup" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#ff2a85" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- TOP BAND: LIFE CYCLE OF A STAR -->
+        <rect x="16" y="16" width="1048" height="296" rx="22" fill="rgba(184,77,255,0.05)" stroke="rgba(184,77,255,0.34)" stroke-width="1.6"/>
+        <text x="540" y="46" text-anchor="middle" fill="#e6c4ff" font-size="16" font-weight="900">✨ તારાનું જીવનચક્ર (નિહારિકા → સુપરનોવા → બ્લેક હોલ)</text>
+
+        <!-- Flow Arrows -->
+        <g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="6 4">
+          <path d="M 164 166 L 284 114 L 510 114 L 748 114 L 930 114"/>
+          <path d="M 164 166 L 284 234 L 510 234 L 748 234 L 930 234"/>
+        </g>
+
+        <!-- 1. Nebula (Star Nursery) -->
+        <ellipse cx="118" cy="166" rx="68" ry="52" fill="url(#dsNeb)"/>
+        <circle cx="110" cy="158" r="3" fill="#fff"/><circle cx="132" cy="176" r="2.5" fill="#ffd700"/>
+
+        <!-- Upper Branch: Sun-like Average Star -> Red Giant -> White Dwarf -->
+        <circle cx="316" cy="114" r="24" fill="#ffd700" stroke="#fff6b8" stroke-width="2"/>
+        <circle cx="546" cy="114" r="42" fill="#ff5e2b" stroke="#ffbd99" stroke-width="2"/>
+        <circle cx="766" cy="114" r="28" fill="none" stroke="#00f2fe" stroke-width="5" stroke-dasharray="8 4" opacity="0.75"/>
+        <circle cx="766" cy="114" r="10" fill="#ffffff"/>
+        <circle cx="946" cy="114" r="14" fill="#d9f7ff" stroke="#ffffff" stroke-width="2"/>
+
+        <!-- Lower Branch: Massive Blue Star -> Supernova -> Neutron Star / Black Hole -->
+        <circle cx="316" cy="234" r="32" fill="#4facfe" stroke="#ccf2ff" stroke-width="2.2"/>
+        <circle cx="546" cy="234" r="54" fill="url(#dsSup)"/>
+        <path d="M 546 184 L 556 224 L 596 234 L 556 244 L 546 284 L 536 244 L 496 234 L 536 224 Z" fill="#fff"/>
+        <circle cx="766" cy="234" r="18" fill="#00f2fe" stroke="#fff" stroke-width="2"/>
+        <line x1="766" y1="196" x2="766" y2="272" stroke="#00f2fe" stroke-width="3" opacity="0.75"/>
+        <!-- Glowing Black Hole with Accretion Disk -->
+        <ellipse cx="946" cy="234" rx="62" ry="18" transform="rotate(-16 946 234)" fill="none" stroke="#ff7b00" stroke-width="7" opacity="0.88"/>
+        <circle cx="946" cy="234" r="26" fill="#000000" stroke="#ffd700" stroke-width="2.4"/>
+
+        <!-- BOTTOM LEFT: MILKY WAY & CONSTELLATIONS (SAPTARISHI + POLE STAR + ORION) -->
+        <rect x="16" y="330" width="460" height="294" rx="22" fill="rgba(0,242,254,0.05)" stroke="rgba(0,242,254,0.34)" stroke-width="1.6"/>
+        <text x="246" y="360" text-anchor="middle" fill="#00f2fe" font-size="15.5" font-weight="900">🌌 આકાશગંગા, સપ્તર્ષિ &amp; ધ્રુવનો તારો</text>
+
+        <!-- Milky Way Spiral Mini Icon -->
+        <g transform="translate(104, 444) rotate(-24)">
+          <ellipse cx="0" cy="0" rx="56" ry="22" fill="rgba(184,77,255,0.22)" stroke="#b84dff" stroke-width="1.6" stroke-dasharray="12 5"/>
+          <ellipse cx="0" cy="0" rx="28" ry="11" fill="rgba(0,242,254,0.42)"/>
+          <circle cx="0" cy="0" r="8" fill="#fff6c4"/>
+        </g>
+
+        <!-- Saptarishi (Big Dipper / Ursa Major) 7 Stars + Pointer to Pole Star -->
+        <polyline points="186,554 226,536 266,544 298,524 358,522 364,474 302,478 298,524" fill="none" stroke="#00f2fe" stroke-width="2"/>
+        <!-- Pointer dashed line to Pole Star (Dhruv Tara) -->
+        <line x1="364" y1="474" x2="366" y2="394" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 4"/>
+        <g fill="#ffffff">
+          <circle cx="186" cy="554" r="4"/><circle cx="226" cy="536" r="4"/><circle cx="266" cy="544" r="4"/>
+          <circle cx="298" cy="524" r="4"/><circle cx="358" cy="522" r="4.5"/><circle cx="364" cy="474" r="4.5"/><circle cx="302" cy="478" r="4"/>
+        </g>
+        <!-- Pole Star (Dhruv Tara) -->
+        <circle cx="366" cy="394" r="8" fill="#ffd700" stroke="#fff" stroke-width="2"/>
+
+        <!-- Orion (Mrugshirsh) Constellation -->
+        <polyline points="68,526 112,520 100,562 84,562 72,562 60,598 118,596" fill="none" stroke="#00ffaa" stroke-width="1.6"/>
+        <g fill="#fff"><circle cx="68" cy="526" r="4"/><circle cx="112" cy="520" r="4"/><circle cx="72" cy="562" r="3.5"/><circle cx="86" cy="562" r="3.5"/><circle cx="100" cy="562" r="3.5"/><circle cx="60" cy="598" r="4"/><circle cx="118" cy="596" r="4"/></g>
+
+        <!-- BOTTOM RIGHT: ISRO INDIA SPACE HALL OF FAME -->
+        <rect x="496" y="330" width="568" height="294" rx="22" fill="rgba(255,215,0,0.05)" stroke="rgba(255,215,0,0.38)" stroke-width="1.6"/>
+        <text x="780" y="360" text-anchor="middle" fill="#ffd700" font-size="15.5" font-weight="900">🇮🇳 ભારતીય અંતરિક્ષ ગૌરવ — ISRO મહાન મિશન</text>
+
+        <!-- 1. Aryabhata (1975 Satellite) -->
+        <polygon points="576,414 606,428 606,458 576,472 546,458 546,428" fill="#4facfe" stroke="#ffd700" stroke-width="2"/>
+
+        <!-- 2. Mangalyaan (MOM 2013) -->
+        <rect x="706" y="424" width="32" height="36" rx="4" fill="#ffd700" stroke="#fff" stroke-width="1.5"/>
+        <rect x="668" y="432" width="34" height="20" fill="#2457d6" stroke="#8aeaff" stroke-width="1.4"/>
+        <circle cx="754" cy="442" r="14" fill="none" stroke="#ff8c66" stroke-width="2.4"/>
+
+        <!-- 3. Chandrayaan-3 Vikram Lander (South Pole 2023) -->
+        <g transform="translate(888, 444)">
+          <rect x="-24" y="-22" width="48" height="34" rx="4" fill="#ffd700" stroke="#fff" stroke-width="1.8"/>
+          <line x1="-22" y1="12" x2="-34" y2="34" stroke="#e2e8f0" stroke-width="3.2"/>
+          <line x1="22" y1="12" x2="34" y2="34" stroke="#e2e8f0" stroke-width="3.2"/>
+          <line x1="-8" y1="12" x2="-12" y2="34" stroke="#e2e8f0" stroke-width="2.6"/>
+          <line x1="8" y1="12" x2="12" y2="34" stroke="#e2e8f0" stroke-width="2.6"/>
+        </g>
+
+        <!-- 4. Aditya-L1 (Solar Observatory 2023) -->
+        <g transform="translate(650, 558)">
+          <rect x="-18" y="-16" width="36" height="32" rx="4" fill="#ff9f43" stroke="#fff" stroke-width="1.6"/>
+          <rect x="-56" y="-10" width="34" height="20" fill="#1d4ed8" stroke="#00f2fe" stroke-width="1.4"/>
+          <rect x="22" y="-10" width="34" height="20" fill="#1d4ed8" stroke="#00f2fe" stroke-width="1.4"/>
+        </g>
+
+        <!-- 5. Gaganyaan & LVM3 Rocket -->
+        <g transform="translate(918, 558)">
+          <path d="M 0 -42 C 18 -24 22 6 22 24 L -22 24 C -22 6 -18 -24 0 -42 Z" fill="#f8fafc" stroke="#00f2fe" stroke-width="2"/>
+          <rect x="-20" y="6" width="40" height="6" fill="#ff9933"/><rect x="-20" y="16" width="40" height="6" fill="#138808"/>
+          <path d="M -10 24 L 0 46 L 10 24 Z" fill="#ff5500"/>
+        </g>
+      </svg>`;
+    }
+    // ===== PART 7/12: DEEP COSMOS DATABASE A (SOLAR 14 + ECLIPSE 8 + SEASONS 6) =====
+    const DB_SOLAR = [
+      { id:'sol_sun', v:'solar', x:64, y:300, g:27.9, name:'સૂર્ય (તારો)', en:'The Sun (G-Type Star)', gr:'ધો. 1-12',
+        dist:'સૂર્યમંડળનું કેન્દ્ર', period:'ધરીભ્રમણ: ~25 દિવસ', moons:'8 ગ્રહોનું કેન્દ્ર', temp:'સપાટી: 5,500°C | કેન્દ્ર: 1.5 કરોડ°C',
+        detail:'સૂર્યમંડળના કુલ દળનો 99.86% ભાગ એકલા સૂર્યમાં સમાયેલો છે. તેમાં હાઇડ્રોજન (73%) નું હિલિયમ (25%) માં ન્યુક્લિયર સંલયન થવાથી અપાર ઊર્જા મળે છે.',
+        fact:'સૂર્યનો પ્રકાશ પૃથ્વી સુધી પહોંચતા બરાબર 8 મિનિટ અને 20 સેકન્ડ લાગે છે!' },
+      { id:'sol_mercury', v:'solar', x:210, y:315, g:0.38, name:'બુધ', en:'Mercury', gr:'ધો. 1-10',
+        dist:'સૂર્યથી 5.8 કરોડ કિમી (1લો)', period:'વર્ષ: 88 દિવસ | દિવસ: 59 દિવસ', moons:'0 ઉપગ્રહ', temp:'−180°C થી +430°C',
+        detail:'સૂર્યમંડળનો સૌથી નાનો અને સૂર્યની સૌથી નજીકનો ખડકાળ ગ્રહ છે. વાતાવરણ ન હોવાથી અહીં દિવસ અત્યંત ગરમ અને રાત અત્યંત ઠંડી હોય છે.',
+        fact:'બુધ સૂર્યની આસપાસ સૌથી ઝડપથી (47 km/s) પરિભ્રમણ કરે છે — અહીં 1 વર્ષ માત્ર 88 પૃથ્વી દિવસનું હોય છે!' },
+      { id:'sol_venus', v:'solar', x:285, y:270, g:0.91, name:'શુક્ર', en:'Venus', gr:'ધો. 1-10',
+        dist:'સૂર્યથી 10.8 કરોડ કિમી (2જો)', period:'વર્ષ: 225 દિવસ | દિવસ: 243 દિવસ', moons:'0 ઉપગ્રહ', temp:'+465°C (સૌથી ગરમ!)',
+        detail:'ઘટ્ટ CO₂ વાતાવરણના ગ્રીનહાઉસ પ્રભાવને લીધે શુક્ર બુધ કરતાં પણ વધુ ગરમ છે. તે પૂર્વથી પશ્ચિમ (ઊલટી દિશામાં) ફરે છે!',
+        fact:'શુક્રને "પૃથ્વીનો જોડિયો ગ્રહ", "સવારનો તારો" (Morning Star) અને "સાંજનો તારો" કહેવાય છે — તે આકાશનો સૌથી તેજસ્વી ગ્રહ છે.' },
+      { id:'sol_earth', v:'solar', x:375, y:318, g:1.0, name:'પૃથ્વી', en:'Earth (Blue Planet)', gr:'ધો. 1-12',
+        dist:'સૂર્યથી 15 કરોડ કિમી (1 AU, 3જો)', period:'વર્ષ: 365.25 દિવસ | દિવસ: 24 કલાક', moons:'1 ઉપગ્રહ (ચંદ્ર)', temp:'સરેરાશ +15°C',
+        detail:'સૂર્યમંડળનો એકમાત્ર જીવંત ગ્રહ! તેની 71% સપાટી પર પ્રવાહી પાણી, ઓક્સિજનયુક્ત વાતાવરણ અને રક્ષણાત્મક ચુંબકીય ક્ષેત્ર છે.',
+        fact:'અંતરિક્ષમાંથી 71% મહાસાગરોને લીધે પૃથ્વી વાદળી દેખાય છે, તેથી તેને "નીલો ગ્રહ" (Blue Planet) કહેવાય છે.' },
+      { id:'sol_moon', v:'solar', x:411, y:318, g:0.165, name:'ચંદ્ર (પૃથ્વીનો ઉપગ્રહ)', en:'The Moon (Luna)', gr:'ધો. 1-12',
+        dist:'પૃથ્વીથી 3,84,400 કિમી', period:'પરિભ્રમણ = ધરીભ્રમણ (27.3 દિવસ)', moons:'પૃથ્વીનો કુદરતી ઉપગ્રહ', temp:'−173°C થી +127°C',
+        detail:'ચંદ્રનું ધરીભ્રમણ અને પૃથ્વી ફરતે પરિભ્રમણ સમાન હોવાથી આપણે હંમેશા ચંદ્રની એક જ બાજુ જોઈ શકીએ છીએ. અહીં વાતાવરણ ન હોવાથી અવાજ સંભળાતો નથી.',
+        fact:'ચંદ્ર પર ગુરુત્વાકર્ષણ પૃથ્વી કરતાં 1/6 (છઠ્ઠા ભાગનું) છે — 23 ઓગસ્ટ 2023 ના રોજ ભારતનું ચંદ્રયાન-3 દક્ષિણ ધ્રુવ પર ઉતરનાર પ્રથમ દેશ બન્યું!' },
+      { id:'sol_mars', v:'solar', x:470, y:262, g:0.38, name:'મંગળ (લાલ ગ્રહ)', en:'Mars (Red Planet)', gr:'ધો. 1-12',
+        dist:'સૂર્યથી 22.8 કરોડ કિમી (4થો)', period:'વર્ષ: 687 દિવસ | દિવસ: 24.6 કલાક', moons:'2 ઉપગ્રહ (ફોબોસ, ડીમોસ)', temp:'સરેરાશ −63°C',
+        detail:'મંગળની માટીમાં લોખંડનો કાટ (આયર્ન ઓક્સાઇડ) હોવાથી તે લાલ દેખાય છે. અહીં સૂર્યમંડળનો સૌથી ઊંચો જ્વાળામુખી "ઓલિમ્પસ મોન્સ" (એવરેસ્ટ કરતાં 3 ગણો ઊંચો) છે.',
+        fact:'ભારતનું મંગળયાન (MOM) પ્રથમ જ પ્રયાસે મંગળની કક્ષામાં પહોંચનાર એશિયાનું પ્રથમ અવકાશયાન બન્યું હતું!' },
+      { id:'sol_asteroid', v:'solar', x:545, y:214, g:0.03, name:'લઘુગ્રહ પટ્ટો (એસ્ટેરોઇડ)', en:'Asteroid Belt', gr:'ધો. 6-12',
+        dist:'મંગળ અને ગુરુની કક્ષાઓ વચ્ચે', period:'3 થી 6 વર્ષ', moons:'લાખો ખડકાળ ટુકડાઓ', temp:'−73°C આસપાસ',
+        detail:'મંગળ અને ગુરુ વચ્ચે લાખો નાના-મોટા ખડકાળ અને ધાતુના ટુકડાઓ સૂર્યની આસપાસ ફરે છે. તેમાં "સેરેસ" (Ceres) સૌથી મોટો વામન ગ્રહ છે.',
+        fact:'NCERT ધો. 8: લઘુગ્રહો આંતરિક ખડકાળ ગ્રહો અને બાહ્ય વાયુમય ગ્રહો વચ્ચેની સરહદ બનાવે છે.' },
+      { id:'sol_jupiter', v:'solar', x:650, y:306, g:2.53, name:'ગુરુ (સૌથી મોટો ગ્રહ)', en:'Jupiter', gr:'ધો. 1-12',
+        dist:'સૂર્યથી 77.8 કરોડ કિમી (5મો)', period:'વર્ષ: 11.9 વર્ષ | દિવસ: 9.9 કલાક', moons:'95 ઉપગ્રહો (ગેનીમીડ, યુરોપા)', temp:'−110°C (વાદળ ટોચ)',
+        detail:'સૂર્યમંડળનો સૌથી મોટો વાયુમય ગ્રહ — તેમાં 1,300 થી વધુ પૃથ્વીઓ સમાઈ જાય! તેના પરનું "ગ્રેટ રેડ સ્પોટ" સદીઓથી ચાલતું મહાવાવાઝોડું છે.',
+        fact:'ગુરુ પોતાની ધરી પર સૌથી ઝડપથી (માત્ર ≈10 કલાકમાં) ફરે છે; તેનો ઉપગ્રહ "ગેનીમીડ" આખા સૂર્યમંડળનો સૌથી મોટો ઉપગ્રહ છે!' },
+      { id:'sol_saturn', v:'solar', x:825, y:272, g:1.06, name:'શનિ (વલયધારી ગ્રહ)', en:'Saturn', gr:'ધો. 1-12',
+        dist:'સૂર્યથી 143 કરોડ કિમી (6ઠ્ઠો)', period:'વર્ષ: 29.5 વર્ષ | દિવસ: 10.7 કલાક', moons:'146 ઉપગ્રહો (સૌથી વધુ! ટાઇટન)', temp:'−140°C',
+        detail:'બરફ અને ખડકોના અબજો ટુકડાઓના તેજસ્વી વલયો (Rings) શનિની અનોખી ઓળખ છે. તેનો મુખ્ય ઉપગ્રહ "ટાઇટન" ઘટ્ટ વાતાવરણ ધરાવે છે.',
+        fact:'શનિની ઘનતા પાણી કરતાં પણ ઓછી (0.69 g/cm³) છે — જો વિશાળ સમુદ્ર હોય તો શનિ પાણી પર તરી શકે!' },
+      { id:'sol_uranus', v:'solar', x:985, y:322, g:0.89, name:'યુરેનસ (ઢળેલો બરફીલો ગ્રહ)', en:'Uranus (Ice Giant)', gr:'ધો. 6-12',
+        dist:'સૂર્યથી 287 કરોડ કિમી (7મો)', period:'વર્ષ: 84 વર્ષ | દિવસ: 17.2 કલાક', moons:'28 ઉપગ્રહો (મિરાન્ડા, ટાઇટેનિયા)', temp:'−195°C (સૌથી ઠંડો!)',
+        detail:'વાતાવરણમાં રહેલા મિથેન વાયુને લીધે તે આછો વાદળી-લીલો દેખાય છે. તે પોતાની ધરી પર 98° નમેલો હોવાથી કક્ષામાં "ગબડતો" હોય તેમ ફરે છે!',
+        fact:'શુક્ર અને યુરેનસ — આ બે જ ગ્રહો પૂર્વથી પશ્ચિમ (ઊલટી દિશામાં) ધરીભ્રમણ કરે છે. 1781 માં વિલિયમ હર્ષેલે શોધ્યો.' },
+      { id:'sol_neptune', v:'solar', x:1110, y:276, g:1.14, name:'નેપ્ચ્યુન (તોફાની ગ્રહ)', en:'Neptune', gr:'ધો. 6-12',
+        dist:'સૂર્યથી 450 કરોડ કિમી (8મો)', period:'વર્ષ: 165 વર્ષ | દિવસ: 16 કલાક', moons:'16 ઉપગ્રહો (ટ્રાઇટન)', temp:'−200°C',
+        detail:'સૂર્યથી સૌથી દૂરનો ઘેરો વાદળી બરફીલો ગ્રહ છે. અહીં સૂર્યમંડળના સૌથી તેજ સુપરસોનિક પવનો (2,100 km/h ની ઝડપે) ફૂંકાય છે!',
+        fact:'નેપ્ચ્યુન એવો પ્રથમ ગ્રહ છે જેને દૂરબીનથી જોતાં પહેલાં ગણિતની ગણતરી દ્વારા (1846 માં) શોધવામાં આવ્યો હતો!' },
+      { id:'sol_pluto', v:'solar', x:1218, y:332, g:0.06, name:'પ્લુટો (વામન ગ્રહ)', en:'Pluto (Dwarf Planet)', gr:'ધો. 6-12',
+        dist:'સૂર્યથી 590 કરોડ કિમી', period:'વર્ષ: 248 વર્ષ', moons:'5 ઉપગ્રહો (શેરોન)', temp:'−229°C',
+        detail:'1930 માં શોધાયેલો પ્લુટો 2006 સુધી 9મો ગ્રહ ગણાતો હતો. ત્યારબાદ IAU એ તેની કક્ષા સાફ ન હોવાથી તેને "વામન ગ્રહ" (Dwarf Planet) જાહેર કર્યો.',
+        fact:'નાસાના New Horizons યાને પ્લુટોની સપાટી પર બરફનો વિશાળ "હૃદય આકાર" (Tombaugh Regio) શોધ્યો હતો.' },
+      { id:'sol_kuiper', v:'solar', x:1235, y:196, g:0.05, name:'ક્યુપર પટ્ટો (બરફીલો ઘેરો)', en:'Kuiper Belt', gr:'ધો. 9-12',
+        dist:'નેપ્ચ્યુનની કક્ષાથી આગળ', period:'200+ વર્ષ', moons:'પ્લુટો, એરિસ, હૌમિયા, માકેમાકે', temp:'−230°C',
+        detail:'નેપ્ચ્યુન પછી સૂર્યમંડળના છેડે આવેલો વિશાળ બરફીલા પિંડો અને વામન ગ્રહોનો પટ્ટો છે, જ્યાંથી ટૂંકા ગાળાના ધૂમકેતુઓ આવે છે.',
+        fact:'ક્યુપર પટ્ટો લઘુગ્રહ પટ્ટા કરતાં 20 ગણો વધુ પહોળો અને 20 થી 200 ગણો વધુ દળદાર છે.' },
+      { id:'sol_comet', v:'solar', x:925, y:128, g:0.01, name:'ધૂમકેતુ (હેલીનો ધૂમકેતુ)', en:'Halley’s Comet', gr:'ધો. 6-12',
+        dist:'લાંબી અંડાકાર કક્ષા', period:'દર 76 વર્ષે દેખાય છે (આગામી: 2061)', moons:'બરફ, ધૂળ અને વાયુનો ગોળો', temp:'સૂર્ય નજીક બાષ્પીભવન',
+        detail:'ધૂમકેતુ "ગંદા બરફનો ગોળો" (Dirty Snowball) છે. તે સૂર્યની નજીક આવે ત્યારે તેનો બરફ બાષ્પ બની લાંબી ચમકતી પૂંછડી બનાવે છે.',
+        fact:'NCERT ધો. 8: ધૂમકેતુની પૂંછડી સૌર પવનને કારણે હંમેશા સૂર્યથી વિરુદ્ધ દિશામાં જ રહે છે!' }
+    ];
+
+    const DB_ECLIPSE = [
+      { id:'ec_sun', v:'eclipse', x:118, y:310, name:'સૂર્યનો પ્રકાશ સ્ત્રોત', en:'Solar Parallel Rays', gr:'ધો. 5-10',
+        dist:'સમાંતર પ્રકાશકિરણો', period:'અવિરત પ્રકાશ', moons:'ગ્રહણનું મૂળ કારણ', temp:'5,500°C',
+        detail:'સૂર્યના પ્રકાશના સીધા માર્ગમાં જ્યારે પૃથ્વી કે ચંદ્ર આવે ત્યારે પાછળ પડછાયો (Umbra & Penumbra) રચાય છે, જેને ગ્રહણ કહેવાય છે.',
+        fact:'પ્રકાશ હંમેશા સીધી રેખામાં ગતિ કરે છે — સૂર્ય અને ચંદ્રગ્રહણ આ નિયમનો સૌથી મોટો ખગોળીય પુરાવો છે!' },
+      { id:'ec_solar', v:'eclipse', x:338, y:310, name:'સૂર્યગ્રહણ (અમાસ)', en:'Solar Eclipse (New Moon)', gr:'ધો. 5-12',
+        dist:'સૂર્ય — ચંદ્ર — પૃથ્વી (ચંદ્ર વચ્ચે)', period:'માત્ર અમાસના દિવસે જ', moons:'પૂર્ણ, આંશિક, કંકણાકૃતિ', temp:'સાવધાની: નરી આંખે ન જોવું',
+        detail:'જ્યારે ચંદ્ર સૂર્ય અને પૃથ્વીની બરાબર વચ્ચે આવી જાય ત્યારે ચંદ્રનો પડછાયો પૃથ્વી પર પડે છે અને દિવસમાં પણ અંધારું છવાય છે.',
+        fact:'પૂર્ણ સૂર્યગ્રહણ વખતે ચંદ્રની કિનારે "ડાયમંડ રિંગ" (હીરાની વીંટી) અને સૂર્યનો કોરોના દેખાય છે! ખાસ સોલાર ફિલ્ટરથી જ જોવું.' },
+      { id:'ec_lunar', v:'eclipse', x:722, y:310, name:'ચંદ્રગ્રહણ (પૂનમ • બ્લડ મૂન)', en:'Lunar Eclipse (Full Moon)', gr:'ધો. 5-12',
+        dist:'સૂર્ય — પૃથ્વી — ચંદ્ર (પૃથ્વી વચ્ચે)', period:'માત્ર પૂનમની રાત્રે જ', moons:'નરી આંખે સંપૂર્ણ સુરક્ષિત', temp:'લાલ રંગનું પ્રકીર્ણન',
+        detail:'જ્યારે પૃથ્વી સૂર્ય અને ચંદ્રની બરાબર વચ્ચે આવે ત્યારે પૃથ્વીનો પડછાયો ચંદ્ર પર પડે છે. વાતાવરણમાંથી લાલ પ્રકાશ વળતાં ચંદ્ર લાલ (Blood Moon) દેખાય છે.',
+        fact:'દર અમાસ કે પૂનમે ગ્રહણ થતું નથી, કારણ કે ચંદ્રની કક્ષા પૃથ્વીની કક્ષા કરતાં 5° નમેલી છે!' },
+      { id:'ec_umbra', v:'eclipse', x:645, y:310, name:'ઘેરો પડછાયો (અમ્બ્રા)', en:'Umbra (Dark Shadow Cone)', gr:'ધો. 6-12',
+        dist:'પડછાયાનો મધ્ય કાળો શંકુ', period:'પૂર્ણ ગ્રહણનો વિસ્તાર', moons:'પ્રકાશ 100% અવરોધાય', temp:'ઘેરો શંકુ',
+        detail:'જ્યાં સૂર્યનો પ્રકાશ સંપૂર્ણપણે અવરોધાય છે તે ઘેરા શંકુ આકારના પડછાયાને "અમ્બ્રા" (પ્રછાયા) કહે છે — અહીંથી પૂર્ણ ગ્રહણ દેખાય છે.',
+        fact:'સૂર્યગ્રહણ વખતે ચંદ્રનો અમ્બ્રા પડછાયો પૃથ્વી પર માત્ર ≈150-250 કિમી પહોળા પટ્ટામાં જ પડે છે.' },
+      { id:'ec_penumbra', v:'eclipse', x:690, y:245, name:'આછો પડછાયો (પેનમ્બ્રા)', en:'Penumbra (Partial Shadow)', gr:'ધો. 6-12',
+        dist:'અમ્બ્રાની ફરતે આછો પડછાયો', period:'આંશિક ગ્રહણનો વિસ્તાર', moons:'પ્રકાશ અંશતઃ અવરોધાય', temp:'ઉપછાયા',
+        detail:'જ્યાં સૂર્યનો માત્ર અમુક ભાગ જ ઢંકાય છે તે બાહ્ય આછા પડછાયાને "પેનમ્બ્રા" (ઉપછાયા) કહે છે — અહીંથી આંશિક ગ્રહણ દેખાય છે.',
+        fact:'ચંદ્ર જ્યારે માત્ર પૃથ્વીની પેનમ્બ્રામાંથી પસાર થાય ત્યારે "ઉપછાયા ચંદ્રગ્રહણ" થાય છે.' },
+      { id:'ec_earth', v:'eclipse', x:530, y:310, name:'પૃથ્વી (દિવસ-રાત સીમા)', en:'Earth Day & Night Terminator', gr:'ધો. 1-8',
+        dist:'સૂર્ય તરફ દિવસ, પાછળ રાત', period:'24 કલાકનું ધરીભ્રમણ', moons:'ભરતી-ઓટનું કેન્દ્ર', temp:'સરેરાશ 15°C',
+        detail:'પૃથ્વી પોતાની ધરી પર પશ્ચિમથી પૂર્વ ફરે છે, તેથી સૂર્ય પૂર્વમાં ઊગતો દેખાય છે અને દિવસ-રાત બને છે.',
+        fact:'અમાસ અને પૂનમના દિવસે સૂર્ય-ચંદ્ર એક સીધી રેખામાં આવતાં સમુદ્રમાં સૌથી મોટી "ગુરુ ભરતી" (Spring Tide) આવે છે!' },
+      { id:'ec_waxing', v:'eclipse', x:530, y:118, name:'સુદ પક્ષ (શુક્લ પક્ષ • અષ્ટમી)', en:'Waxing Phase (First Quarter)', gr:'ધો. 5-10',
+        dist:'અમાસથી પૂનમ તરફ (15 દિવસ)', period:'ચંદ્રનો તેજસ્વી ભાગ વધે', moons:'સુદ બીજ → અષ્ટમી → પૂનમ', temp:'લઘુ ભરતી (Neap Tide)',
+        detail:'અમાસ પછી દરરોજ ચંદ્રનો પ્રકાશિત ભાગ વધતો જાય છે, તેને સુદ (શુક્લ) પક્ષ કહે છે. 90° પર અડધો ચંદ્ર (સુદ અષ્ટમી) દેખાય છે.',
+        fact:'સુદ અષ્ટમી અને વદ અષ્ટમીએ સૂર્ય-પૃથ્વી-ચંદ્ર 90° ખૂણે હોવાથી સમુદ્રમાં "લઘુ ભરતી" (Neap Tide) આવે છે.' },
+      { id:'ec_waning', v:'eclipse', x:530, y:502, name:'વદ પક્ષ (કૃષ્ણ પક્ષ • અષ્ટમી)', en:'Waning Phase (Third Quarter)', gr:'ધો. 5-10',
+        dist:'પૂનમથી અમાસ તરફ (15 દિવસ)', period:'ચંદ્રનો તેજસ્વી ભાગ ઘટે', moons:'પૂનમ → વદ અષ્ટમી → અમાસ', temp:'ચંદ્રમાસ: 29.5 દિવસ',
+        detail:'પૂનમ પછી દરરોજ ચંદ્રનો પ્રકાશિત ભાગ ઘટતો જાય છે અને 15મા દિવસે ફરી અમાસ આવે છે, તેને વદ (કૃષ્ણ) પક્ષ કહે છે.',
+        fact:'એક અમાસથી બીજી અમાસ (અથવા પૂનમથી પૂનમ) સુધીનો સમયગાળો ≈29.5 દિવસનો હોય છે — જેના પરથી ભારતીય પંચાંગ મહિનો બને છે!' }
+    ];
+
+    const DB_SEASONS = [
+      { id:'se_summer', v:'seasons', x:165, y:305, name:'21 જૂન — ઉનાળુ અયન', en:'Summer Solstice (June 21)', gr:'ધો. 6-12',
+        dist:'સૂર્યનાં સીધાં કિરણો કર્કવૃત્ત (23.5°N) પર', period:'ઉત્તર ગોળાર્ધમાં સૌથી લાંબો દિવસ', moons:'ભારતમાં ઉનાળો, ઓસ્ટ્રેલિયામાં શિયાળો', temp:'ઉત્તર ધ્રુવ પર 6 મહિના દિવસ',
+        detail:'21 જૂને પૃથ્વીનો ઉત્તર ધ્રુવ સૂર્ય તરફ નમેલો હોવાથી ભારત સહિત ઉત્તર ગોળાર્ધમાં સૌથી લાંબો દિવસ અને સૌથી ટૂંકી રાત હોય છે.',
+        fact:'21 જૂનને વિશ્વભરમાં "આંતરરાષ્ટ્રીય યોગ દિવસ" તરીકે ઉજવવામાં આવે છે; ગુજરાતમાંથી કર્કવૃત્ત (6 જિલ્લા) પસાર થાય છે!' },
+      { id:'se_winter', v:'seasons', x:755, y:305, name:'22 ડિસેમ્બર — શિયાળુ અયન', en:'Winter Solstice (Dec 22)', gr:'ધો. 6-12',
+        dist:'સૂર્યનાં સીધાં કિરણો મકરવૃત્ત (23.5°S) પર', period:'ઉત્તર ગોળાર્ધમાં સૌથી લાંબી રાત', moons:'ભારતમાં શિયાળો, ઓસ્ટ્રેલિયામાં ઉનાળો', temp:'દક્ષિણ ધ્રુવ પર 6 મહિના દિવસ',
+        detail:'22 ડિસેમ્બરે ઉત્તર ધ્રુવ સૂર્યથી દૂર નમેલો હોવાથી ભારતમાં ત્રાસાં કિરણો પડે છે, ઠંડી હોય છે અને દિવસ સૌથી ટૂંકો હોય છે.',
+        fact:'દક્ષિણ ગોળાર્ધમાં (ઓસ્ટ્રેલિયા-ન્યુઝીલેન્ડ) 25 ડિસેમ્બરે ક્રિસમસ ભર-ઉનાળામાં ઉજવાય છે!' },
+      { id:'se_spring', v:'seasons', x:460, y:477, name:'21 માર્ચ — વસંત સંપાત', en:'Vernal Equinox (March 21)', gr:'ધો. 6-12',
+        dist:'સૂર્યનાં સીધાં કિરણો વિષુવવૃત્ત (0°) પર', period:'સમગ્ર પૃથ્વી પર 12 કલાક દિવસ = 12 કલાક રાત', moons:'ઉત્તરમાં વસંત ઋતુ', temp:'સમતુલિત તાપમાન',
+        detail:'"સંપાત" (Equinox) એટલે સમાન રાત્રિ. 21 માર્ચે બંને ધ્રુવો સૂર્યથી સરખા અંતરે હોવાથી આખી પૃથ્વી પર દિવસ અને રાત સરખા થાય છે.',
+        fact:'21 માર્ચથી ઉત્તર ગોળાર્ધમાં દિવસો લાંબા થવા લાગે છે અને વસંત ઋતુની શરૂઆત થાય છે.' },
+      { id:'se_autumn', v:'seasons', x:460, y:133, name:'23 સપ્ટેમ્બર — શરદ સંપાત', en:'Autumnal Equinox (Sept 23)', gr:'ધો. 6-12',
+        dist:'સૂર્યનાં સીધાં કિરણો વિષુવવૃત્ત (0°) પર', period:'સમગ્ર પૃથ્વી પર 12 કલાક દિવસ = 12 કલાક રાત', moons:'ઉત્તરમાં શરદ ઋતુ', temp:'સમતુલિત તાપમાન',
+        detail:'23 સપ્ટેમ્બરે ફરી સૂર્ય વિષુવવૃત્ત પર બરાબર માથે આવે છે, જેનાથી સમગ્ર વિશ્વમાં દિવસ અને રાત સરખા થાય છે.',
+        fact:'વર્ષમાં બે વખત (21 માર્ચ અને 23 સપ્ટેમ્બર) સૂર્ય બરાબર પૂર્વમાં ઊગે છે અને પશ્ચિમમાં આથમે છે!' },
+      { id:'se_tilt', v:'seasons', x:460, y:305, name:'23.5° અક્ષીય નમન & પરિભ્રમણ', en:'Axial Tilt (23.5°) & Revolution', gr:'ધો. 6-12',
+        dist:'કક્ષાતલ સાથે 66.5° નો ખૂણો', period:'પરિભ્રમણ: 365 દિવસ 6 કલાક', moons:'ઋતુઓનું અસલી કારણ', temp:'લીપ વર્ષ (366 દિવસ)',
+        detail:'ઋતુ પરિવર્તન સૂર્યથી અંતરને લીધે નહીં, પરંતુ પૃથ્વીના 23.5° અક્ષીય નમન અને સૂર્ય ફરતેના પરિભ્રમણને કારણે થાય છે!',
+        fact:'દર વર્ષે વધતા 6 કલાક 4 વર્ષે મળીને 24 કલાક (1 દિવસ) બને છે — તેથી દર 4 વર્ષે ફેબ્રુઆરી 29 દિવસનું "લીપ વર્ષ" આવે છે!' },
+      { id:'se_daynight', v:'seasons', x:165, y:305, name:'સક્રિય પૃથ્વી (દૈનિક ગતિ)', en:'Earth Rotation (24 Hours)', gr:'ધો. 1-8',
+        dist:'પશ્ચિમથી પૂર્વ ધરીભ્રમણ', period:'23 કલાક 56 મિનિટ 4 સેકન્ડ', moons:'દિવસ-રાત & પવનોની દિશા', temp:'વિષુવવૃત્ત પર ઝડપ 1670 km/h',
+        detail:'પૃથ્વીની ધરીભ્રમણ ગતિને કારણે દિવસ-રાત થાય છે અને કોરિઓલિસ બળ સર્જાય છે જેનાથી પવનો અને મહાસાગરના પ્રવાહો વળે છે.',
+        fact:'જો પૃથ્વી પોતાની ધરી પર નમેલી ન હોત, તો સમગ્ર પૃથ્વી પર આખું વર્ષ એક જ ઋતુ અને સરખા દિવસ-રાત રહેત!' }
+    ];
+    // ===== PART 8/12: DEEP COSMOS DATABASE B (LAYERS 14 + DEEPSPACE/ISRO 18) = 60 TOTAL =====
+    const DB_LAYERS = [
+      { id:'ly_core', v:'layers', x:268, y:308, name:'સૂર્યનો ગર્ભ (ન્યુક્લિયર ફ્યુઝન)', en:'Solar Core', gr:'ધો. 9-12',
+        dist:'સૂર્યનું સૌથી અંદરનું કેન્દ્ર', period:'હાઇડ્રોજન → હિલિયમ સંલયન', moons:'અપાર દબાણ અને ઊર્જા', temp:'1.5 કરોડ °C',
+        detail:'સૂર્યની સમગ્ર ઊર્જા અને પ્રકાશ તેના ગર્ભમાં થતા ન્યુક્લિયર સંલયન (4 હાઇડ્રોજન → 1 હિલિયમ + ઊર્જા) થી ઉત્પન્ન થાય છે.',
+        fact:'દર સેકન્ડે સૂર્યના ગર્ભમાં 60 કરોડ ટન હાઇડ્રોજન હિલિયમમાં ફેરવાય છે!' },
+      { id:'ly_rad', v:'layers', x:304, y:272, name:'વિકિરણ આવરણ (Radiative Zone)', en:'Radiative Zone', gr:'ધો. 11-12',
+        dist:'ગર્ભની બહારનો ઘટ્ટ વિસ્તાર', period:'ફોટોન વિકિરણ દ્વારા ઊર્જા વહન', moons:'ખૂબ જ ઘટ્ટ પ્લાઝ્મા', temp:'20–70 લાખ °C',
+        detail:'ગર્ભમાં બનેલા પ્રકાશના કણો (ફોટોન) અહીં વારંવાર અથડાઈને આગળ વધે છે — એક ફોટોનને અહીંથી બહાર નીકળતા લાખો વર્ષ લાગી શકે!',
+        fact:'સૂર્યપ્રકાશને પૃથ્વી સુધી આવતા 8 મિનિટ લાગે છે, પણ સૂર્યના ગર્ભમાંથી સપાટી સુધી આવતા 1 લાખ+ વર્ષ લાગે છે!' },
+      { id:'ly_conv', v:'layers', x:342, y:234, name:'નયન આવરણ (Convective Zone)', en:'Convective Zone', gr:'ધો. 11-12',
+        dist:'સપાટીની બરાબર નીચેનું સ્તર', period:'ગરમ પ્લાઝ્મા ઉકળીને ઉપર આવે', moons:'ઉષ્માનયન પ્રવાહો', temp:'20 લાખ °C થી 5,500°C',
+        detail:'અહીં ઉકળતા પાણીની જેમ ગરમ પ્લાઝ્માના પ્રવાહો ઉપર સપાટી તરફ આવે છે, ઠંડા પડે છે અને પાછા નીચે જાય છે.',
+        fact:'નયન આવરણના આ પ્રવાહોને લીધે જ સૂર્યની સપાટી દાણાદાર (Granules) દેખાય છે.' },
+      { id:'ly_photo', v:'layers', x:166, y:258, name:'પ્રકાશાવરણ (Photosphere)', en:'Photosphere', gr:'ધો. 8-12',
+        dist:'સૂર્યની દેખાતી તેજસ્વી સપાટી', period:'જાડાઈ ≈500 કિમી', moons:'સૂર્યપ્રકાશનો મુખ્ય સ્રોત', temp:'≈5,500°C',
+        detail:'આપણે પૃથ્વી પરથી સૂર્યની જે ચમકતી પીળી સપાટી જોઈએ છીએ તે પ્રકાશાવરણ છે. અહીંથી જ સૂર્યનો પ્રકાશ અંતરિક્ષમાં ફેલાય છે.',
+        fact:'પ્રકાશાવરણ ઉપર આવેલું લાલ સ્તર "વર્ણાવરણ" (Chromosphere) કહેવાય છે, જેમાંથી સૌર જ્વાળાઓ (Prominences) નીકળે છે.' },
+      { id:'ly_sunspot', v:'layers', x:176, y:382, name:'સૌર કલંક (Sunspots)', en:'Sunspots & Solar Flares', gr:'ધો. 9-12',
+        dist:'પ્રકાશાવરણ પરના ઘેરા ધાબા', period:'દર 11 વર્ષે સૌર ચક્ર', moons:'પ્રબળ ચુંબકીય ક્ષેત્ર', temp:'≈3,800°C (આસપાસ કરતાં ઠંડા)',
+        detail:'પ્રબળ ચુંબકીય ક્ષેત્રને લીધે આ વિસ્તારો આસપાસની સપાટી કરતાં થોડા ઠંડા હોવાથી કાળા ધાબા જેવા દેખાય છે.',
+        fact:'સૌર કલંકો પાસેથી પ્રચંડ "સૌર જ્વાળાઓ" નીકળે છે જે પૃથ્વી પર સુંદર ઓરોરા સર્જે છે અને સેટેલાઇટને અસર કરી શકે છે.' },
+      { id:'ly_corona', v:'layers', x:247, y:138, name:'કોરોના (સૂર્યનું બાહ્ય મુગટ)', en:'Solar Corona', gr:'ધો. 8-12',
+        dist:'સૂર્યનું સૌથી બહારનું વિશાળ વાતાવરણ', period:'સૌર પવનનું ઉદ્ગમ', moons:'પૂર્ણ સૂર્યગ્રહણમાં દેખાય', temp:'10–20 લાખ °C!',
+        detail:'આશ્ચર્યજનક રીતે સૂર્યનું આ સૌથી બહારનું આવરણ તેની સપાટી (5,500°C) કરતાં સેંકડો ગણું વધુ ગરમ હોય છે!',
+        fact:'ભારતનું "આદિત્ય-L1" મિશન ખાસ કરીને સૂર્યના આ કોરોના અને સૌર પવનનો અભ્યાસ કરવા માટે મોકલાયું છે.' },
+
+      { id:'ly_crust', v:'layers', x:676, y:304, name:'ભૂકવચ (પૃથ્વીનું બાહ્ય પડ)', en:'Earth’s Crust (SiAl & SiMa)', gr:'ધો. 6-12',
+        dist:'સૌથી બહારનું પાતળું ઘન આવરણ', period:'જાડાઈ: 5 થી 70 કિમી', moons:'ખંડો અને મહાસાગરનું તળિયું', temp:'સપાટી તાપમાન',
+        detail:'તે પૃથ્વીનું સૌથી પાતળું (માત્ર 1% કદ) સ્તર છે. ખંડો સિલિકા-એલ્યુમિનિયમ (SiAl) અને મહાસાગર તળિયું સિલિકા-મેગ્નેશિયમ (SiMa) ના બનેલા છે.',
+        fact:'ભૂકવચ મોટી ભૂ-તકતીઓ (Tectonic Plates) માં વહેંચાયેલું છે, જેના ટકરાવાથી ભૂકંપ અને હિમાલય જેવા પર્વતો બને છે!' },
+      { id:'ly_mantle', v:'layers', x:783, y:395, name:'મેન્ટલ (મધ્ય આવરણ)', en:'Earth’s Mantle', gr:'ધો. 6-12',
+        dist:'ભૂકવચની નીચે 2,900 કિમી ઊંડાઈ સુધી', period:'પૃથ્વીના કુલ કદનો 84% ભાગ', moons:'પીગળેલો મેગ્મા સ્રોત', temp:'1,000°C થી 3,700°C',
+        detail:'તે અત્યંત ગરમ અને અર્ધ-ઘન ખડકોનું બનેલું સૌથી વિશાળ સ્તર છે. જ્વાળામુખી ફાટતી વખતે નીકળતો લાવા (મેગ્મા) અહીંથી જ આવે છે.',
+        fact:'મેન્ટલમાં ચાલતા ગરમ પ્રવાહોને લીધે જ ઉપરના ખંડો દર વર્ષે થોડા સેન્ટિમીટર ખસતા રહે છે!' },
+      { id:'ly_ecore', v:'layers', x:753, y:365, name:'ભૂગર્ભ (બાહ્ય પ્રવાહી + આંતરિક ઘન)', en:'Outer & Inner Core (NiFe)', gr:'ધો. 6-12',
+        dist:'પૃથ્વીનું કેન્દ્ર (2,900–6,371 કિમી)', period:'નિકલ (Ni) અને લોખંડ (Fe)', moons:'પૃથ્વીનું ચુંબકીય ક્ષેત્ર બનાવે', temp:'≈5,400°C (સૂર્યની સપાટી જેટલું!)',
+        detail:'બાહ્ય ભૂગર્ભ પ્રવાહી લોખંડનું છે જે ફરવાથી પૃથ્વીનું રક્ષણાત્મક ચુંબકીય ક્ષેત્ર સર્જાય છે; આંતરિક ભૂગર્ભ પ્રચંડ દબાણને લીધે ઘન છે.',
+        fact:'પૃથ્વીના કેન્દ્રને નિકલ (Ni) અને ફેરસ/લોખંડ (Fe) ને લીધે "નિફે" (NiFe) પણ કહેવામાં આવે છે.' },
+      { id:'ly_tropo', v:'layers', x:645, y:386, name:'ક્ષોભ આવરણ (Troposphere)', en:'Troposphere (0–12 km)', gr:'ધો. 6-12',
+        dist:'વાતાવરણનું સૌથી નીચલું પ્રથમ સ્તર', period:'વાતાવરણની 75% હવા અહીં', moons:'વાદળ, વરસાદ, વાવાઝોડું', temp:'ઊંચાઈ સાથે તાપમાન ઘટે',
+        detail:'આપણે જે હવામાં શ્વાસ લઈએ છીએ તે અને તમામ હવામાન ઘટનાઓ (વરસાદ, ગાજવીજ, ધુમ્મસ, પવન) આ જ સ્તરમાં બને છે.',
+        fact:'ક્ષોભ આવરણમાં દર 1 કિમી ઊંચે જતાં તાપમાન આશરે 6.5°C ઘટે છે — તેથી પર્વતો પર ઠંડી હોય છે.' },
+      { id:'ly_strato', v:'layers', x:615, y:345, name:'સમતાપ આવરણ & ઓઝોન સ્તર (O₃)', en:'Stratosphere & Ozone Layer', gr:'ધો. 6-12',
+        dist:'12 થી 50 કિમી ઊંચાઈ', period:'જેટ વિમાનો અહીં ઊડે છે', moons:'ઓઝોન (O₃) UV કિરણો રોકે', temp:'ઓઝોનને લીધે તાપમાન વધે',
+        detail:'અહીં વાદળો કે તોફાન ન હોવાથી જેટ વિમાનો સરળતાથી ઊડે છે. તેમાં રહેલું ઓઝોન સ્તર સૂર્યના ઘાતક પારજાંબલી (UV) કિરણો શોષી જીવન બચાવે છે.',
+        fact:'NCERT ધો. 10: CFC વાયુથી ઓઝોન સ્તર પાતળું પડે છે; 16 સપ્ટેમ્બરને "વિશ્વ ઓઝોન દિવસ" તરીકે ઉજવાય છે.' },
+      { id:'ly_meso', v:'layers', x:612, y:256, name:'મધ્યાવરણ (Mesosphere)', en:'Mesosphere (50–80 km)', gr:'ધો. 7-12',
+        dist:'50 થી 80 કિમી ઊંચાઈ', period:'ઉલ્કાઓ (Shooting Stars) અહીં બળે', moons:'વાતાવરણનું સૌથી ઠંડું સ્તર', temp:'−90°C સુધી ઠંડું',
+        detail:'અંતરિક્ષમાંથી પૃથ્વી તરફ આવતી મોટાભાગની ઉલ્કાઓ અહીં હવાના ઘર્ષણથી સળગીને ભસ્મ થઈ જાય છે, જેને આપણે "ખરતો તારો" કહીએ છીએ.',
+        fact:'મધ્યાવરણ પૃથ્વીને અવકાશી ખડકોના વરસાદથી બચાવતું કુદરતી ઢાલ (Meteor Shield) છે.' },
+      { id:'ly_thermo', v:'layers', x:854, y:224, name:'ઉષ્માવરણ & આયનાવરણ (ઓરોરા)', en:'Thermosphere & Ionosphere', gr:'ધો. 7-12',
+        dist:'80 થી 600 કિમી ઊંચાઈ', period:'રેડિયો તરંગો પરાવર્તિત કરે', moons:'ISS અવકાશ મથક & ઓરોરા', temp:'1,500°C+ (અત્યંત પાતળી હવા)',
+        detail:'અહીંના આયનાવરણમાંથી રેડિયો તરંગો પાછા પૃથ્વી પર આવતાં લાંબા અંતરનો સંચાર શક્ય બને છે. ધ્રુવો પર રંગીન ઓરોરા અહીં રચાય છે.',
+        fact:'આંતરરાષ્ટ્રીય અવકાશ મથક (ISS) આશરે 400 કિમી ઊંચાઈએ આ જ ઉષ્માવરણમાં પૃથ્વી ફરતે ફરે છે.' },
+      { id:'ly_exo', v:'layers', x:858, y:162, name:'બાહ્યાવરણ (Exosphere)', en:'Exosphere (600+ km)', gr:'ધો. 7-12',
+        dist:'વાતાવરણનું સૌથી બહારનું સ્તર', period:'ધીમે ધીમે અંતરિક્ષમાં ભળે', moons:'કૃત્રિમ ઉપગ્રહો (Satellites)', temp:'અત્યંત પાતળો H₂ અને He',
+        detail:'અહીં હવા અત્યંત પાતળી (લગભગ શૂન્યાવકાશ) હોય છે. મોટાભાગના હવામાન, GPS અને સંચાર ઉપગ્રહો આ સ્તરમાં ભ્રમણ કરે છે.',
+        fact:'પૃથ્વીના વાતાવરણ અને બાહ્ય અંતરિક્ષ વચ્ચેની માન્ય સીમા 100 કિમી ઊંચાઈએ આવેલી "કાર્મન રેખા" (Kármán Line) ગણાય છે.' }
+    ];
+
+    const DB_DEEPSPACE = [
+      { id:'ds_nebula', v:'deepspace', x:118, y:166, name:'નિહારિકા (તારાની જન્મભૂમિ)', en:'Nebula (Stellar Nursery)', gr:'ધો. 8-12',
+        dist:'વિશાળ વાયુ-ધૂળના વાદળો', period:'કરોડો વર્ષમાં તારાનો જન્મ', moons:'હાઇડ્રોજન & ધૂળ', temp:'ગુરુત્વાકર્ષણ સંકોચન',
+        detail:'જ્યારે નિહારિકાના વાયુ અને ધૂળ ગુરુત્વાકર્ષણથી એકત્રિત થઈ ગરમ થાય છે ત્યારે નવા તારા (Protostar) નો જન્મ થાય છે.',
+        fact:'આકાશમાં દેખાતી "ઓરાયન નિહારિકા" (Orion Nebula) આપણી સૌથી નજીકની મુખ્ય તારા-જન્મભૂમિ છે.' },
+      { id:'ds_avgstar', v:'deepspace', x:316, y:114, name:'સામાન્ય તારો (સૂર્ય જેવો)', en:'Main Sequence Star', gr:'ધો. 8-12',
+        dist:'આયુષ્ય: ~10 અબજ વર્ષ', period:'સ્થિર ન્યુક્લિયર સંલયન', moons:'પીળો-સફેદ પ્રકાશ', temp:'5,000–6,000°C',
+        detail:'આપણો સૂર્ય હાલ આ મધ્યમ સ્થિર અવસ્થામાં (≈4.6 અબજ વર્ષ ઉંમર) છે અને હજી 5 અબજ વર્ષ સુધી ઊર્જા આપતો રહેશે.',
+        fact:'તારાનો રંગ તેનું તાપમાન દર્શાવે છે: વાદળી તારો સૌથી ગરમ, પીળો મધ્યમ અને લાલ તારો સૌથી ઠંડો હોય છે!' },
+      { id:'ds_redgiant', v:'deepspace', x:546, y:114, name:'લાલ મહાકાય તારો (Red Giant)', en:'Red Giant Star', gr:'ધો. 9-12',
+        dist:'તારાની વૃદ્ધાવસ્થા', period:'હાઇડ્રોજન ખૂટતાં ફૂલીને મોટો થાય', moons:'બુધ-શુક્રને ગળી શકે તેટલો મોટો', temp:'≈3,000°C (લાલ ચમક)',
+        detail:'કેન્દ્રમાં હાઇડ્રોજન ખૂટી પડતાં તારાનું બહારનું આવરણ સેંકડો ગણું ફૂલીને ઠંડું અને લાલ રંગનું મહાકાય બની જાય છે.',
+        fact:'લગભગ 5 અબજ વર્ષ પછી આપણો સૂર્ય પણ ફૂલીને "લાલ મહાકાય તારો" બની જશે!' },
+      { id:'ds_planneb', v:'deepspace', x:766, y:114, name:'ગ્રહીય નિહારિકા', en:'Planetary Nebula', gr:'ધો. 11-12',
+        dist:'લાલ મહાકાય તારાના વિખરાયેલા વાયુ', period:'સુંદર રંગીન વાયુનું વલય', moons:'નવા ગ્રહોનો કાચો માલ', temp:'કેન્દ્રમાં ગરમ ગર્ભ',
+        detail:'લાલ મહાકાય તારો પોતાનું બહારનું વાયુ આવરણ શાંતિથી અંતરિક્ષમાં વિખેરી નાખે છે, જે રંગીન ચમકતા વલય જેવું દેખાય છે.',
+        fact:'આ વિખરાયેલા કાર્બન-ઓક્સિજન જેવા તત્ત્વોમાંથી જ ભવિષ્યમાં નવા ગ્રહો અને જીવનનું નિર્માણ થાય છે.' },
+      { id:'ds_whitedwarf', v:'deepspace', x:946, y:114, name:'શ્વેત વામન (White Dwarf)', en:'White Dwarf', gr:'ધો. 9-12',
+        dist:'સૂર્ય જેવા તારાનો અંતિમ અવશેષ', period:'પૃથ્વી જેવડું કદ, સૂર્ય જેટલું વજન', moons:'ચંદ્રશેખર સીમા (1.4 M☉)', temp:'અત્યંત ઘટ્ટ સફેદ ગર્ભ',
+        detail:'ભારતીય નોબેલ વિજેતા ડૉ. સુબ્રહ્મણ્યમ ચંદ્રશેખરે સાબિત કર્યું કે સૂર્યના 1.44 ગણાથી ઓછા દળવાળા તારા અંતે "શ્વેત વામન" બને છે.',
+        fact:'શ્વેત વામનની માત્ર એક ચમચી માટીનું વજન પૃથ્વી પર અનેક હાથીઓ (≈5 ટન) જેટલું થાય!' },
+      { id:'ds_massive', v:'deepspace', x:316, y:234, name:'મહાકાય વાદળી તારો', en:'Massive Blue Supergiant', gr:'ધો. 9-12',
+        dist:'સૂર્ય કરતાં 10–50 ગણું દળ', period:'ટૂંકું આયુષ્ય (થોડા કરોડ વર્ષ)', moons:'અત્યંત તેજસ્વી વાદળી', temp:'25,000–40,000°C',
+        detail:'આ વિશાળ તારાઓ પોતાનું બળતણ અત્યંત ઝડપથી બાળી નાખે છે અને અંત સમયે પ્રચંડ વિસ્ફોટ સાથે અંત પામે છે.',
+        fact:'મૃગશીર્ષ (Orion) તારામંડળનો "રાયજલ" (Rigel) આવો જ એક મહાકાય વાદળી તારો છે.' },
+      { id:'ds_supernova', v:'deepspace', x:546, y:234, name:'સુપરનોવા (મહાવિસ્ફોટ)', en:'Supernova Explosion', gr:'ધો. 9-12',
+        dist:'મહાકાય તારાનો અંતિમ વિસ્ફોટ', period:'આખી આકાશગંગા કરતાં વધુ તેજ!', moons:'સોનું, ચાંદી, લોખંડનું સર્જન', temp:'અબજો °C',
+        detail:'મહાકાય તારાનું બળતણ પૂરું થતાં તે અંદરની તરફ ધસી પડે છે અને પ્રચંડ વિસ્ફોટ થાય છે — જેને સુપરનોવા કહે છે.',
+        fact:'પૃથ્વી પરનું સોનું, ચાંદી અને આપણા લોહીનું લોખંડ કરોડો વર્ષ પહેલાં થયેલા સુપરનોવા વિસ્ફોટમાં બનેલું છે!' },
+      { id:'ds_neutron', v:'deepspace', x:766, y:234, name:'ન્યુટ્રોન તારો (પલ્સાર)', en:'Neutron Star / Pulsar', gr:'ધો. 11-12',
+        dist:'વ્યાસ માત્ર ~20 કિમી!', period:'સેકન્ડમાં સેંકડો વાર ધરીભ્રમણ', moons:'માત્ર ન્યુટ્રોનનો બનેલો', temp:'અકલ્પનીય ઘનતા',
+        detail:'સુપરનોવા પછી મધ્યમ-ભારે તારાનો ગર્ભ અત્યંત દબાઈને માત્ર શહેર જેવડા કદનો ન્યુટ્રોન તારો બને છે, જે દીવાદાંડીની જેમ રેડિયો કિરણો ફેંકે છે.',
+        fact:'ન્યુટ્રોન તારાના માત્ર એક ચમચી પદાર્થનું વજન આખા માઉન્ટ એવરેસ્ટ પર્વત જેટલું થાય!' },
+      { id:'ds_blackhole', v:'deepspace', x:946, y:234, name:'બ્લેક હોલ (કૃષ્ણવિવર)', en:'Black Hole (Event Horizon)', gr:'ધો. 9-12',
+        dist:'અનંત ગુરુત્વાકર્ષણ કેન્દ્ર', period:'પ્રકાશ પણ બહાર નીકળી ન શકે!', moons:'ઘટના ક્ષિતિજ (Event Horizon)', temp:'આઇન્સ્ટાઇન સાપેક્ષવાદ',
+        detail:'સૌથી વિશાળ તારાઓના સુપરનોવા પછી એટલું પ્રચંડ ગુરુત્વાકર્ષણ સર્જાય છે કે તેની સીમા (Event Horizon) માંથી પ્રકાશ પણ છટકી શકતો નથી.',
+        fact:'આપણી આકાશગંગાના કેન્દ્રમાં "સેજિટેરિયસ A*" (Sagittarius A*) નામનું મહાકાય બ્લેક હોલ આવેલું છે!' },
+
+      { id:'ds_milkyway', v:'deepspace', x:104, y:444, name:'આકાશગંગા (મંદાકિની ગેલેક્સી)', en:'Milky Way Galaxy', gr:'ધો. 5-12',
+        dist:'વ્યાસ: 1,00,000 પ્રકાશવર્ષ', period:'100–400 અબજ તારાઓનું ઘર', moons:'સર્પિલ (Spiral) આકાર', temp:'સૌથી નજીક: એન્ડ્રોમેડા',
+        detail:'આપણું સમગ્ર સૂર્યમંડળ જે વિશાળ તારા-સમૂહનો એક નાનકડો ભાગ છે તેને આકાશગંગા (Milky Way / મંદાકિની) કહે છે.',
+        fact:'1 પ્રકાશવર્ષ (Light Year) એટલે પ્રકાશે 1 વર્ષમાં કાપેલું અંતર ≈ 9.46 ટ્રિલિયન કિલોમીટર (આ સમય નહીં, અંતરનો એકમ છે!).' },
+      { id:'ds_saptarishi', v:'deepspace', x:298, y:524, name:'સપ્તર્ષિ તારામંડળ (ઉર્સા મેજર)', en:'Saptarishi (Big Dipper)', gr:'ધો. 6-10',
+        dist:'ઉત્તર આકાશમાં 7 તેજસ્વી તારા', period:'ઉનાળાની રાત્રે સ્પષ્ટ દેખાય', moons:'પ્રશ્નાર્થચિહ્ન / કડછા આકાર', temp:'ધ્રુવનો તારો શોધવામાં મદદરૂપ',
+        detail:'ભારતીય પરંપરા મુજબ આ સાત તારા સાત ઋષિઓનું પ્રતીક છે. તેના આગળના બે તારા (સંકેતક તારા) ને સીધા લંબાવતાં ધ્રુવનો તારો મળે છે.',
+        fact:'NCERT ધો. 8: પ્રાચીન કાળમાં નાવિકો અને પ્રવાસીઓ સપ્તર્ષિની મદદથી રાત્રે ઉત્તર દિશા શોધતા હતા!' },
+      { id:'ds_polestar', v:'deepspace', x:366, y:394, name:'ધ્રુવનો તારો (પોલારિસ)', en:'Pole Star (Polaris)', gr:'ધો. 5-10',
+        dist:'પૃથ્વીની ઉત્તર ધરીની બરાબર સીધમાં', period:'હંમેશા ઉત્તર દિશામાં સ્થિર દેખાય', moons:'ઉત્તર ગોળાર્ધમાં જ દેખાય', temp:'સૂપરજાયન્ટ તારો',
+        detail:'પૃથ્વીની પરિભ્રમણ ધરી બરાબર ધ્રુવના તારા તરફ તકાયેલી હોવાથી બધા તારા ફરતા દેખાય છે પણ ધ્રુવનો તારો એક જ સ્થાને સ્થિર રહે છે.',
+        fact:'દક્ષિણ ગોળાર્ધ (ઓસ્ટ્રેલિયા) માંથી ધ્રુવનો તારો દેખાતો નથી!' },
+      { id:'ds_orion', v:'deepspace', x:86, y:562, name:'મૃગશીર્ષ (ઓરાયન) & વ્યાધ તારો', en:'Orion Constellation & Sirius', gr:'ધો. 8-10',
+        dist:'શિયાળાની રાત્રે આકાશમાં', period:'શિકારી આકાર • વચ્ચે 3 તારાનો પટ્ટો', moons:'વ્યાધ (Sirius) સૌથી તેજસ્વી તારો', temp:'શિયાળાનું પ્રખ્યાત તારામંડળ',
+        detail:'તેની વચ્ચે એક સીધી હરોળમાં આવેલા 3 તારાઓને "શિકારીનો પટ્ટો" કહે છે. તેને પૂર્વ તરફ લંબાવતાં આકાશનો સૌથી તેજસ્વી તારો "વ્યાધ" (Sirius) મળે છે.',
+        fact:'NCERT ધો. 8: સૂર્ય સિવાય રાત્રિ આકાશનો સૌથી તેજસ્વી તારો "વ્યાધ" (Sirius) છે!' },
+
+      { id:'ds_aryabhata', v:'deepspace', x:576, y:443, name:'આર્યભટ્ટ (ભારતનો પ્રથમ ઉપગ્રહ)', en:'Aryabhata (1975) — ISRO', gr:'ધો. 6-12',
+        dist:'પ્રક્ષેપણ: 19 એપ્રિલ 1975', period:'વજન: 360 કિગ્રા', moons:'ISRO સ્થાપના: 15 ઓગસ્ટ 1969', temp:'પિતામહ: ડૉ. વિક્રમ સારાભાઈ',
+        detail:'મહાન ભારતીય ગણિતશાસ્ત્રી આર્યભટ્ટના નામ પરથી ભારતે પોતાનો પ્રથમ કૃત્રિમ ઉપગ્રહ બનાવી અંતરિક્ષ યુગમાં પ્રવેશ કર્યો.',
+        fact:'ભારતીય અંતરિક્ષ કાર્યક્રમના પિતામહ ગુજરાતના અમદાવાદના ડૉ. વિક્રમ સારાભાઈ હતા!' },
+      { id:'ds_mangalyaan', v:'deepspace', x:722, y:442, name:'મંગળયાન (MOM — 2013)', en:'Mars Orbiter Mission (ISRO)', gr:'ધો. 6-12',
+        dist:'પ્રક્ષેપણ: 5 નવેમ્બર 2013 (PSLV-C25)', period:'કક્ષા પ્રવેશ: 24 સપ્ટેમ્બર 2014', moons:'ખર્ચ માત્ર ₹450 કરોડ!', temp:'₹2000 ની નોટ પર સ્થાન મેળવ્યું',
+        detail:'મંગળયાને પ્રથમ જ પ્રયાસે મંગળની કક્ષામાં પ્રવેશી વિશ્વ રેકોર્ડ બનાવ્યો અને અપેક્ષિત 6 મહિનાને બદલે 8 વર્ષ સુધી કામ કર્યું!',
+        fact:'હોલીવુડની સ્પેસ ફિલ્મોના બજેટ કરતાં પણ ઓછા ખર્ચે ISRO એ મંગળ સુધી યાન પહોંચાડી વિશ્વને ચકિત કર્યું હતું.' },
+      { id:'ds_chandrayaan', v:'deepspace', x:888, y:444, name:'ચંદ્રયાન-3 (વિક્રમ & પ્રજ્ઞાન)', en:'Chandrayaan-3 (2023) — ISRO', gr:'ધો. 1-12',
+        dist:'સોફ્ટ લેન્ડિંગ: 23 ઓગસ્ટ 2023', period:'સ્થળ: શિવશક્તિ પોઇન્ટ (દક્ષિણ ધ્રુવ)', moons:'રોકેટ: LVM3-M4 (બાહુબલી)', temp:'રાષ્ટ્રીય અંતરિક્ષ દિવસ: 23 ઓગસ્ટ',
+        detail:'ચંદ્રના અત્યંત કઠિન દક્ષિણ ધ્રુવ પાસે સોફ્ટ લેન્ડિંગ કરનાર ભારત વિશ્વનો પ્રથમ દેશ અને ચંદ્ર પર ઉતરનાર 4થો દેશ બન્યો!',
+        fact:'ચંદ્રયાન-3 ના લેન્ડરનું નામ "વિક્રમ" (વિક્રમ સારાભાઈ) અને 6 પૈડાંવાળા રોવરનું નામ "પ્રજ્ઞાન" હતું.' },
+      { id:'ds_aditya', v:'deepspace', x:650, y:558, name:'આદિત્ય-L1 (ભારતનું પ્રથમ સૂર્ય મિશન)', en:'Aditya-L1 Solar Mission (2023)', gr:'ધો. 8-12',
+        dist:'પૃથ્વીથી 15 લાખ કિમી દૂર L1 બિંદુ', period:'પ્રક્ષેપણ: 2 સપ્ટેમ્બર 2023 (PSLV-C57)', moons:'ગ્રહણ વગર 24x7 સૂર્ય દર્શન', temp:'7 વૈજ્ઞાનિક પેલોડ્સ',
+        detail:'લેગ્રેન્જ બિંદુ L1 પર ગુરુત્વાકર્ષણ સંતુલિત હોવાથી આદિત્ય-L1 કોઈપણ અવરોધ કે ગ્રહણ વગર સતત સૂર્યના કોરોના અને સૌર તોફાનોનો અભ્યાસ કરે છે.',
+        fact:'આદિત્ય-L1 જાન્યુઆરી 2024 માં સફળતાપૂર્વક L1 હેલો કક્ષામાં પ્રસ્થાપિત થઈ ભારતની પ્રથમ અંતરિક્ષ સૂર્ય વેધશાળા બની!' },
+      { id:'ds_gaganyaan', v:'deepspace', x:918, y:558, name:'ગગનયાન (ભારતનું માનવ અંતરિક્ષ મિશન)', en:'Gaganyaan Human Spaceflight', gr:'ધો. 6-12',
+        dist:'400 કિમી નિમ્ન પૃથ્વી કક્ષા (LEO)', period:'3 ભારતીય અવકાશયાત્રીઓ (વ્યોમનાટ્સ)', moons:'રોકેટ: HLVM3 • રોબોટ: વ્યોમમિત્ર', temp:'ભારત 4થો દેશ બનશે',
+        detail:'ISRO નું મહત્ત્વાકાંક્ષી સ્વદેશી મિશન, જેમાં ભારતીય અવકાશયાત્રીઓને 3 દિવસ માટે અંતરિક્ષમાં મોકલી સુરક્ષિત ભારતીય સમુદ્રમાં ઉતારવામાં આવશે.',
+        fact:'માનવ પહેલાં પરીક્ષણ માટે ISRO એ "વ્યોમમિત્ર" (Vyommitra) નામનો અર્ધ-માનવ (Humanoid) રોબોટ તૈયાર કર્યો છે!' }
+    ];
+
+    const ALL_COSMOS = [...DB_SOLAR, ...DB_ECLIPSE, ...DB_SEASONS, ...DB_LAYERS, ...DB_DEEPSPACE];
+    const COSMOS_MAP = Object.fromEntries(ALL_COSMOS.map(c => [c.id, c]));
+    // ===== PART 9/12: 28 GRADE-WISE MISSIONS, 20 QUIZ, CACHE, SFX & STARFIELD =====
+    const MISSIONS = [
+      // પ્રકરણ 1: ધોરણ 1-5 — સૂર્યમંડળ અને આકાશનો પરિચય (1-6)
+      { id:1, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 1-5', title:'આંતરિક ખડકાળ ગ્રહો શોધો', view:'solar', mode:'pin',
+        ids:['sol_sun','sol_mercury','sol_venus','sol_earth','sol_moon','sol_mars'] },
+      { id:2, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 1-5', title:'બાહ્ય મહાકાય ગ્રહો & વલય', view:'solar', mode:'pin',
+        ids:['sol_jupiter','sol_saturn','sol_uranus','sol_neptune','sol_pluto','sol_comet'] },
+      { id:3, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 1-5', title:'ઓળખ પરથી ગ્રહ શોધો (નીલો/લાલ)', view:'solar', mode:'clue',
+        ids:['sol_sun','sol_mercury','sol_venus','sol_earth','sol_mars','sol_jupiter','sol_saturn'] },
+      { id:4, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 3-5', title:'🌑 લાઇવ પ્રયોગ: સૂર્યગ્રહણ બનાવો!', view:'eclipse', mode:'sim',
+        q:'ચંદ્રને ખસેડીને સૂર્ય અને પૃથ્વીની બરાબર વચ્ચે લાવી "પૂર્ણ સૂર્યગ્રહણ" બનાવો!',
+        hint:'નીચેના સ્લાઇડરમાં ચંદ્રનો ખૂણો ~180° (અમાસ) પર લાવો!',
+        check:(st) => Math.abs((((st.moonDeg % 360) + 360) % 360) - 180) <= 12 },
+      { id:5, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 3-5', title:'🌕 લાઇવ પ્રયોગ: ચંદ્રગ્રહણ બનાવો!', view:'eclipse', mode:'sim',
+        q:'ચંદ્રને પૃથ્વીના પડછાયામાં લાવી "પૂર્ણ ચંદ્રગ્રહણ (Blood Moon)" બનાવો!',
+        hint:'ચંદ્રનો ખૂણો 0° અથવા 360° (પૂનમ) પર લાવો!',
+        check:(st) => { const a = ((st.moonDeg % 360) + 360) % 360; return a <= 12 || a >= 348; } },
+      { id:6, ch:'પ્રકરણ 1: ધોરણ 1-5 (સૂર્યમંડળ પરિચય)', gr:'ધો. 3-5', title:'દિવસ-રાત & ચંદ્ર પક્ષો', view:'eclipse', mode:'pin',
+        ids:['ec_sun','ec_earth','ec_solar','ec_lunar','ec_waxing','ec_waning'] },
+
+      // પ્રકરણ 2: ધોરણ 6-8 — ઋતુઓ, તારામંડળ અને પૃથ્વીના સ્તરો (7-14)
+      { id:7, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'સંપૂર્ણ સૂર્યમંડળ & પટ્ટાઓ', view:'solar', mode:'pin',
+        ids:['sol_mercury','sol_venus','sol_earth','sol_mars','sol_asteroid','sol_jupiter','sol_saturn','sol_uranus','sol_neptune','sol_kuiper'] },
+      { id:8, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'☀️ લાઇવ પ્રયોગ: 21 જૂન (ઉનાળુ અયન)', view:'seasons', mode:'sim',
+        q:'પૃથ્વીને કક્ષામાં ફેરવીને ભારતમાં સૌથી લાંબો દિવસ (21 જૂન — ઉનાળુ અયન) બનાવો!',
+        hint:'નીચેના સ્લાઇડરમાં પૃથ્વીને 180° (21 જૂન — ડાબી બાજુ) પર લાવો!',
+        check:(st) => Math.abs((((st.seasonDeg % 360) + 360) % 360) - 180) <= 18 },
+      { id:9, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'❄️ લાઇવ પ્રયોગ: 22 ડિસેમ્બર (શિયાળુ અયન)', view:'seasons', mode:'sim',
+        q:'પૃથ્વીને ફેરવીને ભારતમાં સૌથી ટૂંકો દિવસ (22 ડિસેમ્બર — શિયાળુ અયન) બનાવો!',
+        hint:'પૃથ્વીને 0° અથવા 360° (22 ડિસેમ્બર — જમણી બાજુ) પર લાવો!',
+        check:(st) => { const a = ((st.seasonDeg % 360) + 360) % 360; return a <= 18 || a >= 342; } },
+      { id:10, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'🌸 લાઇવ પ્રયોગ: સંપાત (12 કલાક દિવસ=રાત)', view:'seasons', mode:'sim',
+        q:'સમગ્ર પૃથ્વી પર 12 કલાક દિવસ અને 12 કલાક રાત (21 માર્ચ કે 23 સપ્ટેમ્બર) બનાવો!',
+        hint:'પૃથ્વીને 90° (21 માર્ચ) અથવા 270° (23 સપ્ટેમ્બર) પર લાવો!',
+        check:(st) => { const a = ((st.seasonDeg % 360) + 360) % 360; return Math.abs(a - 90) <= 18 || Math.abs(a - 270) <= 18; } },
+      { id:11, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'4 ઋતુઓ & 23.5° નમન', view:'seasons', mode:'pin',
+        ids:['se_summer','se_winter','se_spring','se_autumn','se_tilt','se_daynight'] },
+      { id:12, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'પૃથ્વીનું અંતરાળ & વાતાવરણ', view:'layers', mode:'pin',
+        ids:['ly_crust','ly_mantle','ly_ecore','ly_tropo','ly_strato','ly_meso','ly_thermo','ly_exo'] },
+      { id:13, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'સપ્તર્ષિ, ધ્રુવ તારો & મૃગશીર્ષ', view:'deepspace', mode:'pin',
+        ids:['ds_milkyway','ds_saptarishi','ds_polestar','ds_orion','ds_aryabhata','ds_chandrayaan'] },
+      { id:14, ch:'પ્રકરણ 2: ધોરણ 6-8 (ઋતુઓ, સ્તરો & તારામંડળ)', gr:'ધો. 6-8', title:'અમ્બ્રા, પેનમ્બ્રા & ભરતી-ઓટ', view:'eclipse', mode:'clue',
+        ids:['ec_sun','ec_solar','ec_lunar','ec_umbra','ec_penumbra','ec_earth','ec_waxing','ec_waning'] },
+
+      // પ્રકરણ 3: ધોરણ 9-10 NCERT — વાતાવરણ, સૂર્ય અને ISRO (15-21)
+      { id:15, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'સૂર્યના તમામ 6 આવરણો', view:'layers', mode:'pin',
+        ids:['ly_core','ly_rad','ly_conv','ly_photo','ly_sunspot','ly_corona'] },
+      { id:16, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'ઓઝોન, ઉલ્કા & વાતાવરણ કાર્ય', view:'layers', mode:'clue',
+        ids:['ly_crust','ly_mantle','ly_ecore','ly_tropo','ly_strato','ly_meso','ly_thermo','ly_exo'] },
+      { id:17, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'🇮🇳 ISRO ના 5 મહાન મિશન', view:'deepspace', mode:'pin',
+        ids:['ds_aryabhata','ds_mangalyaan','ds_chandrayaan','ds_aditya','ds_gaganyaan'] },
+      { id:18, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'ISRO તારીખ & રોકેટ કસોટી', view:'deepspace', mode:'clue',
+        ids:['ds_aryabhata','ds_mangalyaan','ds_chandrayaan','ds_aditya','ds_gaganyaan','ds_polestar','ds_orion'] },
+      { id:19, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'અનોખા ગ્રહોની વૈજ્ઞાનિક કસોટી', view:'solar', mode:'clue',
+        ids:['sol_venus','sol_moon','sol_mars','sol_asteroid','sol_jupiter','sol_saturn','sol_uranus','sol_neptune','sol_comet'] },
+      { id:20, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'🌒 લાઇવ પ્રયોગ: સુદ અષ્ટમી (લઘુ ભરતી)', view:'eclipse', mode:'sim',
+        q:'ચંદ્રને 90° કાટખૂણે ગોઠવી "સુદ અષ્ટમી (First Quarter / લઘુ ભરતી)" બનાવો!',
+        hint:'ચંદ્રનો ખૂણો ~270° (ઉપરનો ભાગ) પર લાવો!',
+        check:(st) => Math.abs((((st.moonDeg % 360) + 360) % 360) - 270) <= 14 },
+      { id:21, ch:'પ્રકરણ 3: ધોરણ 9-10 NCERT (વિજ્ઞાન & ISRO)', gr:'ધો. 9-10', title:'ઋતુઓ અને લીપ વર્ષ કસોટી', view:'seasons', mode:'clue',
+        ids:['se_summer','se_winter','se_spring','se_autumn','se_tilt','se_daynight'] },
+
+      // પ્રકરણ 4: ધોરણ 11-12 — ખગોળ ભૌતિકશાસ્ત્ર & ગ્રાન્ડમાસ્ટર (22-28)
+      { id:22, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'તારાનું જીવનચક્ર (નિહારિકા → બ્લેક હોલ)', view:'deepspace', mode:'pin',
+        ids:['ds_nebula','ds_avgstar','ds_redgiant','ds_planneb','ds_whitedwarf','ds_massive','ds_supernova','ds_neutron','ds_blackhole'] },
+      { id:23, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'ચંદ્રશેખર સીમા & બ્લેક હોલ કસોટી', view:'deepspace', mode:'clue',
+        ids:['ds_nebula','ds_redgiant','ds_whitedwarf','ds_supernova','ds_neutron','ds_blackhole','ds_milkyway'] },
+      { id:24, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'સૂર્ય ફ્યુઝન & કોરોના ઊંડું જ્ઞાન', view:'layers', mode:'clue',
+        ids:['ly_core','ly_rad','ly_conv','ly_photo','ly_sunspot','ly_corona'] },
+      { id:25, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'સંપૂર્ણ સૂર્ય-પૃથ્વી 14 સ્તરો', view:'layers', mode:'pin',
+        ids:['ly_core','ly_rad','ly_conv','ly_photo','ly_sunspot','ly_corona','ly_crust','ly_mantle','ly_ecore','ly_tropo','ly_strato','ly_meso','ly_thermo','ly_exo'] },
+      { id:26, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'સૂર્યમંડળ મેગા ટેસ્ટ (તમામ 14)', view:'solar', mode:'pin',
+        ids:['sol_sun','sol_mercury','sol_venus','sol_earth','sol_moon','sol_mars','sol_asteroid','sol_jupiter','sol_saturn','sol_uranus','sol_neptune','sol_pluto','sol_kuiper','sol_comet'] },
+      { id:27, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'ધો. 11-12', title:'વિશ્વ-બ્રહ્માંડ ફેક્ટ ચેલેન્જ', view:'solar', mode:'fact',
+        ids:['sol_sun','sol_venus','sol_moon','sol_jupiter','sol_saturn','sol_uranus','sol_neptune','sol_pluto','sol_comet'] },
+      { id:28, ch:'પ્રકરણ 4: ધોરણ 11-12 (ખગોળ ભૌતિકશાસ્ત્ર)', gr:'👑 ગ્રાન્ડમાસ્ટર', title:'👑 બ્રહ્માંડ યાત્રી ફાઇનલ કસોટી', view:'deepspace', mode:'fact',
+        ids:['ds_nebula','ds_whitedwarf','ds_supernova','ds_neutron','ds_blackhole','ds_milkyway','ds_saptarishi','ds_orion','ds_aryabhata','ds_mangalyaan','ds_chandrayaan','ds_aditya','ds_gaganyaan'] }
+    ];
+
+    const QUIZ_DATA = [
+      { q:'સૂર્યમંડળનો સૌથી ગરમ ગ્રહ કયો છે?', opts:['બુધ','શુક્ર','મંગળ','ગુરુ'], ans:1,
+        exp:'શુક્રના ઘટ્ટ CO₂ વાતાવરણના ગ્રીનહાઉસ પ્રભાવને લીધે તે બુધ કરતાં પણ વધુ ગરમ (+465°C) છે.', target:'sol_venus' },
+      { q:'કયા બે ગ્રહો પૂર્વથી પશ્ચિમ (ઊલટી દિશામાં) ધરીભ્રમણ કરે છે?', opts:['બુધ અને મંગળ','શુક્ર અને યુરેનસ','શનિ અને નેપ્ચ્યુન','પૃથ્વી અને શુક્ર'], ans:1,
+        exp:'શુક્ર અને યુરેનસ સિવાયના બાકીના તમામ ગ્રહો પશ્ચિમથી પૂર્વ દિશામાં ધરીભ્રમણ કરે છે.', target:'sol_uranus' },
+      { q:'કયા ગ્રહની ઘનતા પાણી કરતાં પણ ઓછી હોવાથી તે પાણી પર તરી શકે?', opts:['ગુરુ','શનિ','નેપ્ચ્યુન','બુધ'], ans:1,
+        exp:'શનિની સરેરાશ ઘનતા માત્ર 0.69 g/cm³ છે, જે પાણી (1 g/cm³) કરતાં ઓછી છે!', target:'sol_saturn' },
+      { q:'સૂર્યગ્રહણ ક્યારે થાય છે?', opts:['પૂનમની રાત્રે','જ્યારે પૃથ્વી વચ્ચે આવે','અમાસના દિવસે જ્યારે ચંદ્ર વચ્ચે આવે','અષ્ટમીના દિવસે'], ans:2,
+        exp:'અમાસના દિવસે ચંદ્ર સૂર્ય અને પૃથ્વીની બરાબર વચ્ચે આવતાં સૂર્યગ્રહણ થાય છે.', target:'ec_solar' },
+      { q:'પૃથ્વી પર 60 kg વજન ધરાવતી વ્યક્તિનું વજન ચંદ્ર પર કેટલું થાય?', opts:['60 kg','30 kg','10 kg','6 kg'], ans:2,
+        exp:'ચંદ્રનું ગુરુત્વાકર્ષણ પૃથ્વી કરતાં 1/6 છે ⇒ 60 ÷ 6 = 10 kg!', target:'sol_moon' },
+      { q:'લઘુગ્રહ પટ્ટો (Asteroid Belt) કયા બે ગ્રહોની કક્ષાઓ વચ્ચે આવેલો છે?', opts:['પૃથ્વી અને મંગળ','મંગળ અને ગુરુ','ગુરુ અને શનિ','શનિ અને યુરેનસ'], ans:1,
+        exp:'મંગળ (આંતરિક) અને ગુરુ (બાહ્ય) ગ્રહોની વચ્ચે લાખો લઘુગ્રહોનો પટ્ટો આવેલો છે.', target:'sol_asteroid' },
+      { q:'21 જૂને ઉત્તર ગોળાર્ધમાં સૌથી લાંબો દિવસ હોય છે ત્યારે સૂર્યના સીધા કિરણો કયા વૃત્ત પર પડે છે?', opts:['વિષુવવૃત્ત','મકરવૃત્ત','કર્કવૃત્ત (23.5°N)','ઉત્તર ધ્રુવ'], ans:2,
+        exp:'21 જૂને (ઉનાળુ અયન) સૂર્યના સીધા કિરણો કર્કવૃત્ત (23.5° ઉત્તર) પર પડે છે.', target:'se_summer' },
+      { q:'સૂર્યનો પ્રકાશ પૃથ્વી સુધી પહોંચતા કેટલો સમય લાગે છે?', opts:['1 મિનિટ','8 મિનિટ 20 સેકન્ડ','15 મિનિટ','1 કલાક'], ans:1,
+        exp:'પ્રકાશની ઝડપ 3 લાખ km/s છે; 15 કરોડ કિમી અંતર કાપતા ≈8 મિનિટ 20 સેકન્ડ લાગે છે.', target:'sol_sun' },
+      { q:'વાતાવરણના કયા સ્તરમાં ઓઝોન (O₃) સ્તર આવેલું છે જે UV કિરણો રોકે છે?', opts:['ક્ષોભ આવરણ','સમતાપ આવરણ (Stratosphere)','મધ્યાવરણ','બાહ્યાવરણ'], ans:1,
+        exp:'સમતાપ આવરણમાં રહેલું ઓઝોન સ્તર પારજાંબલી (UV) કિરણો શોષી પૃથ્વી પરના જીવનનું રક્ષણ કરે છે.', target:'ly_strato' },
+      { q:'અવકાશમાંથી આવતી ઉલ્કાઓ વાતાવરણના કયા સ્તરમાં સળગીને ભસ્મ થાય છે?', opts:['ક્ષોભ આવરણ','સમતાપ આવરણ','મધ્યાવરણ (Mesosphere)','બાહ્યાવરણ'], ans:2,
+        exp:'મધ્યાવરણમાં (50–80 km) હવાના ઘર્ષણથી ઉલ્કાઓ સળગી ઊઠે છે.', target:'ly_meso' },
+      { q:'ચંદ્રયાન-3 નું વિક્રમ લેન્ડર ચંદ્રના દક્ષિણ ધ્રુવ પર કઈ તારીખે સફળતાપૂર્વક ઉતર્યું?', opts:['15 ઓગસ્ટ 2023','23 ઓગસ્ટ 2023','2 સપ્ટેમ્બર 2023','26 જાન્યુઆરી 2024'], ans:1,
+        exp:'23 ઓગસ્ટ 2023 ના રોજ વિક્રમ લેન્ડર શિવશક્તિ પોઇન્ટ પર ઉતર્યું; આ દિવસ "રાષ્ટ્રીય અંતરિક્ષ દિવસ" તરીકે ઉજવાય છે.', target:'ds_chandrayaan' },
+      { q:'ભારતનું પ્રથમ સૂર્ય અભ્યાસ મિશન કયું છે?', opts:['મંગળયાન','આદિત્ય-L1','ગગનયાન','આર્યભટ્ટ'], ans:1,
+        exp:'ISRO નું "આદિત્ય-L1" 15 લાખ કિમી દૂર L1 બિંદુએથી 24x7 સૂર્યનો અભ્યાસ કરે છે.', target:'ds_aditya' },
+      { q:'પ્રકાશવર્ષ (Light Year) શાનો એકમ છે?', opts:['સમય','અંતર','ઝડપ','પ્રકાશની તીવ્રતા'], ans:1,
+        exp:'પ્રકાશવર્ષ એ ખગોળીય અંતરનો એકમ છે — 1 પ્રકાશવર્ષ ≈ 9.46 ટ્રિલિયન કિમી!', target:'ds_milkyway' },
+      { q:'સૂર્ય સિવાય રાત્રિ આકાશનો સૌથી તેજસ્વી તારો કયો છે?', opts:['ધ્રુવનો તારો','વ્યાધ (Sirius)','પ્રોક્સિમા સેન્ટોરી','રાયજલ'], ans:1,
+        exp:'મૃગશીર્ષ (Orion) તારામંડળના ત્રણ તારાઓને લંબાવતાં મળતો "વ્યાધ" (Sirius) રાત્રિ આકાશનો સૌથી તેજસ્વી તારો છે.', target:'ds_orion' },
+      { q:'ધૂમકેતુની પૂંછડી હંમેશા કઈ દિશામાં હોય છે?', opts:['સૂર્ય તરફ','સૂર્યથી વિરુદ્ધ દિશામાં','પૃથ્વી તરફ','કોઈપણ દિશામાં'], ans:1,
+        exp:'સૌર પવન અને પ્રકાશના દબાણને લીધે ધૂમકેતુની પૂંછડી હંમેશા સૂર્યથી વિરુદ્ધ દિશામાં ફેલાયેલી રહે છે.', target:'sol_comet' },
+      { q:'ભારતીય અંતરિક્ષ કાર્યક્રમના પિતામહ કોને કહેવામાં આવે છે?', opts:['ડૉ. એ.પી.જે. અબ્દુલ કલામ','ડૉ. વિક્રમ સારાભાઈ','ડૉ. હોમી ભાભા','ડૉ. સી.વી. રામન'], ans:1,
+        exp:'ડૉ. વિક્રમ સારાભાઈએ 1969 માં ISRO ની સ્થાપના કરી ભારતને અંતરિક્ષ શક્તિ બનાવવાની શરૂઆત કરી.', target:'ds_aryabhata' },
+      { q:'સૂર્યની અંદર અપાર ઊર્જા કઈ પ્રક્રિયા દ્વારા ઉત્પન્ન થાય છે?', opts:['ન્યુક્લિયર વિખંડન','ન્યુક્લિયર સંલયન (H → He)','રાસાયણિક દહન','વિદ્યુત વિભાજન'], ans:1,
+        exp:'સૂર્યના ગર્ભમાં 1.5 કરોડ °C તાપમાને હાઇડ્રોજનના પરમાણુઓ જોડાઈ હિલિયમ (ન્યુક્લિયર સંલયન) બનાવે છે.', target:'ly_core' },
+      { q:'ભારતીય નોબેલ વિજેતા ડૉ. સુબ્રહ્મણ્યમ ચંદ્રશેખરનું નામ કયા ખગોળીય નિયમ સાથે જોડાયેલું છે?', opts:['ગ્રહણનો નિયમ','ચંદ્રશેખર સીમા (શ્વેત વામન vs બ્લેક હોલ)','કેપલરનો નિયમ','ગુરુત્વાકર્ષણ નિયમ'], ans:1,
+        exp:'ચંદ્રશેખર સીમા (≈1.44 સૂર્યદળ) નક્કી કરે છે કે તારો અંતે શ્વેત વામન બનશે કે સુપરનોવા થઈ ન્યુટ્રોન તારો/બ્લેક હોલ!', target:'ds_whitedwarf' },
+      { q:'સમગ્ર પૃથ્વી પર 12 કલાક દિવસ અને 12 કલાક રાત કઈ બે તારીખે થાય છે?', opts:['21 જૂન અને 22 ડિસેમ્બર','21 માર્ચ અને 23 સપ્ટેમ્બર','1 જાન્યુઆરી અને 1 જુલાઈ','14 જાન્યુઆરી અને 15 ઓગસ્ટ'], ans:1,
+        exp:'21 માર્ચ (વસંત સંપાત) અને 23 સપ્ટેમ્બર (શરદ સંપાત) ના રોજ સૂર્ય વિષુવવૃત્ત પર બરાબર માથે હોય છે.', target:'se_spring' },
+      { q:'ગગનયાન મિશનમાં માનવ પહેલાં પરીક્ષણ માટે ISRO એ કયો હ્યુમનોઇડ રોબોટ બનાવ્યો છે?', opts:['પ્રજ્ઞાન','વ્યોમમિત્ર','રોબો-ISRO','ગગનમિત્ર'], ans:1,
+        exp:'"વ્યોમમિત્ર" (Vyommitra — અંતરિક્ષનો મિત્ર) નામનો અર્ધ-માનવ રોબોટ ગગનયાનની સુરક્ષા ચકાસવા અંતરિક્ષમાં જશે.', target:'ds_gaganyaan' }
+    ];
+
+    const RANKS = [
+      { xp: 0, name: 'તારા પ્રવાસી ✨' },
+      { xp: 200, name: 'અંતરિક્ષ ખોજી 🔭' },
+      { xp: 520, name: 'ગ્રહ વિજ્ઞાની 🪐' },
+      { xp: 950, name: 'ISRO કમાન્ડર 🚀' },
+      { xp: 1550, name: 'કોસ્મિક નિન્જા 🌌' },
+      { xp: 2400, name: 'બ્રહ્માંડ યાત્રી 👑' }
+    ];
+
+    const CACHE_KEY = 'cosmos_atlas_pro_cache_v1';
+    const save = {
+      unlockedMission: 1,
+      missions: {},
+      discovered: [],
+      coins: 60,
+      xp: 0,
+      bestQuiz: 0,
+      bestStreak: 0,
+      soundOn: true,
+      showLabels: true,
+      theme: 'default',
+      ownedThemes: ['default'],
+      shields: 1,
+      extraHints: 0,
+      doubleCoinRuns: 0,
+      dailyDoneDate: ''
+    };
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.unlockedMission === 'number') save.unlockedMission = Math.min(MISSIONS.length, Math.max(1, d.unlockedMission));
+        if (d.missions && typeof d.missions === 'object') save.missions = d.missions;
+        if (Array.isArray(d.discovered)) save.discovered = d.discovered;
+        if (typeof d.coins === 'number') save.coins = Math.max(0, d.coins);
+        if (typeof d.xp === 'number') save.xp = d.xp;
+        if (typeof d.bestQuiz === 'number') save.bestQuiz = d.bestQuiz;
+        if (typeof d.bestStreak === 'number') save.bestStreak = d.bestStreak;
+        if (typeof d.soundOn === 'boolean') save.soundOn = d.soundOn;
+        if (typeof d.showLabels === 'boolean') save.showLabels = d.showLabels;
+        if (d.theme) save.theme = d.theme;
+        if (Array.isArray(d.ownedThemes)) save.ownedThemes = d.ownedThemes;
+        if (typeof d.shields === 'number') save.shields = Math.max(0, d.shields);
+        if (typeof d.extraHints === 'number') save.extraHints = Math.max(0, d.extraHints);
+        if (typeof d.doubleCoinRuns === 'number') save.doubleCoinRuns = Math.max(0, d.doubleCoinRuns);
+        if (typeof d.dailyDoneDate === 'string') save.dailyDoneDate = d.dailyDoneDate;
+      } catch (e) {}
+    }
+
+    function persistCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(save)); } catch (e) {}
+    }
+
+    function markDiscovered(id) {
+      if (!save.discovered.includes(id)) {
+        save.discovered.push(id);
+        persistCache();
+      }
+    }
+
+    function getRank(xp) {
+      let cur = RANKS[0].name;
+      for (const r of RANKS) if (xp >= r.xp) cur = r.name;
+      return cur;
+    }
+
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, d, type = 'sine', vol = 0.13, slide = null) {
+        if (!save.soundOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, now);
+        if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + d);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(now); o.stop(now + d);
+      },
+      ok(streak = 1) {
+        const notes = [440, 523, 587, 659, 784, 880, 1046];
+        const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+        this.tone(f, 0.16, 'triangle', 0.14, f * 1.25);
+      },
+      coin() { this.tone(988, 0.08, 'sine', 0.12, 1318); },
+      shield() { this.tone(520, 0.18, 'triangle', 0.14, 780); },
+      bad() { this.tone(165, 0.2, 'sawtooth', 0.12, 90); },
+      hint() { this.tone(660, 0.14, 'sine', 0.12, 920); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.14), i * 85)); },
+      over() { [290, 220, 160].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.11), i * 110)); }
+    };
+
+    const FX = {
+      canvas: null, ctx: null, list: [],
+      init() {
+        this.canvas = document.getElementById('fx-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame(() => this.loop());
+      },
+      resize() { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
+      burst(x, y, color = '#00f2fe', n = 20) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const s = 2 + Math.random() * 4.5;
+          this.list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.4 + Math.random() * 3, life: 1, dec: 0.028 + Math.random() * 0.02, color });
+        }
+      },
+      loop() {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.list.length - 1; i >= 0; i--) {
+            const p = this.list[i];
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= p.dec;
+            if (p.life <= 0) { this.list.splice(i, 1); continue; }
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    // Animated Twinkling Deep Space Starfield
+    const STARFIELD = {
+      canvas: null, ctx: null, stars: [],
+      init() {
+        this.canvas = document.getElementById('starfield-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame((t) => this.draw(t));
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+        this.stars = Array.from({ length: 110 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: Math.random() * this.canvas.height,
+          r: 0.7 + Math.random() * 1.6,
+          ph: Math.random() * Math.PI * 2,
+          sp: 0.001 + Math.random() * 0.0025
+        }));
+      },
+      draw(t) {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (const s of this.stars) {
+            const alpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+            this.ctx.fillStyle = `rgba(235, 246, 255, ${alpha.toFixed(2)})`;
+            this.ctx.beginPath();
+            this.ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+        }
+        requestAnimationFrame((nt) => this.draw(nt));
+      }
+    };
+        // ===== PART 10/12: DUAL STEALTH AD BRIDGE (BANNER + INTERSTITIAL) + PAN/ZOOM STAGE =====
+    window.NJAdBridge = {
+      bannerActive: false,
+      interstitialActive: false,
+      interTimer: null,
+      // Optional hook your app can set: window.NJAdBridge.onAdTrigger = (eventName, meta) => { ... }
+      onAdTrigger: null,
+
+      showBanner(htmlContent, heightPx = 56) {
+        const slot = document.getElementById('ad-banner-slot');
+        if (!slot) return;
+        const h = Math.max(40, Math.min(90, Number(heightPx) || 56));
+        slot.innerHTML = htmlContent || '';
+        slot.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.setProperty('--ad-h', h + 'px');
+        document.body.classList.add('ad-active');
+        this.bannerActive = true;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 70);
+      },
+      showImageBanner(imgUrl, clickUrl = '', heightPx = 56) {
+        if (!imgUrl) return;
+        const imgTag = `<img src="${imgUrl}" alt="" style="max-height:100%;max-width:100%;object-fit:contain;display:block;">`;
+        const html = clickUrl
+          ? `<a href="${clickUrl}" target="_blank" rel="noopener" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${imgTag}</a>`
+          : imgTag;
+        this.showBanner(html, heightPx);
+      },
+      reserveTopSpace(heightPx = 56) { this.showBanner('', heightPx); },
+      hideBanner() {
+        const slot = document.getElementById('ad-banner-slot');
+        if (slot) { slot.innerHTML = ''; slot.setAttribute('aria-hidden', 'true'); }
+        document.documentElement.style.setProperty('--ad-h', '0px');
+        document.body.classList.remove('ad-active');
+        this.bannerActive = false;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 70);
+      },
+
+      // Full-screen Interstitial Ad (Completely Hidden Unless Your App Commands It)
+      showInterstitial(htmlContent, countdownSec = 3) {
+        const slot = document.getElementById('ad-interstitial-slot');
+        const body = document.getElementById('inter-body');
+        const closeBtn = document.getElementById('inter-close-btn');
+        if (!slot || !body || !closeBtn) return;
+
+        body.innerHTML = htmlContent || '';
+        slot.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('interstitial-active');
+        this.interstitialActive = true;
+
+        clearInterval(this.interTimer);
+        let left = Math.max(0, Number(countdownSec) || 0);
+        if (left > 0) {
+          closeBtn.disabled = true;
+          closeBtn.textContent = `${left}s`;
+          this.interTimer = setInterval(() => {
+            left--;
+            if (left <= 0) {
+              clearInterval(this.interTimer);
+              closeBtn.disabled = false;
+              closeBtn.textContent = '✕ બંધ કરો';
+            } else {
+              closeBtn.textContent = `${left}s`;
+            }
+          }, 1000);
+        } else {
+          closeBtn.disabled = false;
+          closeBtn.textContent = '✕ બંધ કરો';
+        }
+      },
+      showImageInterstitial(imgUrl, clickUrl = '', countdownSec = 3) {
+        if (!imgUrl) return;
+        const img = `<img src="${imgUrl}" alt="" style="max-width:100%;max-height:66dvh;border-radius:12px;object-fit:contain;display:block;">`;
+        const html = clickUrl
+          ? `<a href="${clickUrl}" target="_blank" rel="noopener" style="display:flex;justify-content:center;">${img}</a>`
+          : img;
+        this.showInterstitial(html, countdownSec);
+      },
+      hideInterstitial() {
+        clearInterval(this.interTimer);
+        const slot = document.getElementById('ad-interstitial-slot');
+        const body = document.getElementById('inter-body');
+        if (body) body.innerHTML = '';
+        if (slot) slot.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('interstitial-active');
+        this.interstitialActive = false;
+      },
+
+      // Quietly notifies parent Flutter/Android app at natural breaks (Level Win / Quiz End) without showing anything by itself
+      notifyAppBreak(eventName, meta = {}) {
+        try {
+          if (typeof this.onAdTrigger === 'function') this.onAdTrigger(eventName, meta);
+          if (window.NJApp && typeof window.NJApp.postMessage === 'function') {
+            window.NJApp.postMessage(JSON.stringify({ type: 'NJ_AD_OPPORTUNITY', event: eventName, ...meta }));
+          } else if (window.parent && window.parent !== window) {
+            window.parent.postMessage(JSON.stringify({ type: 'NJ_AD_OPPORTUNITY', event: eventName, ...meta }), '*');
+          }
+        } catch (e) {}
+      }
+    };
+
+    window.addEventListener('message', (e) => {
+      try {
+        const msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'NJ_SHOW_AD') {
+          if (msg.imgUrl) window.NJAdBridge.showImageBanner(msg.imgUrl, msg.clickUrl, msg.height);
+          else window.NJAdBridge.showBanner(msg.html || '', msg.height);
+        } else if (msg.type === 'NJ_RESERVE_AD') window.NJAdBridge.reserveTopSpace(msg.height);
+        else if (msg.type === 'NJ_HIDE_AD') window.NJAdBridge.hideBanner();
+        else if (msg.type === 'NJ_SHOW_INTERSTITIAL') {
+          if (msg.imgUrl) window.NJAdBridge.showImageInterstitial(msg.imgUrl, msg.clickUrl, msg.countdown);
+          else window.NJAdBridge.showInterstitial(msg.html || '', msg.countdown);
+        } else if (msg.type === 'NJ_HIDE_INTERSTITIAL') window.NJAdBridge.hideInterstitial();
+      } catch (err) {}
+    });
+
+    // ===== SMOOTH PAN (LEFT-RIGHT / UP-DOWN) + PINCH-ZOOM STAGE =====
+    const stage = {
+      viewKey: 'solar',
+      w: 1320, h: 600,
+      scale: 0.72, tx: 0, ty: 0,
+      minScale: 0.34, maxScale: 2.8,
+      pointers: new Map(),
+      dragging: false,
+      lastX: 0, lastY: 0,
+      pinchDist: 0, pinchScale: 1,
+      autoMotion: true,
+      solarPhase: 0,
+      orbitSpeed: 1,
+      moonDeg: 180,
+      seasonDeg: 180,
+      animTimer: null,
+      liveCoords: {}
+    };
+
+    function applyStageTransform(smooth = false) {
+      const c = document.getElementById('stage-canvas');
+      if (!c) return;
+      c.style.transition = smooth ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      c.style.transform = `translate(${stage.tx}px, ${stage.ty}px) scale(${stage.scale})`;
+      const pinZoom = Math.max(0.75, Math.min(2.3, stage.scale));
+      document.documentElement.style.setProperty('--zoom', pinZoom.toFixed(3));
+    }
+
+    function fitStage(smooth = false) {
+      const vp = document.getElementById('stage-viewport');
+      if (!vp) return;
+      const vpRect = vp.getBoundingClientRect();
+      const topBar = document.getElementById('top-bar');
+      const topBottom = topBar ? Math.max(0, topBar.getBoundingClientRect().bottom - vpRect.top) : 112;
+
+      let bottomEdge = vpRect.height - 76;
+      const drawer = document.getElementById('lab-drawer');
+      const sheet = document.getElementById('info-sheet');
+      const dock = document.getElementById('live-dock');
+
+      if (drawer && drawer.classList.contains('open')) bottomEdge = drawer.getBoundingClientRect().top - vpRect.top - 4;
+      else if (sheet && sheet.classList.contains('open')) bottomEdge = sheet.getBoundingClientRect().top - vpRect.top - 4;
+      else if (dock) bottomEdge = dock.getBoundingClientRect().top - vpRect.top - 6;
+
+      const safeTop = topBottom + 6;
+      const availW = Math.max(240, vpRect.width - 14);
+      const availH = Math.max(170, bottomEdge - safeTop);
+
+      // For wide panoramic solar system on mobile, fit by height so planets look BIG & left-right scrollable!
+      if (stage.viewKey === 'solar' && vpRect.width < 820) {
+        stage.scale = Math.max(0.54, Math.min(1.1, availH / 540));
+        stage.tx = 12; // Start near Sun and scroll smoothly right through all 8 planets!
+        stage.ty = safeTop + (availH - stage.h * stage.scale) / 2;
+      } else {
+        const s = Math.min(availW / stage.w, availH / stage.h, 1.32);
+        stage.scale = Math.max(stage.minScale, s);
+        stage.tx = (vpRect.width - stage.w * stage.scale) / 2;
+        stage.ty = safeTop + (availH - stage.h * stage.scale) / 2;
+      }
+      applyStageTransform(smooth);
+    }
+
+    function zoomStage(factor, cx = null, cy = null) {
+      const vp = document.getElementById('stage-viewport');
+      const r = vp.getBoundingClientRect();
+      const px = cx !== null ? (cx - r.left) : r.width / 2;
+      const py = cy !== null ? (cy - r.top) : r.height * 0.46;
+      const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.scale * factor));
+      const ratio = next / stage.scale;
+      stage.tx = px - (px - stage.tx) * ratio;
+      stage.ty = py - (py - stage.ty) * ratio;
+      stage.scale = next;
+      applyStageTransform(true);
+    }
+
+    function focusPoint(x, y, targetScale = 1.05) {
+      const vp = document.getElementById('stage-viewport');
+      const r = vp.getBoundingClientRect();
+      stage.scale = Math.max(stage.minScale, Math.min(stage.maxScale, targetScale));
+      stage.tx = r.width / 2 - x * stage.scale;
+      stage.ty = r.height * 0.44 - y * stage.scale;
+      applyStageTransform(true);
+    }
+
+    function initStageGestures() {
+      const vp = document.getElementById('stage-viewport');
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.cos-pin')) return;
+        document.getElementById('pan-hint').classList.add('hide');
+        vp.setPointerCapture(e.pointerId);
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1) {
+          stage.dragging = true;
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+        } else if (stage.pointers.size === 2) {
+          stage.dragging = false;
+          const pts = [...stage.pointers.values()];
+          stage.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          stage.pinchScale = stage.scale;
+        }
+      });
+
+      vp.addEventListener('pointermove', (e) => {
+        if (!stage.pointers.has(e.pointerId)) return;
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1 && stage.dragging) {
+          stage.tx += (e.clientX - stage.lastX);
+          stage.ty += (e.clientY - stage.lastY);
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+          applyStageTransform(false);
+        } else if (stage.pointers.size === 2) {
+          const r = vp.getBoundingClientRect();
+          const pts = [...stage.pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2 - r.left;
+          const midY = (pts[0].y + pts[1].y) / 2 - r.top;
+          if (stage.pinchDist > 10) {
+            const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.pinchScale * (dist / stage.pinchDist)));
+            const ratio = next / stage.scale;
+            stage.tx = midX - (midX - stage.tx) * ratio;
+            stage.ty = midY - (midY - stage.ty) * ratio;
+            stage.scale = next;
+            applyStageTransform(false);
+          }
+        }
+      });
+
+      const endPtr = (e) => {
+        stage.pointers.delete(e.pointerId);
+        if (stage.pointers.size < 2) stage.pinchDist = 0;
+        if (stage.pointers.size === 0) stage.dragging = false;
+      };
+      vp.addEventListener('pointerup', endPtr);
+      vp.addEventListener('pointercancel', endPtr);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomStage(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY);
+      }, { passive: false });
+    }
+
+    function renderCurrentSVG() {
+      const host = document.getElementById('svg-host');
+      if (stage.viewKey === 'solar') {
+        const res = buildSolarSVG(stage.solarPhase);
+        host.innerHTML = res.svg;
+        stage.liveCoords = res.coords;
+      } else if (stage.viewKey === 'eclipse') {
+        const res = buildEclipseSVG(stage.moonDeg);
+        host.innerHTML = res.svg;
+        stage.liveCoords = res.coords;
+        if (game.activity === 'explore') {
+          document.getElementById('dock-tag').textContent = '🌑 ગ્રહણ & ચંદ્ર કળા લેબ';
+          document.getElementById('dock-summary').textContent = res.phaseName;
+        }
+      } else if (stage.viewKey === 'seasons') {
+        const res = buildSeasonsSVG(stage.seasonDeg);
+        host.innerHTML = res.svg;
+        stage.liveCoords = res.coords;
+        if (game.activity === 'explore') {
+          document.getElementById('dock-tag').textContent = '🌍 ઋતુ પરિવર્તન લેબ (23.5°)';
+          document.getElementById('dock-summary').textContent = res.seasonLabel;
+        }
+      } else if (stage.viewKey === 'layers') {
+        host.innerHTML = buildLayersSVG();
+        stage.liveCoords = {};
+      } else {
+        host.innerHTML = buildDeepSpaceSVG();
+        stage.liveCoords = {};
+      }
+      syncPinCoords();
+    }
+
+    function syncPinCoords() {
+      for (const [id, pt] of Object.entries(stage.liveCoords)) {
+        const el = document.getElementById('pin_' + id);
+        if (el) {
+          el.style.left = pt.x + 'px';
+          el.style.top = pt.y + 'px';
+        }
+      }
+    }
+
+    function loadCosmicView(viewKey, shouldFit = true) {
+      const meta = SVG_VIEWS[viewKey] || SVG_VIEWS.solar;
+      stage.viewKey = viewKey;
+      stage.w = meta.w;
+      stage.h = meta.h;
+      const box = document.getElementById('diagram-box');
+      box.style.width = meta.w + 'px';
+      box.style.height = meta.h + 'px';
+      document.getElementById('pin-layer').innerHTML = '';
+      renderCurrentSVG();
+      buildViewPills();
+      buildLabDrawerContent();
+      if (shouldFit) fitStage(true);
+    }
+
+    function startOrbitTicker() {
+      clearInterval(stage.animTimer);
+      stage.animTimer = setInterval(() => {
+        if (!stage.autoMotion) return;
+        if (document.querySelector('.modal-overlay.open')) return;
+        if (stage.viewKey === 'solar') {
+          stage.solarPhase += 0.045 * stage.orbitSpeed;
+          renderCurrentSVG();
+        } else if (stage.viewKey === 'eclipse' && game.activity !== 'sim_mission') {
+          stage.moonDeg = (stage.moonDeg + 1.4 * stage.orbitSpeed) % 360;
+          const sl = document.getElementById('sl-moon');
+          if (sl) sl.value = Math.round(stage.moonDeg);
+          const lbl = document.getElementById('lbl-moon-deg');
+          if (lbl) lbl.textContent = Math.round(stage.moonDeg) + '°';
+          renderCurrentSVG();
+        } else if (stage.viewKey === 'seasons' && game.activity !== 'sim_mission') {
+          stage.seasonDeg = (stage.seasonDeg + 1.2 * stage.orbitSpeed) % 360;
+          const sl = document.getElementById('sl-season');
+          if (sl) sl.value = Math.round(stage.seasonDeg);
+          const lbl = document.getElementById('lbl-season-deg');
+          if (lbl) lbl.textContent = Math.round(stage.seasonDeg) + '°';
+          renderCurrentSVG();
+        }
+      }, 55);
+    }
+
+    function toggleAutoMotion(force) {
+      stage.autoMotion = typeof force === 'boolean' ? force : !stage.autoMotion;
+      const btn = document.getElementById('hud-auto-btn');
+      if (btn) {
+        btn.textContent = stage.autoMotion ? '⏹ ઓટો' : '▶ ઓટો';
+        btn.classList.toggle('running', stage.autoMotion);
+      }
+      document.getElementById('fab-auto-lbl').textContent = stage.autoMotion ? 'ચાલુ' : 'બંધ';
+      showToast(stage.autoMotion ? '🪐 ઓટો-ગતિ ચાલુ!' : '⏸️ ઓટો-ગતિ સ્થિર');
+    }
+
+    function buildLabDrawerContent() {
+      const title = document.getElementById('drawer-title');
+      const body = document.getElementById('drawer-body');
+
+      if (stage.viewKey === 'solar') {
+        title.textContent = '🪐 સૂર્યમંડળ ઝડપી નેવિગેશન & ગતિ';
+        body.innerHTML = `
+          <div class="sl-head"><span>કક્ષા પરિભ્રમણ ગતિ</span><span id="lbl-spd" style="color:var(--gold);">${stage.orbitSpeed.toFixed(1)}x</span></div>
+          <input type="range" min="0.2" max="3" step="0.2" value="${stage.orbitSpeed}" oninput="stage.orbitSpeed=parseFloat(this.value); document.getElementById('lbl-spd').textContent=stage.orbitSpeed.toFixed(1)+'x'">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="jumpToCosmos('sol_sun')">☀️ સૂર્ય</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_earth')">🌍 પૃથ્વી</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_mars')">🔴 મંગળ</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_jupiter')">🟠 ગુરુ</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_saturn')">🪐 શનિ</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_neptune')">🔵 નેપ્ચ્યુન</button>
+            <button class="q-chip" onclick="jumpToCosmos('sol_comet')">☄️ ધૂમકેતુ</button>
+          </div>`;
+      } else if (stage.viewKey === 'eclipse') {
+        title.textContent = '🌑 ચંદ્રનો ખૂણો ફેરવી ગ્રહણ & કળા બનાવો';
+        body.innerHTML = `
+          <div class="sl-head"><span>ચંદ્રની કક્ષા સ્થિતિ</span><span id="lbl-moon-deg" style="color:var(--gold);">${Math.round(stage.moonDeg)}°</span></div>
+          <input id="sl-moon" type="range" min="0" max="360" step="1" value="${Math.round(stage.moonDeg)}" oninput="setMoonDeg(this.value)">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="setMoonDeg(180)">🌑 સૂર્યગ્રહણ (180°)</button>
+            <button class="q-chip" onclick="setMoonDeg(0)">🌕 ચંદ્રગ્રહણ (0°)</button>
+            <button class="q-chip" onclick="setMoonDeg(270)">🌓 સુદ અષ્ટમી</button>
+            <button class="q-chip" onclick="setMoonDeg(90)">🌗 વદ અષ્ટમી</button>
+          </div>`;
+      } else if (stage.viewKey === 'seasons') {
+        title.textContent = '🌍 પૃથ્વીને કક્ષામાં ફેરવી 4 ઋતુઓ બનાવો';
+        body.innerHTML = `
+          <div class="sl-head"><span>પૃથ્વીની કક્ષા સ્થિતિ</span><span id="lbl-season-deg" style="color:var(--gold);">${Math.round(stage.seasonDeg)}°</span></div>
+          <input id="sl-season" type="range" min="0" max="360" step="1" value="${Math.round(stage.seasonDeg)}" oninput="setSeasonDeg(this.value)">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="setSeasonDeg(180)">☀️ 21 જૂન</button>
+            <button class="q-chip" onclick="setSeasonDeg(270)">🍂 23 સપ્ટે.</button>
+            <button class="q-chip" onclick="setSeasonDeg(0)">❄️ 22 ડિસે.</button>
+            <button class="q-chip" onclick="setSeasonDeg(90)">🌸 21 માર્ચ</button>
+          </div>`;
+      } else if (stage.viewKey === 'layers') {
+        title.textContent = '🔥 સૂર્ય & પૃથ્વી સ્તરો ઝડપી ઝૂમ';
+        body.innerHTML = `<div class="quick-row">
+          <button class="q-chip" onclick="jumpToCosmos('ly_core')">☀️ સૂર્ય ગર્ભ</button>
+          <button class="q-chip" onclick="jumpToCosmos('ly_corona')">👑 કોરોના</button>
+          <button class="q-chip" onclick="jumpToCosmos('ly_ecore')">🌍 પૃથ્વી ભૂગર્ભ</button>
+          <button class="q-chip" onclick="jumpToCosmos('ly_strato')">🛡️ ઓઝોન (O₃)</button>
+          <button class="q-chip" onclick="jumpToCosmos('ly_thermo')">✨ ઓરોરા & ISS</button>
+        </div>`;
+ } else {
+        title.textContent = '🚀 તારા, તારામંડળ & ISRO ઝડપી ઝૂમ';
+        body.innerHTML = `<div class="quick-row">
+          <button class="q-chip" onclick="jumpToCosmos('ds_supernova')">💥 સુપરનોવા</button>
+          <button class="q-chip" onclick="jumpToCosmos('ds_blackhole')">🕳️ બ્લેક હોલ</button>
+          <button class="q-chip" onclick="jumpToCosmos('ds_saptarishi')">⭐ સપ્તર્ષિ</button>
+          <button class="q-chip" onclick="jumpToCosmos('ds_chandrayaan')">🌕 ચંદ્રયાન-3</button>
+          <button class="q-chip" onclick="jumpToCosmos('ds_aditya')">☀️ આદિત્ય-L1</button>
+          <button class="q-chip" onclick="jumpToCosmos('ds_gaganyaan')">🚀 ગગનયાન</button>
+        </div>`;
+      }
+    }
+
+    function setMoonDeg(val) {
+      toggleAutoMotion(false);
+      stage.moonDeg = Number(val);
+      const sl = document.getElementById('sl-moon');
+      if (sl) sl.value = stage.moonDeg;
+      const lbl = document.getElementById('lbl-moon-deg');
+      if (lbl) lbl.textContent = Math.round(stage.moonDeg) + '°';
+      renderCurrentSVG();
+    }
+
+    function setSeasonDeg(val) {
+      toggleAutoMotion(false);
+      stage.seasonDeg = Number(val);
+      const sl = document.getElementById('sl-season');
+      if (sl) sl.value = stage.seasonDeg;
+      const lbl = document.getElementById('lbl-season-deg');
+      if (lbl) lbl.textContent = Math.round(stage.seasonDeg) + '°';
+      renderCurrentSVG();
+    }
+        // ===== PART 11/12: GAMEPLAY, WEIGHT CALC, MISSIONS, DAILY & SPACE SHOP =====
+    const game = {
+      activity: 'explore', // 'explore' | 'pin_mission' | 'sim_mission' | 'daily'
+      missionObj: null,
+      queue: [],
+      qIndex: 0,
+      coinsEarned: 0,
+      hearts: 3,
+      hints: 3,
+      shieldArmed: false,
+      doubleActive: false,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      attempts: 0,
+      locked: false,
+      selectedItem: null,
+      toastTimer: null
+    };
+
+    const VIEW_COL = {
+      solar: '#ffd700', eclipse: '#00f2fe', seasons: '#00ffaa', layers: '#ff9f43', deepspace: '#b84dff'
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(game.toastTimer);
+      game.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function addPin(item, onTap, showLabel = true, cls = '') {
+      const layer = document.getElementById('pin-layer');
+      const pt = stage.liveCoords[item.id] || { x: item.x, y: item.y };
+      const el = document.createElement('div');
+      el.id = 'pin_' + item.id;
+      el.className = 'cos-pin' + (cls ? ' ' + cls : '');
+      el.style.left = pt.x + 'px';
+      el.style.top = pt.y + 'px';
+      el.style.setProperty('--p-col', VIEW_COL[item.v] || '#00f2fe');
+      el.innerHTML = `<div class="pin-ring"></div><div class="pin-dot"></div>${showLabel ? `<div class="pin-lbl">${item.name}</div>` : ''}`;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        onTap(item, el, e);
+      });
+      layer.appendChild(el);
+      return el;
+    }
+
+    function setPinState(item, cls = '', showLabel = false) {
+      const el = document.getElementById('pin_' + item.id);
+      if (!el) return;
+      el.className = 'cos-pin' + (cls ? ' ' + cls : '');
+      let lbl = el.querySelector('.pin-lbl');
+      if (showLabel && !lbl) {
+        lbl = document.createElement('div');
+        lbl.className = 'pin-lbl';
+        lbl.textContent = item.name;
+        el.appendChild(lbl);
+      } else if (!showLabel && lbl) {
+        lbl.remove();
+      }
+    }
+
+    function updateHUD() {
+      const isMission = game.activity === 'pin_mission' || game.activity === 'sim_mission' || game.activity === 'daily';
+      document.getElementById('hud-mode-badge').textContent =
+        game.activity === 'daily' ? '🔥 DAILY' :
+        (isMission && game.missionObj ? `🎯 Lv ${game.missionObj.id}` : '🪐 LAB');
+      document.getElementById('hud-coins').textContent = save.coins;
+      document.getElementById('hud-hearts').textContent = isMission
+        ? ('❤️'.repeat(Math.max(0, game.hearts)) + '🖤'.repeat(Math.max(0, 3 - game.hearts)))
+        : 'NJ';
+
+      document.getElementById('btn-shield').style.display = game.activity === 'pin_mission' || game.activity === 'daily' ? 'inline-block' : 'none';
+      document.getElementById('btn-hint').style.display = game.activity === 'pin_mission' || game.activity === 'daily' ? 'inline-block' : 'none';
+      document.getElementById('shield-cnt').textContent = save.shields;
+      document.getElementById('btn-shield').classList.toggle('armed', game.shieldArmed);
+      document.getElementById('hint-cnt').textContent = game.hints + save.extraHints;
+      document.getElementById('fab-coins-lbl').textContent = save.coins + ' 🪙';
+      document.getElementById('fab-sound-lbl').textContent = save.soundOn ? 'ચાલુ' : 'બંધ';
+      document.getElementById('fab-lbl-txt').textContent = save.showLabels ? 'ચાલુ' : 'બંધ';
+    }
+
+    function updateWeightCalc() {
+      const item = game.selectedItem;
+      if (!item || typeof item.g !== 'number') return;
+      const w = Math.max(1, parseFloat(document.getElementById('earth-weight-in').value) || 45);
+      const res = (w * item.g).toFixed(1);
+      document.getElementById('planet-weight-out').textContent = `${res} kg (${item.g}g)`;
+    }
+
+    function showInfoSheet(item, badge = '') {
+      game.selectedItem = item;
+      markDiscovered(item.id);
+      toggleLabDrawer(false, false);
+
+      document.getElementById('sheet-title').textContent = (badge ? badge + ' ' : '') + item.name;
+      document.getElementById('sheet-sub').textContent = `${item.en} • ${SVG_VIEWS[item.v].title} • ${item.gr}`;
+      document.getElementById('sheet-grid').innerHTML = `
+        <div class="info-box"><b>📏 અંતર / સ્થાન</b>${item.dist}</div>
+        <div class="info-box"><b>⏱️ સમય / ગતિ</b>${item.period}</div>
+        <div class="info-box"><b>🌙 વિશેષતા / ઉપગ્રહ</b>${item.moons}</div>
+        <div class="info-box"><b>🌡️ તાપમાન / નોંધ</b>${item.temp}</div>
+      `;
+
+      const wBox = document.getElementById('sheet-weight-box');
+      if (typeof item.g === 'number') {
+        wBox.classList.add('show');
+        updateWeightCalc();
+      } else {
+        wBox.classList.remove('show');
+      }
+
+      document.getElementById('sheet-detail').innerHTML = `<b>🔬 ઊંડાણપૂર્વક વિજ્ઞાન:</b> ${item.detail}`;
+      document.getElementById('sheet-fact').innerHTML = `<b>💡 NCERT / પરીક્ષાલક્ષી રોચક તથ્ય:</b> ${item.fact}`;
+      document.getElementById('info-sheet').classList.add('open');
+      setTimeout(() => fitStage(true), 60);
+    }
+
+    function openInfoSheetIfReady() {
+      if (game.selectedItem) document.getElementById('info-sheet').classList.add('open');
+      else openAtlasModal();
+    }
+
+    function closeInfoSheet() {
+      document.getElementById('info-sheet').classList.remove('open');
+      setTimeout(() => fitStage(true), 60);
+    }
+
+    // ===== EXPLORE MODE (ALL 5 COSMIC LABS) =====
+    function enterExploreMode(viewKey = 'solar') {
+      SFX.init();
+      closeAllModals();
+      closeInfoSheet();
+      game.activity = 'explore';
+      game.missionObj = null;
+
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('btn-submit-sim').classList.remove('active');
+      document.getElementById('view-pills').style.display = 'flex';
+      document.getElementById('pan-hint').classList.remove('hide');
+
+      loadCosmicView(viewKey, true);
+      renderExplorePins(viewKey);
+      document.getElementById('dock-tag').textContent = SVG_VIEWS[viewKey].title;
+      document.getElementById('dock-summary').textContent = 'કોઈપણ ચમકતા બિંદુ પર ટચ કરો — ઊંડી માહિતી ખુલશે!';
+      updateHUD();
+    }
+
+    function renderExplorePins(viewKey) {
+      document.getElementById('pin-layer').innerHTML = '';
+      ALL_COSMOS.filter(c => c.v === viewKey).forEach(item => {
+        addPin(item, (it, el, ev) => {
+          SFX.ok(1);
+          FX.burst(ev.clientX, ev.clientY, '#00f2fe', 14);
+          showInfoSheet(it, '🔭');
+        }, save.showLabels, 'solved');
+      });
+    }
+
+    function jumpToCosmos(id) {
+      const item = COSMOS_MAP[id];
+      if (!item) return;
+      closeAllModals();
+      toggleLabDrawer(false, false);
+      if (stage.viewKey !== item.v || game.activity !== 'explore') enterExploreMode(item.v);
+      const pt = stage.liveCoords[item.id] || { x: item.x, y: item.y };
+      focusPoint(pt.x, pt.y, item.v === 'solar' ? 1.1 : 1.25);
+      showInfoSheet(item, '🔭');
+    }
+
+    // ===== 28-LEVEL MISSION ENGINE (PIN + LIVE SIMULATION) =====
+    function startMission(id) {
+      SFX.init();
+      const ms = MISSIONS.find(m => m.id === id) || MISSIONS[0];
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.missionObj = ms;
+      game.coinsEarned = 0;
+      game.hearts = 3;
+      game.hints = 3;
+      game.shieldArmed = false;
+      game.doubleActive = save.doubleCoinRuns > 0;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+
+      document.getElementById('view-pills').style.display = 'none';
+      document.getElementById('prompt-card').classList.add('active');
+
+      if (ms.mode === 'sim') {
+        game.activity = 'sim_mission';
+        toggleAutoMotion(false);
+        // Set starting position away from target so student actively adjusts it
+        if (ms.view === 'eclipse') stage.moonDeg = ms.id === 4 ? 45 : (ms.id === 5 ? 145 : 30);
+        if (ms.view === 'seasons') stage.seasonDeg = ms.id === 8 ? 35 : (ms.id === 9 ? 160 : 15);
+        loadCosmicView(ms.view, true);
+        document.getElementById('btn-submit-sim').classList.add('active');
+        document.getElementById('prompt-tag').textContent = `મિશન ${ms.id}: ${ms.title}`;
+        document.getElementById('prompt-grade').textContent = ms.gr;
+        document.getElementById('prompt-progress').textContent = 'લાઇવ પ્રયોગ';
+        document.getElementById('prompt-text').textContent = ms.q;
+        document.getElementById('prompt-sub').textContent = '🎛️ નીચેના સ્લાઇડરથી ગોઠવો અને "લોક કરો" દબાવો';
+        document.getElementById('progress-fill').style.width = '50%';
+        toggleLabDrawer(true, true);
+      } else {
+        game.activity = 'pin_mission';
+        game.queue = shuffle(ms.ids);
+        game.qIndex = 0;
+        document.getElementById('btn-submit-sim').classList.remove('active');
+        toggleLabDrawer(false, false);
+        loadCosmicView(ms.view, true);
+        ms.ids.forEach(pid => {
+          const item = COSMOS_MAP[pid];
+          if (item) addPin(item, handlePinTap, false, '');
+        });
+        showNextPrompt();
+      }
+
+      updateHUD();
+      showToast(`🚀 મિશન ${ms.id}: ${ms.title}`);
+    }
+
+    function submitSimMission() {
+      const ms = game.missionObj;
+      if (!ms || ms.mode !== 'sim') return;
+      game.attempts++;
+      if (ms.check(stage)) {
+        game.correctCount = 1;
+        game.coinsEarned = 20;
+        save.coins += 20;
+        toggleLabDrawer(false, false);
+        document.getElementById('btn-submit-sim').classList.remove('active');
+        onMissionWin();
+      } else {
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+        document.getElementById('prompt-sub').textContent = '💡 હિન્ટ: ' + ms.hint;
+        showToast('❌ હજી ચોક્કસ ખૂણો નથી! હિન્ટ વાંચી ફરી ગોઠવો');
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function startDailyChallenge() {
+      SFX.init();
+      const today = getTodayStr();
+      if (save.dailyDoneDate === today) {
+        showToast('✅ આજની દૈનિક ચેલેન્જ પૂરી થઈ ગઈ છે! કાલે ફરી આવજો');
+        return;
+      }
+      const views = ['solar', 'layers', 'deepspace'];
+      const chosen = views[new Date().getDate() % views.length];
+      const pool = shuffle(ALL_COSMOS.filter(c => c.v === chosen)).slice(0, 5).map(c => c.id);
+
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+      toggleLabDrawer(false, false);
+
+      game.activity = 'daily';
+      game.missionObj = { id: 'DAILY', gr: '🔥 દૈનિક મિશન', title: SVG_VIEWS[chosen].title, view: chosen, mode: 'clue', ids: pool };
+      game.queue = pool;
+      game.qIndex = 0;
+      game.coinsEarned = 0;
+      game.hearts = 3;
+      game.hints = 2;
+      game.shieldArmed = false;
+      game.doubleActive = save.doubleCoinRuns > 0;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+
+      document.getElementById('view-pills').style.display = 'none';
+      document.getElementById('btn-submit-sim').classList.remove('active');
+      document.getElementById('prompt-card').classList.add('active');
+
+      loadCosmicView(chosen, true);
+      pool.forEach(pid => {
+        const item = COSMOS_MAP[pid];
+        if (item) addPin(item, handlePinTap, false, '');
+      });
+      updateHUD();
+      showNextPrompt();
+      showToast('🔥 દૈનિક મિશન: પૂરું કરો અને +50 🪙 જીતો!');
+    }
+
+    function showNextPrompt() {
+      const total = game.queue.length;
+      if (game.qIndex >= total) { onMissionWin(); return; }
+      const target = COSMOS_MAP[game.queue[game.qIndex]];
+      const mode = game.missionObj.mode;
+
+      document.getElementById('progress-fill').style.width = Math.round((game.qIndex / total) * 100) + '%';
+      document.getElementById('prompt-tag').textContent = game.missionObj.title;
+      document.getElementById('prompt-grade').textContent = game.missionObj.gr;
+      document.getElementById('prompt-progress').textContent = `${game.qIndex + 1} / ${total}`;
+
+      let qText = `આકૃતિમાં "${target.name}" (${target.en}) શોધો`;
+      let sub = target.dist;
+      if (mode === 'clue') {
+        qText = `ઓળખો: ${target.detail.split('.')[0]}.`;
+        sub = 'આ વિગતને અનુરૂપ સાચું સ્થળ ટચ કરો';
+      } else if (mode === 'fact') {
+        qText = `💡 તથ્ય: ${target.fact}`;
+        sub = 'આ વૈજ્ઞાનિક તથ્ય કોના માટે સાચું છે? ટચ કરો';
+      }
+
+      document.getElementById('prompt-text').textContent = qText;
+      document.getElementById('prompt-sub').textContent = sub;
+    }
+
+    function armShield() {
+      if (game.shieldArmed) { showToast('🛡️ કવચ પહેલેથી સક્રિય છે!'); return; }
+      if (save.shields <= 0) { showToast('🛡️ કવચ નથી — સ્પેસ સ્ટોરમાંથી મુદ્રા વડે લો!'); openShopModal(); return; }
+      save.shields--;
+      game.shieldArmed = true;
+      persistCache();
+      SFX.shield();
+      updateHUD();
+      showToast('🛡️ કવચ સક્રિય! 1 ખોટા જવાબમાં લાઇફ બચી જશે');
+    }
+
+    function handlePinTap(clicked, el, ev) {
+      if ((game.activity !== 'pin_mission' && game.activity !== 'daily') || game.locked) return;
+      const targetId = game.queue[game.qIndex];
+      const target = COSMOS_MAP[targetId];
+      if (!target) return;
+
+      if (game.queue.slice(0, game.qIndex).includes(clicked.id)) {
+        showInfoSheet(clicked, '📘');
+        return;
+      }
+
+      game.attempts++;
+      if (clicked.id === targetId) {
+        game.locked = true;
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        const earned = (game.doubleActive ? 2 : 1) * (5 + Math.min(7, game.streak));
+        game.coinsEarned += earned;
+        save.coins += earned;
+        persistCache();
+
+        setPinState(target, 'solved', true);
+        SFX.ok(game.streak);
+        if (navigator.vibrate) navigator.vibrate(14);
+        FX.burst(ev.clientX, ev.clientY, '#ffd700', 20);
+        showInfoSheet(target, `✅ +${earned}🪙`);
+
+        game.qIndex++;
+        updateHUD();
+        setTimeout(() => {
+          game.locked = false;
+          if (game.qIndex >= game.queue.length) {
+            closeInfoSheet();
+            onMissionWin();
+          } else {
+            showNextPrompt();
+          }
+        }, 1350);
+      } else {
+        setPinState(clicked, 'wrong', true);
+        setTimeout(() => {
+          if (!game.queue.slice(0, game.qIndex).includes(clicked.id)) setPinState(clicked, '', false);
+        }, 900);
+
+        if (game.shieldArmed) {
+          game.shieldArmed = false;
+          SFX.shield();
+          showToast(`🛡️ કવચે બચાવ્યા! તે "${clicked.name}" છે`);
+          updateHUD();
+          return;
+        }
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+        showToast(`❌ તે "${clicked.name}" છે! ફરી પ્રયાસ કરો`);
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function useHint() {
+      if ((game.activity !== 'pin_mission' && game.activity !== 'daily') || game.locked) return;
+      if (game.hints > 0) game.hints--;
+      else if (save.extraHints > 0) { save.extraHints--; persistCache(); }
+      else { SFX.bad(); showToast('💡 હિન્ટ પૂરી! સ્પેસ સ્ટોરમાંથી મુદ્રા વડે લો'); openShopModal(); return; }
+
+      const target = COSMOS_MAP[game.queue[game.qIndex]];
+      if (!target) return;
+      updateHUD();
+      SFX.hint();
+      setPinState(target, 'hinted', false);
+      const pt = stage.liveCoords[target.id] || { x: target.x, y: target.y };
+      focusPoint(pt.x, pt.y, Math.max(stage.scale, 0.95));
+      showToast('💡 સોનેરી ચમકતું નિશાન જુઓ!');
+    }
+
+    function onMissionWin() {
+      const ms = game.missionObj;
+      const isDaily = game.activity === 'daily';
+      const acc = game.attempts ? Math.round((game.correctCount / game.attempts) * 100) : 100;
+      const stars = game.hearts === 3 ? 3 : (game.hearts === 2 ? 2 : 1);
+
+      let bonus = isDaily ? 50 : (15 + stars * 10);
+      if (game.doubleActive) { bonus *= 2; save.doubleCoinRuns = Math.max(0, save.doubleCoinRuns - 1); }
+      const totalCoins = game.coinsEarned + bonus;
+      const xpGain = isDaily ? 80 : (40 + stars * 20 + ms.id * 4);
+
+      save.coins += bonus;
+      save.xp += xpGain;
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+
+      if (isDaily) {
+        save.dailyDoneDate = getTodayStr();
+      } else {
+        if (ms.id >= save.unlockedMission && ms.id < MISSIONS.length) save.unlockedMission = ms.id + 1;
+        const prev = save.missions[ms.id] || { stars: 0 };
+        save.missions[ms.id] = { done: true, stars: Math.max(prev.stars, stars) };
+      }
+      persistCache();
+      updateHUD();
+
+      SFX.win();
+      FX.burst(window.innerWidth * 0.3, window.innerHeight * 0.35, '#00f2fe', 26);
+      FX.burst(window.innerWidth * 0.7, window.innerHeight * 0.35, '#ffd700', 26);
+
+      document.getElementById('win-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('win-title').textContent = isDaily ? '🔥 દૈનિક મિશન જીત્યા!' : `મિશન ${ms.id} સફળ!`;
+      document.getElementById('win-sub').textContent = `${ms.title} — લોકલ કેશમાં સેવ!`;
+      document.getElementById('win-coins').textContent = `+${totalCoins} 🪙`;
+      document.getElementById('win-acc').textContent = acc + '%';
+      document.getElementById('win-xp').textContent = '+' + xpGain;
+
+      const nextBtn = document.getElementById('btn-next-lvl');
+      if (!isDaily && ms.id < MISSIONS.length) {
+        nextBtn.textContent = `મિશન ${ms.id + 1} શરૂ કરો ▶`;
+        nextBtn.onclick = () => startMission(ms.id + 1);
+      } else {
+        nextBtn.textContent = '🏠 મુખ્ય મેનુ પર જાઓ';
+        nextBtn.onclick = () => openModal('modal-home');
+      }
+      openModal('modal-win');
+
+      // Quietly notify parent app that a level just finished (natural interstitial break if app wants)
+      window.NJAdBridge.notifyAppBreak('mission_complete', { missionId: ms.id, stars });
+    }
+
+    function onGameOver() {
+      SFX.over();
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      persistCache();
+      document.getElementById('over-coins').textContent = `+${game.coinsEarned} 🪙`;
+      document.getElementById('over-ok').textContent = game.correctCount;
+      document.getElementById('over-streak').textContent = game.maxStreak + 'x';
+      document.getElementById('btn-retry-lvl').onclick = () => {
+        if (game.activity === 'daily') startDailyChallenge();
+        else startMission(game.missionObj.id);
+      };
+      openModal('modal-over');
+      window.NJAdBridge.notifyAppBreak('game_over', { missionId: game.missionObj?.id });
+    }
+
+    // ===== SPACE STORE (COINS -> REAL BENEFITS & COLORFUL THEMES) =====
+    const SHOP_ITEMS = [
+      { id:'hints3', type:'consumable', cost:30, icon:'💡', name:'3 કોસ્મિક હિન્ટ પેક', desc:'અઘરા મિશનમાં સીધું ઝૂમ કરીને જવાબ બતાવે' },
+      { id:'shield2', type:'consumable', cost:40, icon:'🛡️', name:'2 એસ્ટરોઇડ કવચ (Shield)', desc:'ખોટા જવાબમાં લાઇફ બચાવી 3-સ્ટાર જાળવે' },
+      { id:'double2', type:'consumable', cost:60, icon:'⚡', name:'2x મુદ્રા બૂસ્ટર (2 મિશન)', desc:'આગામી 2 મિશનમાં બમણી સુવર્ણ મુદ્રા મળે' },
+      { id:'unlock1', type:'consumable', cost:110, icon:'🔑', name:'અર્લી મિશન અનલોક ચાવી', desc:'આગળનું બંધ મિશન તરત અનલોક કરો' },
+      { id:'solar', type:'theme', cost:90, icon:'☀️', name:'સોલાર ફ્લેર ગોલ્ડ થીમ', desc:'ચમકતી સુવર્ણ-કેસરી સૂર્ય થીમ' },
+      { id:'aurora', type:'theme', cost:120, icon:'🌌', name:'નોર્ધર્ન ઓરોરા થીમ', desc:'નીલમ-લીલી ધ્રુવીય પ્રકાશ થીમ' },
+      { id:'supernova', type:'theme', cost:150, icon:'💥', name:'સુપરનોવા મેજેન્ટા થીમ', desc:'પ્રીમિયમ ગુલાબી-જાંબલી નિહારિકા થીમ' }
+    ];
+
+    function applyTheme(key) {
+      save.theme = key || 'default';
+      document.body.classList.remove('theme-solar', 'theme-aurora', 'theme-supernova');
+      if (key === 'solar') document.body.classList.add('theme-solar');
+      else if (key === 'aurora') document.body.classList.add('theme-aurora');
+      else if (key === 'supernova') document.body.classList.add('theme-supernova');
+    }
+
+    function openShopModal() {
+      document.getElementById('shop-balance').textContent =
+        `તમારી પાસે: ${save.coins} 🪙 | 🛡️ ${save.shields} | 💡 +${save.extraHints} | ⚡ 2x: ${save.doubleCoinRuns}`;
+      const list = document.getElementById('shop-list');
+      list.innerHTML = '';
+
+      if (save.theme !== 'default') {
+        const dRow = document.createElement('div');
+        dRow.className = 'shop-item';
+        dRow.innerHTML = `<div><b>🌠 ડિફોલ્ટ ડીપ-સ્પેસ થીમ</b><span>મૂળ કોસ્મિક નિહારિકા થીમ</span></div>
+          <button class="buy-btn owned" onclick="equipTheme('default')">લાગુ કરો</button>`;
+        list.appendChild(dRow);
+      }
+
+      SHOP_ITEMS.forEach(item => {
+        const owned = item.type === 'theme' && save.ownedThemes.includes(item.id);
+        const isEq = owned && save.theme === item.id;
+        let btn = `<button class="buy-btn" onclick="buyShopItem('${item.id}')">${item.cost} 🪙</button>`;
+        if (isEq) btn = `<button class="buy-btn owned">✓ ચાલુ</button>`;
+        else if (owned) btn = `<button class="buy-btn owned" onclick="equipTheme('${item.id}')">લાગુ કરો</button>`;
+        else if (item.id === 'unlock1' && save.unlockedMission >= MISSIONS.length) btn = `<button class="buy-btn owned">બધા ખુલ્લા</button>`;
+        const row = document.createElement('div');
+        row.className = 'shop-item';
+        row.innerHTML = `<div><b>${item.icon} ${item.name}</b><span>${item.desc}</span></div>${btn}`;
+        list.appendChild(row);
+      });
+      openModal('modal-shop');
+    }
+
+    function equipTheme(key) {
+      applyTheme(key);
+      persistCache();
+      SFX.coin();
+      showToast('🎨 નવી કોસ્મિક થીમ લાગુ થઈ ગઈ!');
+      openShopModal();
+    }
+
+    function buyShopItem(id) {
+      const item = SHOP_ITEMS.find(x => x.id === id);
+      if (!item || save.coins < item.cost) { SFX.bad(); showToast('🪙 પૂરતી મુદ્રા નથી! મિશન કે ક્વિઝ રમો'); return; }
+      save.coins -= item.cost;
+      if (id === 'hints3') { save.extraHints += 3; showToast('💡 +3 હિન્ટ ઉમેરાઈ!'); }
+      else if (id === 'shield2') { save.shields += 2; showToast('🛡️ +2 કવચ ઉમેરાયા!'); }
+      else if (id === 'double2') { save.doubleCoinRuns += 2; showToast('⚡ 2x મુદ્રા બૂસ્ટર ચાલુ!'); }
+      else if (id === 'unlock1') { save.unlockedMission = Math.min(MISSIONS.length, save.unlockedMission + 1); showToast(`🔑 મિશન ${save.unlockedMission} અનલોક!`); }
+      else if (item.type === 'theme') {
+        if (!save.ownedThemes.includes(id)) save.ownedThemes.push(id);
+        applyTheme(id);
+        showToast(`🎨 ${item.name} અનલોક!`);
+      }
+      persistCache();
+      SFX.coin();
+      updateHUD();
+      openShopModal();
+    }
+        // ===== PART 12/12: QUIZ, 60-ITEM ATLAS, LEVELS UI, FAB & APP INIT =====
+    let qIdx = 0, qScore = 0;
+
+    function openQuizModal() {
+      qIdx = 0; qScore = 0;
+      renderQuizQ();
+      openModal('modal-quiz');
+    }
+
+    function renderQuizQ() {
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('q-prog').textContent = `પ્રશ્ન ${qIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById('q-score').textContent = `સ્કોર: ${qScore}`;
+      document.getElementById('q-text').textContent = item.q;
+      const fb = document.getElementById('q-fb');
+      fb.style.display = 'none';
+      document.getElementById('q-see-btn').style.display = 'none';
+      document.getElementById('q-next-btn').style.display = 'none';
+      document.getElementById('q-restart-btn').style.display = 'none';
+
+      const opts = document.getElementById('q-opts');
+      opts.innerHTML = '';
+      item.opts.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'q-opt';
+        b.textContent = `${['A', 'B', 'C', 'D'][i]}. ${txt}`;
+        b.onclick = () => {
+          document.querySelectorAll('.q-opt').forEach((btn, bi) => {
+            btn.disabled = true;
+            if (bi === item.ans) btn.classList.add('ok');
+          });
+          if (i === item.ans) {
+            qScore++;
+            save.coins += 5;
+            save.xp += 10;
+            if (qScore > save.bestQuiz) save.bestQuiz = qScore;
+            persistCache();
+            updateHUD();
+            SFX.ok(qScore);
+            fb.innerHTML = `<b style="color:var(--green);">✅ સાચો જવાબ! (+5 🪙)</b><br>${item.exp}`;
+          } else {
+            b.classList.add('bad');
+            SFX.bad();
+            fb.innerHTML = `<b style="color:var(--pink);">❌ ખોટો જવાબ.</b><br>${item.exp}`;
+          }
+          document.getElementById('q-score').textContent = `સ્કોર: ${qScore}`;
+          fb.style.display = 'block';
+          document.getElementById('q-see-btn').style.display = 'block';
+          if (qIdx < QUIZ_DATA.length - 1) document.getElementById('q-next-btn').style.display = 'block';
+          else {
+            fb.innerHTML += `<br><br>🏆 <b>ક્વિઝ પૂર્ણ! કુલ સ્કોર: ${qScore} / ${QUIZ_DATA.length}</b>`;
+            document.getElementById('q-restart-btn').style.display = 'block';
+            window.NJAdBridge.notifyAppBreak('quiz_complete', { score: qScore });
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+
+    function nextQuiz() { qIdx++; renderQuizQ(); }
+    function seeQuizTarget() { jumpToCosmos(QUIZ_DATA[qIdx].target); }
+
+    // ===== 60-ITEM COSMOS ATLAS =====
+    let atlasTab = 'solar';
+    const ATLAS_TABS = [
+      { k:'solar', l:'🪐 સૂર્યમંડળ (14)' },
+      { k:'eclipse', l:'🌑 ગ્રહણ-કળા (8)' },
+      { k:'seasons', l:'🌍 ઋતુઓ (6)' },
+      { k:'layers', l:'🔥 સ્તરો (14)' },
+      { k:'deepspace', l:'🚀 તારા & ISRO (18)' }
+    ];
+
+    function openAtlasModal() {
+      const tabs = document.getElementById('atlas-tabs');
+      tabs.innerHTML = '';
+      ATLAS_TABS.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'view-pill' + (atlasTab === t.k ? ' active' : '');
+        b.textContent = t.l;
+        b.onclick = () => { atlasTab = t.k; openAtlasModal(); };
+        tabs.appendChild(b);
+      });
+      renderAtlasList();
+      openModal('modal-atlas');
+    }
+
+    function renderAtlasList() {
+      const q = (document.getElementById('atlas-search').value || '').trim().toLowerCase();
+      const src = q ? ALL_COSMOS : ALL_COSMOS.filter(c => c.v === atlasTab);
+      const filtered = src.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) ||
+        c.detail.toLowerCase().includes(q) || c.fact.toLowerCase().includes(q)
+      );
+      document.getElementById('atlas-list').innerHTML = filtered.map(c => `
+        <div class="atlas-row" onclick="jumpToCosmos('${c.id}')">
+          <div><b>${c.name} (${c.en})</b><span>${c.gr} • ${c.dist}</span></div>
+          <span>🔭</span>
+        </div>
+      `).join('') || '<div style="padding:14px; color:#9eb1cf; text-align:center;">કોઈ વિષય મળ્યો નથી</div>';
+    }
+
+    function buildViewPills() {
+      const wrap = document.getElementById('view-pills');
+      wrap.innerHTML = '';
+      Object.keys(SVG_VIEWS).forEach(k => {
+        const b = document.createElement('button');
+        b.className = 'view-pill' + (stage.viewKey === k ? ' active' : '');
+        b.textContent = SVG_VIEWS[k].title;
+        b.onclick = () => enterExploreMode(k);
+        wrap.appendChild(b);
+      });
+    }
+
+    function openLevelModal() {
+      const wrap = document.getElementById('levels-container');
+      wrap.innerHTML = '';
+      const chapters = [...new Set(MISSIONS.map(m => m.ch))];
+      chapters.forEach(ch => {
+        const h = document.createElement('div');
+        h.className = 'chapter-head';
+        h.textContent = ch;
+        wrap.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'level-grid';
+        MISSIONS.filter(m => m.ch === ch).forEach(ms => {
+          const rec = save.missions[ms.id];
+          const unlocked = ms.id <= save.unlockedMission;
+          const b = document.createElement('button');
+          b.className = 'lvl-card' + (!unlocked ? ' locked' : (rec && rec.done ? ' done' : ''));
+          const stTxt = rec && rec.stars ? '⭐'.repeat(rec.stars) : (unlocked ? '▶ ખુલ્લું' : '🔒 લોક');
+          b.innerHTML = `<div class="lvl-top"><span>Lv ${ms.id}</span><span>${stTxt}</span></div><div class="lvl-name">${ms.title}</div>`;
+          b.onclick = () => {
+            if (!unlocked) { SFX.bad(); showToast(`🔒 પહેલાં મિશન ${ms.id - 1} પૂરું કરો (અથવા 🔑 ચાવી લો)`); return; }
+            startMission(ms.id);
+          };
+          grid.appendChild(b);
+        });
+        wrap.appendChild(grid);
+      });
+      openModal('modal-levels');
+    }
+
+    function updateHomeStats() {
+      const mastery = Math.round((save.discovered.length / ALL_COSMOS.length) * 100);
+      document.getElementById('home-rank').textContent = '🏅 પદવી: ' + getRank(save.xp);
+      document.getElementById('home-lvl').textContent = `${save.unlockedMission} / ${MISSIONS.length}`;
+      document.getElementById('home-coins').textContent = `${save.coins} 🪙`;
+      document.getElementById('home-mastery').textContent = `${mastery}%`;
+      const curMs = MISSIONS.find(m => m.id === save.unlockedMission) || MISSIONS[0];
+      document.getElementById('home-next-lbl').textContent = `મિશન ${curMs.id} (${curMs.gr}): ${curMs.title}`;
+      const doneToday = save.dailyDoneDate === getTodayStr();
+      document.getElementById('home-daily-lbl').textContent = doneToday
+        ? '✅ આજની ચેલેન્જ પૂરી! આવતીકાલે નવું અંતરિક્ષ મિશન'
+        : 'આજના 5 કોસ્મિક મિશન પૂરા કરી +50 બોનસ મુદ્રા જીતો';
+    }
+
+    function confirmResetCache() {
+      if (confirm('શું તમે ખરેખર તમામ સેવ કરેલા મિશન, મુદ્રા અને થીમ્સ રીસેટ કરવા માંગો છો?')) {
+        localStorage.removeItem(CACHE_KEY);
+        save.unlockedMission = 1; save.missions = {}; save.discovered = []; save.coins = 60; save.xp = 0;
+        save.bestQuiz = 0; save.bestStreak = 0; save.theme = 'default'; save.ownedThemes = ['default'];
+        save.shields = 1; save.extraHints = 0; save.doubleCoinRuns = 0; save.dailyDoneDate = '';
+        applyTheme('default');
+        updateHUD();
+        updateHomeStats();
+        showToast('🗑️ લોકલ સેવ રીસેટ થઈ ગયો!');
+        openModal('modal-home');
+      }
+    }
+
+    function continueMission() { startMission(save.unlockedMission); }
+
+    function openModal(id) {
+      toggleFab(false);
+      toggleLabDrawer(false, false);
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      if (id === 'modal-home') updateHomeStats();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function toggleLabDrawer(force, autoFit = true) {
+      const el = document.getElementById('lab-drawer');
+      const btn = document.getElementById('btn-lab-ctrl');
+      const willOpen = typeof force === 'boolean' ? force : !el.classList.contains('open');
+      if (willOpen) {
+        document.getElementById('info-sheet').classList.remove('open');
+        toggleFab(false);
+      }
+      el.classList.toggle('open', willOpen);
+      if (btn) btn.classList.toggle('active', willOpen);
+      if (autoFit) setTimeout(() => fitStage(true), 60);
+    }
+
+    function toggleFab(force) {
+      const wrap = document.getElementById('fab-wrap');
+      const bg = document.getElementById('fab-backdrop');
+      const willOpen = typeof force === 'boolean' ? force : !wrap.classList.contains('open');
+      if (willOpen) toggleLabDrawer(false, false);
+      wrap.classList.toggle('open', willOpen);
+      bg.classList.toggle('open', willOpen);
+    }
+
+    function fabAction(act) {
+      toggleFab(false);
+      if (act === 'auto') toggleAutoMotion();
+      else if (act === 'labels') {
+        save.showLabels = !save.showLabels;
+        persistCache();
+        updateHUD();
+        if (game.activity === 'explore') renderExplorePins(stage.viewKey);
+        showToast(save.showLabels ? '🏷️ નામ લેબલ્સ ચાલુ' : '🏷️ નામ લેબલ્સ બંધ');
+      }
+      else if (act === 'shop') openShopModal();
+      else if (act === 'missions') openLevelModal();
+      else if (act === 'daily') startDailyChallenge();
+      else if (act === 'quiz') openQuizModal();
+      else if (act === 'atlas') openAtlasModal();
+      else if (act === 'sound') {
+        save.soundOn = !save.soundOn;
+        persistCache();
+        updateHUD();
+        showToast(save.soundOn ? '🔊 સાઉન્ડ ચાલુ' : '🔇 સાઉન્ડ બંધ');
+      }
+      else if (act === 'home') { closeInfoSheet(); openModal('modal-home'); }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCache();
+      applyTheme(save.theme || 'default');
+      STARFIELD.init();
+      FX.init();
+      initStageGestures();
+      buildViewPills();
+      loadCosmicView('solar', true);
+      renderExplorePins('solar');
+      startOrbitTicker();
+      updateHUD();
+      updateHomeStats();
+      const autoBtn = document.getElementById('hud-auto-btn');
+      if (autoBtn) { autoBtn.textContent = '⏹ ઓટો'; autoBtn.classList.add('running'); }
+      window.addEventListener('resize', () => fitStage(false));
+    });
+  </script>
+</body>
+</html>
