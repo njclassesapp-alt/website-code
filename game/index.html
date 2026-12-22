@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NJ Classes — ગેમ ખોલો</title>
+  <meta name="description" content="NJ Classes એપમાં આ મજેદાર શૈક્ષણિક ગેમ રમો અને સ્પીડ ટેસ્ટ આપો!" />
+  <meta property="og:title" content="🎮 NJ Classes — શૈક્ષણિક ગેમ રમો!" />
+  <meta property="og:description" content="રમત-રમતમાં શિક્ષણ અને સ્પીડ ટેસ્ટ — સીધી NJ Classes એપમાં ગેમ ખોલો." />
+  <meta property="og:type" content="website" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; box-sizing: border-box; }
+    .card { background: #1e293b; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px 22px; max-width: 360px; width: 100%; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    h2 { margin: 0 0 10px; font-size: 20px; }
+    p { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+    a.btn { display: block; background: #2563eb; color: #fff; text-decoration: none; padding: 13px 16px; border-radius: 12px; font-weight: 700; margin-bottom: 10px; }
+    a.btn.secondary { background: #0f172a; border: 1px solid #475569; color: #e2e8f0; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎮 NJ Classes ગેમ</h2>
+    <p>ગેમ સીધી એપમાં ખૂલી રહી છે... જો આપમેળે ન ખૂલે તો નીચેના બટન પર ક્લિક કરો.</p>
+    <a id="openAppBtn" class="btn" href="#">એપમાં ગેમ ખોલો</a>
+    <a id="playStoreBtn" class="btn secondary" href="#">Play Store માંથી ઇન્સ્ટોલ કરો</a>
+  </div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const game = (params.get('game') || params.get('game_id') || params.get('gameId') || '').trim();
+      const ref = (params.get('ref') || params.get('referral') || '').trim().toUpperCase();
+
+      const query = [];
+      if (game) query.push('game=' + encodeURIComponent(game));
+      if (ref) query.push('ref=' + encodeURIComponent(ref));
+      const qs = query.join('&');
+
+      const referrerRaw = qs || 'utm_source=game_share';
+      const playStoreUrl =
+        'https://play.google.com/store/apps/details?id=com.njclasses.app&referrer=' +
+        encodeURIComponent(referrerRaw);
+
+      const appSchemeUrl = 'njclasses://game' + (qs ? '?' + qs : '');
+      const intentUrl =
+        'intent://game' + (qs ? '?' + qs : '') +
+        '#Intent;scheme=njclasses;package=com.njclasses.app;S.browser_fallback_url=' +
+        encodeURIComponent(playStoreUrl) + ';end';
+
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const openUrl = isAndroid ? intentUrl : appSchemeUrl;
+
+      document.getElementById('openAppBtn').href = openUrl;
+      document.getElementById('playStoreBtn').href = playStoreUrl;
+
+      let fallbackTimer = null;
+      function cancelFallback() {
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) cancelFallback();
+      });
+      window.addEventListener('pagehide', cancelFallback);
+
+      const start = Date.now();
+      window.location.href = openUrl;
+
+      fallbackTimer = setTimeout(function () {
+        if (!document.hidden && Date.now() - start < 2800) {
+          window.location.href = playStoreUrl;
+        }
+      }, 1800);
+    })();
+  </script>
+</body>
+</html>
