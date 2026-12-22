@@ -6,57 +6,44 @@
 <title>રોબોટ કોડિંગ મેઝ PRO — NJ Classes</title>
 <style>
   :root {
-    --bg-1: #040816;
-    --bg-2: #0f1e47;
-    --surface: rgba(12, 21, 48, 0.92);
-    --surface-solid: #0d1736;
-    --surface-2: rgba(25, 41, 82, 0.85);
+    --bg-1: #050917;
+    --bg-2: #0f1d42;
+    --surface: #0c1530;
+    --surface-2: #16244b;
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #00e5ff;
-    --accent-2: #818cf8;
     --gold: #facc15;
     --green: #22c55e;
     --red: #ff3d68;
-    --purple: #c084fc;
-    --border: rgba(0, 229, 255, 0.3);
-    --glow: 0 0 26px rgba(0, 229, 255, 0.28);
+    --border: rgba(0, 229, 255, 0.28);
   }
 
   body.th-gold {
     --bg-1: #120903;
-    --bg-2: #361b06;
-    --surface: rgba(34, 18, 7, 0.93);
-    --surface-solid: #261407;
-    --surface-2: rgba(66, 35, 13, 0.86);
+    --bg-2: #301706;
+    --surface: #1f1006;
+    --surface-2: #361d0b;
     --accent: #facc15;
-    --accent-2: #fb923c;
-    --border: rgba(250, 204, 21, 0.38);
-    --glow: 0 0 26px rgba(250, 204, 21, 0.3);
+    --border: rgba(250, 204, 21, 0.35);
   }
 
   body.th-matrix {
-    --bg-1: #02120b;
-    --bg-2: #063822;
-    --surface: rgba(7, 30, 20, 0.93);
-    --surface-solid: #062417;
-    --surface-2: rgba(13, 56, 38, 0.85);
+    --bg-1: #03120b;
+    --bg-2: #073320;
+    --surface: #072116;
+    --surface-2: #0d3a27;
     --accent: #34d399;
-    --accent-2: #2dd4bf;
-    --border: rgba(52, 211, 153, 0.36);
-    --glow: 0 0 26px rgba(52, 211, 153, 0.3);
+    --border: rgba(52, 211, 153, 0.35);
   }
 
   body.th-plasma {
-    --bg-1: #11051f;
-    --bg-2: #2e0f4f;
-    --surface: rgba(26, 11, 46, 0.93);
-    --surface-solid: #1e0b36;
-    --surface-2: rgba(52, 22, 88, 0.86);
+    --bg-1: #10051e;
+    --bg-2: #2a0e47;
+    --surface: #1b0a30;
+    --surface-2: #311454;
     --accent: #e879f9;
-    --accent-2: #38bdf8;
-    --border: rgba(232, 121, 249, 0.38);
-    --glow: 0 0 26px rgba(232, 121, 249, 0.32);
+    --border: rgba(232, 121, 249, 0.35);
   }
 
   * {
@@ -82,246 +69,201 @@
     inset: 0;
     width: 100vw;
     height: 100dvh;
-    background: radial-gradient(circle at 50% 15%, var(--bg-2) 0%, var(--bg-1) 75%);
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 60%);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     touch-action: manipulation;
   }
 
-  #appShell:fullscreen,
-  #appShell:-webkit-full-screen {
-    width: 100vw;
-    height: 100vh;
-  }
-
-  canvas#fxCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 90;
-  }
-
+  /* Progress Strip */
   #timerWrap {
     width: 100%;
-    height: 5px;
+    height: 4px;
     background: rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
-    z-index: 45;
   }
-
   #timerBar {
     width: 0%;
     height: 100%;
     background: linear-gradient(90deg, #22c55e, #00e5ff, #c084fc);
-    box-shadow: 0 0 12px var(--accent);
-    transition: width 0.25s ease;
+    transition: width 0.2s linear;
   }
 
-  /* Top Compact HUD */
+  /* Ultra-Clean Single-Line Top HUD */
   #topHud {
-    position: relative;
-    z-index: 40;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 8px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 7px 12px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(12px);
+    gap: 4px;
     flex-shrink: 0;
   }
 
-  .hud-group {
+  .hud-left, .hud-right {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
   }
 
   .hud-pill {
     background: var(--surface-2);
-    border: 1.5px solid var(--border);
-    padding: 4px 10px;
+    border: 1px solid var(--border);
+    padding: 3px 8px;
     border-radius: 999px;
-    font-size: 0.77rem;
+    font-size: 0.72rem;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     color: var(--text);
+    white-space: nowrap;
   }
   .hud-pill.lvl { border-color: var(--accent); color: var(--accent); cursor: pointer; }
-  .hud-pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.55); }
-  .hud-pill.gems { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
-  .hud-pill.shield { color: #4ade80; border-color: rgba(34, 197, 94, 0.65); display: none; }
+  .hud-pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.5); }
+  .hud-pill.gems { color: #38bdf8; }
+  .hud-pill.shield { color: #4ade80; border-color: #22c55e; display: none; }
 
   .icon-btn {
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
-    height: 31px;
-    min-width: 31px;
-    padding: 0 9px;
-    border-radius: 999px;
+    height: 29px;
+    min-width: 29px;
+    padding: 0 7px;
+    border-radius: 9px;
     font-family: inherit;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    transition: transform 0.12s, border-color 0.15s;
+    gap: 3px;
   }
-  .icon-btn:hover { border-color: var(--accent); }
   .icon-btn:active { transform: scale(0.92); }
-  .icon-btn.danger { background: rgba(255, 61, 104, 0.86); border-color: #fda4af; color: #fff; }
+  .icon-btn.active { background: var(--accent); color: #04101f; border-color: #fff; }
+  .icon-btn.danger { background: rgba(255, 61, 104, 0.85); border-color: #fda4af; color: #fff; }
 
-  /* Mode Strip */
-  #modeStrip {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 10px 3px;
-    flex-shrink: 0;
-    z-index: 35;
-  }
-
-  .mode-btn {
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 0.77rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.18s;
-  }
-  .mode-btn.active {
-    background: linear-gradient(135deg, #0284c7, #6366f1);
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-  }
-  /* Main Responsive 2-Column Arena */
+  /* Main Responsive Arena */
   #arena {
     flex: 1;
     min-height: 0;
     width: 100%;
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 6px 12px 6px;
+    padding: 6px 8px;
     display: grid;
-    grid-template-columns: minmax(270px, 1.05fr) minmax(290px, 0.95fr);
-    gap: 12px;
-    align-items: stretch;
-    overflow-y: auto;
+    grid-template-columns: minmax(280px, 1.05fr) minmax(290px, 0.95fr);
+    gap: 10px;
+    overflow: hidden;
   }
 
-  /* Left Column: 3D Neon Maze Canvas */
+  /* Left: Maze Column */
   .stage-col {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 5px;
     min-height: 0;
+    min-width: 0;
   }
 
-  .stage-meta-bar {
+  .stage-info-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .meta-badge {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 999px;
+    padding: 0 2px;
     font-size: 0.73rem;
     font-weight: 800;
-    color: var(--accent);
+    flex-shrink: 0;
   }
-  .meta-badge.boss { color: #ff6b8b; border-color: rgba(255, 61, 104, 0.65); }
+  #stageTag {
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #stageTag.boss { color: #ff6b8b; }
+  #parBadge {
+    color: var(--gold);
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+  }
 
   #mazeStageWrap {
-    position: relative;
     flex: 1;
-    min-height: 240px;
-    background: radial-gradient(circle at 50% 45%, rgba(15, 32, 74, 0.9), rgba(4, 8, 22, 0.98));
-    border: 1.8px solid var(--border);
-    border-radius: 22px;
+    min-height: 0;
+    width: 100%;
+    background: #070e22;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), var(--glow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
   }
 
   canvas#mazeCanvas {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: block;
     touch-action: none;
   }
 
-  /* Sandbox Builder Toolbar */
+  /* Compact Sandbox Toolbar */
   #sandboxTools {
     display: none;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
     background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 4px 5px;
+    flex-shrink: 0;
   }
   .sb-tool {
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     background: var(--surface-2);
     color: var(--text);
-    padding: 4px 9px;
-    border-radius: 10px;
+    padding: 3px 7px;
+    border-radius: 8px;
     font-family: inherit;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 800;
     cursor: pointer;
   }
-  .sb-tool.active {
-    background: var(--accent);
-    color: #051324;
-    border-color: #fff;
-  }
-
-  /* Right Column: Block Coding Workspace */
+  .sb-tool.active { background: var(--accent); color: #051324; border-color: #fff; }/* Right: Code Column */
   .code-col {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-height: 0;
+    min-width: 0;
   }
 
   #workspaceCard {
     flex: 1;
-    min-height: 170px;
+    min-height: 0;
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 20px;
-    padding: 10px 12px;
+    border-radius: 16px;
+    padding: 7px 9px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    box-shadow: var(--glow);
-    backdrop-filter: blur(10px);
+    gap: 6px;
     overflow: hidden;
   }
 
@@ -330,185 +272,151 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 6px;
+    flex-shrink: 0;
   }
-
   .ws-title {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
     font-weight: 900;
     color: var(--accent);
     display: flex;
     align-items: center;
     gap: 6px;
   }
-
-  .par-pill {
-    font-size: 0.71rem;
-    font-weight: 800;
-    color: var(--gold);
-    background: rgba(250, 204, 21, 0.14);
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    padding: 2px 9px;
-    border-radius: 999px;
+  .ws-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 
-  /* Scrollable Program Block Queue */
   #programQueue {
     flex: 1;
-    min-height: 92px;
+    min-height: 54px;
     overflow-y: auto;
-    background: rgba(4, 8, 22, 0.65);
-    border: 1.5px dashed rgba(0, 229, 255, 0.26);
-    border-radius: 14px;
-    padding: 8px;
+    background: #060b1b;
+    border: 1px dashed rgba(0, 229, 255, 0.28);
+    border-radius: 11px;
+    padding: 6px;
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    gap: 6px;
+    gap: 5px;
   }
 
   .empty-hint {
     width: 100%;
     text-align: center;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     font-weight: 700;
-    padding: 18px 8px;
-    line-height: 1.5;
+    padding: 10px 6px;
+    line-height: 1.45;
   }
 
-  /* Visual Coding Block Chips */
+  /* Coding Block Chips */
   .code-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 11px;
-    font-size: 0.78rem;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 0.73rem;
     font-weight: 900;
     color: #fff;
     cursor: pointer;
-    border: 1.5px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
-    transition: transform 0.12s, box-shadow 0.15s;
-    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.25);
   }
-  .code-chip:active { transform: scale(0.93); }
-  .code-chip.t-F { background: linear-gradient(135deg, #0284c7, #2563eb); }
-  .code-chip.t-L { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-  .code-chip.t-R { background: linear-gradient(135deg, #db2777, #be185d); }
-  .code-chip.t-J { background: linear-gradient(135deg, #ea580c, #d97706); }
-  .code-chip.t-LOOP_START {
-    background: linear-gradient(135deg, #059669, #0d9488);
-    border-color: #6ee7b7;
-  }
-  .code-chip.t-LOOP_END {
-    background: rgba(13, 148, 136, 0.35);
-    border-color: #5eead4;
-    color: #99f6e4;
-  }
-  .code-chip.in-loop {
-    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.55), 0 3px 0 rgba(0, 0, 0, 0.35);
-  }
+  .code-chip:active { transform: scale(0.92); }
+  .code-chip.t-F { background: #0284c7; }
+  .code-chip.t-L { background: #7c3aed; }
+  .code-chip.t-R { background: #db2777; }
+  .code-chip.t-J { background: #ea580c; }
+  .code-chip.t-LOOP_START { background: #059669; border-color: #6ee7b7; }
+  .code-chip.t-LOOP_END { background: #115e59; border-color: #5eead4; color: #ccfbf1; }
+  .code-chip.in-loop { box-shadow: 0 0 0 1.5px #2dd4bf; }
   .code-chip.running {
-    transform: scale(1.1);
+    transform: scale(1.08);
     border-color: #fff;
-    box-shadow: 0 0 18px #facc15, 0 0 0 2.5px #facc15;
-    z-index: 5;
+    box-shadow: 0 0 0 2px #facc15;
   }
-
   .loop-mult {
     background: #facc15;
     color: #0f172a;
-    padding: 1px 6px;
-    border-radius: 7px;
-    font-size: 0.72rem;
+    padding: 0 5px;
+    border-radius: 6px;
+    font-size: 0.68rem;
     font-weight: 900;
-  }
-  .chip-idx {
-    font-size: 0.65rem;
-    opacity: 0.75;
-    font-weight: 800;
   }
 
   #statusBar {
     background: var(--surface-2);
-    border: 1px dashed var(--border);
-    border-radius: 11px;
-    padding: 7px 10px;
-    font-size: 0.77rem;
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
     font-weight: 800;
     color: var(--muted);
-    min-height: 34px;
-    display: flex;
-    align-items: center;
-    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
   }
-  #statusBar.ok { border-color: var(--green); background: rgba(34, 197, 94, 0.16); color: #4ade80; }
-  #statusBar.bad { border-color: var(--red); background: rgba(255, 61, 104, 0.18); color: #fda4af; }
-  #statusBar.hint { border-color: var(--gold); background: rgba(250, 204, 21, 0.14); color: var(--gold); }
-  /* Command Palette */
+  #statusBar.ok { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+  #statusBar.bad { background: rgba(255, 61, 104, 0.2); color: #fda4af; }
+  #statusBar.hint { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
+
+  /* Command Palette & Run Bar */
   .palette-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 9px 10px;
+    border-radius: 16px;
+    padding: 7px 8px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .cmd-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
 
   .cmd-btn {
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    border-radius: 13px;
-    padding: 8px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 11px;
+    padding: 6px 2px;
     color: #fff;
     font-family: inherit;
-    font-size: 0.73rem;
+    font-size: 0.69rem;
     font-weight: 900;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-    transition: transform 0.1s, filter 0.15s, opacity 0.2s;
+    gap: 1px;
   }
-  .cmd-btn span.ico { font-size: 1.15rem; line-height: 1; }
-  .cmd-btn:active:not(:disabled) { transform: translateY(2px); }
-  .cmd-btn:disabled { opacity: 0.32; cursor: not-allowed; filter: grayscale(0.7); }
-
+  .cmd-btn span.ico { font-size: 1.05rem; line-height: 1.1; }
+  .cmd-btn:active:not(:disabled) { transform: scale(0.94); }
+  .cmd-btn:disabled { opacity: 0.3; cursor: not-allowed; }
   .cmd-btn.b-f { background: linear-gradient(145deg, #0284c7, #1d4ed8); }
   .cmd-btn.b-l { background: linear-gradient(145deg, #7c3aed, #5b21b6); }
   .cmd-btn.b-r { background: linear-gradient(145deg, #db2777, #9d174d); }
   .cmd-btn.b-j { background: linear-gradient(145deg, #f97316, #c2410c); }
   .cmd-btn.b-loop { background: linear-gradient(145deg, #10b981, #0f766e); }
-  .cmd-btn.b-loop.closing {
-    background: linear-gradient(145deg, #f59e0b, #b45309);
-    border-color: #fef08a;
-  }
+  .cmd-btn.b-loop.closing { background: linear-gradient(145deg, #f59e0b, #b45309); border-color: #fef08a; }
 
   .exec-row {
     display: grid;
-    grid-template-columns: 1.7fr 1fr auto auto;
+    grid-template-columns: 1.8fr 1fr;
     gap: 6px;
   }
-
   .exec-btn {
     border: none;
-    border-radius: 12px;
-    padding: 10px 10px;
+    border-radius: 11px;
+    padding: 9px 10px;
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 900;
     cursor: pointer;
     color: #fff;
@@ -516,74 +424,55 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: transform 0.1s, opacity 0.15s;
   }
-  .exec-btn:active:not(:disabled) { transform: scale(0.95); }
-  .exec-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .exec-btn.run {
-    background: linear-gradient(135deg, #10b981, #059669);
-    box-shadow: 0 5px 16px rgba(16, 185, 129, 0.38);
-  }
-  .exec-btn.run.stop {
-    background: linear-gradient(135deg, #ef4444, #b91c1c);
-  }
-  .exec-btn.step {
-    background: linear-gradient(135deg, #0284c7, #4f46e5);
-  }
-  .exec-btn.sub {
-    background: var(--surface-2);
-    border: 1.5px solid var(--border);
-    color: var(--text);
-    padding: 10px 11px;
-  }
+  .exec-btn:active:not(:disabled) { transform: scale(0.96); }
+  .exec-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .exec-btn.run { background: linear-gradient(135deg, #10b981, #059669); }
+  .exec-btn.run.stop { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .exec-btn.step { background: linear-gradient(135deg, #0284c7, #4f46e5); }
 
-  /* Bottom Power-Up Dock */
+  /* Slim Power-Up Footer */
   #bottomDock {
-    position: relative;
-    z-index: 35;
-    padding: 6px 10px 8px;
+    padding: 5px 8px 7px;
     background: var(--surface);
     border-top: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 7px;
+    gap: 6px;
     flex-shrink: 0;
   }
-
   .pu-btn {
     background: var(--surface-2);
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     color: var(--text);
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 0.75rem;
+    font-size: 0.71rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    white-space: nowrap;
   }
-  .pu-btn:hover:not(:disabled) { border-color: var(--gold); }
-  .pu-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pu-btn:disabled { opacity: 0.34; cursor: not-allowed; }
   .pu-badge {
     background: var(--accent);
     color: #04101f;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 900;
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: 999px;
   }
 
-  /* Glassmorphic Overlays */
+  /* Lightweight Solid Overlays (No Heavy Backdrop Blur!) */
   .overlay {
     position: fixed;
     inset: 0;
-    z-index: 120;
-    background: rgba(4, 8, 22, 0.92);
-    backdrop-filter: blur(12px);
+    z-index: 100;
+    background: rgba(4, 8, 22, 0.94);
     display: none;
     align-items: center;
     justify-content: center;
@@ -594,79 +483,75 @@
 
   .glass-card {
     width: 100%;
-    max-width: 470px;
-    background: var(--surface-solid);
+    max-width: 440px;
+    background: var(--surface);
     color: var(--text);
     border: 1.5px solid var(--border);
-    border-radius: 26px;
-    padding: 24px 20px;
+    border-radius: 22px;
+    padding: 20px 18px;
     text-align: center;
-    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.65);
-    animation: popCard 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     margin: auto;
   }
-  .glass-card.wide { max-width: 580px; }
-  @keyframes popCard { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .glass-card.wide { max-width: 540px; }
 
-  .card-title { font-size: 1.52rem; font-weight: 900; color: var(--accent); line-height: 1.25; }
-  .card-sub { font-size: 0.84rem; color: var(--muted); margin: 7px 0 14px; line-height: 1.5; }
+  .card-title { font-size: 1.42rem; font-weight: 900; color: var(--accent); line-height: 1.25; }
+  .card-sub { font-size: 0.82rem; color: var(--muted); margin: 6px 0 12px; line-height: 1.5; }
 
-  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 15px; }
-  .st-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 9px 6px; }
-  .st-box span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; }
-  .st-box strong { font-size: 1.05rem; font-weight: 900; color: var(--accent); }
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+  .st-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 5px; }
+  .st-box span { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; }
+  .st-box strong { font-size: 1rem; font-weight: 900; color: var(--accent); }
 
   .btn-primary {
     width: 100%;
-    padding: 13px 20px;
+    padding: 12px 18px;
     border-radius: 999px;
     border: none;
-    background: linear-gradient(135deg, #00c6ff, #0072ff, #7c3aed);
+    background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
     color: #fff;
     font-family: inherit;
-    font-size: 1.02rem;
+    font-size: 0.98rem;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 114, 255, 0.42);
   }
-  .btn-primary.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42); }
-  .btn-primary.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 22px rgba(16, 185, 129, 0.42); }
+  .btn-primary.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+  .btn-primary.green { background: linear-gradient(135deg, #10b981, #059669); }
 
   .btn-ghost {
     width: 100%;
-    margin-top: 8px;
-    padding: 10px 16px;
+    margin-top: 7px;
+    padding: 9px 14px;
     border-radius: 999px;
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
     font-family: inherit;
-    font-size: 0.86rem;
+    font-size: 0.83rem;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .star-showcase { font-size: 2.2rem; letter-spacing: 8px; margin: 4px 0 8px; }
+  .star-showcase { font-size: 2rem; letter-spacing: 6px; margin: 2px 0 6px; }
 
-  /* Infinite Level Map Grid */
+  /* Level Map Grid */
   .lvl-nav-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 10px 0 12px;
+    margin: 8px 0 10px;
     background: var(--surface-2);
-    padding: 7px 11px;
-    border-radius: 12px;
+    padding: 6px 10px;
+    border-radius: 11px;
     border: 1px solid var(--border);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 800;
   }
-  .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
   .lvl-cell {
     background: var(--surface-2);
-    border: 1.8px solid var(--border);
-    border-radius: 13px;
-    padding: 8px 4px 6px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 3px 5px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -675,184 +560,161 @@
     color: var(--text);
     font-family: inherit;
   }
-  .lvl-cell.current { border-color: var(--gold); box-shadow: 0 0 12px rgba(250, 204, 21, 0.4); }
-  .lvl-cell.boss { border-color: rgba(255, 61, 104, 0.72); }
-  .lvl-cell.cleared { border-color: rgba(34, 197, 94, 0.75); }
+  .lvl-cell.current { border-color: var(--gold); }
+  .lvl-cell.boss { border-color: var(--red); }
+  .lvl-cell.cleared { border-color: var(--green); }
   .lvl-cell.locked { opacity: 0.34; cursor: not-allowed; }
-  .lvl-num { font-size: 0.95rem; font-weight: 900; }
-  .lvl-stars { font-size: 0.62rem; color: var(--gold); }
-  .lvl-tag { font-size: 0.56rem; color: var(--muted); font-weight: 700; }
+  .lvl-num { font-size: 0.9rem; font-weight: 900; }
+  .lvl-stars { font-size: 0.58rem; color: var(--gold); }
+  .lvl-tag { font-size: 0.54rem; color: var(--muted); font-weight: 700; }
 
-  .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 12px; }
   .pick-card {
     background: var(--surface-2);
     border: 2px solid var(--border);
-    border-radius: 13px;
-    padding: 10px;
+    border-radius: 12px;
+    padding: 9px;
     cursor: pointer;
     text-align: left;
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     color: var(--text);
     font-family: inherit;
   }
-  .pick-card.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
-  .pick-dot { width: 25px; height: 25px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.4); }
+  .pick-card.active { border-color: var(--gold); }
+  .pick-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.4); }
 
-  /* Mobile Portrait Responsive */
+  /* Mobile Portrait: Guaranteed Full Single-Screen Fit (Zero Cutoffs!) */
   @media (max-width: 780px) {
     #arena {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto;
-      gap: 8px;
-      padding: 4px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 5px 8px;
     }
-    #mazeStageWrap {
-      min-height: 235px;
-      height: min(40dvh, 300px);
+    .stage-col {
+      flex: 1 1 52%;
+      min-height: 190px;
     }
-    #workspaceCard { min-height: 125px; padding: 8px 10px; }
-    #programQueue { min-height: 68px; max-height: 112px; }
+    .code-col {
+      flex: 0 0 auto;
+    }
+    #workspaceCard {
+      flex: 0 0 auto;
+    }
+    #programQueue {
+      min-height: 54px;
+      max-height: 78px;
+    }
   }
-  @media (max-width: 480px) {
-    #topHud { padding: 6px 8px; }
-    .hud-pill { padding: 3px 8px; font-size: 0.69rem; }
-    .icon-btn { height: 28px; min-width: 28px; font-size: 0.7rem; padding: 0 7px; }
-    .cmd-btn { padding: 7px 2px; font-size: 0.67rem; }
-    .cmd-btn span.ico { font-size: 1.02rem; }
-    .level-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 420px) {
+    .hud-pill { padding: 2px 6px; font-size: 0.67rem; }
+    .icon-btn { height: 27px; min-width: 27px; font-size: 0.7rem; padding: 0 6px; }
+    .level-grid { grid-template-columns: repeat(4, 1fr); }
   }
 </style>
 </head>
 <body>
 
 <div id="appShell">
-  <canvas id="fxCanvas"></canvas>
-
-  <!-- Top Progress Strip -->
   <div id="timerWrap"><div id="timerBar"></div></div>
 
-  <!-- Top Compact HUD -->
+  <!-- Clean Single-Line Top HUD -->
   <div id="topHud">
-    <div class="hud-group">
-      <button class="hud-pill lvl" id="btnLevels" title="અનંત લેવલ મેપ">🗺️ Lvl <b id="hudLevel">1</b> ▾</button>
-      <span class="hud-pill gold">🪙 <b id="hudCoins">80</b></span>
-      <span class="hud-pill">⭐ <b id="hudScore">0</b></span>
-      <span class="hud-pill gems">💎 <b id="hudGems">0/0</b></span>
-      <span class="hud-pill shield" id="hudShield">🛡️ શીલ્ડ ON</span>
+    <div class="hud-left">
+      <button class="hud-pill lvl" id="btnLevels" title="લેવલ મેપ">🗺️ L<b id="hudLevel">1</b>▾</button>
+      <span class="hud-pill gold">🪙<b id="hudCoins">80</b></span>
+      <span class="hud-pill gems">💎<b id="hudGems">0/0</b></span>
+      <span class="hud-pill shield" id="hudShield">🛡️</span>
     </div>
-    <div class="hud-group">
-      <button class="icon-btn" id="btnThemes" title="થીમ બદલો">🎨</button>
-      <button class="icon-btn" id="btnSound" title="અવાજ ચાલુ/બંધ">🔊</button>
+    <div class="hud-right">
+      <button class="icon-btn" id="btnSandboxToggle" title="ફ્રી મેઝ લેબ">🧪</button>
+      <button class="icon-btn" id="btnThemes" title="થીમ">🎨</button>
+      <button class="icon-btn" id="btnSound" title="અવાજ">🔊</button>
       <button class="icon-btn" id="btnFs" title="ફુલસ્ક્રીન">⛶</button>
-      <button class="icon-btn danger" id="btnHome" title="મુખ્ય મેનુ">🏠</button>
+      <button class="icon-btn danger" id="btnHome" title="મેનુ">🏠</button>
     </div>
   </div>
 
-  <!-- 2 Modes Switcher -->
-  <div id="modeStrip">
-    <button class="mode-btn active" data-mode="levels">🏆 અનંત લેવલ સફર (1–∞)</button>
-    <button class="mode-btn" data-mode="sandbox">🧪 ફ્રી મેઝ & કોડ લેબ</button>
-  </div>
-
-  <!-- Main 2-Column Arena -->
+  <!-- Main Single-Screen Arena -->
   <div id="arena">
-    <!-- Left Column: 3D Neon Maze Stage -->
+    <!-- Left / Top: 3D Maze Stage -->
     <div class="stage-col">
-      <div class="stage-meta-bar">
-        <span class="meta-badge" id="stageTag">🌱 લેવલ 1 • બેઝિક કોડિંગ</span>
-        <span class="meta-badge" id="goalTag" style="color:var(--gold); border-color:rgba(250,204,21,0.45);">👑 ગોલ સુધી પહોંચો</span>
+      <div class="stage-info-line">
+        <span id="stageTag">🌱 L1 • બેઝિક કોડિંગ</span>
+        <span id="parBadge">⭐ ≤ 6 બ્લોક</span>
       </div>
 
       <div id="mazeStageWrap">
         <canvas id="mazeCanvas"></canvas>
       </div>
 
-      <!-- Sandbox Tile Painter Toolbar (Only in Sandbox Mode) -->
       <div id="sandboxTools">
-        <button class="sb-tool active" data-tool="1">🧱 દિવાલ</button>
-        <button class="sb-tool" data-tool="2">🔥 લાવા</button>
-        <button class="sb-tool" data-tool="gem">💎 જેમ</button>
-        <button class="sb-tool" data-tool="3">🟢 સ્વિચ</button>
-        <button class="sb-tool" data-tool="4">🚧 ગેટ</button>
-        <button class="sb-tool" data-tool="0">🧹 ખાલી</button>
-        <button class="sb-tool" id="btnSbRandom" style="border-color:var(--gold); color:var(--gold);">🎲 નવો મેઝ</button>
-        <button class="sb-tool" id="btnSbClear" style="border-color:var(--red); color:#fda4af;">🗑️ સાફ</button>
+        <button class="sb-tool active" data-tool="1">🧱દિવાલ</button>
+        <button class="sb-tool" data-tool="2">🔥લાવા</button>
+        <button class="sb-tool" data-tool="gem">💎જેમ</button>
+        <button class="sb-tool" data-tool="3">🟢સ્વિચ</button>
+        <button class="sb-tool" data-tool="4">🚧ગેટ</button>
+        <button class="sb-tool" data-tool="0">🧹સાફ</button>
+        <button class="sb-tool" id="btnSbRandom" style="color:var(--gold);">🎲નવો</button>
       </div>
     </div>
-    <!-- Right Column: Visual Block Coding Workspace -->
+
+    <!-- Right / Bottom: Visual Block Coding Panel -->
     <div class="code-col">
       <div id="workspaceCard">
         <div class="ws-header">
           <div class="ws-title">
             <span>🧩 તમારો કોડ</span>
-            <span class="par-pill" id="parBadge">⭐ 3-સ્ટાર ટાર્ગેટ: ≤ 6 બ્લોક</span>
+            <span style="color:var(--muted); font-size:0.71rem;" id="programCount">(0 બ્લોક)</span>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:0.74rem; color:var(--muted); font-weight:800;" id="programCount">0 બ્લોક</span>
-            <button class="icon-btn" id="btnSpeed" style="height:26px; font-size:0.7rem;" title="રોબોટની ઝડપ બદલો">⚡ 1x</button>
+          <div class="ws-tools">
+            <button class="icon-btn" id="btnSpeed" style="height:24px; font-size:0.68rem;">⚡1x</button>
+            <button class="icon-btn" id="btnUndo" style="height:24px; font-size:0.72rem;" title="છેલ્લો કાઢો">⌫</button>
+            <button class="icon-btn" id="btnClear" style="height:24px; font-size:0.72rem;" title="બધું સાફ">🗑️</button>
           </div>
         </div>
 
-        <!-- Program Queue (Tap chip to remove, tap ×N on Loop to cycle) -->
         <div id="programQueue">
-          <div class="empty-hint">👇 નીચેના કોડ બ્લોક્સ પર ટચ કરીને રોબોટનો પ્રોગ્રામ બનાવો અને <b>▶ ચલાવો</b> દબાવો!</div>
+          <div class="empty-hint">👇 નીચેના બટનો ટચ કરી કોડ બનાવો અને <b>▶ ચલાવો</b> દબાવો!</div>
         </div>
 
-        <div id="statusBar">💡 કોઈપણ બ્લોક હટાવવા તેના પર ટચ કરો. લૂપમાં ×2 બદલવા તેના નંબર પર ટચ કરો!</div>
+        <div id="statusBar">💡 કોઈપણ બ્લોક કાઢવા તેના પર ટચ કરો; લૂપમાં ×2 બદલવા નંબર ટચ કરો.</div>
       </div>
 
-      <!-- Command Blocks & Execution Controls -->
       <div class="palette-card">
-        <div class="cmd-grid" id="cmdPalette">
-          <button class="cmd-btn b-f" id="cmdF" title="૧ ડગલું આગળ (W / Up)">
-            <span class="ico">⬆️</span><span>આગળ</span>
-          </button>
-          <button class="cmd-btn b-l" id="cmdL" title="ડાબે વળો (A / Left)">
-            <span class="ico">↩️</span><span>ડાબે</span>
-          </button>
-          <button class="cmd-btn b-r" id="cmdR" title="જમણે વળો (D / Right)">
-            <span class="ico">↪️</span><span>જમણે</span>
-          </button>
-          <button class="cmd-btn b-j" id="cmdJ" title="લાવા/ખાનું કૂદો (Space)">
-            <span class="ico">🦘</span><span>કૂદો</span>
-          </button>
-          <button class="cmd-btn b-loop" id="cmdLoop" title="લૂપ શરૂ / બંધ કરો">
-            <span class="ico">🔁</span><span id="cmdLoopLbl">લૂપ શરૂ</span>
-          </button>
+        <div class="cmd-grid">
+          <button class="cmd-btn b-f" id="cmdF"><span class="ico">⬆️</span><span>આગળ</span></button>
+          <button class="cmd-btn b-l" id="cmdL"><span class="ico">↩️</span><span>ડાબે</span></button>
+          <button class="cmd-btn b-r" id="cmdR"><span class="ico">↪️</span><span>જમણે</span></button>
+          <button class="cmd-btn b-j" id="cmdJ"><span class="ico">🦘</span><span>કૂદો</span></button>
+          <button class="cmd-btn b-loop" id="cmdLoop"><span class="ico">🔁</span><span id="cmdLoopLbl">લૂપ</span></button>
         </div>
 
         <div class="exec-row">
           <button class="exec-btn run" id="runBtn">▶️ કોડ ચલાવો</button>
-          <button class="exec-btn step" id="stepBtn" title="૧-૧ સ્ટેપ ચલાવી ચેક કરો">⏭️ ૧ સ્ટેપ</button>
-          <button class="exec-btn sub" id="btnUndo" title="છેલ્લો બ્લોક કાઢો">⌫</button>
-          <button class="exec-btn sub" id="btnClear" title="આખો કોડ સાફ કરો">🗑️</button>
+          <button class="exec-btn step" id="stepBtn">⏭️ ૧ સ્ટેપ</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Power-Up Bar -->
+  <!-- Slim Bottom Power-Up Dock -->
   <div id="bottomDock">
-    <button class="pu-btn" id="puHint" title="ગ્રીડ પર સાચો રસ્તો 4 સેકન્ડ માટે બતાવો (15 🪙)">
-      💡 રસ્તો હિન્ટ <span class="pu-badge" id="cntHint">3</span>
-    </button>
-    <button class="pu-btn" id="puShield" title="૧ વખત લાવા/દિવાલની ટક્કરથી બચાવે (20 🪙)">
-      🛡️ શીલ્ડ <span class="pu-badge" id="cntShield">2</span>
-    </button>
-    <button class="pu-btn" id="puAuto" title="સૌથી ટૂંકો સાચો કોડ આપમેળે લખી આપે (30 🪙)">
-      🤖 ઓટો-કોડ <span class="pu-badge" id="cntAuto">1</span>
-    </button>
+    <button class="pu-btn" id="puHint">💡 હિન્ટ <span class="pu-badge" id="cntHint">3</span></button>
+    <button class="pu-btn" id="puShield">🛡️ શીલ્ડ <span class="pu-badge" id="cntShield">2</span></button>
+    <button class="pu-btn" id="puAuto">🤖 ઓટો-કોડ <span class="pu-badge" id="cntAuto">1</span></button>
   </div>
 </div>
-<!-- 1. PREMIUM INTRO OVERLAY -->
+
+<!-- 1. INTRO OVERLAY -->
 <div class="overlay open" id="introOverlay">
   <div class="glass-card">
-    <div style="font-size:3.1rem; margin-bottom:6px;">🤖</div>
+    <div style="font-size:2.9rem; margin-bottom:4px;">🤖</div>
     <h1 class="card-title">રોબોટ કોડિંગ મેઝ PRO</h1>
     <p class="card-sub">
-      રંગીન <b>કોડિંગ બ્લોક્સ અને લૂપ (Loops)</b> ગોઠવીને 3D નિયોન રોબોટને ભુલભુલામણીમાંથી <b>હીરા અને ગોલ ક્રાઉન 👑</b> સુધી પહોંચાડો — અનંત લેવલ્સ સાથે!
+      રંગીન <b>કોડ બ્લોક્સ અને લૂપ</b> ગોઠવીને રોબોટને ભુલભુલામણીમાંથી <b>હીરા 💎 અને ગોલ 👑</b> સુધી પહોંચાડો — અનંત લેવલ્સ સાથે!
     </p>
     <div class="stats-row">
       <div class="st-box"><span>અનલોક લેવલ</span><strong id="introMaxLvl">1</strong></div>
@@ -860,7 +722,7 @@
       <div class="st-box"><span>શ્રેષ્ઠ સ્કોર</span><strong id="introBest" style="color:var(--green);">0</strong></div>
     </div>
     <button class="btn-primary amber" id="btnPlayContinue">લેવલ 1 શરૂ કરો ▶️</button>
-    <button class="btn-ghost" id="btnIntroSandbox">🧪 ફ્રી મેઝ & કોડ લેબ (જાતે મેઝ બનાવો)</button>
+    <button class="btn-ghost" id="btnIntroSandbox">🧪 ફ્રી મેઝ લેબ (જાતે મેઝ બનાવો)</button>
     <button class="btn-ghost" id="btnIntroLevels">🗺️ અનંત લેવલ મેપ (1 થી ∞)</button>
   </div>
 </div>
@@ -868,8 +730,8 @@
 <!-- 2. INFINITE LEVEL MAP OVERLAY -->
 <div class="overlay" id="levelOverlay">
   <div class="glass-card wide">
-    <h2 class="card-title" style="font-size:1.35rem;">🗺️ અનંત કોડિંગ લેવલ મેપ</h2>
-    <p class="card-sub" style="margin:4px 0 8px;">L1–5: બેઝિક • L6–12: જમ્પ & લાવા • L13–22: લૂપ માસ્ટર • L23+: સ્વિચ, પોર્ટલ & બોસ!</p>
+    <h2 class="card-title" style="font-size:1.3rem;">🗺️ અનંત કોડિંગ લેવલ મેપ</h2>
+    <p class="card-sub" style="margin:3px 0 6px;">L1–5: બેઝિક • L6–12: જમ્પ • L13–22: લૂપ • L23+: સ્વિચ & પોર્ટલ</p>
     <div class="lvl-nav-bar">
       <button class="icon-btn" id="btnPrevPage">◀ પાછળ</button>
       <span id="levelPageInfo">લેવલ 1 – 20 | ⭐ 0</span>
@@ -880,16 +742,16 @@
   </div>
 </div>
 
-<!-- 3. LEVEL COMPLETE (WIN) OVERLAY -->
+<!-- 3. LEVEL COMPLETE OVERLAY -->
 <div class="overlay" id="winOverlay">
   <div class="glass-card">
     <div class="star-showcase" id="winStars">⭐⭐⭐</div>
     <h2 class="card-title" style="color:#4ade80;" id="winTitle">લેવલ 1 પાર! 🎉</h2>
-    <p class="card-sub" id="winSub">શાનદાર એલ્ગોરિધમ! તમારો કોડ એકદમ પરફેક્ટ ચાલ્યો.</p>
+    <p class="card-sub" id="winSub">શાનદાર એલ્ગોરિધમ! તમારો કોડ પરફેક્ટ ચાલ્યો.</p>
     <div class="stats-row">
-      <div class="st-box"><span>વપરાયેલા બ્લોક</span><strong id="winBlocks">5</strong></div>
-      <div class="st-box"><span>બોનસ સિક્કા</span><strong id="winCoins" style="color:var(--gold);">+30 🪙</strong></div>
-      <div class="st-box"><span>કુલ સ્કોર</span><strong id="winPts" style="color:#4ade80;">0</strong></div>
+      <div class="st-box"><span>બ્લોક</span><strong id="winBlocks">5</strong></div>
+      <div class="st-box"><span>સિક્કા</span><strong id="winCoins" style="color:var(--gold);">+30 🪙</strong></div>
+      <div class="st-box"><span>સ્કોર</span><strong id="winPts" style="color:#4ade80;">0</strong></div>
     </div>
     <button class="btn-primary green" id="btnNextLvl">આગળનું લેવલ ➔</button>
     <button class="btn-ghost" id="btnReplayWin">🔄 ઓછા બ્લોકમાં ફરી રમો</button>
@@ -900,12 +762,12 @@
 <!-- 4. CRASH / RETRY OVERLAY -->
 <div class="overlay" id="loseOverlay">
   <div class="glass-card">
-    <div style="font-size:2.9rem; margin-bottom:4px;">💥</div>
+    <div style="font-size:2.6rem; margin-bottom:4px;">💥</div>
     <h2 class="card-title" style="color:var(--red);" id="loseTitle">રોબોટ અટકી ગયો!</h2>
-    <p class="card-sub" id="loseMsg">તમારા કોડમાં નાનો સુધારો કરો અને ફરી પ્રયાસ કરો!</p>
+    <p class="card-sub" id="loseMsg">કોડમાં નાનો સુધારો કરીને ફરી ચલાવો!</p>
     <div class="stats-row">
       <div class="st-box"><span>લેવલ</span><strong id="loseLvl">1</strong></div>
-      <div class="st-box"><span>ચાલેલા સ્ટેપ</span><strong id="loseSteps">0</strong></div>
+      <div class="st-box"><span>સ્ટેપ</span><strong id="loseSteps">0</strong></div>
       <div class="st-box"><span>ટાર્ગેટ</span><strong id="losePar" style="color:var(--gold);">≤ 6</strong></div>
     </div>
     <button class="btn-primary amber" id="btnRetryEdit">✏️ આ જ કોડ સુધારો</button>
@@ -914,20 +776,19 @@
   </div>
 </div>
 
-<!-- 5. THEME & SETTINGS OVERLAY -->
+<!-- 5. THEME & CACHE SETTINGS OVERLAY -->
 <div class="overlay" id="themeOverlay">
   <div class="glass-card">
-    <h2 class="card-title" style="font-size:1.35rem;">🎨 3D નિયોન થીમ અને સેટિંગ્સ</h2>
-    <p class="card-sub" style="margin:4px 0 8px;">તમારી મનપસંદ સાયબર થીમ પસંદ કરો:</p>
+    <h2 class="card-title" style="font-size:1.3rem;">🎨 નિયોન થીમ અને સેટિંગ્સ</h2>
     <div class="pick-grid" id="themeGrid"></div>
     <button class="btn-primary" id="btnCloseThemes">✔ સાચવો અને બંધ કરો</button>
-    <button class="btn-ghost" id="btnResetSave" style="color:#fda4af; border-color:rgba(255,61,104,0.45);">🗑️ સેવ કરેલ પ્રોગ્રેસ રીસેટ કરો</button>
+    <button class="btn-ghost" id="btnResetSave" style="color:#fda4af; border-color:rgba(255,61,104,0.45);">🗑️ સેવ પ્રોગ્રેસ રીસેટ કરો</button>
   </div>
 </div>
 
 <script>
-// ============================================================================
-// 1. WEB AUDIO SYNTHESIZER (100% OFFLINE CYBER ROBOT SFX)
+  // ============================================================================
+// 1. LIGHTWEIGHT WEB AUDIO SYNTHESIZER
 // ============================================================================
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
@@ -947,123 +808,79 @@ function playSound(type) {
     o.connect(g); g.connect(audioCtx.destination);
 
     if (type === 'click') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(660, now);
-      o.frequency.exponentialRampToValueAtTime(920, now + 0.05);
-      g.gain.setValueAtTime(0.08, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-      o.start(now); o.stop(now + 0.065);
+      o.type = 'sine'; o.frequency.setValueAtTime(660, now);
+      g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      o.start(now); o.stop(now + 0.06);
     } else if (type === 'move') {
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(340, now);
-      o.frequency.exponentialRampToValueAtTime(520, now + 0.09);
-      g.gain.setValueAtTime(0.11, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-      o.start(now); o.stop(now + 0.11);
+      o.type = 'triangle'; o.frequency.setValueAtTime(360, now); o.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+      g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      o.start(now); o.stop(now + 0.1);
     } else if (type === 'turn') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(480, now);
-      o.frequency.linearRampToValueAtTime(380, now + 0.07);
-      g.gain.setValueAtTime(0.08, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      o.start(now); o.stop(now + 0.085);
+      o.type = 'sine'; o.frequency.setValueAtTime(460, now); o.frequency.linearRampToValueAtTime(360, now + 0.06);
+      g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      o.start(now); o.stop(now + 0.075);
     } else if (type === 'jump') {
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(280, now);
-      o.frequency.exponentialRampToValueAtTime(840, now + 0.18);
-      g.gain.setValueAtTime(0.14, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-      o.start(now); o.stop(now + 0.21);
-    } else if (type === 'gem') {
-      [784, 1046.5].forEach((f, idx) => {
-        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now + idx * 0.06);
-        gn.gain.setValueAtTime(0.14, now + idx * 0.06);
-        gn.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.22);
-        osc.connect(gn); gn.connect(audioCtx.destination);
-        osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.24);
-      });
-    } else if (type === 'portal') {
-      o.type = 'sine';
-      o.frequency.setValueAtTime(320, now);
-      o.frequency.exponentialRampToValueAtTime(1240, now + 0.22);
-      g.gain.setValueAtTime(0.14, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      o.start(now); o.stop(now + 0.25);
-    } else if (type === 'switch') {
-      o.type = 'square';
-      o.frequency.setValueAtTime(520, now);
-      o.frequency.setValueAtTime(780, now + 0.07);
-      g.gain.setValueAtTime(0.08, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      o.type = 'triangle'; o.frequency.setValueAtTime(280, now); o.frequency.exponentialRampToValueAtTime(820, now + 0.16);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      o.start(now); o.stop(now + 0.19);
+    } else if (type === 'gem' || type === 'switch' || type === 'portal') {
+      o.type = 'sine'; o.frequency.setValueAtTime(type === 'portal' ? 420 : 780, now);
+      o.frequency.exponentialRampToValueAtTime(1180, now + 0.16);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
       o.start(now); o.stop(now + 0.19);
     } else if (type === 'crash') {
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(190, now);
-      o.frequency.linearRampToValueAtTime(70, now + 0.26);
-      g.gain.setValueAtTime(0.16, now);
-      g.gain.linearRampToValueAtTime(0, now + 0.28);
-      o.start(now); o.stop(now + 0.29);
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(185, now); o.frequency.linearRampToValueAtTime(75, now + 0.22);
+      g.gain.setValueAtTime(0.14, now); g.gain.linearRampToValueAtTime(0, now + 0.24);
+      o.start(now); o.stop(now + 0.25);
     } else if (type === 'win') {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
         const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(f, now + idx * 0.07);
-        gn.gain.setValueAtTime(0.16, now + idx * 0.07);
-        gn.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.38);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now + idx * 0.07);
+        gn.gain.setValueAtTime(0.14, now + idx * 0.07);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.3);
         osc.connect(gn); gn.connect(audioCtx.destination);
-        osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.4);
+        osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.32);
       });
     }
   } catch (_) {}
 }
 
 // ============================================================================
-// 2. 4 LUXURY 3D NEON THEMES & LOCALSTORAGE CACHE
+// 2. 4 THEMES & LOCALSTORAGE CACHE
 // ============================================================================
 const THEMES = [
   {
-    id: 'cyber', cls: '', name: 'સાયબર નિયોન', sub: 'ઇલેક્ટ્રિક સાયન & બ્લુ', dot: '#00e5ff',
-    floorTop: '#102046', floorSide: '#08122b', floorRim: 'rgba(0,229,255,0.28)',
-    wallTop: '#243b70', wallSide: '#0f1b3d', wallRim: '#38bdf8',
+    id: 'cyber', cls: '', name: 'સાયબર નિયોન', sub: 'ઇલેક્ટ્રિક બ્લુ', dot: '#00e5ff',
+    floorTop: '#12244d', floorSide: '#09132c', floorRim: '#1e4280',
+    wallTop: '#26407a', wallSide: '#111f45', wallRim: '#38bdf8',
     robotBody: '#00e5ff', robotDark: '#0284c7', visor: '#041226'
   },
   {
-    id: 'gold', cls: 'th-gold', name: 'રોયલ ગોલ્ડ', sub: 'સુવર્ણ રોબોટ એરેના', dot: '#facc15',
-    floorTop: '#2c1808', floorSide: '#170c04', floorRim: 'rgba(250,204,21,0.3)',
-    wallTop: '#5c3412', wallSide: '#2e1806', wallRim: '#facc15',
+    id: 'gold', cls: 'th-gold', name: 'રોયલ ગોલ્ડ', sub: 'સુવર્ણ એરેના', dot: '#facc15',
+    floorTop: '#2e1909', floorSide: '#180c04', floorRim: '#5c3312',
+    wallTop: '#663a15', wallSide: '#301a07', wallRim: '#facc15',
     robotBody: '#facc15', robotDark: '#d97706', visor: '#1f0e04'
   },
   {
-    id: 'matrix', cls: 'th-matrix', name: 'એમેરાલ્ડ મેટ્રિક્સ', sub: 'ક્રિસ્ટલ ગ્રીન કોડ ગ્રીડ', dot: '#34d399',
-    floorTop: '#0b2f21', floorSide: '#051a12', floorRim: 'rgba(52,211,153,0.3)',
-    wallTop: '#14593e', wallSide: '#082b1d', wallRim: '#34d399',
+    id: 'matrix', cls: 'th-matrix', name: 'એમેરાલ્ડ ગ્રીન', sub: 'મેટ્રિક્સ ગ્રીડ', dot: '#34d399',
+    floorTop: '#0c3022', floorSide: '#051a12', floorRim: '#165c41',
+    wallTop: '#186346', wallSide: '#092e20', wallRim: '#34d399',
     robotBody: '#34d399', robotDark: '#059669', visor: '#03170f'
   },
   {
-    id: 'plasma', cls: 'th-plasma', name: 'પ્લાઝ્મા વાયોલેટ', sub: 'નિયોન પર્પલ & પિંક', dot: '#e879f9',
-    floorTop: '#261144', floorSide: '#130724', floorRim: 'rgba(232,121,249,0.32)',
-    wallTop: '#4c1d7a', wallSide: '#250c40', wallRim: '#e879f9',
+    id: 'plasma', cls: 'th-plasma', name: 'પ્લાઝ્મા પર્પલ', sub: 'નિયોન વાયોલેટ', dot: '#e879f9',
+    floorTop: '#271247', floorSide: '#140826', floorRim: '#52228c',
+    wallTop: '#56218a', wallSide: '#270d42', wallRim: '#e879f9',
     robotBody: '#e879f9', robotDark: '#9333ea', visor: '#1a062e'
   }
 ];
 
-function getTheme() {
-  return THEMES.find(t => t.id === saveData.themeId) || THEMES[0];
-}
+function getTheme() { return THEMES.find(t => t.id === saveData.themeId) || THEMES[0]; }
 
 const CACHE_KEY = 'nj_robot_coding_maze_pro_v1';
 let saveData = {
-  maxUnlocked: 1,
-  currentLevel: 1,
-  stars: {},
-  bestScore: 0,
-  coins: 80,
-  powerups: { hint: 3, shield: 2, auto: 1 },
-  themeId: 'cyber',
-  soundOn: true,
-  speedMult: 1
+  maxUnlocked: 1, currentLevel: 1, stars: {}, bestScore: 0, coins: 80,
+  powerups: { hint: 3, shield: 2, auto: 1 }, themeId: 'cyber', soundOn: true, speedMult: 1
 };
 
 function loadCache() {
@@ -1071,87 +888,59 @@ function loadCache() {
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      saveData = {
-        ...saveData, ...p,
-        powerups: { ...saveData.powerups, ...(p.powerups || {}) },
-        stars: p.stars || {}
-      };
+      saveData = { ...saveData, ...p, powerups: { ...saveData.powerups, ...(p.powerups || {}) }, stars: p.stars || {} };
     }
   } catch (_) {}
   applyTheme();
 }
+function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(saveData)); } catch (_) {} }
+function getTotalStars() { return Object.values(saveData.stars).reduce((a, b) => a + b, 0); }
 
-function saveCache() {
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify(saveData)); } catch (_) {}
-}
-
-function getTotalStars() {
-  return Object.values(saveData.stars).reduce((a, b) => a + b, 0);
-}
-
-// Seeded PRNG for consistent infinite levels
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function() {
-    a |= 0;
-    a = (a + 0x6D2B79F5) | 0;
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-function rInt(rng, min, max) {
-  return Math.floor(rng() * (max - min + 1)) + min;
-}
+function rInt(rng, min, max) { return Math.floor(rng() * (max - min + 1)) + min; }
 
 // ============================================================================
-// 3. INFINITE LEVEL PROGRESSION SPEC (LEVEL 1 TO ∞)
+// 3. INFINITE LEVEL PROGRESSION SPEC (1 TO ∞)
 // ============================================================================
 function getLevelSpec(lvl) {
-  let size = 5, tier = 1, tierName = '🌱 બેઝિક કોડિંગ (આગળ, ડાબે, જમણે)', shortTag = 'બેઝિક';
-  let allowJump = false, allowLoop = true, useSwitch = false, usePortal = false;
-  let wallRatio = 0.2, lavaCount = 0, minCmds = 4, maxCmds = 9;
+  let size = 5, tier = 1, tierName = '🌱 બેઝિક કોડિંગ', shortTag = 'બેઝિક';
+  let allowJump = false, useSwitch = false, usePortal = false;
+  let wallRatio = 0.22, lavaCount = 0, minCmds = 4, maxCmds = 10;
 
   if (lvl <= 5) {
-    size = 5; tier = 1;
-    tierName = '🌱 બેઝિક કોડિંગ (આગળ, ડાબે, જમણે)'; shortTag = 'બેઝિક';
-    wallRatio = 0.22; lavaCount = 0; minCmds = 4; maxCmds = 10;
+    size = 5; tier = 1; tierName = '🌱 બેઝિક (આગળ, ડાબે, જમણે)'; shortTag = 'બેઝિક';
   } else if (lvl <= 12) {
-    size = 6; tier = 2; allowJump = true;
-    tierName = '🦘 જમ્પ & લાવા ચેલેન્જ (લાવા પર કૂદો)'; shortTag = 'જમ્પ';
-    wallRatio = 0.23; lavaCount = 3; minCmds = 6; maxCmds = 13;
+    size = 6; tier = 2; allowJump = true; lavaCount = 3; minCmds = 6; maxCmds = 13;
+    tierName = '🦘 જમ્પ & લાવા ચેલેન્જ'; shortTag = 'જમ્પ';
   } else if (lvl <= 22) {
-    size = 6; tier = 3; allowJump = true;
-    tierName = '🔁 લૂપ માસ્ટર (ઓછા બ્લોકમાં સ્માર્ટ કોડ)'; shortTag = 'લૂપ';
-    wallRatio = 0.25; lavaCount = 4; minCmds = 8; maxCmds = 16;
+    size = 6; tier = 3; allowJump = true; lavaCount = 4; wallRatio = 0.25; minCmds = 8; maxCmds = 16;
+    tierName = '🔁 લૂપ માસ્ટર (સ્માર્ટ કોડ)'; shortTag = 'લૂપ';
   } else if (lvl <= 35) {
-    size = 7; tier = 4; allowJump = true;
-    useSwitch = (lvl % 2 === 1);
-    usePortal = (lvl % 2 === 0);
-    tierName = useSwitch ? '🟢 લેસર સ્વિચ & ગેટ અનલોક' : '🌀 ટેલિપોર્ટ પોર્ટલ મેઝ';
+    size = 7; tier = 4; allowJump = true; lavaCount = 4; wallRatio = 0.25; minCmds = 9; maxCmds = 19;
+    useSwitch = (lvl % 2 === 1); usePortal = (lvl % 2 === 0);
+    tierName = useSwitch ? '🟢 સ્વિચ & લેસર ગેટ' : '🌀 ટેલિપોર્ટ પોર્ટલ';
     shortTag = useSwitch ? 'સ્વિચ' : 'પોર્ટલ';
-    wallRatio = 0.26; lavaCount = 4; minCmds = 9; maxCmds = 19;
   } else {
     size = 8; tier = 5; allowJump = true; useSwitch = true; usePortal = true;
-    tierName = '👑 AI ગ્રાન્ડમાસ્ટર મેઝ (બધા ફીચર્સ)'; shortTag = 'માસ્ટર';
-    wallRatio = 0.27; lavaCount = 5; minCmds = 10; maxCmds = 23;
+    lavaCount = 5; wallRatio = 0.26; minCmds = 10; maxCmds = 22;
+    tierName = '👑 ગ્રાન્ડમાસ્ટર મેઝ'; shortTag = 'માસ્ટર';
   }
-
   const isBoss = (lvl % 5 === 0);
-  if (isBoss) {
-    tierName = `👑 બોસ ચેલેન્જ (2x 🪙) — ${shortTag}`;
-  }
-  return {
-    level: lvl, size, tier, tierName, shortTag,
-    allowJump, allowLoop, useSwitch, usePortal,
-    wallRatio, lavaCount, minCmds, maxCmds, isBoss
-  };
+  if (isBoss) tierName = `👑 બોસ L${lvl} (2x 🪙) • ${shortTag}`;
+  return { level: lvl, size, tier, tierName, shortTag, allowJump, useSwitch, usePortal, wallRatio, lavaCount, minCmds, maxCmds, isBoss };
 }
+  // ============================================================================
+// 4. GUARANTEED-SOLVABLE MAZE GENERATOR + BFS OPTIMAL SOLVER
 // ============================================================================
-// 4. GUARANTEED-SOLVABLE PROCEDURAL MAZE GENERATOR + BFS OPTIMAL SOLVER
-// ============================================================================
-// Tile IDs: 0=Floor, 1=Wall, 2=Lava, 3=Switch, 4=LaserGate, 5=PortalA, 6=PortalB, 9=Goal
+// Tiles: 0=Floor, 1=Wall, 2=Lava, 3=Switch, 4=LaserGate, 5=PortalA, 6=PortalB, 9=Goal
 const DIRS = [
   { dr: -1, dc: 0 }, // 0: UP
   { dr: 0, dc: 1 },  // 1: RIGHT
@@ -1174,30 +963,23 @@ function isWalkableTile(tile, gateOpen) {
   return true;
 }
 
-// State-space BFS returning optimal command list & tile path!
 function solveMazeBFS(grid, startR, startC, startDir, allowJump) {
   const N = grid.length;
   const portalA = findTileCoords(grid, 5);
   const portalB = findTileCoords(grid, 6);
 
   const visited = new Set();
-  const queue = [{
-    r: startR, c: startC, dir: startDir, gateOpen: false,
-    cmds: [], path: [{ r: startR, c: startC }]
-  }];
+  const queue = [{ r: startR, c: startC, dir: startDir, gateOpen: false, cmds: [], path: [{ r: startR, c: startC }] }];
   visited.add(`${startR},${startC},${startDir},0`);
 
   let head = 0;
   while (head < queue.length) {
     const cur = queue[head++];
-    if (grid[cur.r][cur.c] === 9) {
-      return { cmds: cur.cmds, path: cur.path };
-    }
-    if (cur.cmds.length > 36) continue;
+    if (grid[cur.r][cur.c] === 9) return { cmds: cur.cmds, path: cur.path };
+    if (cur.cmds.length > 34) continue;
 
-    // 1. MOVE FORWARD ('F')
-    const nr = cur.r + DIRS[cur.dir].dr;
-    const nc = cur.c + DIRS[cur.dir].dc;
+    // 1. FORWARD
+    const nr = cur.r + DIRS[cur.dir].dr, nc = cur.c + DIRS[cur.dir].dc;
     if (nr >= 0 && nr < N && nc >= 0 && nc < N && isWalkableTile(grid[nr][nc], cur.gateOpen)) {
       let fr = nr, fc = nc, fg = cur.gateOpen;
       const t = grid[nr][nc];
@@ -1208,39 +990,36 @@ function solveMazeBFS(grid, startR, startC, startDir, allowJump) {
       const k = `${fr},${fc},${cur.dir},${fg ? 1 : 0}`;
       if (!visited.has(k)) {
         visited.add(k);
-        const nextPath = [...cur.path, { r: nr, c: nc }];
-        if (fr !== nr || fc !== nc) nextPath.push({ r: fr, c: fc });
-        queue.push({ r: fr, c: fc, dir: cur.dir, gateOpen: fg, cmds: [...cur.cmds, 'F'], path: nextPath });
+        const np = [...cur.path, { r: nr, c: nc }];
+        if (fr !== nr || fc !== nc) np.push({ r: fr, c: fc });
+        queue.push({ r: fr, c: fc, dir: cur.dir, gateOpen: fg, cmds: [...cur.cmds, 'F'], path: np });
       }
     }
 
-    // 2. JUMP OVER 1 TILE ('J') — only over Lava or Floor, landing on walkable tile
+    // 2. JUMP
     if (allowJump) {
-      const mr = cur.r + DIRS[cur.dir].dr;
-      const mc = cur.c + DIRS[cur.dir].dc;
-      const lr = cur.r + DIRS[cur.dir].dr * 2;
-      const lc = cur.c + DIRS[cur.dir].dc * 2;
+      const mr = cur.r + DIRS[cur.dir].dr, mc = cur.c + DIRS[cur.dir].dc;
+      const lr = cur.r + DIRS[cur.dir].dr * 2, lc = cur.c + DIRS[cur.dir].dc * 2;
       if (lr >= 0 && lr < N && lc >= 0 && lc < N) {
-        const midTile = grid[mr][mc];
-        const landTile = grid[lr][lc];
-        if ((midTile === 2 || midTile === 0) && isWalkableTile(landTile, cur.gateOpen)) {
+        const mid = grid[mr][mc], land = grid[lr][lc];
+        if ((mid === 2 || mid === 0) && isWalkableTile(land, cur.gateOpen)) {
           let fr = lr, fc = lc, fg = cur.gateOpen;
-          if (landTile === 3) fg = true;
-          else if (landTile === 5 && portalB) { fr = portalB.r; fc = portalB.c; }
-          else if (landTile === 6 && portalA) { fr = portalA.r; fc = portalA.c; }
+          if (land === 3) fg = true;
+          else if (land === 5 && portalB) { fr = portalB.r; fc = portalB.c; }
+          else if (land === 6 && portalA) { fr = portalA.r; fc = portalA.c; }
 
           const k = `${fr},${fc},${cur.dir},${fg ? 1 : 0}`;
           if (!visited.has(k)) {
             visited.add(k);
-            const nextPath = [...cur.path, { r: lr, c: lc }];
-            if (fr !== lr || fc !== lc) nextPath.push({ r: fr, c: fc });
-            queue.push({ r: fr, c: fc, dir: cur.dir, gateOpen: fg, cmds: [...cur.cmds, 'J'], path: nextPath });
+            const np = [...cur.path, { r: lr, c: lc }];
+            if (fr !== lr || fc !== lc) np.push({ r: fr, c: fc });
+            queue.push({ r: fr, c: fc, dir: cur.dir, gateOpen: fg, cmds: [...cur.cmds, 'J'], path: np });
           }
         }
       }
     }
 
-    // 3. TURN LEFT ('L') & RIGHT ('R')
+    // 3. TURN LEFT / RIGHT
     for (const [cmd, nd] of [['L', (cur.dir + 3) % 4], ['R', (cur.dir + 1) % 4]]) {
       const k = `${cur.r},${cur.c},${nd},${cur.gateOpen ? 1 : 0}`;
       if (!visited.has(k)) {
@@ -1252,13 +1031,10 @@ function solveMazeBFS(grid, startR, startC, startDir, allowJump) {
   return null;
 }
 
-// Smart Loop Compressor: Converts repeated patterns into real LOOP blocks!
 function compressToLoopBlocks(cmds) {
   const out = [];
-  let i = 0;
-  let uid = 1;
+  let i = 0, uid = 1;
   while (i < cmds.length) {
-    // Check 1-cmd or 2-cmd repeating sequences (3 or 4 times, or 2-cmd repeated 2+ times)
     let bestLen = 0, bestCount = 1;
     for (const patLen of [2, 1]) {
       if (i + patLen * 2 > cmds.length) continue;
@@ -1270,10 +1046,8 @@ function compressToLoopBlocks(cmds) {
         }
         if (match) count++; else break;
       }
-      const saved = (patLen * count) - (patLen + 2);
-      if (saved > 0) { bestLen = patLen; bestCount = count; break; }
+      if ((patLen * count) - (patLen + 2) > 0) { bestLen = patLen; bestCount = count; break; }
     }
-
     if (bestLen > 0) {
       out.push({ id: uid++, type: 'LOOP_START', count: bestCount });
       for (let k = 0; k < bestLen; k++) out.push({ id: uid++, type: cmds[i + k] });
@@ -1291,20 +1065,14 @@ function generateLevelMaze(lvl) {
   const spec = getLevelSpec(lvl);
   const N = spec.size;
   const rng = mulberry32(lvl * 104729 + 31337);
+  let best = null;
 
-  let bestCandidate = null;
-
-  for (let attempt = 0; attempt < 48; attempt++) {
+  for (let attempt = 0; attempt < 40; attempt++) {
     const grid = Array.from({ length: N }, () => Array(N).fill(0));
-    const startR = rInt(rng, 0, Math.min(1, N - 1));
-    const startC = 0;
-    const startDir = 1; // Facing RIGHT
-
-    const goalR = rInt(rng, Math.max(0, N - 2), N - 1);
-    const goalC = N - 1;
+    const startR = rInt(rng, 0, Math.min(1, N - 1)), startC = 0, startDir = 1;
+    const goalR = rInt(rng, Math.max(0, N - 2), N - 1), goalC = N - 1;
     grid[goalR][goalC] = 9;
 
-    // Place Walls
     const wallTarget = Math.floor(N * N * spec.wallRatio);
     for (let w = 0; w < wallTarget; w++) {
       const r = rInt(rng, 0, N - 1), c = rInt(rng, 0, N - 1);
@@ -1312,33 +1080,23 @@ function generateLevelMaze(lvl) {
       if (grid[r][c] === 0) grid[r][c] = 1;
     }
 
-    // Place Lava traps (Level 6+)
     for (let lv = 0; lv < spec.lavaCount; lv++) {
       const r = rInt(rng, 0, N - 1), c = rInt(rng, 1, N - 2);
       if ((r === startR && c === startC) || (r === goalR && c === goalC)) continue;
       if (grid[r][c] === 0) grid[r][c] = 2;
     }
 
-    // Place Switch & Laser Gate (Level 23+ odd / 36+)
     if (spec.useSwitch) {
-      // Surround goal approach with a laser gate
-      const gateR = goalR > 0 ? goalR : 0;
-      const gateC = goalC - 1;
+      const gateR = goalR, gateC = goalC - 1;
       if (!(gateR === startR && gateC === startC)) grid[gateR][gateC] = 4;
-      if (goalR > 0 && grid[goalR - 1][goalC] === 0 && !(goalR - 1 === startR && goalC === startC)) {
-        grid[goalR - 1][goalC] = 1;
-      }
+      if (goalR > 0 && grid[goalR - 1][goalC] === 0 && !(goalR - 1 === startR && goalC === startC)) grid[goalR - 1][goalC] = 1;
       if (goalR < N - 1 && grid[goalR + 1][goalC] === 0) grid[goalR + 1][goalC] = 1;
-
       for (let t = 0; t < 20; t++) {
         const sr = rInt(rng, 0, N - 1), sc = rInt(rng, 0, N - 2);
-        if (grid[sr][sc] === 0 && !(sr === startR && sc === startC)) {
-          grid[sr][sc] = 3; break;
-        }
+        if (grid[sr][sc] === 0 && !(sr === startR && sc === startC)) { grid[sr][sc] = 3; break; }
       }
     }
 
-    // Place Teleporter Portal Pair (Level 24+ even / 36+)
     if (spec.usePortal) {
       let placedA = false;
       for (let t = 0; t < 25; t++) {
@@ -1356,464 +1114,392 @@ function generateLevelMaze(lvl) {
 
     const len = sol.cmds.length;
     const usesJump = sol.cmds.includes('J');
-    const scoreFit = (len >= spec.minCmds && len <= spec.maxCmds ? 10 : 0) + (spec.tier === 2 && usesJump ? 6 : 0) + len * 0.2;
-    if (!bestCandidate || scoreFit > bestCandidate.scoreFit) {
-      bestCandidate = { grid, startR, startC, startDir, goalR, goalC, sol, scoreFit };
+    const fit = (len >= spec.minCmds && len <= spec.maxCmds ? 10 : 0) + (spec.tier === 2 && usesJump ? 6 : 0) + len * 0.2;
+    if (!best || fit > best.fit) {
+      best = { grid, startR, startC, startDir, goalR, goalC, sol, fit };
       if (len >= spec.minCmds && len <= spec.maxCmds && (spec.tier !== 2 || usesJump)) break;
     }
   }
 
-  // Fallback guaranteed open winding maze if all attempts blocked
-  if (!bestCandidate) {
+  if (!best) {
     const grid = Array.from({ length: N }, () => Array(N).fill(0));
-    grid[N - 1][N - 1] = 9;
-    grid[0][Math.min(2, N - 2)] = 1;
-    grid[1][Math.min(2, N - 2)] = 1;
+    grid[N - 1][N - 1] = 9; grid[0][2] = 1; grid[1][2] = 1;
     const sol = solveMazeBFS(grid, 0, 0, 1, spec.allowJump);
-    bestCandidate = { grid, startR: 0, startC: 0, startDir: 1, goalR: N - 1, goalC: N - 1, sol };
+    best = { grid, startR: 0, startC: 0, startDir: 1, goalR: N - 1, goalC: N - 1, sol };
   }
 
-  // Place 1–3 Bonus Energy Gems directly along the optimal path!
   const gems = [];
-  const uniquePathTiles = [];
-  const seen = new Set([`${bestCandidate.startR},${bestCandidate.startC}`, `${bestCandidate.goalR},${bestCandidate.goalC}`]);
-  bestCandidate.sol.path.forEach(pt => {
-    const key = `${pt.r},${pt.c}`;
-    if (!seen.has(key) && bestCandidate.grid[pt.r][pt.c] === 0) {
-      seen.add(key);
-      uniquePathTiles.push(pt);
-    }
+  const pathTiles = [];
+  const seen = new Set([`${best.startR},${best.startC}`, `${best.goalR},${best.goalC}`]);
+  best.sol.path.forEach(pt => {
+    const k = `${pt.r},${pt.c}`;
+    if (!seen.has(k) && best.grid[pt.r][pt.c] === 0) { seen.add(k); pathTiles.push(pt); }
   });
-  const gemCount = Math.min(3, Math.max(1, Math.floor(uniquePathTiles.length / 2)));
-  for (let g = 0; g < gemCount && uniquePathTiles.length > 0; g++) {
-    const pickIdx = Math.floor(((g + 1) / (gemCount + 1)) * uniquePathTiles.length);
-    const chosen = uniquePathTiles.splice(Math.min(pickIdx, uniquePathTiles.length - 1), 1)[0];
-    gems.push({ r: chosen.r, c: chosen.c, collected: false });
+  const gemCount = Math.min(3, Math.max(1, Math.floor(pathTiles.length / 2)));
+  for (let g = 0; g < gemCount && pathTiles.length > 0; g++) {
+    const idx = Math.min(pathTiles.length - 1, Math.floor(((g + 1) / (gemCount + 1)) * pathTiles.length));
+    gems.push({ ...pathTiles.splice(idx, 1)[0], collected: false });
   }
 
-  const optimalBlocks = compressToLoopBlocks(bestCandidate.sol.cmds);
+  const optimalBlocks = compressToLoopBlocks(best.sol.cmds);
   return {
-    spec,
-    size: N,
-    grid: bestCandidate.grid,
-    startR: bestCandidate.startR,
-    startC: bestCandidate.startC,
-    startDir: bestCandidate.startDir,
-    goalR: bestCandidate.goalR,
-    goalC: bestCandidate.goalC,
-    gems,
-    optimalCmds: bestCandidate.sol.cmds,
-    optimalBlocks,
-    optimalPath: bestCandidate.sol.path,
+    spec, size: N, grid: best.grid,
+    startR: best.startR, startC: best.startC, startDir: best.startDir,
+    goalR: best.goalR, goalC: best.goalC, gems,
+    optimalCmds: best.sol.cmds, optimalBlocks, optimalPath: best.sol.path,
     parBlocks: optimalBlocks.length + 1
   };
 }
-// ============================================================================
-// 5. 60FPS 3D NEON MAZE CANVAS + ANIMATED CYBER ROBOT + PARTICLE FX
+  // ============================================================================
+// 5. ZERO-CRASH SMART-SLEEP 3D MAZE RENDERER (0% IDLE GPU, NO shadowBlur!)
 // ============================================================================
 const mazeCanvas = document.getElementById('mazeCanvas');
-const mCtx = mazeCanvas.getContext('2d');
-const fxCanvas = document.getElementById('fxCanvas');
-const fxCtx = fxCanvas.getContext('2d');
+const mCtx = mazeCanvas.getContext('2d', { alpha: false });
 
-const boardMetrics = { x: 0, y: 0, cell: 48, w: 300, h: 300 };
+const board = { x: 0, y: 0, cell: 44, w: 300, h: 260 };
 let particles = [];
 let floatTexts = [];
-let lastLoopTs = 0;
+let rafId = null;
+let lastTs = 0;
 
-function resizeCanvases() {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  // FX overlay
-  fxCanvas.width = Math.round(window.innerWidth * dpr);
-  fxCanvas.height = Math.round(window.innerHeight * dpr);
-  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+// WebView-safe Rounded Rect helper (works on ALL Android versions!)
+function rr(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
 
-  // Maze stage
+function resizeMazeCanvas() {
   const wrap = document.getElementById('mazeStageWrap');
   if (!wrap) return;
   const rect = wrap.getBoundingClientRect();
   if (rect.width < 20 || rect.height < 20) return;
-  boardMetrics.w = rect.width;
-  boardMetrics.h = rect.height;
-  mazeCanvas.width = Math.round(rect.width * dpr);
-  mazeCanvas.height = Math.round(rect.height * dpr);
+  // Cap DPR to 1.5 for crisp visuals with ultra-low WebView VRAM usage!
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  board.w = Math.floor(rect.width);
+  board.h = Math.floor(rect.height);
+  mazeCanvas.width = Math.round(board.w * dpr);
+  mazeCanvas.height = Math.round(board.h * dpr);
   mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  requestRender();
 }
 
-function spawnBurst(x, y, colors = ['#00e5ff', '#facc15', '#22c55e', '#e879f9'], count = 22) {
+function requestRender() {
+  if (!rafId) {
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(renderTick);
+  }
+}
+
+function spawnTileBurst(r, c, colors = ['#00e5ff', '#facc15', '#22c55e'], count = 14) {
+  const cx = board.x + (c + 0.5) * board.cell;
+  const cy = board.y + (r + 0.5) * board.cell;
   for (let i = 0; i < count; i++) {
-    const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-    const sp = 85 + Math.random() * 210;
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const sp = 55 + Math.random() * 115;
     particles.push({
-      x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 55,
-      size: 3 + Math.random() * 4.5, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 10,
-      color: colors[i % colors.length], life: 1
+      x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30,
+      size: 3 + Math.random() * 3.5, color: colors[i % colors.length], life: 1
     });
+  }
+  requestRender();
+}
+
+function spawnTileFloat(text, r, c, color = '#4ade80') {
+  const cx = board.x + (c + 0.5) * board.cell;
+  const cy = board.y + (r + 0.3) * board.cell;
+  floatTexts.push({ text, x: cx, y: cy, color, life: 1 });
+  requestRender();
+}
+
+function renderTick(nowMs) {
+  rafId = null;
+  const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTs) / 1000));
+  lastTs = nowMs;
+
+  const needsMore = draw3DMazeFrame(dt);
+  if (needsMore) {
+    rafId = requestAnimationFrame(renderTick);
   }
 }
 
-function spawnConfetti() {
-  const w = window.innerWidth;
-  const cols = ['#00e5ff', '#facc15', '#22c55e', '#ff3d68', '#c084fc', '#fb923c'];
-  for (let i = 0; i < 70; i++) {
-    particles.push({
-      x: Math.random() * w, y: -15 - Math.random() * 140,
-      vx: (Math.random() - 0.5) * 160, vy: 160 + Math.random() * 230,
-      size: 4 + Math.random() * 6, rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 12,
-      color: cols[i % cols.length], life: 1.65
-    });
-  }
-}
-
-function spawnFloatText(text, x, y, color = '#4ade80') {
-  floatTexts.push({ text, x, y, color, life: 1 });
-}
-
-function tileScreenCenter(r, c) {
-  const rect = mazeCanvas.getBoundingClientRect();
-  return {
-    x: rect.left + boardMetrics.x + (c + 0.5) * boardMetrics.cell,
-    y: rect.top + boardMetrics.y + (r + 0.5) * boardMetrics.cell
-  };
-}
-
-function draw3DMaze(nowMs, dt) {
-  if (!app.maze) return;
-  const W = boardMetrics.w, H = boardMetrics.h;
+function draw3DMazeFrame(dt) {
+  if (!app.maze) return false;
+  const W = board.w, H = board.h;
   const N = app.maze.size;
   const th = getTheme();
 
-  mCtx.clearRect(0, 0, W, H);
-
-  // Compute centered 3D board bounds
-  const pad = 16;
-  const usable = Math.min(W - pad * 2, H - pad * 2 - 10);
-  const cell = Math.floor(usable / N);
-  const boardPx = cell * N;
-  const ox = Math.floor((W - boardPx) / 2);
-  const oy = Math.floor((H - boardPx) / 2) - 2;
-  boardMetrics.x = ox; boardMetrics.y = oy; boardMetrics.cell = cell;
-
-  const depth = Math.max(5, Math.round(cell * 0.14));
-  const gap = Math.max(2, Math.round(cell * 0.06));
-
-  // Subtle ambient cyber underglow
-  const glowGrad = mCtx.createRadialGradient(W / 2, H / 2, cell * 0.5, W / 2, H / 2, boardPx * 0.72);
-  glowGrad.addColorStop(0, 'rgba(0, 229, 255, 0.14)');
-  glowGrad.addColorStop(1, 'transparent');
-  mCtx.fillStyle = glowGrad;
+  // Solid fast background fill
+  mCtx.fillStyle = '#070e22';
   mCtx.fillRect(0, 0, W, H);
 
-  // Draw Tiles Row by Row (Back-to-Front for clean 3D depth)
+  // Guaranteed full-board fit including 3D depth margin!
+  const padX = 12, padY = 12;
+  const rawCell = Math.floor(Math.min(W - padX * 2, H - padY * 2 - 12) / N);
+  const cell = Math.max(22, rawCell);
+  const depth = Math.max(4, Math.round(cell * 0.13));
+  const gap = Math.max(2, Math.round(cell * 0.05));
+  const boardPx = cell * N;
+  const ox = Math.floor((W - boardPx) / 2);
+  const oy = Math.floor((H - (boardPx + depth)) / 2) + 2;
+  board.x = ox; board.y = oy; board.cell = cell;
+
+  // Draw Tiles Back-to-Front
   for (let r = 0; r < N; r++) {
     for (let c = 0; c < N; c++) {
       const tile = app.maze.grid[r][c];
       const tx = ox + c * cell + gap;
       const ty = oy + r * cell + gap;
       const tw = cell - gap * 2;
-      const rad = Math.max(5, Math.round(cell * 0.16));
+      const rad = Math.max(4, Math.round(cell * 0.15));
 
-      // 1. Extruded 3D Base Side
+      // 3D Extruded Bottom Side
       mCtx.fillStyle = tile === 2 ? '#7f1d1d' : (tile === 9 ? '#854d0e' : th.floorSide);
-      mCtx.beginPath();
-      mCtx.roundRect(tx, ty + depth, tw, tw, rad);
+      rr(mCtx, tx, ty + depth, tw, tw, rad);
       mCtx.fill();
 
-      // 2. Top Tile Surface
       if (tile === 1) {
         // Raised 3D Neon Wall Cube
-        const wallLift = Math.round(cell * 0.16);
+        const lift = Math.round(cell * 0.14);
         mCtx.fillStyle = th.wallSide;
-        mCtx.beginPath(); mCtx.roundRect(tx, ty + 2, tw, tw, rad); mCtx.fill();
+        rr(mCtx, tx, ty + 2, tw, tw, rad);
+        mCtx.fill();
 
-        const wg = mCtx.createLinearGradient(tx, ty - wallLift, tx + tw, ty + tw);
-        wg.addColorStop(0, th.wallTop);
-        wg.addColorStop(1, th.wallSide);
-        mCtx.fillStyle = wg;
+        mCtx.fillStyle = th.wallTop;
         mCtx.strokeStyle = th.wallRim;
-        mCtx.lineWidth = 1.6;
-        mCtx.beginPath(); mCtx.roundRect(tx, ty - wallLift, tw, tw, rad); mCtx.fill(); mCtx.stroke();
+        mCtx.lineWidth = 1.5;
+        rr(mCtx, tx, ty - lift, tw, tw, rad);
+        mCtx.fill();
+        mCtx.stroke();
 
-        // Inner tech bevel accent on wall
         mCtx.strokeStyle = 'rgba(255,255,255,0.16)';
         mCtx.lineWidth = 1;
-        mCtx.beginPath();
-        mCtx.roundRect(tx + 5, ty - wallLift + 5, tw - 10, tw - 10, Math.max(3, rad - 3));
+        rr(mCtx, tx + 4, ty - lift + 4, tw - 8, tw - 8, Math.max(2, rad - 2));
         mCtx.stroke();
         continue;
       }
 
       if (tile === 2) {
-        // Pulsing Crimson Lava / Hazard Tile
-        const pulse = 0.72 + Math.sin(nowMs * 0.006 + r + c) * 0.22;
-        const lg = mCtx.createRadialGradient(tx + tw / 2, ty + tw / 2, 2, tx + tw / 2, ty + tw / 2, tw * 0.75);
-        lg.addColorStop(0, `rgba(251, 146, 60, ${pulse})`);
-        lg.addColorStop(1, '#dc2626');
-        mCtx.fillStyle = lg;
-        mCtx.strokeStyle = '#fda4af';
+        // Lava Tile
+        mCtx.fillStyle = '#dc2626';
+        mCtx.strokeStyle = '#fb923c';
         mCtx.lineWidth = 1.6;
-        mCtx.beginPath(); mCtx.roundRect(tx, ty, tw, tw, rad); mCtx.fill(); mCtx.stroke();
+        rr(mCtx, tx, ty, tw, tw, rad);
+        mCtx.fill();
+        mCtx.stroke();
 
-        // Hazard Icon
-        mCtx.font = `${Math.round(cell * 0.42)}px sans-serif`;
+        mCtx.font = `${Math.round(cell * 0.44)}px sans-serif`;
         mCtx.textAlign = 'center'; mCtx.textBaseline = 'middle';
         mCtx.fillText('🔥', tx + tw / 2, ty + tw / 2 + 1);
       } else if (tile === 9) {
-        // Radiant Golden Crown Goal Portal
-        const pulse = 0.65 + Math.sin(nowMs * 0.006) * 0.35;
-        const gg = mCtx.createRadialGradient(tx + tw / 2, ty + tw / 2, 2, tx + tw / 2, ty + tw / 2, tw * 0.7);
-        gg.addColorStop(0, '#fef08a');
-        gg.addColorStop(1, '#d97706');
-        mCtx.fillStyle = gg;
-        mCtx.strokeStyle = '#fff';
+        // Golden Crown Goal Tile
+        mCtx.fillStyle = '#eab308';
+        mCtx.strokeStyle = '#fef08a';
         mCtx.lineWidth = 2;
-        mCtx.save();
-        mCtx.shadowColor = '#facc15'; mCtx.shadowBlur = 14 * pulse;
-        mCtx.beginPath(); mCtx.roundRect(tx, ty, tw, tw, rad); mCtx.fill(); mCtx.stroke();
-        mCtx.restore();
+        rr(mCtx, tx, ty, tw, tw, rad);
+        mCtx.fill();
+        mCtx.stroke();
 
-        const bob = Math.sin(nowMs * 0.006) * 3;
-        mCtx.font = `${Math.round(cell * 0.5)}px sans-serif`;
+        mCtx.font = `${Math.round(cell * 0.48)}px sans-serif`;
         mCtx.textAlign = 'center'; mCtx.textBaseline = 'middle';
-        mCtx.fillText('👑', tx + tw / 2, ty + tw / 2 + bob);
+        mCtx.fillText('👑', tx + tw / 2, ty + tw / 2 + 1);
       } else {
-        // Standard Beveled Cyber Floor
+        // Cyber Floor Tile
         mCtx.fillStyle = th.floorTop;
         mCtx.strokeStyle = th.floorRim;
         mCtx.lineWidth = 1.2;
-        mCtx.beginPath(); mCtx.roundRect(tx, ty, tw, tw, rad); mCtx.fill(); mCtx.stroke();
+        rr(mCtx, tx, ty, tw, tw, rad);
+        mCtx.fill();
+        mCtx.stroke();
 
-        // Start Pad Marker
         if (r === app.maze.startR && c === app.maze.startC) {
-          mCtx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
-          mCtx.lineWidth = 1.8;
-          mCtx.beginPath(); mCtx.roundRect(tx + 4, ty + 4, tw - 8, tw - 8, rad - 2); mCtx.stroke();
+          mCtx.strokeStyle = th.robotBody;
+          mCtx.lineWidth = 1.6;
+          rr(mCtx, tx + 3, ty + 3, tw - 6, tw - 6, Math.max(2, rad - 2));
+          mCtx.stroke();
         }
 
-        // Green Switch Pad (Tile 3)
         if (tile === 3) {
-          mCtx.save();
           mCtx.fillStyle = app.gateOpen ? '#4ade80' : '#16a34a';
-          mCtx.shadowColor = '#22c55e'; mCtx.shadowBlur = app.gateOpen ? 14 : 6;
-          mCtx.beginPath(); mCtx.arc(tx + tw / 2, ty + tw / 2, tw * 0.28, 0, Math.PI * 2); mCtx.fill();
-          mCtx.restore();
+          mCtx.beginPath(); mCtx.arc(tx + tw / 2, ty + tw / 2, tw * 0.3, 0, Math.PI * 2); mCtx.fill();
           mCtx.fillStyle = '#fff';
-          mCtx.font = `900 ${Math.round(cell * 0.26)}px sans-serif`;
+          mCtx.font = `900 ${Math.round(cell * 0.25)}px sans-serif`;
           mCtx.textAlign = 'center'; mCtx.textBaseline = 'middle';
           mCtx.fillText(app.gateOpen ? 'ON' : 'SW', tx + tw / 2, ty + tw / 2);
-        }
-
-        // Laser Gate (Tile 4)
-        if (tile === 4) {
+        } else if (tile === 4) {
           if (!app.gateOpen) {
-            mCtx.save();
             mCtx.strokeStyle = '#ff3d68';
-            mCtx.shadowColor = '#ff3d68'; mCtx.shadowBlur = 12;
-            mCtx.lineWidth = 3.5;
-            for (let b = 0.25; b <= 0.75; b += 0.25) {
-              mCtx.beginPath();
-              mCtx.moveTo(tx + 4, ty + tw * b);
-              mCtx.lineTo(tx + tw - 4, ty + tw * b);
-              mCtx.stroke();
+            mCtx.lineWidth = 3;
+            for (let b = 0.28; b <= 0.75; b += 0.22) {
+              mCtx.beginPath(); mCtx.moveTo(tx + 4, ty + tw * b); mCtx.lineTo(tx + tw - 4, ty + tw * b); mCtx.stroke();
             }
-            mCtx.restore();
           } else {
-            mCtx.strokeStyle = 'rgba(34, 197, 94, 0.55)';
-            mCtx.setLineDash([4, 4]);
-            mCtx.strokeRect(tx + 5, ty + 5, tw - 10, tw - 10);
-            mCtx.setLineDash([]);
+            mCtx.strokeStyle = '#22c55e';
+            mCtx.lineWidth = 1.5;
+            rr(mCtx, tx + 4, ty + 4, tw - 8, tw - 8, 4);
+            mCtx.stroke();
           }
-        }
-
-        // Teleporter Portals (Tile 5 & 6)
-        if (tile === 5 || tile === 6) {
-          const pCol = tile === 5 ? '#38bdf8' : '#c084fc';
-          mCtx.save();
-          mCtx.translate(tx + tw / 2, ty + tw / 2);
-          mCtx.rotate(nowMs * 0.004 * (tile === 5 ? 1 : -1));
-          mCtx.strokeStyle = pCol;
-          mCtx.shadowColor = pCol; mCtx.shadowBlur = 12;
-          mCtx.lineWidth = 3;
-          mCtx.beginPath(); mCtx.arc(0, 0, tw * 0.32, 0, Math.PI * 1.5); mCtx.stroke();
-          mCtx.beginPath(); mCtx.arc(0, 0, tw * 0.16, Math.PI * 0.5, Math.PI * 2); mCtx.stroke();
-          mCtx.restore();
+        } else if (tile === 5 || tile === 6) {
+          const pc = tile === 5 ? '#38bdf8' : '#c084fc';
+          mCtx.strokeStyle = pc; mCtx.lineWidth = 3;
+          mCtx.beginPath(); mCtx.arc(tx + tw / 2, ty + tw / 2, tw * 0.3, 0, Math.PI * 2); mCtx.stroke();
+          mCtx.fillStyle = pc;
+          mCtx.beginPath(); mCtx.arc(tx + tw / 2, ty + tw / 2, tw * 0.12, 0, Math.PI * 2); mCtx.fill();
         }
       }
     }
   }
 
-  // Draw Path Hint Overlay (When Hint Power-Up Active)
+  // Optional Path Hint Line
+  let animating = false;
   if (app.hintTimer > 0 && app.maze.optimalPath && app.maze.optimalPath.length > 1) {
     app.hintTimer = Math.max(0, app.hintTimer - dt);
+    animating = true;
     mCtx.save();
     mCtx.strokeStyle = '#facc15';
-    mCtx.shadowColor = '#facc15';
-    mCtx.shadowBlur = 12;
     mCtx.lineWidth = Math.max(3, cell * 0.09);
-    mCtx.setLineDash([7, 6]);
-    mCtx.lineDashOffset = -nowMs * 0.03;
+    mCtx.setLineDash([6, 5]);
     mCtx.beginPath();
     app.maze.optimalPath.forEach((pt, idx) => {
-      const px = ox + (pt.c + 0.5) * cell;
-      const py = oy + (pt.r + 0.5) * cell;
-      if (idx === 0) mCtx.moveTo(px, py);
-      else mCtx.lineTo(px, py);
+      const px = ox + (pt.c + 0.5) * cell, py = oy + (pt.r + 0.5) * cell;
+      if (idx === 0) mCtx.moveTo(px, py); else mCtx.lineTo(px, py);
     });
     mCtx.stroke();
     mCtx.restore();
   }
 
-  // Draw Floating Collectible Energy Gems
-  app.maze.gems.forEach((g, idx) => {
+  // Draw Energy Gems
+  app.maze.gems.forEach(g => {
     if (g.collected) return;
-    const gx = ox + (g.c + 0.5) * cell;
-    const gy = oy + (g.r + 0.5) * cell + Math.sin(nowMs * 0.006 + idx * 1.5) * 3.5;
+    const gx = ox + (g.c + 0.5) * cell, gy = oy + (g.r + 0.5) * cell;
     const r = cell * 0.22;
-    mCtx.save();
-    mCtx.shadowColor = '#38bdf8'; mCtx.shadowBlur = 12;
     mCtx.fillStyle = '#38bdf8';
-    mCtx.strokeStyle = '#e0f2fe'; mCtx.lineWidth = 1.6;
+    mCtx.strokeStyle = '#e0f2fe';
+    mCtx.lineWidth = 1.6;
     mCtx.beginPath();
     mCtx.moveTo(gx, gy - r); mCtx.lineTo(gx + r * 0.85, gy);
     mCtx.lineTo(gx, gy + r); mCtx.lineTo(gx - r * 0.85, gy);
     mCtx.closePath(); mCtx.fill(); mCtx.stroke();
-    mCtx.restore();
   });
 
-  // Smoothly Interpolate 3D Robot Position & Angle
-  const lerpRate = Math.min(1, dt * 13 * saveData.speedMult);
-  app.robot.visR += (app.robot.r - app.robot.visR) * lerpRate;
-  app.robot.visC += (app.robot.c - app.robot.visC) * lerpRate;
-
-  const targetAng = app.robot.dir * (Math.PI / 2); // 0=UP, PI/2=RIGHT, PI=DOWN, 3PI/2=LEFT
+  // Smooth Robot Interpolation (Sleeps automatically when settled!)
+  const lerp = Math.min(1, dt * 14 * saveData.speedMult);
+  const targetAng = app.robot.dir * (Math.PI / 2);
   let da = targetAng - app.robot.visAngle;
   while (da > Math.PI) da -= Math.PI * 2;
   while (da < -Math.PI) da += Math.PI * 2;
-  app.robot.visAngle += da * lerpRate;
-  app.robot.jumpArc = Math.max(0, app.robot.jumpArc - dt * 3.2 * saveData.speedMult);
 
-  draw3DRobot(ox + (app.robot.visC + 0.5) * cell, oy + (app.robot.visR + 0.5) * cell, cell, app.robot.visAngle, app.robot.jumpArc, nowMs, th);
+  if (Math.abs(app.robot.r - app.robot.visR) > 0.01 || Math.abs(app.robot.c - app.robot.visC) > 0.01 || Math.abs(da) > 0.01 || app.robot.jumpArc > 0.01) {
+    app.robot.visR += (app.robot.r - app.robot.visR) * lerp;
+    app.robot.visC += (app.robot.c - app.robot.visC) * lerp;
+    app.robot.visAngle += da * lerp;
+    app.robot.jumpArc = Math.max(0, app.robot.jumpArc - dt * 3.4 * saveData.speedMult);
+    animating = true;
+  } else {
+    app.robot.visR = app.robot.r;
+    app.robot.visC = app.robot.c;
+    app.robot.visAngle = targetAng;
+    app.robot.jumpArc = 0;
+  }
+
+  drawCrispRobot(ox + (app.robot.visC + 0.5) * cell, oy + (app.robot.visR + 0.5) * cell, cell, app.robot.visAngle, app.robot.jumpArc, th);
+
+  // Lightweight Inline Particles & Floaters
+  if (particles.length || floatTexts.length) {
+    animating = true;
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt * 1.6;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      mCtx.globalAlpha = Math.max(0, p.life);
+      mCtx.fillStyle = p.color;
+      mCtx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    }
+    mCtx.globalAlpha = 1;
+
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 36 * dt; ft.life -= dt * 1.25;
+      if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+      mCtx.globalAlpha = Math.max(0, ft.life);
+      mCtx.fillStyle = ft.color;
+      mCtx.font = '900 15px sans-serif';
+      mCtx.textAlign = 'center';
+      mCtx.fillText(ft.text, ft.x, ft.y);
+    }
+    mCtx.globalAlpha = 1;
+  }
+
+  return animating;
 }
 
-function draw3DRobot(rx, ry, cell, ang, jumpArc, nowMs, th) {
-  const jumpLift = Math.sin(jumpArc * Math.PI) * (cell * 0.45);
-  const hover = Math.sin(nowMs * 0.007) * 2.2;
+function drawCrispRobot(rx, ry, cell, ang, jumpArc, th) {
+  const lift = Math.sin(jumpArc * Math.PI) * (cell * 0.42);
   const s = cell * 0.34;
 
   mCtx.save();
   // Ground shadow
-  mCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-  mCtx.beginPath();
-  mCtx.ellipse(rx, ry + s * 0.65, s * (0.9 - jumpArc * 0.25), s * 0.36, 0, 0, Math.PI * 2);
-  mCtx.fill();
+  mCtx.fillStyle = 'rgba(0,0,0,0.42)';
+  mCtx.beginPath(); mCtx.ellipse(rx, ry + s * 0.65, s * 0.88, s * 0.34, 0, 0, Math.PI * 2); mCtx.fill();
 
-  mCtx.translate(rx, ry - jumpLift + hover);
+  mCtx.translate(rx, ry - lift);
 
-  // Shield Bubble if active
+  // Shield Ring
   if (app.shieldActive) {
-    mCtx.save();
     mCtx.strokeStyle = '#4ade80';
-    mCtx.fillStyle = 'rgba(34, 197, 94, 0.15)';
-    mCtx.shadowColor = '#22c55e'; mCtx.shadowBlur = 12;
-    mCtx.lineWidth = 2.2;
-    mCtx.beginPath(); mCtx.arc(0, 0, s * 1.38, 0, Math.PI * 2); mCtx.fill(); mCtx.stroke();
-    mCtx.restore();
+    mCtx.fillStyle = 'rgba(34, 197, 94, 0.16)';
+    mCtx.lineWidth = 2;
+    mCtx.beginPath(); mCtx.arc(0, 0, s * 1.35, 0, Math.PI * 2); mCtx.fill(); mCtx.stroke();
   }
 
-  // Rotate body so UP = 0 rad
   mCtx.rotate(ang);
 
-  // Directional Headlight Beam Cone (Clearly shows robot's forward direction!)
-  const beam = mCtx.createLinearGradient(0, -s * 0.5, 0, -s * 2.1);
-  beam.addColorStop(0, 'rgba(250, 204, 21, 0.45)');
-  beam.addColorStop(1, 'transparent');
-  mCtx.fillStyle = beam;
+  // Subtle Forward Headlight Cone
+  mCtx.fillStyle = 'rgba(250, 204, 21, 0.22)';
   mCtx.beginPath();
-  mCtx.moveTo(-s * 0.45, -s * 0.6);
-  mCtx.lineTo(-s * 0.95, -s * 2.0);
-  mCtx.lineTo(s * 0.95, -s * 2.0);
-  mCtx.lineTo(s * 0.45, -s * 0.6);
-  mCtx.closePath();
+  mCtx.moveTo(-s * 0.4, -s * 0.65); mCtx.lineTo(-s * 0.85, -s * 1.75);
+  mCtx.lineTo(s * 0.85, -s * 1.75); mCtx.lineTo(s * 0.4, -s * 0.65);
+  mCtx.closePath(); mCtx.fill();
+
+  // Chassis
+  mCtx.fillStyle = th.robotBody;
+  mCtx.strokeStyle = '#ffffff';
+  mCtx.lineWidth = 1.8;
+  rr(mCtx, -s, -s * 0.9, s * 2, s * 1.8, s * 0.5);
+  mCtx.fill(); mCtx.stroke();
+
+  // Visor & Eyes
+  mCtx.fillStyle = th.visor;
+  rr(mCtx, -s * 0.72, -s * 0.72, s * 1.44, s * 0.68, s * 0.28);
   mCtx.fill();
 
-  // Metallic 3D Rounded Chassis
-  const bg = mCtx.createLinearGradient(-s, -s, s, s);
-  bg.addColorStop(0, th.robotBody);
-  bg.addColorStop(1, th.robotDark);
-  mCtx.fillStyle = bg;
-  mCtx.strokeStyle = '#ffffff';
-  mCtx.lineWidth = 2;
-  mCtx.save();
-  mCtx.shadowColor = th.robotBody; mCtx.shadowBlur = 12;
-  mCtx.beginPath(); mCtx.roundRect(-s, -s * 0.92, s * 2, s * 1.84, s * 0.55); mCtx.fill(); mCtx.stroke();
-  mCtx.restore();
-
-  // Dark Glass Visor at Front (Top side = Forward)
-  mCtx.fillStyle = th.visor;
-  mCtx.beginPath(); mCtx.roundRect(-s * 0.72, -s * 0.75, s * 1.44, s * 0.72, s * 0.3); mCtx.fill();
-
-  // Glowing Expressive Cyan/Gold Robot Eyes
   mCtx.fillStyle = '#fef08a';
   mCtx.beginPath();
-  mCtx.arc(-s * 0.32, -s * 0.4, s * 0.16, 0, Math.PI * 2);
-  mCtx.arc(s * 0.32, -s * 0.4, s * 0.16, 0, Math.PI * 2);
+  mCtx.arc(-s * 0.32, -s * 0.38, s * 0.16, 0, Math.PI * 2);
+  mCtx.arc(s * 0.32, -s * 0.38, s * 0.16, 0, Math.PI * 2);
   mCtx.fill();
 
-  // Forward Arrow Chevron on Roof
+  // Direction Arrow on Top
   mCtx.strokeStyle = '#ffffff';
-  mCtx.lineWidth = 2.2;
-  mCtx.lineCap = 'round';
-  mCtx.lineJoin = 'round';
+  mCtx.lineWidth = 2;
+  mCtx.lineCap = 'round'; mCtx.lineJoin = 'round';
   mCtx.beginPath();
-  mCtx.moveTo(-s * 0.28, s * 0.42);
-  mCtx.lineTo(0, s * 0.14);
-  mCtx.lineTo(s * 0.28, s * 0.42);
+  mCtx.moveTo(-s * 0.26, s * 0.4); mCtx.lineTo(0, s * 0.14); mCtx.lineTo(s * 0.26, s * 0.4);
   mCtx.stroke();
 
   mCtx.restore();
 }
-
-function mainRenderLoop(nowMs) {
-  requestAnimationFrame(mainRenderLoop);
-  const dt = Math.min(0.05, Math.max(0.001, (nowMs - (lastLoopTs || nowMs)) / 1000));
-  lastLoopTs = nowMs;
-
-  draw3DMaze(nowMs, dt);
-
-  if (!particles.length && !floatTexts.length) {
-    fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    return;
-  }
-  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.rot += p.vrot * dt; p.life -= dt * 1.15;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    fxCtx.save();
-    fxCtx.globalAlpha = Math.min(1, p.life);
-    fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
-    fxCtx.fillStyle = p.color;
-    fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-    fxCtx.restore();
-  }
-
-  for (let i = floatTexts.length - 1; i >= 0; i--) {
-    const ft = floatTexts[i];
-    ft.y -= 52 * dt; ft.life -= dt * 1.05;
-    if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
-    fxCtx.save();
-    fxCtx.globalAlpha = Math.min(1, ft.life);
-    fxCtx.fillStyle = ft.color;
-    fxCtx.font = '900 20px system-ui, sans-serif';
-    fxCtx.textAlign = 'center';
-    fxCtx.shadowColor = '#000'; fxCtx.shadowBlur = 8;
-    fxCtx.fillText(ft.text, ft.x, ft.y);
-    fxCtx.restore();
-  }
-}
-// ============================================================================
-// 6. CORE APP STATE & VISUAL BLOCK CODING WORKSPACE + LOOP COMPILER
+  // ============================================================================
+// 6. BLOCK CODING WORKSPACE, LOOP COMPILER & ROBOT EXECUTION ENGINE
 // ============================================================================
 const CMD_META = {
   F: { ico: '⬆️', lbl: 'આગળ' },
@@ -1825,45 +1511,26 @@ const CMD_META = {
 };
 
 const app = {
-  mode: 'levels', // 'levels' | 'sandbox'
+  mode: 'levels',
   maze: null,
   robot: { r: 0, c: 0, dir: 1, visR: 0, visC: 0, visAngle: Math.PI / 2, jumpArc: 0 },
-  gateOpen: false,
-  shieldActive: false,
-  hintTimer: 0,
-  program: [],
-  nextBlockId: 1,
-  loopOpen: false,
-
-  // Execution state
-  isRunning: false,
-  execQueue: [],
-  execPtr: 0,
-  activeBlockIdx: -1,
-  runTimer: null,
-  stepsTaken: 0,
-  usedAutoCode: false,
-  score: 0,
-  levelPage: 0,
-
-  // Sandbox tool
+  gateOpen: false, shieldActive: false, hintTimer: 0,
+  program: [], nextBlockId: 1, loopOpen: false,
+  isRunning: false, execQueue: [], execPtr: 0, activeBlockIdx: -1,
+  runTimer: null, stepsTaken: 0, usedAutoCode: false, score: 0, levelPage: 0,
   sandboxTool: '1'
 };
 
 function setStatus(msg, cls = '') {
   const el = document.getElementById('statusBar');
   el.className = cls;
-  el.innerHTML = msg;
+  el.textContent = msg;
 }
 
 function addBlock(type) {
   if (app.isRunning) return;
-  if (app.program.length >= 34) {
-    setStatus('⚠️ મહત્તમ ૩૪ કોડ બ્લોક ઉમેરી શકાય — લૂપ (🔁) નો ઉપયોગ કરો!', 'bad');
-    return;
-  }
+  if (app.program.length >= 34) { setStatus('⚠️ મહત્તમ ૩૪ બ્લોક — લૂપ (🔁) વાપરો!', 'bad'); return; }
   playSound('click');
-
   if (type === 'LOOP') {
     if (!app.loopOpen) {
       app.program.push({ id: app.nextBlockId++, type: 'LOOP_START', count: 2 });
@@ -1886,12 +1553,8 @@ function syncLoopOpenFlag() {
     else if (b.type === 'LOOP_END' && depth > 0) depth--;
   });
   app.loopOpen = depth > 0;
-  const loopBtn = document.getElementById('cmdLoop');
-  const loopLbl = document.getElementById('cmdLoopLbl');
-  if (loopBtn && loopLbl) {
-    loopBtn.classList.toggle('closing', app.loopOpen);
-    loopLbl.textContent = app.loopOpen ? 'લૂપ બંધ' : 'લૂપ શરૂ';
-  }
+  document.getElementById('cmdLoop').classList.toggle('closing', app.loopOpen);
+  document.getElementById('cmdLoopLbl').textContent = app.loopOpen ? 'બંધ' : 'લૂપ';
 }
 
 function removeBlockAt(idx) {
@@ -1902,70 +1565,58 @@ function removeBlockAt(idx) {
   updateHUD();
 }
 
-function cycleLoopMultiplier(idx, ev) {
-  ev.stopPropagation();
-  if (app.isRunning) return;
-  const b = app.program[idx];
-  if (!b || b.type !== 'LOOP_START') return;
-  playSound('click');
-  b.count = b.count >= 5 ? 2 : b.count + 1;
-  renderProgramQueue();
-}
-
 function renderProgramQueue() {
   syncLoopOpenFlag();
   const q = document.getElementById('programQueue');
-  document.getElementById('programCount').textContent = `${app.program.length} બ્લોક`;
+  document.getElementById('programCount').textContent = `(${app.program.length} બ્લોક)`;
 
   if (!app.program.length) {
-    q.innerHTML = `<div class="empty-hint">👇 નીચેના કોડ બ્લોક્સ પર ટચ કરીને રોબોટનો પ્રોગ્રામ બનાવો અને <b>▶ કોડ ચલાવો</b> દબાવો!</div>`;
+    q.innerHTML = `<div class="empty-hint">👇 નીચેના બટનો ટચ કરી કોડ બનાવો અને <b>▶ ચલાવો</b> દબાવો!</div>`;
     return;
   }
 
   q.innerHTML = '';
-  let insideLoop = false;
+  let inside = false;
   app.program.forEach((b, idx) => {
-    if (b.type === 'LOOP_END') insideLoop = false;
+    if (b.type === 'LOOP_END') inside = false;
     const chip = document.createElement('div');
-    const isRunningThis = (idx === app.activeBlockIdx);
-    chip.className = `code-chip t-${b.type} ${insideLoop ? 'in-loop' : ''} ${isRunningThis ? 'running' : ''}`;
+    const running = (idx === app.activeBlockIdx);
+    chip.className = `code-chip t-${b.type} ${inside ? 'in-loop' : ''} ${running ? 'running' : ''}`;
     const meta = CMD_META[b.type] || { ico: '•', lbl: b.type };
 
     if (b.type === 'LOOP_START') {
-      chip.innerHTML = `<span class="chip-idx">${idx + 1}</span><span>${meta.ico} ${meta.lbl}</span><span class="loop-mult" title="ગુણાંક બદલવા ટચ કરો">×${b.count}</span>`;
-      chip.querySelector('.loop-mult').onclick = (ev) => cycleLoopMultiplier(idx, ev);
-      insideLoop = true;
+      chip.innerHTML = `<span>${meta.ico}</span><span class="loop-mult">×${b.count}</span>`;
+      chip.querySelector('.loop-mult').onclick = (ev) => {
+        ev.stopPropagation();
+        if (app.isRunning) return;
+        playSound('click');
+        b.count = b.count >= 5 ? 2 : b.count + 1;
+        renderProgramQueue();
+      };
+      inside = true;
     } else {
-      chip.innerHTML = `<span class="chip-idx">${idx + 1}</span><span>${meta.ico} ${meta.lbl}</span>`;
+      chip.innerHTML = `<span>${meta.ico} ${meta.lbl}</span>`;
     }
-    chip.title = 'આ બ્લોક કાઢવા ટચ કરો';
     chip.onclick = () => removeBlockAt(idx);
     q.appendChild(chip);
-
-    if (isRunningThis) chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (running) chip.scrollIntoView({ block: 'nearest' });
   });
 }
 
-// Compile visual program (with Loops) into flat executable step queue
 function compileProgram(blocks) {
   const steps = [];
   let i = 0;
-  while (i < blocks.length && steps.length < 130) {
+  while (i < blocks.length && steps.length < 120) {
     const b = blocks[i];
     if (b.type === 'LOOP_START') {
-      // Find matching LOOP_END (or end of array if unclosed)
       let endIdx = i + 1;
       while (endIdx < blocks.length && blocks[endIdx].type !== 'LOOP_END') endIdx++;
       const body = [];
       for (let j = i + 1; j < endIdx; j++) {
-        if (blocks[j].type !== 'LOOP_START' && blocks[j].type !== 'LOOP_END') {
-          body.push({ type: blocks[j].type, blockIdx: j });
-        }
+        if (blocks[j].type !== 'LOOP_START' && blocks[j].type !== 'LOOP_END') body.push({ type: blocks[j].type, blockIdx: j });
       }
       for (let rep = 0; rep < (b.count || 2); rep++) {
-        for (const item of body) {
-          if (steps.length < 130) steps.push(item);
-        }
+        for (const item of body) if (steps.length < 120) steps.push(item);
       }
       i = endIdx + 1;
     } else if (b.type === 'LOOP_END') {
@@ -1977,16 +1628,14 @@ function compileProgram(blocks) {
   }
   return steps;
 }
-// ============================================================================
-// 7. LIVE ROBOT EXECUTION ENGINE (RUN, STEP-BY-STEP, CRASH & VICTORY)
-// ============================================================================
+
 function stopExecution() {
   if (app.runTimer) { clearTimeout(app.runTimer); app.runTimer = null; }
   app.isRunning = false;
   app.activeBlockIdx = -1;
-  const runBtn = document.getElementById('runBtn');
-  runBtn.classList.remove('stop');
-  runBtn.textContent = '▶️ કોડ ચલાવો';
+  const rb = document.getElementById('runBtn');
+  rb.classList.remove('stop');
+  rb.textContent = '▶️ કોડ ચલાવો';
   renderProgramQueue();
   updateHUD();
 }
@@ -2010,71 +1659,62 @@ function resetRobotToStart(instant = false) {
   app.maze.gems.forEach(g => g.collected = false);
   document.getElementById('timerBar').style.width = '0%';
   updateHUD();
+  requestRender();
 }
 
 function startProgramRun() {
   initAudio();
   if (app.isRunning) {
     resetRobotToStart(false);
-    setStatus('⏹️ કોડ રોકીને રોબોટને શરૂઆતમાં લાવી દીધો!', '');
+    setStatus('⏹️ રોબોટ શરૂઆતમાં પાછો આવી ગયો!', '');
     return;
   }
   if (!app.program.length) {
-    setStatus('⚠️ પહેલા નીચેના બટનોથી ઓછામાં ઓછો ૧ કોડ બ્લોક ઉમેરો!', 'bad');
     playSound('crash');
+    setStatus('⚠️ પહેલા ઓછામાં ઓછો ૧ કોડ બ્લોક ઉમેરો!', 'bad');
     return;
   }
-
   resetRobotToStart(false);
   app.execQueue = compileProgram(app.program);
-  if (!app.execQueue.length) {
-    setStatus('⚠️ લૂપની અંદર કોઈ કમાન્ડ નથી — આગળ/ડાબે/જમણે ઉમેરો!', 'bad');
-    return;
-  }
+  if (!app.execQueue.length) { setStatus('⚠️ લૂપની અંદર કમાન્ડ ઉમેરો!', 'bad'); return; }
 
   app.isRunning = true;
   app.execPtr = 0;
-  const runBtn = document.getElementById('runBtn');
-  runBtn.classList.add('stop');
-  runBtn.textContent = '⏹️ રોકો & રીસેટ';
-  setStatus('🚀 રોબોટ તમારો કોડ ચલાવી રહ્યો છે...', 'ok');
+  const rb = document.getElementById('runBtn');
+  rb.classList.add('stop');
+  rb.textContent = '⏹️ રોકો';
+  setStatus('🚀 રોબોટ કોડ ચલાવી રહ્યો છે...', 'ok');
   updateHUD();
-  scheduleNextExecStep();
+  scheduleNextStep();
 }
 
-function scheduleNextExecStep() {
+function scheduleNextStep() {
   if (!app.isRunning) return;
-  const delay = Math.round(410 / saveData.speedMult);
   app.runTimer = setTimeout(() => {
-    const keepGoing = executeOneRobotStep(false);
-    if (keepGoing && app.isRunning) scheduleNextExecStep();
-  }, delay);
+    const ok = executeOneStep(false);
+    if (ok && app.isRunning) scheduleNextStep();
+  }, Math.round(390 / saveData.speedMult));
 }
 
-function runSingleDebugStep() {
+function runSingleStep() {
   initAudio();
   if (app.isRunning) return;
-  if (!app.program.length) {
-    setStatus('⚠️ સ્ટેપ ટેસ્ટ કરવા પહેલા કોડ બ્લોક્સ ઉમેરો!', 'bad');
-    return;
-  }
+  if (!app.program.length) { setStatus('⚠️ પહેલા કોડ બ્લોક્સ ઉમેરો!', 'bad'); return; }
   if (!app.execQueue.length || app.execPtr >= app.execQueue.length) {
     resetRobotToStart(false);
     app.execQueue = compileProgram(app.program);
     app.execPtr = 0;
   }
-  executeOneRobotStep(true);
+  executeOneStep(true);
 }
 
-function executeOneRobotStep(isManualStep) {
+function executeOneStep(isManual) {
   if (app.execPtr >= app.execQueue.length) {
     stopExecution();
     if (app.maze.grid[app.robot.r][app.robot.c] !== 9) {
       playSound('crash');
-      setStatus('😅 કોડ પૂરો થઈ ગયો પણ રોબોટ ગોલ 👑 સુધી પહોંચ્યો નહીં — હજુ થોડા બ્લોક ઉમેરો!', 'bad');
-      if (!isManualStep && app.mode === 'levels') {
-        openLoseModal('રોબોટ ગોલ સુધી ન પહોંચ્યો!', 'કોડ પૂરો થઈ ગયો છે — વધુ આગળ/વળાંકના બ્લોક ઉમેરી ફરી ચલાવો.');
-      }
+      setStatus('😅 કોડ પૂરો થયો પણ ગોલ 👑 બાકી છે — વધુ બ્લોક ઉમેરો!', 'bad');
+      if (!isManual && app.mode === 'levels') openLoseModal('ગોલ સુધી ન પહોંચ્યો!', 'વધુ આગળ કે વળાંકના બ્લોક ઉમેરી ફરી ચલાવો.');
     }
     return false;
   }
@@ -2083,119 +1723,81 @@ function executeOneRobotStep(isManualStep) {
   app.stepsTaken++;
   app.activeBlockIdx = step.blockIdx;
   renderProgramQueue();
+  document.getElementById('timerBar').style.width = `${Math.round((app.execPtr / app.execQueue.length) * 100)}%`;
 
-  const pct = Math.round((app.execPtr / app.execQueue.length) * 100);
-  document.getElementById('timerBar').style.width = `${pct}%`;
+  const N = app.maze.size, grid = app.maze.grid;
 
-  const N = app.maze.size;
-  const grid = app.maze.grid;
-
-  if (step.type === 'L') {
-    app.robot.dir = (app.robot.dir + 3) % 4;
-    playSound('turn');
-  } else if (step.type === 'R') {
-    app.robot.dir = (app.robot.dir + 1) % 4;
-    playSound('turn');
-  } else if (step.type === 'F' || step.type === 'J') {
+  if (step.type === 'L') { app.robot.dir = (app.robot.dir + 3) % 4; playSound('turn'); }
+  else if (step.type === 'R') { app.robot.dir = (app.robot.dir + 1) % 4; playSound('turn'); }
+  else if (step.type === 'F' || step.type === 'J') {
     const dist = step.type === 'J' ? 2 : 1;
-    const midR = app.robot.r + DIRS[app.robot.dir].dr;
-    const midC = app.robot.c + DIRS[app.robot.dir].dc;
-    const tr = app.robot.r + DIRS[app.robot.dir].dr * dist;
-    const tc = app.robot.c + DIRS[app.robot.dir].dc * dist;
+    const mr = app.robot.r + DIRS[app.robot.dir].dr, mc = app.robot.c + DIRS[app.robot.dir].dc;
+    const tr = app.robot.r + DIRS[app.robot.dir].dr * dist, tc = app.robot.c + DIRS[app.robot.dir].dc * dist;
 
-    // Boundary check
-    if (tr < 0 || tr >= N || tc < 0 || tc >= N) {
-      return handleRobotCrash('🚧 રોબોટ ગ્રીડની બહાર જતો રહ્યો!', isManualStep);
-    }
-    // Jumping over solid wall or closed gate is blocked
+    if (tr < 0 || tr >= N || tc < 0 || tc >= N) return handleCrash('🚧 ગ્રીડની બહાર જતો રહ્યો!', isManual);
     if (step.type === 'J') {
-      const midTile = grid[midR][midC];
-      if (midTile === 1 || (midTile === 4 && !app.gateOpen)) {
-        return handleRobotCrash('🧱 ઊંચી દિવાલ કે બંધ લેસર ગેટ પર કૂદી ન શકાય!', isManualStep);
-      }
+      const mt = grid[mr][mc];
+      if (mt === 1 || (mt === 4 && !app.gateOpen)) return handleCrash('🧱 દિવાલ કે બંધ ગેટ પર કૂદી ન શકાય!', isManual);
     }
 
-    const landTile = grid[tr][tc];
-    if (landTile === 1) return handleRobotCrash('🧱 રોબોટ દિવાલ સાથે અથડાયો!', isManualStep);
-    if (landTile === 4 && !app.gateOpen) return handleRobotCrash('🚧 લેસર ગેટ બંધ છે — પહેલા 🟢 સ્વિચ પર જાવ!', isManualStep);
-    if (landTile === 2) return handleRobotCrash('🔥 રોબોટ લાવામાં પડી ગયો! કૂદવા માટે 🦘 કૂદો બ્લોક વાપરો.', isManualStep);
+    const land = grid[tr][tc];
+    if (land === 1) return handleCrash('🧱 રોબોટ દિવાલ સાથે અથડાયો!', isManual);
+    if (land === 4 && !app.gateOpen) return handleCrash('🚧 ગેટ બંધ છે — પહેલા 🟢 સ્વિચ દબાવો!', isManual);
+    if (land === 2) return handleCrash('🔥 લાવામાં પડ્યો! 🦘 કૂદો બ્લોક વાપરો.', isManual);
 
-    // Valid move or jump!
-    app.robot.r = tr;
-    app.robot.c = tc;
-    if (step.type === 'J') {
-      app.robot.jumpArc = 1;
-      playSound('jump');
-    } else {
-      playSound('move');
-    }
+    app.robot.r = tr; app.robot.c = tc;
+    if (step.type === 'J') { app.robot.jumpArc = 1; playSound('jump'); } else playSound('move');
 
-    // Check Gem pickup
     const gem = app.maze.gems.find(g => !g.collected && g.r === tr && g.c === tc);
     if (gem) {
-      gem.collected = true;
-      playSound('gem');
-      const pos = tileScreenCenter(tr, tc);
-      spawnBurst(pos.x, pos.y, ['#38bdf8', '#facc15', '#ffffff'], 18);
-      spawnFloatText('💎 +15', pos.x, pos.y - 12, '#38bdf8');
-      app.score += 15;
+      gem.collected = true; playSound('gem'); app.score += 15;
+      spawnTileBurst(tr, tc, ['#38bdf8', '#facc15'], 12);
+      spawnTileFloat('💎+15', tr, tc, '#38bdf8');
     }
 
-    // Check Switch trigger (Tile 3)
-    if (landTile === 3 && !app.gateOpen) {
-      app.gateOpen = true;
-      playSound('switch');
-      const pos = tileScreenCenter(tr, tc);
-      spawnBurst(pos.x, pos.y, ['#22c55e', '#86efac', '#ffffff'], 22);
-      spawnFloatText('🟢 ગેટ ખુલ્યો!', pos.x, pos.y - 14, '#4ade80');
-      setStatus('🟢 વાહ! સ્વિચ દબાવીને લેસર ગેટ અનલોક કરી દીધો!', 'ok');
+    if (land === 3 && !app.gateOpen) {
+      app.gateOpen = true; playSound('switch');
+      spawnTileBurst(tr, tc, ['#22c55e', '#ffffff'], 14);
+      spawnTileFloat('🟢 ખુલ્યું!', tr, tc, '#4ade80');
+      setStatus('🟢 લેસર ગેટ અનલોક થઈ ગયો!', 'ok');
     }
 
-    // Check Teleporter Portal (Tile 5 <-> 6)
-    if (landTile === 5 || landTile === 6) {
-      const dest = findTileCoords(grid, landTile === 5 ? 6 : 5);
+    if (land === 5 || land === 6) {
+      const dest = findTileCoords(grid, land === 5 ? 6 : 5);
       if (dest) {
         playSound('portal');
-        const p1 = tileScreenCenter(tr, tc);
-        spawnBurst(p1.x, p1.y, ['#38bdf8', '#c084fc'], 16);
         app.robot.r = dest.r; app.robot.c = dest.c;
-        const p2 = tileScreenCenter(dest.r, dest.c);
-        spawnBurst(p2.x, p2.y, ['#c084fc', '#38bdf8'], 18);
-        spawnFloatText('🌀 ટેલિપોર્ટ!', p2.x, p2.y - 14, '#e879f9');
+        spawnTileBurst(dest.r, dest.c, ['#c084fc', '#38bdf8'], 14);
+        spawnTileFloat('🌀 પોર્ટલ!', dest.r, dest.c, '#e879f9');
       }
     }
 
-    // Check Goal Reached (Tile 9)
     if (grid[app.robot.r][app.robot.c] === 9) {
+      requestRender();
       stopExecution();
-      handleLevelVictory();
+      handleVictory();
       return false;
     }
   }
 
   updateHUD();
+  requestRender();
   return true;
 }
 
-function handleRobotCrash(reason, isManualStep) {
+function handleCrash(reason, isManual) {
   if (app.shieldActive) {
-    app.shieldActive = false;
-    playSound('switch');
-    const pos = tileScreenCenter(app.robot.r, app.robot.c);
-    spawnBurst(pos.x, pos.y, ['#4ade80', '#ffffff'], 20);
-    spawnFloatText('🛡️ શીલ્ડે બચાવ્યો!', pos.x, pos.y - 14, '#4ade80');
-    setStatus(`🛡️ શીલ્ડે રોબોટને ટક્કરથી બચાવી લીધો! (${reason})`, 'hint');
-    updateHUD();
+    app.shieldActive = false; playSound('switch');
+    spawnTileBurst(app.robot.r, app.robot.c, ['#4ade80', '#ffffff'], 12);
+    setStatus(`🛡️ શીલ્ડે બચાવી લીધો! (${reason})`, 'hint');
+    updateHUD(); requestRender();
     return true;
   }
   playSound('crash');
-  const pos = tileScreenCenter(app.robot.r, app.robot.c);
-  spawnBurst(pos.x, pos.y, ['#ff3d68', '#fb923c', '#facc15'], 22);
+  spawnTileBurst(app.robot.r, app.robot.c, ['#ff3d68', '#fb923c'], 16);
   stopExecution();
   setStatus(reason, 'bad');
-  if (!isManualStep && app.mode === 'levels') {
-    openLoseModal('રોબોટ અટકી ગયો! 💥', reason);
-  }
+  if (!isManual && app.mode === 'levels') openLoseModal('રોબોટ અટકી ગયો! 💥', reason);
   return false;
 }
 
@@ -2208,22 +1810,19 @@ function openLoseModal(title, msg) {
   document.getElementById('loseOverlay').classList.add('open');
 }
 
-function handleLevelVictory() {
+function handleVictory() {
   playSound('win');
-  spawnConfetti();
+  spawnTileBurst(app.robot.r, app.robot.c, ['#facc15', '#22c55e', '#00e5ff'], 24);
   document.getElementById('timerBar').style.width = '100%';
 
-  if (app.mode === 'sandbox') {
-    setStatus('🎉 અદ્ભુત! તમારા બનાવેલા મેઝમાં રોબોટ ગોલ 👑 સુધી પહોંચી ગયો!', 'ok');
-    return;
-  }
+  if (app.mode === 'sandbox') { setStatus('🎉 વાહ! તમારા મેઝમાં રોબોટ જીતી ગયો!', 'ok'); return; }
 
   const spec = app.maze.spec;
-  const usedBlocks = app.program.length;
+  const used = app.program.length;
   const allGems = app.maze.gems.every(g => g.collected);
   let stars = 1;
-  if (!app.usedAutoCode && usedBlocks <= app.maze.parBlocks) stars = 3;
-  else if (!app.usedAutoCode && usedBlocks <= app.maze.parBlocks + 3) stars = 2;
+  if (!app.usedAutoCode && used <= app.maze.parBlocks) stars = 3;
+  else if (!app.usedAutoCode && used <= app.maze.parBlocks + 3) stars = 2;
 
   const coinsWon = (15 + stars * 8 + (allGems ? 10 : 0)) * (spec.isBoss ? 2 : 1);
   app.score += 50 + spec.level * 15 + stars * 30;
@@ -2238,17 +1837,15 @@ function handleLevelVictory() {
   updateHUD();
 
   document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-  document.getElementById('winTitle').textContent = spec.isBoss ? `👑 બોસ લેવલ ${spec.level} જીત્યું!` : `લેવલ ${spec.level} પાર! 🎉`;
-  document.getElementById('winSub').textContent = stars === 3
-    ? `પરફેક્ટ ઓપ્ટિમલ કોડ! લેવલ ${spec.level + 1} અનલોક થઈ ગયું છે.`
-    : `લેવલ ${spec.level + 1} અનલોક થઈ ગયું! ≤ ${app.maze.parBlocks} બ્લોકમાં ઉકેલીને ૩ સ્ટાર મેળવો.`;
-  document.getElementById('winBlocks').textContent = `${usedBlocks} / ${app.maze.parBlocks}`;
+  document.getElementById('winTitle').textContent = spec.isBoss ? `👑 બોસ L${spec.level} જીત્યું!` : `લેવલ ${spec.level} પાર! 🎉`;
+  document.getElementById('winSub').textContent = `લેવલ ${spec.level + 1} અનલોક થઈને સેવ થઈ ગયું છે!`;
+  document.getElementById('winBlocks').textContent = `${used}/${app.maze.parBlocks}`;
   document.getElementById('winCoins').textContent = `+${coinsWon} 🪙`;
   document.getElementById('winPts').textContent = app.score;
   document.getElementById('winOverlay').classList.add('open');
 }
-// ============================================================================
-// 8. LEVEL LOADER, POWER-UPS, SANDBOX BUILDER, MAP & INIT
+  // ============================================================================
+// 7. LEVEL LOADER, SANDBOX, POWER-UPS, MAP, SAFE FULLSCREEN & INIT
 // ============================================================================
 function closeOverlays() {
   ['introOverlay', 'levelOverlay', 'winOverlay', 'loseOverlay', 'themeOverlay'].forEach(id => {
@@ -2260,12 +1857,11 @@ function updateHUD() {
   const lvl = app.maze ? app.maze.spec.level : saveData.currentLevel;
   document.getElementById('hudLevel').textContent = app.mode === 'sandbox' ? 'LAB' : lvl;
   document.getElementById('hudCoins').textContent = saveData.coins;
-  document.getElementById('hudScore').textContent = app.score;
-
-  const totalG = app.maze ? app.maze.gems.length : 0;
+  const totG = app.maze ? app.maze.gems.length : 0;
   const gotG = app.maze ? app.maze.gems.filter(g => g.collected).length : 0;
-  document.getElementById('hudGems').textContent = `${gotG}/${totalG}`;
+  document.getElementById('hudGems').textContent = `${gotG}/${totG}`;
   document.getElementById('hudShield').style.display = app.shieldActive ? 'inline-flex' : 'none';
+  document.getElementById('btnSandboxToggle').classList.toggle('active', app.mode === 'sandbox');
 
   const allowJ = app.mode === 'sandbox' || (app.maze && app.maze.spec.allowJump);
   document.getElementById('cmdJ').disabled = !allowJ || app.isRunning;
@@ -2277,9 +1873,7 @@ function updateHUD() {
   document.getElementById('btnClear').disabled = app.isRunning || !app.program.length;
   document.getElementById('stepBtn').disabled = app.isRunning;
 
-  // Power-ups Dock
-  const showPU = (app.mode === 'levels');
-  document.getElementById('bottomDock').style.display = showPU ? 'flex' : 'none';
+  document.getElementById('bottomDock').style.display = app.mode === 'levels' ? 'flex' : 'none';
   document.getElementById('cntHint').textContent = saveData.powerups.hint > 0 ? saveData.powerups.hint : '15🪙';
   document.getElementById('cntShield').textContent = saveData.powerups.shield > 0 ? saveData.powerups.shield : '20🪙';
   document.getElementById('cntAuto').textContent = saveData.powerups.auto > 0 ? saveData.powerups.auto : '30🪙';
@@ -2294,27 +1888,23 @@ function startLevel(lvlNum) {
   closeOverlays();
   stopExecution();
   app.mode = 'levels';
-  syncModeStrip();
+  document.getElementById('sandboxTools').style.display = 'none';
 
   saveData.currentLevel = lvlNum;
   saveCache();
 
   app.maze = generateLevelMaze(lvlNum);
-  app.program = [];
-  app.usedAutoCode = false;
-  app.shieldActive = false;
-  app.hintTimer = 0;
+  app.program = []; app.usedAutoCode = false; app.shieldActive = false; app.hintTimer = 0;
 
-  const stTag = document.getElementById('stageTag');
-  stTag.className = `meta-badge ${app.maze.spec.isBoss ? 'boss' : ''}`;
-  stTag.textContent = `લેવલ ${lvlNum} • ${app.maze.spec.tierName}`;
-  document.getElementById('parBadge').textContent = `⭐ 3-સ્ટાર: ≤ ${app.maze.parBlocks} બ્લોક`;
-  document.getElementById('goalTag').textContent = app.maze.spec.useSwitch ? '🟢 સ્વિચ → 👑 ગોલ' : '👑 ગોલ સુધી પહોંચો';
+  const st = document.getElementById('stageTag');
+  st.className = app.maze.spec.isBoss ? 'boss' : '';
+  st.textContent = `L${lvlNum} • ${app.maze.spec.tierName}`;
+  document.getElementById('parBadge').textContent = `⭐ ≤ ${app.maze.parBlocks} બ્લોક`;
 
   resetRobotToStart(true);
   renderProgramQueue();
-  setStatus('💡 નીચેના બ્લોક્સ ટચ કરીને કોડ બનાવો અને ▶️ કોડ ચલાવો દબાવો!', '');
-  setTimeout(resizeCanvases, 60);
+  setStatus('💡 બ્લોક્સ ટચ કરી કોડ બનાવો અને ▶️ કોડ ચલાવો દબાવો!', '');
+  setTimeout(resizeMazeCanvas, 40);
 }
 
 function openSandboxLab() {
@@ -2322,39 +1912,27 @@ function openSandboxLab() {
   closeOverlays();
   stopExecution();
   app.mode = 'sandbox';
-  syncModeStrip();
+  document.getElementById('sandboxTools').style.display = 'flex';
 
-  app.maze = generateLevelMaze(Math.floor(Math.random() * 20) + 14);
-  app.program = [];
-  app.usedAutoCode = false;
-  app.shieldActive = false;
-  app.hintTimer = 0;
+  app.maze = generateLevelMaze(Math.floor(Math.random() * 18) + 14);
+  app.program = []; app.usedAutoCode = false; app.shieldActive = false; app.hintTimer = 0;
 
-  document.getElementById('stageTag').className = 'meta-badge';
-  document.getElementById('stageTag').textContent = '🧪 ફ્રી મેઝ લેબ — ટાઇલ પર ટચ કરી મેઝ બદલો!';
-  document.getElementById('parBadge').textContent = '🎨 કસ્ટમ મોડ';
-  document.getElementById('goalTag').textContent = '👆 ટાઇલ ટચ કરો';
+  document.getElementById('stageTag').className = '';
+  document.getElementById('stageTag').textContent = '🧪 ફ્રી લેબ — ખાના પર ટચ કરી મેઝ બદલો!';
+  document.getElementById('parBadge').textContent = '🎨 કસ્ટમ';
 
   resetRobotToStart(true);
   renderProgramQueue();
-  setStatus('🧪 મેઝના કોઈપણ ખાના પર ટચ કરીને દિવાલ, લાવા, જેમ કે સ્વિચ મૂકો અને કોડ ટેસ્ટ કરો!', 'hint');
-  setTimeout(resizeCanvases, 60);
+  setStatus('🧪 ટૂલ પસંદ કરી મેઝ પર ટચ કરો અને કોડ ટેસ્ટ કરો!', 'hint');
+  setTimeout(resizeMazeCanvas, 40);
 }
 
-function syncModeStrip() {
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === app.mode));
-  document.getElementById('sandboxTools').style.display = (app.mode === 'sandbox') ? 'flex' : 'none';
-  updateHUD();
-}
-
-// Sandbox Tap-to-Paint on 3D Maze Canvas
+// Sandbox Tap-to-Paint
 mazeCanvas.addEventListener('pointerdown', (e) => {
   if (app.mode !== 'sandbox' || app.isRunning || !app.maze) return;
   const rect = mazeCanvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const c = Math.floor((x - boardMetrics.x) / boardMetrics.cell);
-  const r = Math.floor((y - boardMetrics.y) / boardMetrics.cell);
+  const c = Math.floor((e.clientX - rect.left - board.x) / board.cell);
+  const r = Math.floor((e.clientY - rect.top - board.y) / board.cell);
   if (r < 0 || r >= app.maze.size || c < 0 || c >= app.maze.size) return;
   if ((r === app.maze.startR && c === app.maze.startC) || (r === app.maze.goalR && c === app.maze.goalC)) return;
 
@@ -2364,57 +1942,51 @@ mazeCanvas.addEventListener('pointerdown', (e) => {
     if (idx >= 0) app.maze.gems.splice(idx, 1);
     else { app.maze.grid[r][c] = 0; app.maze.gems.push({ r, c, collected: false }); }
   } else {
-    const val = Number(app.sandboxTool);
-    app.maze.grid[r][c] = (app.maze.grid[r][c] === val && val !== 0) ? 0 : val;
+    const v = Number(app.sandboxTool);
+    app.maze.grid[r][c] = (app.maze.grid[r][c] === v && v !== 0) ? 0 : v;
   }
   updateHUD();
+  requestRender();
 });
 
-// Power-Ups Logic
+// Power-Ups
 function consumePU(key, cost) {
   if (saveData.powerups[key] > 0) { saveData.powerups[key]--; saveCache(); return true; }
   if (saveData.coins >= cost) { saveData.coins -= cost; saveCache(); return true; }
   return false;
 }
-
 document.getElementById('puHint').onclick = () => {
   if (app.isRunning || !consumePU('hint', 15)) return;
-  playSound('portal');
-  app.hintTimer = 4.5;
-  setStatus('💡 ગ્રીડ પર સોનેરી ટપકાંવાળો સાચો રસ્તો ૪.૫ સેકન્ડ માટે દેખાઈ રહ્યો છે!', 'hint');
-  updateHUD();
+  playSound('portal'); app.hintTimer = 4.5;
+  setStatus('💡 ગ્રીડ પર સોનેરી સાચો રસ્તો દેખાઈ રહ્યો છે!', 'hint');
+  updateHUD(); requestRender();
 };
-
 document.getElementById('puShield').onclick = () => {
   if (app.isRunning || app.shieldActive || !consumePU('shield', 20)) return;
-  playSound('switch');
-  app.shieldActive = true;
-  setStatus('🛡️ શીલ્ડ એક્ટિવ! રોબોટ ૧ ટક્કરથી સુરક્ષિત રહેશે.', 'ok');
-  updateHUD();
+  playSound('switch'); app.shieldActive = true;
+  setStatus('🛡️ શીલ્ડ ON — ૧ ટક્કરથી સુરક્ષિત!', 'ok');
+  updateHUD(); requestRender();
 };
-
 document.getElementById('puAuto').onclick = () => {
   if (app.isRunning || !app.maze || !consumePU('auto', 30)) return;
-  playSound('gem');
-  app.usedAutoCode = true;
+  playSound('gem'); app.usedAutoCode = true;
   app.program = app.maze.optimalBlocks.map(b => ({ ...b, id: app.nextBlockId++ }));
   renderProgramQueue();
-  setStatus('🤖 ઓટો-કોડ તૈયાર! હવે ▶️ કોડ ચલાવો દબાવીને રોબોટને જીતતો જુઓ!', 'ok');
+  setStatus('🤖 ઓટો-કોડ તૈયાર! હવે ▶️ કોડ ચલાવો દબાવો.', 'ok');
   updateHUD();
 };
 
-// Infinite Level Map
+// Level Map
 const PAGE_SIZE = 20;
 function openLevelMap() {
   app.levelPage = Math.floor((saveData.maxUnlocked - 1) / PAGE_SIZE);
   renderLevelMap();
   document.getElementById('levelOverlay').classList.add('open');
 }
-
 function renderLevelMap() {
   const sL = app.levelPage * PAGE_SIZE + 1, eL = sL + PAGE_SIZE - 1;
   const maxP = Math.floor((saveData.maxUnlocked + 19) / PAGE_SIZE);
-  document.getElementById('levelPageInfo').textContent = `લેવલ ${sL} – ${eL}  |  ⭐ ${getTotalStars()}`;
+  document.getElementById('levelPageInfo').textContent = `લેવલ ${sL} – ${eL} | ⭐ ${getTotalStars()}`;
   document.getElementById('btnPrevPage').disabled = app.levelPage <= 0;
   document.getElementById('btnNextPage').disabled = app.levelPage >= maxP;
 
@@ -2426,26 +1998,16 @@ function renderLevelMap() {
     const sp = getLevelSpec(l);
     const cell = document.createElement('button');
     cell.className = `lvl-cell ${!unlocked ? 'locked' : ''} ${sp.isBoss ? 'boss' : ''} ${st > 0 ? 'cleared' : ''} ${l === saveData.maxUnlocked ? 'current' : ''}`;
-    cell.innerHTML = `
-      <span class="lvl-num">${unlocked ? (sp.isBoss ? `👑${l}` : l) : '🔒'}</span>
-      <span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span>
-      <span class="lvl-tag">${sp.shortTag}</span>
-    `;
+    cell.innerHTML = `<span class="lvl-num">${unlocked ? (sp.isBoss ? `👑${l}` : l) : '🔒'}</span><span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span><span class="lvl-tag">${sp.shortTag}</span>`;
     if (unlocked) cell.onclick = () => startLevel(l);
     grid.appendChild(cell);
   }
 }
 
-// Theme Studio
-function applyTheme() { document.body.className = getTheme().cls; }
+function applyTheme() { document.body.className = getTheme().cls; requestRender(); }
 function renderThemes() {
   const g = document.getElementById('themeGrid');
-  g.innerHTML = THEMES.map(t => `
-    <button class="pick-card ${saveData.themeId === t.id ? 'active' : ''}" data-tid="${t.id}">
-      <span class="pick-dot" style="background:${t.dot};"></span>
-      <div><div style="font-size:0.82rem;font-weight:800;">${t.name}</div><div style="font-size:0.66rem;color:var(--muted);">${t.sub}</div></div>
-    </button>
-  `).join('');
+  g.innerHTML = THEMES.map(t => `<button class="pick-card ${saveData.themeId === t.id ? 'active' : ''}" data-tid="${t.id}"><span class="pick-dot" style="background:${t.dot};"></span><div><div style="font-size:0.8rem;font-weight:800;">${t.name}</div><div style="font-size:0.64rem;color:var(--muted);">${t.sub}</div></div></button>`).join('');
   g.querySelectorAll('.pick-card').forEach(c => {
     c.onclick = () => { saveData.themeId = c.dataset.tid; saveCache(); applyTheme(); renderThemes(); };
   });
@@ -2458,58 +2020,41 @@ function syncIntro() {
   document.getElementById('btnPlayContinue').textContent = saveData.maxUnlocked > 1 ? `લેવલ ${saveData.maxUnlocked} ચાલુ રાખો ▶️` : 'લેવલ 1 શરૂ કરો ▶️';
 }
 
-function tryFullscreen() {
-  const el = document.documentElement;
-  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-}
-
-// Wire All Controls
+// Wire Buttons (NO auto-fullscreen on play to keep WebView 100% crash-free!)
 document.getElementById('cmdF').onclick = () => addBlock('F');
 document.getElementById('cmdL').onclick = () => addBlock('L');
 document.getElementById('cmdR').onclick = () => addBlock('R');
 document.getElementById('cmdJ').onclick = () => addBlock('J');
 document.getElementById('cmdLoop').onclick = () => addBlock('LOOP');
 document.getElementById('runBtn').onclick = startProgramRun;
-document.getElementById('stepBtn').onclick = runSingleDebugStep;
+document.getElementById('stepBtn').onclick = runSingleStep;
 document.getElementById('btnUndo').onclick = () => { if (app.program.length && !app.isRunning) removeBlockAt(app.program.length - 1); };
 document.getElementById('btnClear').onclick = () => { if (!app.isRunning) { playSound('click'); app.program = []; resetRobotToStart(false); renderProgramQueue(); updateHUD(); } };
-
 document.getElementById('btnSpeed').onclick = () => {
-  playSound('click');
-  saveData.speedMult = saveData.speedMult === 1 ? 2 : 1;
-  saveCache();
-  document.getElementById('btnSpeed').textContent = `⚡ ${saveData.speedMult}x`;
+  playSound('click'); saveData.speedMult = saveData.speedMult === 1 ? 2 : 1; saveCache();
+  document.getElementById('btnSpeed').textContent = `⚡${saveData.speedMult}x`;
 };
-
-document.querySelectorAll('.mode-btn').forEach(b => {
-  b.onclick = () => b.dataset.mode === 'sandbox' ? openSandboxLab() : startLevel(saveData.currentLevel || saveData.maxUnlocked);
-});
+document.getElementById('btnSandboxToggle').onclick = () => app.mode === 'sandbox' ? startLevel(saveData.currentLevel || saveData.maxUnlocked) : openSandboxLab();
 
 document.querySelectorAll('.sb-tool[data-tool]').forEach(b => {
   b.onclick = () => {
-    playSound('click');
-    app.sandboxTool = b.dataset.tool;
+    playSound('click'); app.sandboxTool = b.dataset.tool;
     document.querySelectorAll('.sb-tool[data-tool]').forEach(x => x.classList.toggle('active', x === b));
   };
 });
 document.getElementById('btnSbRandom').onclick = () => { playSound('click'); openSandboxLab(); };
-document.getElementById('btnSbClear').onclick = () => {
-  if (!app.maze || app.isRunning) return;
-  playSound('click');
-  for (let r = 0; r < app.maze.size; r++) {
-    for (let c = 0; c < app.maze.size; c++) {
-      if (app.maze.grid[r][c] !== 9) app.maze.grid[r][c] = 0;
-    }
-  }
-  app.maze.gems = [];
-  resetRobotToStart(true);
-};
 
 document.getElementById('btnFs').onclick = () => {
-  if (!document.fullscreenElement && !document.webkitFullscreenElement) tryFullscreen();
-  else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-  else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch (_) {}
 };
 
 document.getElementById('btnSound').onclick = () => {
@@ -2527,18 +2072,18 @@ document.getElementById('btnThemes').onclick = () => { renderThemes(); document.
 document.getElementById('btnCloseThemes').onclick = () => document.getElementById('themeOverlay').classList.remove('open');
 
 document.getElementById('btnHome').onclick = () => { stopExecution(); closeOverlays(); syncIntro(); document.getElementById('introOverlay').classList.add('open'); };
-document.getElementById('btnPlayContinue').onclick = () => { tryFullscreen(); setTimeout(() => startLevel(saveData.maxUnlocked), 140); };
-document.getElementById('btnIntroSandbox').onclick = () => { tryFullscreen(); setTimeout(openSandboxLab, 140); };
+document.getElementById('btnPlayContinue').onclick = () => startLevel(saveData.maxUnlocked);
+document.getElementById('btnIntroSandbox').onclick = openSandboxLab;
 
 document.getElementById('btnNextLvl').onclick = () => startLevel(app.maze.spec.level + 1);
 document.getElementById('btnReplayWin').onclick = () => startLevel(app.maze.spec.level);
 document.getElementById('btnMapFromWin').onclick = () => { closeOverlays(); openLevelMap(); };
-document.getElementById('btnRetryEdit').onclick = () => { closeOverlays(); resetRobotToStart(false); setStatus('✏️ તમારો કોડ સુધારીને ફરી ચલાવો!', 'hint'); };
+document.getElementById('btnRetryEdit').onclick = () => { closeOverlays(); resetRobotToStart(false); setStatus('✏️ કોડ સુધારી ફરી ચલાવો!', 'hint'); };
 document.getElementById('btnRetryFresh').onclick = () => { closeOverlays(); app.program = []; resetRobotToStart(false); renderProgramQueue(); updateHUD(); };
 document.getElementById('btnMapFromLose').onclick = () => { closeOverlays(); openLevelMap(); };
 
 document.getElementById('btnResetSave').onclick = () => {
-  if (confirm('શું તમે ખરેખર તમારા બધા સેવ કરેલા લેવલ, સ્ટાર અને સિક્કા રીસેટ કરવા માંગો છો?')) {
+  if (confirm('શું તમે બધા સેવ કરેલા લેવલ અને સિક્કા રીસેટ કરવા માંગો છો?')) {
     try { localStorage.removeItem(CACHE_KEY); } catch (_) {}
     saveData = { maxUnlocked: 1, currentLevel: 1, stars: {}, bestScore: 0, coins: 80, powerups: { hint: 3, shield: 2, auto: 1 }, themeId: 'cyber', soundOn: true, speedMult: 1 };
     app.score = 0; applyTheme(); renderThemes(); syncIntro(); updateHUD();
@@ -2546,31 +2091,20 @@ document.getElementById('btnResetSave').onclick = () => {
   }
 };
 
-// Keyboard Controls (Desktop Support)
-document.addEventListener('keydown', (e) => {
-  if (document.querySelector('.overlay.open')) return;
-  const k = e.key.toLowerCase();
-  if (k === 'w' || k === 'arrowup') { e.preventDefault(); addBlock('F'); }
-  else if (k === 'a' || k === 'arrowleft') { e.preventDefault(); addBlock('L'); }
-  else if (k === 'd' || k === 'arrowright') { e.preventDefault(); addBlock('R'); }
-  else if (k === ' ') { e.preventDefault(); if (!document.getElementById('cmdJ').disabled) addBlock('J'); }
-  else if (k === 'enter') { e.preventDefault(); startProgramRun(); }
-  else if (k === 'backspace' && app.program.length && !app.isRunning) { removeBlockAt(app.program.length - 1); }
-});
-
-window.addEventListener('resize', resizeCanvases);
-document.addEventListener('fullscreenchange', () => setTimeout(resizeCanvases, 140));
-document.addEventListener('webkitfullscreenchange', () => setTimeout(resizeCanvases, 140));
+// Auto-Fit ResizeObserver (Prevents Bottom Row Clipping Forever!)
+if (window.ResizeObserver) {
+  new ResizeObserver(() => resizeMazeCanvas()).observe(document.getElementById('mazeStageWrap'));
+}
+window.addEventListener('resize', resizeMazeCanvas);
 
 // Init
 loadCache();
 document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
-document.getElementById('btnSpeed').textContent = `⚡ ${saveData.speedMult}x`;
+document.getElementById('btnSpeed').textContent = `⚡${saveData.speedMult}x`;
 app.maze = generateLevelMaze(saveData.maxUnlocked);
 resetRobotToStart(true);
 syncIntro();
-resizeCanvases();
-requestAnimationFrame(mainRenderLoop);
+setTimeout(resizeMazeCanvas, 50);
 </script>
 </body>
 </html>
