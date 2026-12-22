@@ -20,6 +20,7 @@
       --grid-line: rgba(0, 242, 254, 0.065);
       --axis-line: #64748b;
       --glass: rgba(9, 15, 36, 0.90);
+      --glass-soft: rgba(9, 15, 36, 0.80);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -41,6 +42,7 @@
       --grid-line: rgba(15, 23, 42, 0.07);
       --axis-line: #475569;
       --glass: rgba(255, 255, 255, 0.94);
+      --glass-soft: rgba(255, 255, 255, 0.86);
       --border: rgba(15, 23, 42, 0.14);
       --text: #0f172a;
       --muted: #475569;
@@ -57,6 +59,7 @@
       --bg-rad: rgba(78, 38, 14, 0.78);
       --grid-line: rgba(255, 215, 0, 0.07);
       --glass: rgba(26, 13, 9, 0.92);
+      --glass-soft: rgba(26, 13, 9, 0.84);
       --border: rgba(255, 215, 0, 0.26);
       --glass-fill: rgba(255, 215, 0, 0.18);
       --glass-stroke: #ffd700;
@@ -70,6 +73,7 @@
       --bg-rad: rgba(8, 72, 56, 0.76);
       --grid-line: rgba(0, 255, 170, 0.07);
       --glass: rgba(6, 26, 20, 0.92);
+      --glass-soft: rgba(6, 26, 20, 0.84);
       --border: rgba(0, 255, 170, 0.26);
       --glass-fill: rgba(0, 255, 170, 0.18);
       --glass-stroke: #00ffaa;
@@ -96,7 +100,7 @@
       touch-action: none;
     }
 
-    /* Stealth App-Controlled Ad Slot (Invisible until app activates NJAdBridge) */
+    /* Stealth App-Controlled Ad Slot (100% Hidden Until App Triggers NJAdBridge) */
     #ad-banner-slot {
       display: none !important;
       position: fixed;
@@ -114,38 +118,45 @@
       height: var(--ad-h, 56px);
     }
 
-    /* Full-Screen Optical Bench Stage */
+    /* Full-Screen Pan + Pinch-Zoom Optical Bench */
     #stage-viewport {
       position: fixed;
       top: var(--ad-h, 0px);
       left: 0; right: 0; bottom: 0;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 50% 48%, var(--bg-rad) 0%, var(--bg-main) 72%),
+        radial-gradient(circle at 50% 44%, var(--bg-rad) 0%, var(--bg-main) 72%),
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 122px 6px 84px;
+      background-size: 100% 100%, 30px 30px, 30px 30px;
       z-index: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+    #stage-viewport:active { cursor: grabbing; }
+
+    #stage-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1000px;
+      height: 560px;
+      transform-origin: 0 0;
+      will-change: transform;
     }
 
     svg#simSvg {
-      width: 100%;
-      height: 100%;
-      max-width: 1280px;
-      max-height: 100%;
+      width: 1000px;
+      height: 560px;
       display: block;
-      touch-action: none;
+      overflow: visible;
     }
 
-    .ray-anim { stroke-dasharray: 1600; stroke-dashoffset: 0; }
-    .ray-anim.playing { animation: drawRay 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes drawRay { from { stroke-dashoffset: 1600; } to { stroke-dashoffset: 0; } }
+    .ray-anim { stroke-dasharray: 1800; stroke-dashoffset: 0; }
+    .ray-anim.playing { animation: drawRay 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes drawRay { from { stroke-dashoffset: 1800; } to { stroke-dashoffset: 0; } }
 
     .draggable-obj { cursor: ew-resize; }
-    .draggable-obj:hover .drag-halo { opacity: 0.34; }
+    .draggable-obj:hover .drag-halo { opacity: 0.38; }
 
     #fx-canvas {
       position: fixed;
@@ -154,7 +165,7 @@
       pointer-events: none;
       z-index: 45;
     }
-    /* Floating Clean Top HUD */
+    /* Clean Floating Top HUD */
     #top-bar {
       position: fixed;
       top: calc(var(--ad-h, 0px) + 8px);
@@ -185,8 +196,8 @@
     .hud-brand {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
+      gap: 5px;
+      font-size: 0.84rem;
       font-weight: 900;
       background: linear-gradient(90deg, var(--accent), var(--gold));
       -webkit-background-clip: text;
@@ -201,7 +212,7 @@
       border-radius: 10px;
       background: rgba(148, 163, 184, 0.14);
       border: 1px solid var(--border);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -209,22 +220,17 @@
     }
     .hud-chip.c { color: var(--accent); }
     .hud-chip.g { color: var(--gold); }
-    .hud-chip.p { color: var(--pink); }
-
-    /* Compact Lab Device + Preset Strip */
-    #lab-bars {
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .hud-chip.auto-btn { border-color: rgba(0, 255, 170, 0.5); color: var(--green); }
+    .hud-chip.auto-btn.running {
+      background: rgba(255, 42, 133, 0.22);
+      border-color: var(--pink);
+      color: #ff85b3;
     }
 
+    /* Compact 5-Device & Preset Pills */
+    #lab-bars { pointer-events: auto; display: flex; flex-direction: column; gap: 5px; }
     .pill-scroll {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
     }
     .pill-scroll::-webkit-scrollbar { display: none; }
 
@@ -241,7 +247,7 @@
       transition: transform 0.14s ease, border-color 0.18s ease;
     }
     .dev-pill { padding: 5px 10px; font-size: 0.73rem; }
-    .pre-pill { padding: 4px 10px; font-size: 0.7rem; opacity: 0.92; }
+    .pre-pill { padding: 4px 10px; font-size: 0.7rem; opacity: 0.94; }
     .dev-pill:active, .pre-pill:active { transform: scale(0.95); }
 
     .dev-pill.active {
@@ -256,43 +262,37 @@
       color: var(--gold);
     }
 
-    /* Mission Prompt Card (Only in Mission Mode) */
+    /* Mission Challenge Card */
     #mission-card {
       pointer-events: auto;
       display: none;
       flex-direction: column;
-      gap: 4px;
-      padding: 9px 12px;
-      border-radius: 16px;
+      gap: 3px;
+      padding: 8px 11px;
+      border-radius: 15px;
       background: var(--glass);
       border: 1.5px solid var(--accent);
       backdrop-filter: blur(12px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
       text-align: center;
     }
     #mission-card.active { display: flex; }
 
-    .ms-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .ms-tag { padding: 2px 8px; border-radius: 999px; background: rgba(0, 242, 254, 0.15); color: var(--accent); font-weight: 800; }
-    .ms-grade { padding: 2px 8px; border-radius: 999px; background: rgba(255, 215, 0, 0.15); color: var(--gold); font-weight: 800; }
-    #ms-text { font-size: 0.96rem; font-weight: 900; line-height: 1.32; }
-    #ms-sub { font-size: 0.72rem; color: var(--gold); }
-    .prog-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+    .ms-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.67rem; color: var(--muted); }
+    .ms-tag { padding: 2px 7px; border-radius: 999px; background: rgba(0, 242, 254, 0.15); color: var(--accent); font-weight: 800; }
+    .ms-grade { padding: 2px 7px; border-radius: 999px; background: rgba(255, 215, 0, 0.15); color: var(--gold); font-weight: 800; }
+    #ms-text { font-size: 0.9rem; font-weight: 900; line-height: 1.3; }
+    #ms-sub { font-size: 0.7rem; color: var(--gold); }
+    .prog-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
     #ms-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--green), var(--gold)); transition: width 0.3s ease; }
 
     /* Compact Bottom Live Result Dock */
     #live-dock {
       position: fixed;
       left: 10px;
-      right: 76px;
-      bottom: 16px;
-      max-width: 560px;
+      right: 74px;
+      bottom: 14px;
+      max-width: 580px;
       z-index: 24;
       display: flex;
       flex-direction: column;
@@ -304,28 +304,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 16px;
       background: var(--glass);
       border: 1px solid var(--accent);
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
     .dock-info { min-width: 0; flex: 1; }
-    #dock-tag { font-size: 0.68rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #dock-summary { font-size: 0.8rem; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dock-tag { font-size: 0.67rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dock-summary { font-size: 0.77rem; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .dock-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .dock-btns { display: flex; gap: 5px; flex-shrink: 0; }
     .dock-act {
-      padding: 6px 10px;
-      border-radius: 11px;
+      padding: 6px 9px;
+      border-radius: 10px;
       border: none;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       color: #050916;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -335,56 +335,61 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .dock-act.alt.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.15);
+    }
     .dock-act.submit {
       width: 100%;
-      padding: 10px 14px;
-      font-size: 0.86rem;
+      padding: 9px 14px;
+      font-size: 0.84rem;
       background: linear-gradient(90deg, var(--green), var(--accent));
       display: none;
       box-shadow: 0 6px 20px rgba(0, 255, 170, 0.35);
     }
     .dock-act.submit.active { display: block; }
 
-    /* Compact Floating Sliders & Ray Toggles Drawer */
+    /* Sleek Compact Floating Slider Drawer (Leaves Upper Half Completely Open for Live Diagram!) */
     #slider-drawer {
       position: fixed;
       left: 10px; right: 10px;
-      bottom: 84px;
-      max-width: 520px;
+      bottom: 76px;
+      max-width: 540px;
       margin: 0 auto;
       z-index: 33;
-      background: var(--glass);
+      background: var(--glass-soft);
       border: 1px solid var(--accent);
-      border-radius: 20px;
-      padding: 12px 14px;
+      border-radius: 18px;
+      padding: 10px 12px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       display: none;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
       animation: popUp 0.18s ease;
     }
     #slider-drawer.open { display: flex; }
 
-    .sl-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; }
-    .sl-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .sl-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 800; }
+    .sl-row { display: flex; align-items: center; gap: 7px; margin-top: 2px; }
     .step-btn {
-      width: 28px; height: 28px;
-      border-radius: 9px;
+      width: 26px; height: 26px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(148, 163, 184, 0.16);
+      background: rgba(148, 163, 184, 0.18);
       color: var(--text);
-      font-size: 1rem; font-weight: 900;
+      font-size: 0.96rem; font-weight: 900;
       cursor: pointer;
     }
-    input[type="range"] { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
-    .chk-row { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--border); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 5px; cursor: pointer; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 5px; border-top: 1px dashed var(--border); }
     .chk-chip {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 8px; border-radius: 999px;
+      padding: 3px 7px; border-radius: 999px;
       background: rgba(148, 163, 184, 0.14);
       border: 1px solid var(--border);
-      font-size: 0.71rem; font-weight: 800; cursor: pointer;
+      font-size: 0.68rem; font-weight: 800; cursor: pointer;
     }
     .chk-chip input { accent-color: var(--accent); }
 
@@ -393,7 +398,7 @@
     #fab-backdrop.open { display: block; }
     #fab-wrap {
       position: fixed;
-      right: 12px; bottom: 16px;
+      right: 10px; bottom: 14px;
       z-index: 32;
       display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
     }
@@ -404,20 +409,22 @@
       border: 1px solid var(--accent);
       backdrop-filter: blur(14px);
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
-      min-width: 215px;
+      min-width: 218px;
       animation: popUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #fab-wrap.open #fab-menu { display: flex; }
     @keyframes popUp { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
+    .fab-zoom-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .fab-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      width: 100%; padding: 8px 11px; border-radius: 12px;
+      width: 100%; padding: 8px 10px; border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(148, 163, 184, 0.08);
-      color: var(--text); font-family: inherit; font-size: 0.77rem; font-weight: 800;
+      color: var(--text); font-family: inherit; font-size: 0.76rem; font-weight: 800;
       cursor: pointer;
     }
+    .fab-item.center { justify-content: center; padding: 7px 4px; }
     .fab-item.hi { border-color: rgba(0, 255, 170, 0.45); color: var(--green); }
     .fab-item.cy { border-color: rgba(0, 242, 254, 0.45); color: var(--accent); }
     .fab-item.go { border-color: rgba(255, 215, 0, 0.45); color: var(--gold); }
@@ -429,7 +436,7 @@
       color: #fff; font-size: 1.32rem;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 22px rgba(0, 242, 254, 0.4);
+      box-shadow: 0 6px 22px rgba(0, 242, 254, 0.42);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     #fab-wrap.open #fab-main { transform: rotate(45deg); border-color: var(--pink); }
@@ -448,17 +455,17 @@
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.78);
       transform: translateY(135%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 70dvh;
+      max-height: 54dvh;
       overflow-y: auto;
     }
     #info-sheet.open { transform: translateY(0); }
 
     .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .sheet-title { font-size: 1.06rem; font-weight: 900; color: var(--accent); }
-    .sheet-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .sheet-title { font-size: 1.04rem; font-weight: 900; color: var(--accent); }
+    .sheet-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
     .sheet-close {
       border: none; background: rgba(148, 163, 184, 0.2); color: var(--text);
-      width: 30px; height: 30px; border-radius: 50%; font-size: 0.95rem; cursor: pointer; flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; flex-shrink: 0;
     }
 
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
@@ -467,28 +474,28 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 7px 9px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       line-height: 1.38;
     }
-    .info-box b { display: block; font-size: 0.64rem; color: var(--gold); margin-bottom: 2px; }
+    .info-box b { display: block; font-size: 0.63rem; color: var(--gold); margin-bottom: 2px; }
 
     .math-card {
       background: rgba(0, 242, 254, 0.08);
       border: 1px solid rgba(0, 242, 254, 0.3);
       border-radius: 13px;
       padding: 9px 11px;
-      font-size: 0.76rem;
-      line-height: 1.52;
+      font-size: 0.75rem;
+      line-height: 1.5;
       margin-bottom: 8px;
     }
-    .math-card .m-f { font-weight: 900; color: var(--accent); margin-bottom: 4px; font-size: 0.82rem; }
+    .math-card .m-f { font-weight: 900; color: var(--accent); margin-bottom: 4px; font-size: 0.81rem; }
 
     .deep-card {
       background: rgba(184, 77, 255, 0.1);
       border: 1px solid rgba(184, 77, 255, 0.34);
       border-radius: 13px;
       padding: 8px 10px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       line-height: 1.48;
       margin-bottom: 8px;
     }
@@ -496,10 +503,10 @@
     .plane-calc-box {
       display: none;
       background: rgba(255, 215, 0, 0.1);
-      border: 1px solid rgba(255, 215, 0, 0.4);
+      border: 1px solid rgba(255, 215, 0, 0.42);
       border-radius: 13px;
       padding: 9px 11px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       margin-bottom: 8px;
     }
     .plane-calc-box.show { display: block; }
@@ -510,13 +517,13 @@
       border-radius: 12px;
       padding: 8px 10px;
       font-size: 0.74rem;
-      line-height: 1.45;
+      line-height: 1.46;
     }
 
     /* Toast */
     #toast {
       position: fixed;
-      top: calc(var(--ad-h, 0px) + 128px);
+      top: calc(var(--ad-h, 0px) + 126px);
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(7, 13, 32, 0.96);
@@ -524,7 +531,7 @@
       color: #fff;
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       opacity: 0;
       pointer-events: none;
@@ -553,7 +560,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       max-height: 89dvh;
       overflow-y: auto;
       background: var(--glass);
@@ -571,7 +578,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub { font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
+    .hero-sub { font-size: 0.77rem; color: var(--muted); margin: 4px 0 10px; }
 
     .rank-badge {
       display: inline-block;
@@ -580,7 +587,7 @@
       background: rgba(255, 215, 0, 0.14);
       border: 1px solid rgba(255, 215, 0, 0.5);
       color: var(--gold);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
@@ -596,7 +603,7 @@
       margin-bottom: 12px;
     }
     .s-lbl { font-size: 0.64rem; color: var(--muted); }
-    .s-val { font-size: 0.98rem; font-weight: 900; margin-top: 2px; }
+    .s-val { font-size: 0.96rem; font-weight: 900; margin-top: 2px; }
     .s-val.c { color: var(--accent); }
     .s-val.g { color: var(--gold); }
     .s-val.gr { color: var(--green); }
@@ -621,22 +628,21 @@
     .mode-card.c2 { border-color: rgba(0, 255, 170, 0.55); background: linear-gradient(135deg, rgba(0, 255, 170, 0.16), rgba(14, 22, 48, 0.3)); }
     .mode-card.c3 { border-color: rgba(184, 77, 255, 0.55); background: linear-gradient(135deg, rgba(184, 77, 255, 0.16), rgba(14, 22, 48, 0.3)); }
     .mode-card.c4 { border-color: rgba(255, 215, 0, 0.55); background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(28, 22, 12, 0.3)); }
-    .m-t { font-size: 0.9rem; font-weight: 900; }
-    .m-d { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .m-t { font-size: 0.89rem; font-weight: 900; }
+    .m-d { font-size: 0.69rem; color: var(--muted); margin-top: 2px; }
 
     .btn-primary {
       width: 100%; padding: 11px 14px; border: none; border-radius: 14px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #050916; font-family: inherit; font-size: 0.9rem; font-weight: 900; cursor: pointer; margin-top: 8px;
+      color: #050916; font-family: inherit; font-size: 0.89rem; font-weight: 900; cursor: pointer; margin-top: 8px;
     }
     .btn-sec {
       width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px;
       background: rgba(148, 163, 184, 0.1); color: var(--text); font-family: inherit;
-      font-size: 0.81rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 8px;
     }
 
-    /* Levels, Quiz, Table & Shop */
-    .chapter-head { text-align: left; font-size: 0.76rem; font-weight: 900; color: var(--accent); margin: 11px 0 6px; }
+    .chapter-head { text-align: left; font-size: 0.75rem; font-weight: 900; color: var(--accent); margin: 11px 0 6px; }
     .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .lvl-card {
       text-align: left; padding: 9px 10px; border-radius: 14px;
@@ -652,13 +658,13 @@
     .q-opt {
       text-align: left; padding: 10px 12px; border-radius: 13px;
       border: 1.5px solid var(--border); background: rgba(148, 163, 184, 0.1);
-      color: var(--text); font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+      color: var(--text); font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
     }
     .q-opt.ok { background: rgba(0, 255, 170, 0.22); border-color: var(--green); }
     .q-opt.bad { background: rgba(255, 42, 133, 0.22); border-color: var(--pink); }
 
     .tbl-wrap { width: 100%; overflow-x: auto; margin-top: 8px; text-align: left; }
-    table.ref-tbl { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.76rem; }
+    table.ref-tbl { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.75rem; }
     table.ref-tbl th, table.ref-tbl td { border: 1px solid var(--border); padding: 7px 8px; }
     table.ref-tbl th { background: rgba(0, 242, 254, 0.14); color: var(--accent); font-weight: 900; }
     table.ref-tbl tbody tr { cursor: pointer; }
@@ -669,7 +675,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 12px; border-radius: 14px; background: rgba(148, 163, 184, 0.08); border: 1px solid var(--border);
     }
-    .shop-item b { font-size: 0.83rem; display: block; }
+    .shop-item b { font-size: 0.82rem; display: block; }
     .shop-item span { font-size: 0.69rem; color: var(--muted); }
     .buy-btn {
       padding: 7px 11px; border-radius: 11px; border: none;
@@ -686,9 +692,11 @@
   <!-- 100% Stealth App-Controlled Ad Slot -->
   <div id="ad-banner-slot" aria-hidden="true"></div>
 
-  <!-- Full-Screen Live Optical Bench -->
+  <!-- Interactive Pinch-Zoom & Free-Pan Full-Screen Optical Bench -->
   <div id="stage-viewport">
-    <svg id="simSvg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="stage-canvas">
+      <svg id="simSvg" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
   </div>
   <canvas id="fx-canvas"></canvas>
 
@@ -697,19 +705,19 @@
     <div class="hud-strip">
       <div class="hud-brand" onclick="openModal('modal-home')">🔦 Optics Lab PRO</div>
       <div class="hud-chips">
+        <button class="hud-chip auto-btn" id="hud-auto-btn" onclick="toggleAutoDemo()">▶ ઓટો</button>
         <div class="hud-chip c" id="hud-mode-badge" onclick="openLevelModal()">🔬 LAB</div>
         <div class="hud-chip g" onclick="openShopModal()">🪙 <span id="hud-coins">50</span></div>
-        <div class="hud-chip p" id="hud-hearts">NJ</div>
       </div>
     </div>
 
-    <!-- Compact 5-Device + Presets Bar (Lab & Mission) -->
+    <!-- 5-Device + Preset Strip -->
     <div id="lab-bars">
       <div class="pill-scroll" id="device-pills"></div>
       <div class="pill-scroll" id="preset-pills"></div>
     </div>
 
-    <!-- Mission Challenge Prompt Card -->
+    <!-- Mission Prompt Card (Only visible in Mission Mode) -->
     <div id="mission-card">
       <div class="ms-meta">
         <span id="ms-tag" class="ms-tag">મિશન 1</span>
@@ -728,19 +736,19 @@
     <div class="dock-pill" onclick="openInfoSheet()">
       <div class="dock-info">
         <div id="dock-tag">અંતર્ગોળ અરીસો • C પર</div>
-        <div id="dock-summary">v = -30.0 cm • m = -1.00x • વાસ્તવિક અને ઊલટું</div>
+        <div id="dock-summary">v = -30.0 cm • m = -1.00x • વાસ્તવિક</div>
       </div>
       <div class="dock-btns">
-        <button class="dock-act alt" onclick="event.stopPropagation(); toggleSliderDrawer()">🎛️ માપ</button>
+        <button id="btn-toggle-sliders" class="dock-act alt" onclick="event.stopPropagation(); toggleSliderDrawer()">🎛️ માપ</button>
         <button class="dock-act" onclick="event.stopPropagation(); openInfoSheet()">📘 સમજ ▲</button>
       </div>
     </div>
   </div>
 
-  <!-- Compact Floating Slider & Ray Settings Drawer -->
+  <!-- Sleek Floating Slider Drawer (Automatically Shifts Diagram Upward When Opened!) -->
   <div id="slider-drawer">
     <div class="sl-head">
-      <span style="color:var(--accent);">🎛️ ચોક્કસ માપ અને કિરણ સેટિંગ્સ</span>
+      <span style="color:var(--accent);">🎛️ લાઇવ માપ અને કિરણ સેટિંગ્સ</span>
       <button class="sheet-close" onclick="toggleSliderDrawer(false)">✕</button>
     </div>
 
@@ -777,18 +785,24 @@
       <label class="chk-chip"><input type="checkbox" id="chkRay3"> કિરણ-3</label>
       <label class="chk-chip"><input type="checkbox" id="chkLabels" checked> માપ</label>
       <label class="chk-chip"><input type="checkbox" id="chkSign"> સંજ્ઞા (±)</label>
-      <label class="chk-chip"><input type="checkbox" id="chkAngles" checked> કોણ (∠i=∠r)</label>
+      <label class="chk-chip"><input type="checkbox" id="chkAngles" checked> કોણ</label>
+      <label class="chk-chip"><input type="checkbox" id="chkEye" checked> આંખ 👁️</label>
     </div>
   </div>
 
-  <!-- Single-Click Expandable FAB Menu -->
+  <!-- Single-Click Expandable FAB Menu (Includes Zoom + / - / Fit + All Functions) -->
   <div id="fab-backdrop" onclick="toggleFab(false)"></div>
   <div id="fab-wrap">
     <div id="fab-menu">
+      <div class="fab-zoom-row">
+        <button class="fab-item center cy" onclick="zoomStage(1.25)">🔍 +</button>
+        <button class="fab-item center cy" onclick="zoomStage(0.8)">🔎 −</button>
+        <button class="fab-item center go" onclick="fitStage(true)">◎ ફિટ</button>
+      </div>
       <button class="fab-item hi" onclick="fabAction('replay')"><span>✨ કિરણ એનિમેશન</span><span>▶</span></button>
       <button class="fab-item cy" onclick="fabAction('demo')"><span>🎞️ ઓટો-ડેમો</span><span id="fab-auto-lbl">બંધ</span></button>
       <button class="fab-item" onclick="fabAction('obj')"><span>🕯️ વસ્તુનો પ્રકાર</span><span id="fab-obj-lbl">તીર</span></button>
-      <button class="fab-item go" onclick="fabAction('table')"><span>📋 કોષ્ટક & સૂત્રો</span><span>5 ઉપકરણ</span></button>
+      <button class="fab-item go" onclick="fabAction('table')"><span>📋 કોષ્ટક, સૂત્ર & ખામી</span><span>5 ઉપકરણ</span></button>
       <button class="fab-item" onclick="fabAction('missions')"><span>🎯 20 મિશન લેવલ</span><span>▶</span></button>
       <button class="fab-item" onclick="fabAction('quiz')"><span>🧠 20 બોર્ડ IMP ક્વિઝ</span><span>⚡</span></button>
       <button class="fab-item go" onclick="fabAction('shop')"><span>🪙 લેબ સ્ટોર & થીમ</span><span id="fab-coins-lbl">50 🪙</span></button>
@@ -803,21 +817,21 @@
   <div id="info-sheet">
     <div class="sheet-head">
       <div>
-        <div id="sheet-title" class="sheet-title">અંતર્ગોળ અરીસો — વક્રતાકેન્દ્ર C પર</div>
-        <div id="sheet-sub" class="sheet-sub">Concave Mirror (અભિસારી) • NCERT ધો. 10 પ્રકરણ 9</div>
+        <div id="sheet-title" class="sheet-title">અંતર્ગોળ અરીસો — C પર</div>
+        <div id="sheet-sub" class="sheet-sub">Concave Mirror (અભિસારી) • NJ Classes</div>
       </div>
       <button class="sheet-close" onclick="closeInfoSheet()">✕</button>
     </div>
     <div id="sheet-grid" class="info-grid"></div>
     <div id="sheet-math" class="math-card"></div>
 
-    <!-- Special Plane Mirror Interactive 2-Mirror Angle Calculator -->
+    <!-- Plane Mirror 2-Mirror Angle Calculator -->
     <div id="sheet-plane-calc" class="plane-calc-box">
       <div class="sl-head">
         <span>🪞 બે સમતલ અરીસા વચ્ચેનો ખૂણો (θ):</span>
         <span id="mirrorAngleVal" style="color:var(--gold);">90°</span>
       </div>
-      <input type="range" id="mirrorAngleSlider" min="15" max="180" step="15" value="90" oninput="updatePlaneMirrorCalc()">
+      <input type="range" id="mirrorAngleSlider" min="0" max="180" step="15" value="90" oninput="updatePlaneMirrorCalc()">
       <div id="mirrorImgCount" style="margin-top:5px; font-weight:800; color:var(--green);"></div>
     </div>
 
@@ -831,7 +845,7 @@
   <div id="modal-home" class="modal-overlay open">
     <div class="modal-card">
       <div class="hero-title">🔦 Optics Lab PRO</div>
-      <div class="hero-sub">પ્રકાશનો જાદુગર • સમતલ + ગોળીય અરીસા & લેન્સ • ફુલ-સ્ક્રીન લેબ</div>
+      <div class="hero-sub">પ્રકાશનો જાદુગર • પિંચ-ઝૂમ • સમતલ + ગોળીય અરીસા & લેન્સ</div>
       <div id="home-rank" class="rank-badge">🏅 પદવી: પ્રકાશ સાધક</div>
 
       <div class="stat-row">
@@ -843,7 +857,7 @@
       <button class="mode-card c1" onclick="enterLabMode()">
         <div>
           <div class="m-t">🔬 ફુલ-સ્ક્રીન લાઇવ સિમ્યુલેટર</div>
-          <div class="m-d">તમામ 5 ઉપકરણો (સમતલ અરીસા સહિત) + લાઇવ ગણતરી & સમજ</div>
+          <div class="m-d">પિંચ-ઝૂમ + ઉપર-નીચે પાન + સમતલ અરીસો + ઓટો-ડેમો</div>
         </div>
         <span>▶</span>
       </button>
@@ -866,8 +880,8 @@
 
       <button class="mode-card c4" onclick="openTableModal()">
         <div>
-          <div class="m-t">📋 સંપૂર્ણ પાઠ્યપુસ્તક કોષ્ટક & સૂત્રો</div>
-          <div class="m-d">સમતલ, અંતર્ગોળ, બહિર્ગોળ અરીસા-લેન્સના તમામ કેસ & સૂત્રો</div>
+          <div class="m-t">📋 પાઠ્યપુસ્તક કોષ્ટક, સૂત્રો & દ્રષ્ટિખામી</div>
+          <div class="m-d">5 ઉપકરણોના કોષ્ટક, સૂત્રો અને લઘુદ્રષ્ટિ-ગુરુદ્રષ્ટિ સમજ</div>
         </div>
         <span>📘</span>
       </button>
@@ -889,10 +903,10 @@
     </div>
   </div>
 
-  <!-- SUMMARY TABLE & FORMULA MODAL -->
+  <!-- REFERENCE TABLE, FORMULAS & EYE DEFECTS MODAL -->
   <div id="modal-table" class="modal-overlay">
     <div class="modal-card" style="max-width:620px;">
-      <div class="hero-title">📋 પાઠ્યપુસ્તક કોષ્ટક & સૂત્રો</div>
+      <div class="hero-title">📋 કોષ્ટક, સૂત્રો & NCERT માર્ગદર્શિકા</div>
       <div class="hero-sub">કોઈપણ હરોળ પર ટચ કરો — તેની લાઇવ કિરણાકૃતિ તરત ખુલશે</div>
       <div class="pill-scroll" id="tbl-tabs" style="margin-bottom:8px;"></div>
       <div class="tbl-wrap">
@@ -904,6 +918,13 @@
         </table>
       </div>
       <div id="formula-box" class="fact-pill" style="text-align:left; margin-top:10px;"></div>
+      <div class="deep-card" style="text-align:left; margin-top:8px;">
+        <b>👁️ દ્રષ્ટિની ખામીઓ અને લેન્સ નિવારણ (ધો. 10 બોર્ડ IMP):</b><br>
+        • <b>લઘુદ્રષ્ટિ (Myopia):</b> નજીકનું સ્પષ્ટ, દૂરનું ઝાંખું દેખાય (પ્રતિબિંબ રેટિનાની આગળ બને) ⇒ નિવારણ: <b>અંતર્ગોળ લેન્સ (−D)</b>.<br>
+        • <b>ગુરુદ્રષ્ટિ (Hypermetropia):</b> દૂરનું સ્પષ્ટ, નજીકનું ઝાંખું દેખાય (પ્રતિબિંબ રેટિનાની પાછળ બને) ⇒ નિવારણ: <b>બહિર્ગોળ લેન્સ (+D)</b>.<br>
+        • <b>પ્રેસબાયોપિયા (બેતાળા):</b> વૃદ્ધાવસ્થામાં સિલિયરી સ્નાયુ નબળા પડતાં ⇒ નિવારણ: <b>દ્વિકેન્દ્રીય (Bifocal) લેન્સ</b>.<br>
+        • <b>વાસ્તવિક vs આભાસી:</b> વાસ્તવિક પ્રતિબિંબ પડદા પર ઝીલી શકાય અને હંમેશા <b>ઊલટું (m ઋણ)</b> હોય; આભાસી પડદા પર ઝીલી ન શકાય અને હંમેશા <b>ચત્તું (m ધન)</b> હોય!
+      </div>
       <button class="btn-primary" onclick="closeAllModals()">બંધ કરો</button>
     </div>
   </div>
@@ -916,7 +937,7 @@
         <span id="q-prog">પ્રશ્ન 1 / 20</span>
         <span id="q-score">સ્કોર: 0</span>
       </div>
-      <div id="q-text" style="font-size:0.95rem; font-weight:900; text-align:left; line-height:1.45;"></div>
+      <div id="q-text" style="font-size:0.94rem; font-weight:900; text-align:left; line-height:1.45;"></div>
       <div id="q-opts" class="q-opts"></div>
       <div id="q-fb" class="fact-pill" style="display:none; text-align:left; margin-top:10px;"></div>
       <button id="q-see-btn" class="btn-sec" style="display:none; border-color:var(--gold); color:var(--gold);" onclick="seeQuizDiagram()">👁️ આની લાઇવ કિરણાકૃતિ જુઓ</button>
@@ -961,193 +982,189 @@
       plane_mirror: {
         short: '🪞 સમતલ અરીસો', name: 'સમતલ અરીસો', en: 'Plane Mirror (f = ∞)',
         type: 'mirror', natureTag: 'સપાટ પરાવર્તક',
-        law: 'પરાવર્તનના બે નિયમો: (1) આપાતકોણ (∠i) = પરાવર્તનકોણ (∠r). (2) આપાત કિરણ, પરાવર્તિત કિરણ અને આપાતબિંદુએ સપાટીને દોરેલો લંબ એક જ સમતલમાં હોય છે.',
-        special: '• સમતલ અરીસાની કેન્દ્રલંબાઈ (f = ∞) અને પાવર (P = 0 D) હોય છે.\n• સંપૂર્ણ પ્રતિબિંબ જોવા અરીસાની લઘુતમ ઊંચાઈ = વ્યક્તિની ઊંચાઈ / 2 (H/2).\n• જો વસ્તુ અરીસા તરફ v ઝડપે આવે તો પ્રતિબિંબ 2v સાપેક્ષ ઝડપે નજીક આવતું જણાય.\n• ડાબી બાજુ જમણી દેખાય તેને "પાર્શ્વ વ્યૂત્ક્રમણ" (Lateral Inversion) કહેવાય (AMBULANCE ઊંધું લખાય છે).'
+        law: 'પરાવર્તનના બે નિયમો: (1) આપાતકોણ (∠i) = પરાવર્તનકોણ (∠r). (2) આપાત કિરણ, પરાવર્તિત કિરણ અને લંબ એક જ સમતલમાં હોય છે.',
+        special: '• કેન્દ્રલંબાઈ f = ∞ અને પાવર P = 0 D.\n• સંપૂર્ણ પ્રતિબિંબ જોવા અરીસાની લઘુતમ ઊંચાઈ = વ્યક્તિની ઊંચાઈ / 2.\n• વસ્તુ v ઝડપે નજીક આવે તો પ્રતિબિંબ 2v સાપેક્ષ ઝડપે નજીક આવતું જણાય.\n• ડાબી-જમણી બાજુ અદલાબદલીને "પાર્શ્વ વ્યૂત્ક્રમણ" કહેવાય (AMBULANCE ઊલટું લખાય છે).'
       },
       concave_mirror: {
         short: '🔵 અંતર્ગોળ અરીસો', name: 'અંતર્ગોળ અરીસો', en: 'Concave Mirror (અભિસારી)',
         type: 'mirror', natureTag: 'અભિસારી (Converging)',
-        law: 'કિરણના નિયમો: (1) મુખ્ય અક્ષને સમાંતર કિરણ પરાવર્તન પામી મુખ્ય કેન્દ્ર F માંથી પસાર થાય છે. (2) ધ્રુવ P પર આપાત કિરણ સમાન ખૂણે (∠i = ∠r) પરાવર્તિત થાય છે. (3) F માંથી જતું કિરણ સમાંતર બને છે.',
-        special: '• કેન્દ્રલંબાઈ f હંમેશા ઋણ (−) હોય છે.\n• વસ્તુ 6 માંથી 5 સ્થાનોએ વાસ્તવિક અને ઊલટું પ્રતિબિંબ આપે છે.\n• માત્ર P અને F વચ્ચે જ આભાસી, ચત્તું અને મોટું પ્રતિબિંબ આપે છે.'
+        law: 'કિરણના નિયમો: (1) મુખ્ય અક્ષને સમાંતર કિરણ પરાવર્તન પામી F માંથી પસાર થાય. (2) ધ્રુવ P પર આપાત કિરણ સમાન ખૂણે (∠i = ∠r) પરાવર્તિત થાય. (3) F માંથી જતું કિરણ સમાંતર બને.',
+        special: '• કેન્દ્રલંબાઈ f હંમેશા ઋણ (−) હોય છે.\n• 6 માંથી 5 સ્થાનોએ વાસ્તવિક અને ઊલટું પ્રતિબિંબ રચાય છે.\n• માત્ર P અને F વચ્ચે જ આભાસી, ચત્તું અને વિવર્ધિત પ્રતિબિંબ રચાય છે.'
       },
       convex_mirror: {
         short: '🟣 બહિર્ગોળ અરીસો', name: 'બહિર્ગોળ અરીસો', en: 'Convex Mirror (અપસારી)',
         type: 'mirror', natureTag: 'અપસારી (Diverging)',
-        law: 'કિરણના નિયમો: (1) મુખ્ય અક્ષને સમાંતર કિરણ પરાવર્તન પામી અરીસા પાછળના F માંથી વિકેન્દ્રિત થતું ભાસે છે. (2) વક્રતાકેન્દ્ર C તરફ જતું કિરણ તે જ માર્ગે પાછું ફરે છે.',
-        special: '• કેન્દ્રલંબાઈ f હંમેશા ધન (+) હોય છે.\n• વસ્તુ ગમે ત્યાં હોય, પ્રતિબિંબ હંમેશા અરીસા પાછળ (P અને F વચ્ચે), આભાસી, ચત્તું અને નાનું મળે છે.\n• બહાર તરફ વક્ર હોવાથી તેનું દ્રષ્ટિક્ષેત્ર (Field of View) ખૂબ વિશાળ હોય છે.'
+        law: 'કિરણના નિયમો: (1) સમાંતર કિરણ પરાવર્તન પામી અરીસા પાછળના F માંથી ફેલાતું ભાસે છે. (2) વક્રતાકેન્દ્ર C તરફ જતું કિરણ તે જ માર્ગે પાછું ફરે છે.',
+        special: '• કેન્દ્રલંબાઈ f હંમેશા ધન (+) હોય છે.\n• દરેક સ્થાને અરીસા પાછળ (P અને F વચ્ચે), આભાસી, ચત્તું અને નાનું પ્રતિબિંબ મળે છે.\n• બહાર વળેલી સપાટીને લીધે વિશાળ દ્રષ્ટિક્ષેત્ર (Field of View) મળે છે.'
       },
       convex_lens: {
         short: '🔷 બહિર્ગોળ લેન્સ', name: 'બહિર્ગોળ લેન્સ', en: 'Convex Lens (અભિસારી)',
         type: 'lens', natureTag: 'અભિસારી (Converging)',
-        law: 'વક્રીભવનના નિયમો: (1) મુખ્ય અક્ષને સમાંતર કિરણ વક્રીભવન પામી બીજી બાજુના મુખ્ય કેન્દ્ર F₂ માંથી પસાર થાય છે. (2) પ્રકાશીય કેન્દ્ર O માંથી જતું કિરણ વિચલન પામ્યા વિના સીધું નીકળી જાય છે.',
-        special: '• કેન્દ્રલંબાઈ f અને પાવર P (+D) હંમેશા ધન (+) હોય છે.\n• ગુરુદ્રષ્ટિ (Hypermetropia - નજીકનું ઝાંખું દેખાવું) નિવારવા બહિર્ગોળ લેન્સના ચશ્મા વપરાય છે.\n• માનવ આંખનો નેત્રમણિ પણ કુદરતી બહિર્ગોળ લેન્સ છે.'
+        law: 'વક્રીભવનના નિયમો: (1) સમાંતર કિરણ વક્રીભવન પામી બીજી બાજુના F₂ માંથી પસાર થાય છે. (2) પ્રકાશીય કેન્દ્ર O માંથી જતું કિરણ સીધું નીકળી જાય છે.',
+        special: '• કેન્દ્રલંબાઈ f અને પાવર P (+D) હંમેશા ધન (+) હોય છે.\n• ગુરુદ્રષ્ટિ (Hypermetropia) નિવારવા બહિર્ગોળ લેન્સ વપરાય છે.\n• માનવ આંખનો નેત્રમણિ પણ કુદરતી બહિર્ગોળ લેન્સ છે.'
       },
       concave_lens: {
         short: '💠 અંતર્ગોળ લેન્સ', name: 'અંતર્ગોળ લેન્સ', en: 'Concave Lens (અપસારી)',
         type: 'lens', natureTag: 'અપસારી (Diverging)',
-        law: 'વક્રીભવનના નિયમો: (1) મુખ્ય અક્ષને સમાંતર કિરણ વક્રીભવન પામી વસ્તુ તરફના F₁ માંથી વિકેન્દ્રિત થતું ભાસે છે. (2) પ્રકાશીય કેન્દ્ર O માંથી પસાર થતું કિરણ સીધું જાય છે.',
-        special: '• કેન્દ્રલંબાઈ f અને પાવર P (−D) હંમેશા ઋણ (−) હોય છે.\n• હંમેશા વસ્તુ તરફ O અને F₁ ની વચ્ચે આભાસી, ચત્તું અને નાનું પ્રતિબિંબ રચે છે.\n• લઘુદ્રષ્ટિ (Myopia - દૂરનું ઝાંખું દેખાવું) નિવારવા અંતર્ગોળ લેન્સના ચશ્મા વપરાય છે.'
+        law: 'વક્રીભવનના નિયમો: (1) સમાંતર કિરણ વક્રીભવન પામી વસ્તુ તરફના F₁ માંથી વિકેન્દ્રિત થતું ભાસે છે. (2) O માંથી પસાર થતું કિરણ સીધું જાય છે.',
+        special: '• કેન્દ્રલંબાઈ f અને પાવર P (−D) હંમેશા ઋણ (−) હોય છે.\n• હંમેશા વસ્તુ તરફ O અને F₁ વચ્ચે આભાસી, ચત્તું અને નાનું પ્રતિબિંબ રચે છે.\n• લઘુદ્રષ્ટિ (Myopia) નિવારવા અંતર્ગોળ લેન્સ વપરાય છે.'
       }
     };
 
     const PRESETS = {
       plane_mirror: [
-        { id:'pl_near', label:'નજીક (u = −12 cm)', inf:false, uVal:12, imgPos:'અરીસાની પાછળ (+12 cm પર)', size:'વસ્તુના જેવડું જ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
-          why:'સમતલ અરીસામાં પ્રતિબિંબ હંમેશા અરીસાની પાછળ, વસ્તુ જેટલા જ અંતરે (v = +u) અને સમાન કદનું રચાય છે. અક્ષર F પસંદ કરી પાર્શ્વ વ્યૂત્ક્રમણ જુઓ!',
-          app:'ઘરના ડ્રેસિંગ અરીસા, પેરિસ્કોપ (સબમરીન/બંકર), કેલિડોસ્કોપ અને સૂર્યકૂકરના પરાવર્તક તરીકે.' },
-        { id:'pl_mid', label:'મધ્યમ (u = −24 cm)', inf:false, uVal:24, imgPos:'અરીસાની પાછળ (+24 cm પર)', size:'વસ્તુના જેવડું જ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
-          why:'વસ્તુને અરીસાથી 24 cm દૂર રાખતાં પ્રતિબિંબ અરીસાની પાછળ 24 cm દૂર રચાય છે — વસ્તુ અને પ્રતિબિંબ વચ્ચેનું કુલ અંતર 2u = 48 cm થાય!',
+        { id:'pl_near', label:'નજીક (u = −12 cm)', inf:false, uVal:12, imgPos:'અરીસા પાછળ (+12 cm)', size:'સમાન કદ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
+          why:'સમતલ અરીસામાં પ્રતિબિંબ હંમેશા અરીસા પાછળ વસ્તુ જેટલા જ અંતરે (v = +u) અને સમાન કદનું રચાય છે. વસ્તુનો પ્રકાર "અક્ષર F" કરી પાર્શ્વ વ્યૂત્ક્રમણ જુઓ!',
+          app:'ઘરના ડ્રેસિંગ અરીસા, પેરિસ્કોપ (સબમરીન), કેલિડોસ્કોપ અને સૂર્યકૂકરના પરાવર્તકમાં.' },
+        { id:'pl_mid', label:'મધ્યમ (u = −24 cm)', inf:false, uVal:24, imgPos:'અરીસા પાછળ (+24 cm)', size:'સમાન કદ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
+          why:'વસ્તુ અરીસાથી 24 cm દૂર હોવાથી પ્રતિબિંબ અરીસા પાછળ +24 cm દૂર બને છે — વસ્તુ અને પ્રતિબિંબ વચ્ચે કુલ અંતર 2u = 48 cm થાય!',
           app:'આંખના ડૉક્ટરના ક્લિનિકમાં નાના રૂમમાં અંતર બમણું બતાવવા (Eye Testing Chart માટે) સમતલ અરીસો વપરાય છે.' },
-        { id:'pl_far', label:'દૂર (u = −38 cm)', inf:false, uVal:38, imgPos:'અરીસાની પાછળ (+38 cm પર)', size:'વસ્તુના જેવડું જ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
-          why:'વસ્તુ ગમે તેટલી દૂર જાય છતાં સમતલ અરીસામાં મોટવણી m = +1 જ રહે છે અને પ્રતિબિંબ ક્યારેય પડદા પર ઝીલી શકાતું નથી.',
+        { id:'pl_far', label:'દૂર (u = −38 cm)', inf:false, uVal:38, imgPos:'અરીસા પાછળ (+38 cm)', size:'સમાન કદ (m = +1)', nature:'આભાસી, ચત્તું & પાર્શ્વ વ્યૂત્ક્રમિત',
+          why:'વસ્તુ ગમે તેટલી દૂર જાય છતાં મોટવણી m = +1 જ રહે છે અને પ્રતિબિંબ ક્યારેય પડદા પર ઝીલી શકાતું નથી.',
           app:'સબમરીનના પેરિસ્કોપમાં 45° ના ખૂણે ગોઠવેલા બે સમતલ અરીસા પાણીની ઉપરનું દ્રશ્ય બતાવે છે.' }
       ],
       concave_mirror: [
         { id:'inf', label:'અનંત અંતરે (∞)', inf:true, uMul:3.5, imgPos:'મુખ્ય કેન્દ્ર F પર', size:'અત્યંત નાનું (બિંદુવત)', nature:'વાસ્તવિક અને ઊલટું',
-          why:'અનંત અંતરેથી આવતાં તમામ સમાંતર કિરણો પરાવર્તન બાદ એક જ બિંદુ મુખ્ય કેન્દ્ર F પર કેન્દ્રિત (અભિસરણ) થાય છે.',
+          why:'અનંત અંતરેથી આવતાં તમામ સમાંતર કિરણો પરાવર્તન બાદ મુખ્ય કેન્દ્ર F પર અભિસરણ (કેન્દ્રિત) થાય છે.',
           app:'સૂર્યકૂકર અને સોલાર ભઠ્ઠીમાં સૂર્યના કિરણોને એક બિંદુએ કેન્દ્રિત કરી ઊંચું તાપમાન મેળવવા.' },
         { id:'beyond_c', label:'C થી દૂર', inf:false, uMul:2.6, imgPos:'F અને C ની વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'વાસ્તવિક અને ઊલટું',
-          why:'સમાંતર કિરણ F માંથી અને ધ્રુવ P નું કિરણ સમાન ખૂણે પરાવર્તિત થઈ F અને C વચ્ચે છેદે છે; અહીં |v| < |u| હોવાથી પ્રતિબિંબ નાનું બને છે.',
+          why:'પરાવર્તિત કિરણો F અને C ની વચ્ચે વાસ્તવમાં છેદે છે; અહીં |v| < |u| હોવાથી પ્રતિબિંબ નાનું બને છે.',
           app:'દૂરની વસ્તુનું સ્પષ્ટ, નાનું અને વાસ્તવિક પ્રતિબિંબ પડદા પર ઝીલવા.' },
-        { id:'at_c', label:'C પર', inf:false, uMul:2.0, imgPos:'વક્રતાકેન્દ્ર C પર', size:'વસ્તુના જેવડું જ (m = −1)', nature:'વાસ્તવિક અને ઊલટું',
-          why:'અહીં u = −2f હોવાથી અરીસાના સૂત્ર મુજબ v = −2f મળે છે, તેથી વસ્તુની બરાબર નીચે સમાન કદનું ઊલટું પ્રતિબિંબ બને છે.',
-          app:'વિજ્ઞાન પ્રયોગશાળામાં અંતર્ગોળ અરીસાની કેન્દ્રલંબાઈ (f = R/2) ચોકસાઈપૂર્વક માપવા.' },
-        { id:'between_cf', label:'C અને F વચ્ચે', inf:false, uMul:1.45, imgPos:'C થી દૂર', size:'વસ્તુ કરતાં મોટું (વિવર્ધિત)', nature:'વાસ્તવિક અને ઊલટું',
+        { id:'at_c', label:'C પર', inf:false, uMul:2.0, imgPos:'વક્રતાકેન્દ્ર C પર', size:'સમાન કદ (m = −1)', nature:'વાસ્તવિક અને ઊલટું',
+          why:'u = −2f મૂકતાં અરીસાના સૂત્રથી v = −2f અને m = −1 મળે છે — વસ્તુની બરાબર નીચે સમાન કદનું ઊલટું પ્રતિબિંબ.',
+          app:'પ્રયોગશાળામાં અંતર્ગોળ અરીસાની કેન્દ્રલંબાઈ (f = R/2) ચોકસાઈપૂર્વક માપવા.' },
+        { id:'between_cf', label:'C અને F વચ્ચે', inf:false, uMul:1.45, imgPos:'C થી દૂર', size:'વસ્તુ કરતાં મોટું', nature:'વાસ્તવિક અને ઊલટું',
           why:'વસ્તુ જેમ F ની નજીક આવે તેમ પરાવર્તિત કિરણો દૂર (C થી પાછળ) છેદે છે અને મોટવણી |m| > 1 બને છે.',
-          app:'પ્રોજેક્ટર અને પડદા પર મોટું વાસ્તવિક પ્રતિબિંબ રચવા.' },
+          app:'પ્રોજેક્ટર અને પડદા પર મોટું વાસ્તવિક પ્રતિબિંબ મેળવવા.' },
         { id:'at_f', label:'મુખ્ય કેન્દ્ર F પર', inf:false, uMul:1.0, imgPos:'અનંત અંતરે (∞)', size:'અત્યંત મોટું', nature:'વાસ્તવિક અને ઊલટું',
-          why:'વસ્તુ F પર હોવાથી બધા પરાવર્તિત કિરણો એકબીજાને સમાંતર થઈ જાય છે અને અનંત અંતરે છેદતા હોવાનું મનાય છે.',
+          why:'વસ્તુ F પર હોવાથી બધા પરાવર્તિત કિરણો મુખ્ય અક્ષને સમાંતર થઈ અનંત અંતર સુધી જાય છે.',
           app:'ટોર્ચ, સર્ચલાઇટ અને વાહનોની હેડલાઇટમાં દૂર સુધી સીધો શક્તિશાળી પ્રકાશપુંજ ફેંકવા.' },
-        { id:'between_pf', label:'P અને F વચ્ચે', inf:false, uMul:0.55, imgPos:'અરીસાની પાછળ', size:'વસ્તુ કરતાં મોટું (વિવર્ધિત)', nature:'આભાસી અને ચત્તું',
-          why:'પરાવર્તિત કિરણો આગળ જતાં ફેલાય (અપસારી) છે, તેથી પાછળ લંબાવતાં અરીસા પાછળ ચત્તું અને મોટું આભાસી પ્રતિબિંબ રચાય છે.',
+        { id:'between_pf', label:'P અને F વચ્ચે', inf:false, uMul:0.55, imgPos:'અરીસાની પાછળ', size:'વસ્તુ કરતાં મોટું', nature:'આભાસી અને ચત્તું',
+          why:'પરાવર્તિત કિરણો અપસારી હોવાથી પાછળ લંબાવતાં અરીસા પાછળ ચત્તું અને વિવર્ધિત આભાસી પ્રતિબિંબ રચાય છે.',
           app:'દાંતના ડૉક્ટર (Dentist) દ્વારા દાંતનું મોટું પ્રતિબિંબ જોવા તથા દાઢી કરવાના અરીસા (Shaving Mirror) માં.' }
       ],
       convex_mirror: [
         { id:'inf', label:'અનંત અંતરે (∞)', inf:true, uMul:3.5, imgPos:'અરીસા પાછળ F પર', size:'અત્યંત નાનું (બિંદુવત)', nature:'આભાસી અને ચત્તું',
-          why:'સમાંતર કિરણો બહિર્ગોળ સપાટી પરથી પરાવર્તિત થઈ અરીસા પાછળના મુખ્ય કેન્દ્ર F માંથી ફેલાતા ભાસે છે.',
+          why:'સમાંતર કિરણો બહિર્ગોળ સપાટી પરથી પરાવર્તિત થઈ અરીસા પાછળના F માંથી ફેલાતાં ભાસે છે.',
           app:'સ્ટ્રીટ લાઇટના પરાવર્તક તરીકે મોટા વિસ્તારમાં પ્રકાશ ફેલાવવા.' },
-        { id:'between_inf_p', label:'અનંત અને P વચ્ચે', inf:false, uMul:1.7, imgPos:'અરીસા પાછળ P અને F વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'આભાસી અને ચત્તું',
+        { id:'between_inf_p', label:'અનંત અને P વચ્ચે', inf:false, uMul:1.7, imgPos:'અરીસા પાછળ P-F વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'આભાસી અને ચત્તું',
           why:'પરાવર્તિત કિરણો અપસારી હોવાથી પાછળ લંબાવતાં હંમેશા P અને F વચ્ચે ચત્તું અને નાનું આભાસી પ્રતિબિંબ મળે છે.',
-          app:'વાહનોમાં પાછળનો ટ્રાફિક જોવા સાઇડ મિરર (Rear-view Mirror), ATM અને મોલના સુરક્ષા અરીસામાં.' }
+          app:'વાહનોમાં સાઇડ મિરર (Rear-view Mirror), ATM અને દુકાનોમાં સુરક્ષા અરીસા તરીકે.' }
       ],
       convex_lens: [
         { id:'inf', label:'અનંત અંતરે (∞)', inf:true, uMul:3.5, imgPos:'મુખ્ય કેન્દ્ર F₂ પર', size:'અત્યંત નાનું (બિંદુવત)', nature:'વાસ્તવિક અને ઊલટું',
-          why:'સમાંતર પ્રકાશકિરણો બહિર્ગોળ લેન્સમાંથી વક્રીભવન પામી બીજી બાજુના મુખ્ય કેન્દ્ર F₂ પર એકત્રિત થાય છે.',
-          app:'બિલોરી કાચ વડે સૂર્યપ્રકાશને કાગળ પર કેન્દ્રિત કરી સળગાવવા તથા ટેલિસ્કોપના ઓબ્જેક્ટિવમાં.' },
+          why:'સમાંતર કિરણો બહિર્ગોળ લેન્સમાંથી વક્રીભવન પામી બીજી બાજુના મુખ્ય કેન્દ્ર F₂ પર કેન્દ્રિત થાય છે.',
+          app:'બિલોરી કાચ વડે સૂર્યપ્રકાશને કાગળ પર કેન્દ્રિત કરવા તથા ટેલિસ્કોપમાં.' },
         { id:'beyond_2f1', label:'2F₁ થી દૂર', inf:false, uMul:2.6, imgPos:'F₂ અને 2F₂ વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'વાસ્તવિક અને ઊલટું',
-          why:'વક્રીભૂત કિરણો બીજી બાજુ F₂ અને 2F₂ વચ્ચે વાસ્તવમાં છેદીને નાનું અને ઊલટું પ્રતિબિંબ રચે છે.',
-          app:'કેમેરાના લેન્સ અને માનવ આંખના નેત્રમણિ દ્વારા રેટિના પર વાસ્તવિક પ્રતિબિંબ રચવા.' },
-        { id:'at_2f1', label:'2F₁ પર', inf:false, uMul:2.0, imgPos:'2F₂ પર', size:'વસ્તુના જેવડું જ (m = −1)', nature:'વાસ્તવિક અને ઊલટું',
+          why:'વક્રીભૂત કિરણો બીજી બાજુ F₂ અને 2F₂ વચ્ચે વાસ્તવમાં છેદીને નાનું ઊલટું પ્રતિબિંબ રચે છે.',
+          app:'કેમેરાના લેન્સ અને માનવ આંખના નેત્રમણિ દ્વારા રેટિના પર પ્રતિબિંબ રચવા.' },
+        { id:'at_2f1', label:'2F₁ પર', inf:false, uMul:2.0, imgPos:'2F₂ પર', size:'સમાન કદ (m = −1)', nature:'વાસ્તવિક અને ઊલટું',
           why:'u = −2f મૂકતાં લેન્સના સૂત્રથી v = +2f અને m = −1 મળે છે — સમાન કદનું વાસ્તવિક અને ઊલટું પ્રતિબિંબ.',
           app:'ઝેરોક્ષ (ફોટોકોપી) મશીન અને ઓપ્ટિકલ બેન્ચ પ્રયોગોમાં સમાન કદની નકલ મેળવવા.' },
-        { id:'between_f1_2f1', label:'F₁ અને 2F₁ વચ્ચે', inf:false, uMul:1.45, imgPos:'2F₂ થી દૂર', size:'વસ્તુ કરતાં મોટું (વિવર્ધિત)', nature:'વાસ્તવિક અને ઊલટું',
+        { id:'between_f1_2f1', label:'F₁ અને 2F₁ વચ્ચે', inf:false, uMul:1.45, imgPos:'2F₂ થી દૂર', size:'વસ્તુ કરતાં મોટું', nature:'વાસ્તવિક અને ઊલટું',
           why:'વસ્તુ F₁ નજીક હોવાથી વક્રીભૂત કિરણો 2F₂ થી દૂર જઈ છેદે છે અને વિશાળ વાસ્તવિક પ્રતિબિંબ બને છે.',
-          app:'સિનેમા પ્રોજેક્ટર, સ્લાઇડ પ્રોજેક્ટર અને સંયુક્ત સૂક્ષ્મદર્શક યંત્રના ઓબ્જેક્ટિવમાં.' },
+          app:'સિનેમા પ્રોજેક્ટર, સ્લાઇડ પ્રોજેક્ટર અને સંયુક્ત સૂક્ષ્મદર્શક યંત્રમાં.' },
         { id:'at_f1', label:'મુખ્ય કેન્દ્ર F₁ પર', inf:false, uMul:1.0, imgPos:'અનંત અંતરે (∞)', size:'અત્યંત મોટું', nature:'વાસ્તવિક અને ઊલટું',
           why:'F₁ માંથી નીકળતા કિરણો વક્રીભવન બાદ મુખ્ય અક્ષને સમાંતર થઈ અનંત અંતર સુધી જાય છે.',
-          app:'સ્પોટલાઇટ, લાઇટહાઉસ અને પ્રયોગશાળાના સ્પેક્ટ્રોમીટર કોલિમેટરમાં.' },
-        { id:'between_of1', label:'O અને F₁ વચ્ચે', inf:false, uMul:0.55, imgPos:'વસ્તુ તરફની બાજુએ જ', size:'વસ્તુ કરતાં મોટું (વિવર્ધિત)', nature:'આભાસી અને ચત્તું',
-          why:'વક્રીભૂત કિરણો બીજી બાજુ ફેલાતા જાય છે; પાછળ લંબાવતાં વસ્તુ તરફ જ વિવર્ધિત, ચત્તું આભાસી પ્રતિબિંબ રચાય છે.',
+          app:'સ્પોટલાઇટ, લાઇટહાઉસ અને પ્રયોગશાળાના કોલિમેટરમાં.' },
+        { id:'between_of1', label:'O અને F₁ વચ્ચે', inf:false, uMul:0.55, imgPos:'વસ્તુ તરફની બાજુએ જ', size:'વસ્તુ કરતાં મોટું', nature:'આભાસી અને ચત્તું',
+          why:'વક્રીભૂત કિરણો અપસારી બને છે; પાછળ લંબાવતાં વસ્તુ તરફ જ વિવર્ધિત, ચત્તું આભાસી પ્રતિબિંબ રચાય છે.',
           app:'બિલોરી કાચ (Magnifying Glass), ઘડિયાળી/ઝવેરીના લેન્સ અને સાદા સૂક્ષ્મદર્શકમાં.' }
       ],
       concave_lens: [
         { id:'inf', label:'અનંત અંતરે (∞)', inf:true, uMul:3.5, imgPos:'વસ્તુ તરફ F₁ પર', size:'અત્યંત નાનું (બિંદુવત)', nature:'આભાસી અને ચત્તું',
-          why:'સમાંતર કિરણો અંતર્ગોળ લેન્સમાંથી અપસારી બની વસ્તુ તરફના મુખ્ય કેન્દ્ર F₁ માંથી આવતાં ભાસે છે.',
+          why:'સમાંતર કિરણો અંતર્ગોળ લેન્સમાંથી અપસારી બની વસ્તુ તરફના F₁ માંથી આવતાં ભાસે છે.',
           app:'લેસર બીમ એક્સપાન્ડર અને ગેલિલિયન ટેલિસ્કોપના આઇપીસમાં.' },
-        { id:'between_inf_o', label:'અનંત અને O વચ્ચે', inf:false, uMul:1.7, imgPos:'વસ્તુ તરફ F₁ અને O વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'આભાસી અને ચત્તું',
+        { id:'between_inf_o', label:'અનંત અને O વચ્ચે', inf:false, uMul:1.7, imgPos:'વસ્તુ તરફ F₁-O વચ્ચે', size:'વસ્તુ કરતાં નાનું', nature:'આભાસી અને ચત્તું',
           why:'અંતર્ગોળ લેન્સ કિરણોને વિકેન્દ્રિત કરે છે, તેથી હંમેશા F₁ અને O વચ્ચે ચત્તું અને નાનું આભાસી પ્રતિબિંબ મળે છે.',
-          app:'લઘુદ્રષ્ટિની ખામી (Myopia) ના ચશ્મામાં તથા દરવાજાના સુરક્ષા પીપ-હોલ (Peephole) માં.' }
+          app:'લઘુદ્રષ્ટિ (Myopia) ના ચશ્મામાં તથા દરવાજાના સુરક્ષા પીપ-હોલ (Peephole) માં.' }
       ]
     };
     // ===== PART 7/12: 20 INTERACTIVE LAB MISSIONS & 20 BOARD IMP QUIZ =====
     const MISSIONS = [
-      // પ્રકરણ 1: સમતલ અરીસો (ધો. 7-9)
       { id:1, ch:'પ્રકરણ 1: સમતલ અરીસો (ધો. 7-9)', gr:'ધો. 7-8', title:'સમાન અંતરનો નિયમ (v = +u)',
         dev:'plane_mirror', target:'pl_u_20', lockDev:true,
         q:'સમતલ અરીસામાં પ્રતિબિંબ અરીસાથી બરાબર +20 cm પાછળ મેળવવા વસ્તુને ક્યાં મૂકશો?',
         hint:'વસ્તુને ખસેડીને u = −20 cm (±2 cm) પર લાવો!',
-        check:(st, opt) => st.device==='plane_mirror' && !st.isInfinity && Math.abs(st.u - 20) <= 2.2 },
+        check:(st) => st.device==='plane_mirror' && !st.isInfinity && Math.abs(st.u - 20) <= 2.2 },
       { id:2, ch:'પ્રકરણ 1: સમતલ અરીસો (ધો. 7-9)', gr:'ધો. 7-8', title:'કુલ અંતર 60 cm નો કોયડો',
         dev:'plane_mirror', target:'pl_u_30', lockDev:true,
-        q:'વસ્તુ અને તેના પ્રતિબિંબ વચ્ચેનું કુલ અંતર 60 cm થાય તે માટે વસ્તુને અરીસાથી કેટલી દૂર મૂકશો?',
-        hint:'કુલ અંતર = u + v = 2u = 60 cm ⇒ u = −30 cm!',
-        check:(st, opt) => st.device==='plane_mirror' && !st.isInfinity && Math.abs(st.u - 30) <= 2.2 },
+        q:'વસ્તુ અને તેના પ્રતિબિંબ વચ્ચેનું કુલ અંતર 60 cm થાય તે માટે વસ્તુને કેટલી દૂર મૂકશો?',
+        hint:'કુલ અંતર = 2u = 60 cm ⇒ u = −30 cm!',
+        check:(st) => st.device==='plane_mirror' && !st.isInfinity && Math.abs(st.u - 30) <= 2.2 },
       { id:3, ch:'પ્રકરણ 1: સમતલ અરીસો (ધો. 7-9)', gr:'ધો. 8-9', title:'પાર્શ્વ વ્યૂત્ક્રમણ પ્રયોગ',
         dev:'plane_mirror', target:'pl_near', lockDev:true,
         q:'અરીસાની ખૂબ નજીક (u = −10 થી −15 cm વચ્ચે) વસ્તુ મૂકી પાર્શ્વ વ્યૂત્ક્રમણ ચકાસો!',
         hint:'વસ્તુને અરીસાથી 10 થી 15 cm ની વચ્ચે ખસેડો.',
-        check:(st, opt) => st.device==='plane_mirror' && !st.isInfinity && st.u >= 9 && st.u <= 16 },
+        check:(st) => st.device==='plane_mirror' && !st.isInfinity && st.u >= 9 && st.u <= 16 },
 
-      // પ્રકરણ 2: અંતર્ગોળ અને બહિર્ગોળ અરીસો (ધો. 10 NCERT)
       { id:4, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'સૂર્યકૂકર મિશન (બિંદુવત પ્રતિબિંબ)',
         dev:'concave_mirror', target:'inf', lockDev:true,
         q:'અંતર્ગોળ અરીસામાં સૂર્યકૂકરની જેમ મુખ્ય કેન્દ્ર F પર બિંદુવત પ્રતિબિંબ મેળવો!',
         hint:'ઉપરના પ્રિસેટમાંથી "અનંત અંતરે (∞)" પસંદ કરો.',
-        check:(st, opt) => st.device==='concave_mirror' && st.isInfinity },
+        check:(st) => st.device==='concave_mirror' && st.isInfinity },
       { id:5, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'સમાન કદ (m = −1) મિશન',
         dev:'concave_mirror', target:'at_c', lockDev:true,
         q:'અંતર્ગોળ અરીસામાં વસ્તુના જેવડું જ વાસ્તવિક અને ઊલટું પ્રતિબિંબ (m = −1) મેળવો!',
         hint:'વસ્તુને વક્રતાકેન્દ્ર C (u = −2f) પર ખસેડો.',
-        check:(st, opt) => st.device==='concave_mirror' && !st.isInfinity && Math.abs(st.u - 2 * st.f) <= 2.0 },
+        check:(st) => st.device==='concave_mirror' && !st.isInfinity && Math.abs(st.u - 2 * st.f) <= 2.0 },
       { id:6, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'કાર હેડલાઇટ મિશન (સમાંતર કિરણો)',
         dev:'concave_mirror', target:'at_f', lockDev:true,
-        q:'કારની હેડલાઇટ માટે અનંત અંતર સુધી જતાં સમાંતર કિરણો મેળવવા બલ્બ (વસ્તુ) ક્યાં મૂકશો?',
+        q:'કારની હેડલાઇટ માટે અનંત અંતર સુધી જતાં સમાંતર કિરણો મેળવવા બલ્બ ક્યાં મૂકશો?',
         hint:'વસ્તુને મુખ્ય કેન્દ્ર F (u = −f) પર મૂકો.',
-        check:(st, opt) => st.device==='concave_mirror' && !st.isInfinity && Math.abs(st.u - st.f) <= 1.5 },
+        check:(st) => st.device==='concave_mirror' && !st.isInfinity && Math.abs(st.u - st.f) <= 1.5 },
       { id:7, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'દાંતના ડૉક્ટર (Dentist) મિશન',
         dev:'concave_mirror', target:'between_pf', lockDev:true,
         q:'દાંતનું ચત્તું, આભાસી અને મોટું પ્રતિબિંબ મેળવવા વસ્તુને કયા વિસ્તારમાં મૂકશો?',
         hint:'વસ્તુને ધ્રુવ P અને મુખ્ય કેન્દ્ર F ની વચ્ચે ખસેડો.',
-        check:(st, opt) => st.device==='concave_mirror' && !st.isInfinity && st.u < st.f - 1.0 },
+        check:(st) => st.device==='concave_mirror' && !st.isInfinity && st.u < st.f - 1.0 },
       { id:8, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'C થી દૂર મોટું વાસ્તવિક પ્રતિબિંબ',
         dev:'concave_mirror', target:'between_cf', lockDev:true,
         q:'અંતર્ગોળ અરીસામાં C થી દૂર વાસ્તવિક, ઊલટું અને મોટું પ્રતિબિંબ મેળવો!',
         hint:'વસ્તુને C અને F ની વચ્ચે ખસેડો.',
-        check:(st, opt) => st.device==='concave_mirror' && !st.isInfinity && st.u > st.f + 1.2 && st.u < 2 * st.f - 1.5 },
+        check:(st) => st.device==='concave_mirror' && !st.isInfinity && st.u > st.f + 1.2 && st.u < 2 * st.f - 1.5 },
       { id:9, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'નાનું વાસ્તવિક પ્રતિબિંબ (F-C વચ્ચે)',
         dev:'concave_mirror', target:'beyond_c', lockDev:true,
         q:'પ્રતિબિંબ F અને C ની વચ્ચે, વાસ્તવિક અને નાનું રચાય તે માટે વસ્તુ ક્યાં મૂકશો?',
         hint:'વસ્તુને વક્રતાકેન્દ્ર C થી દૂર (u > 2f) ખસેડો.',
-        check:(st, opt) => st.device==='concave_mirror' && !st.isInfinity && st.u > 2 * st.f + 1.5 },
+        check:(st) => st.device==='concave_mirror' && !st.isInfinity && st.u > 2 * st.f + 1.5 },
       { id:10, ch:'પ્રકરણ 2: ગોળીય અરીસા (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'વાહનનો સાઇડ મિરર (Rear-view)',
         dev:'convex_mirror', target:'between_inf_p', lockDev:false,
         q:'પાછળના ટ્રાફિકનું હંમેશા ચત્તું અને નાનું આભાસી પ્રતિબિંબ આપતો સાચો અરીસો પસંદ કરો!',
         hint:'ઉપરથી "બહિર્ગોળ અરીસો" પસંદ કરો અને વસ્તુને સામે રાખો.',
-        check:(st, opt) => st.device==='convex_mirror' && !st.isInfinity },
+        check:(st) => st.device==='convex_mirror' && !st.isInfinity },
 
-      // પ્રકરણ 3: બહિર્ગોળ અને અંતર્ગોળ લેન્સ (ધો. 10 NCERT)
       { id:11, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'કેમેરા અને માનવ આંખ મિશન',
         dev:'convex_lens', target:'beyond_2f1', lockDev:true,
         q:'બહિર્ગોળ લેન્સમાં F₂ અને 2F₂ વચ્ચે નાનું અને વાસ્તવિક પ્રતિબિંબ બનાવો!',
         hint:'વસ્તુને 2F₁ થી દૂર (u > 2f) ખસેડો.',
-        check:(st, opt) => st.device==='convex_lens' && !st.isInfinity && st.u > 2 * st.f + 1.5 },
+        check:(st) => st.device==='convex_lens' && !st.isInfinity && st.u > 2 * st.f + 1.5 },
       { id:12, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'ઝેરોક્ષ મશીન મિશન (સમાન કદ)',
         dev:'convex_lens', target:'at_2f1', lockDev:true,
         q:'બહિર્ગોળ લેન્સ દ્વારા બીજી બાજુ 2F₂ પર વસ્તુના કદ જેવડું જ પ્રતિબિંબ મેળવો!',
         hint:'વસ્તુને બરાબર 2F₁ (u = −2f) પર ગોઠવો.',
-        check:(st, opt) => st.device==='convex_lens' && !st.isInfinity && Math.abs(st.u - 2 * st.f) <= 2.0 },
+        check:(st) => st.device==='convex_lens' && !st.isInfinity && Math.abs(st.u - 2 * st.f) <= 2.0 },
       { id:13, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'સિનેમા પ્રોજેક્ટર મિશન',
         dev:'convex_lens', target:'between_f1_2f1', lockDev:true,
         q:'પડદા પર 2F₂ થી દૂર મોટું અને વાસ્તવિક ચિત્ર મેળવવા વસ્તુ ક્યાં મૂકશો?',
         hint:'વસ્તુને F₁ અને 2F₁ ની વચ્ચે ખસેડો.',
-        check:(st, opt) => st.device==='convex_lens' && !st.isInfinity && st.u > st.f + 1.2 && st.u < 2 * st.f - 1.5 },
+        check:(st) => st.device==='convex_lens' && !st.isInfinity && st.u > st.f + 1.2 && st.u < 2 * st.f - 1.5 },
       { id:14, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'બિલોરી કાચ (Magnifying Glass)',
         dev:'convex_lens', target:'between_of1', lockDev:true,
         q:'બહિર્ગોળ લેન્સને બિલોરી કાચ બનાવી વસ્તુ તરફ જ મોટું અને ચત્તું પ્રતિબિંબ મેળવો!',
         hint:'વસ્તુને O અને F₁ ની વચ્ચે (u < f) ખસેડો.',
-        check:(st, opt) => st.device==='convex_lens' && !st.isInfinity && st.u < st.f - 1.0 },
+        check:(st) => st.device==='convex_lens' && !st.isInfinity && st.u < st.f - 1.0 },
       { id:15, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'સ્પોટલાઇટ (અનંત પ્રતિબિંબ)',
         dev:'convex_lens', target:'at_f1', lockDev:true,
         q:'બહિર્ગોળ લેન્સમાંથી વક્રીભવન બાદ સમાંતર કિરણો મેળવવા વસ્તુ ક્યાં મૂકશો?',
         hint:'વસ્તુને મુખ્ય કેન્દ્ર F₁ (u = −f) પર ગોઠવો.',
-        check:(st, opt) => st.device==='convex_lens' && !st.isInfinity && Math.abs(st.u - st.f) <= 1.5 },
+        check:(st) => st.device==='convex_lens' && !st.isInfinity && Math.abs(st.u - st.f) <= 1.5 },
       { id:16, ch:'પ્રકરણ 3: ગોળીય લેન્સ (ધો. 10 NCERT)', gr:'ધો. 10 NCERT', title:'લઘુદ્રષ્ટિ (Myopia) ચશ્મા મિશન',
         dev:'concave_lens', target:'between_inf_o', lockDev:false,
         q:'દૂરની વસ્તુ સ્પષ્ટ જોવા (અપસારી લેન્સ) — વસ્તુ તરફ F₁-O વચ્ચે નાનું ચત્તું પ્રતિબિંબ બનાવો!',
         hint:'ઉપરથી "અંતર્ગોળ લેન્સ" પસંદ કરો અને વસ્તુ સામે રાખો.',
-        check:(st, opt) => st.device==='concave_lens' && !st.isInfinity },
+        check:(st) => st.device==='concave_lens' && !st.isInfinity },
 
-      // પ્રકરણ 4: પ્રો સાયન્ટિસ્ટ & ઉપકરણ પસંદગી ચેલેન્જ (ધો. 10-12)
       { id:17, ch:'પ્રકરણ 4: પ્રો ઓપ્ટિક્સ ચેલેન્જ (ધો. 10-12)', gr:'🔬 પ્રો ચેલેન્જ', title:'પાવર +5.0 D વાળો લેન્સ બનાવો',
         dev:'convex_lens', target:'beyond_2f1', lockDev:false,
         q:'લેન્સનો પાવર બરાબર +5.0 D થાય તેવો સાચો લેન્સ અને કેન્દ્રલંબાઈ (f) સેટ કરો!',
@@ -1173,7 +1190,7 @@
     const QUIZ_DATA = [
       { q:'સમતલ અરીસાની કેન્દ્રલંબાઈ (f) અને મોટવણી (m) અનુક્રમે કેટલી હોય છે?', opts:['0 અને −1','અનંત (∞) અને +1','+10 cm અને +1','અનંત (∞) અને −1'], ans:1,
         exp:'સમતલ અરીસો અનંત ત્રિજ્યાના ગોળાનો ભાગ ગણાય છે, તેથી f = ∞ અને હંમેશા સમાન કદનું ચત્તું પ્રતિબિંબ હોવાથી m = +1 થાય.', dev:'plane_mirror', presetIdx:1 },
-      { q:'જો બે સમતલ અરીસાને 90° ના ખૂણે ગોઠવવામાં આવે, તો તેમની વચ્ચે મૂકેલી વસ્તુના કુલ કેટલા પ્રતિબિંબ દેખાશે?', opts:['2','3','4','અનંત'], ans:1,
+      { q:'જો બે સમતલ અરીસાને 90° ના ખૂણે ગોઠવવામાં આવે, તો તેમની વચ્ચે મૂકેલી વસ્તુના કેટલા પ્રતિબિંબ દેખાશે?', opts:['2','3','4','અનંત'], ans:1,
         exp:'સૂત્ર n = (360°/θ) − 1 = (360/90) − 1 = 4 − 1 = 3 પ્રતિબિંબ દેખાશે.', dev:'plane_mirror', presetIdx:1 },
       { q:'એમ્બ્યુલન્સ પર "AMBULANCE" ઊલટા અક્ષરોમાં કેમ લખેલું હોય છે?', opts:['સુંદરતા માટે','પાર્શ્વ વ્યૂત્ક્રમણ (Lateral Inversion) ને કારણે','વક્રીભવનને કારણે','પ્રકાશના પ્રકીર્ણનને કારણે'], ans:1,
         exp:'આગળ ચાલતા વાહનના અરીસામાં પાર્શ્વ વ્યૂત્ક્રમણ થવાથી ઊંધું લખેલું AMBULANCE સીધું વંચાય છે.', dev:'plane_mirror', presetIdx:0 },
@@ -1207,12 +1224,12 @@
         exp:'પેરિસ્કોપમાં બે સમતલ અરીસા એકબીજાને સમાંતર અને નળી સાથે 45° ના ખૂણે ગોઠવેલા હોય છે.', dev:'plane_mirror', presetIdx:2 },
       { q:'જો કોઈ લેન્સનો પાવર P = −2.5 D હોય, તો તે લેન્સ કયા પ્રકારનો અને કેટલી કેન્દ્રલંબાઈનો હશે?', opts:['બહિર્ગોળ, +40 cm','અંતર્ગોળ, −40 cm','અંતર્ગોળ, −25 cm','બહિર્ગોળ, +25 cm'], ans:1,
         exp:'ઋણ પાવર (−) અંતર્ગોળ લેન્સ દર્શાવે છે; f = 100 / (−2.5) = −40 cm.', dev:'concave_lens', presetIdx:1 },
-      { q:'બંને સમતલ અરીસા એકબીજાને બરાબર સમાંતર (θ = 0°) મૂકવામાં આવે તો કેટલા પ્રતિબિંબ રચાય?', opts:['1','2','4','અનંત (∞)'], ans:3,
-        exp:'સમાંતર અરીસા વચ્ચે વારંવાર પરાવર્તન (Multiple Reflection) થવાથી અનંત (∞) પ્રતિબિંબ રચાય છે (જેમ કે હેર સલૂનમાં).', dev:'plane_mirror', presetIdx:1 },
+      { q:'બે સમતલ અરીસા એકબીજાને બરાબર સમાંતર (θ = 0°) મૂકવામાં આવે તો કેટલા પ્રતિબિંબ રચાય?', opts:['1','2','4','અનંત (∞)'], ans:3,
+        exp:'સમાંતર અરીસા વચ્ચે વારંવાર પરાવર્તન થવાથી અનંત (∞) પ્રતિબિંબ રચાય છે (જેમ કે હેર સલૂનમાં).', dev:'plane_mirror', presetIdx:1 },
       { q:'માનવ આંખના નેત્રપટલ (Retina) પર બહિર્ગોળ લેન્સ દ્વારા કેવું પ્રતિબિંબ રચાય છે?', opts:['આભાસી અને ચત્તું','વાસ્તવિક અને ઊલટું','આભાસી અને ઊલટું','વાસ્તવિક અને ચત્તું'], ans:1,
         exp:'આંખનો નેત્રમણિ (બહિર્ગોળ લેન્સ) રેટિના પર વાસ્તવિક અને ઊલટું પ્રતિબિંબ રચે છે, જેને મગજ સીધું કરીને સમજે છે.', dev:'convex_lens', presetIdx:1 }
     ];
-    // ===== PART 8/12: STATE, CACHE, SFX, FX & STEALTH AD BRIDGE =====
+    // ===== PART 8/12: STATE, CACHE, STEALTH AD BRIDGE, SFX & FX =====
     const state = {
       mode: 'lab', // 'lab' | 'mission'
       missionId: 1,
@@ -1228,13 +1245,14 @@
       showLabels: true,
       showSign: false,
       showAngles: true,
+      showEye: true,
       animateFlag: true,
       autoDemoTimer: null,
       autoDir: -1,
       toastTimer: null
     };
 
-    const CACHE_KEY = 'optics_lab_pro_cache_v1';
+    const CACHE_KEY = 'optics_lab_pro_cache_v2';
     const save = {
       unlockedMission: 1,
       missions: {},
@@ -1243,8 +1261,7 @@
       bestQuiz: 0,
       soundOn: true,
       theme: 'default',
-      ownedThemes: ['default', 'light'],
-      hints: 3
+      ownedThemes: ['default', 'light']
     };
 
     const RANKS = [
@@ -1268,7 +1285,6 @@
         if (typeof d.soundOn === 'boolean') save.soundOn = d.soundOn;
         if (d.theme) save.theme = d.theme;
         if (Array.isArray(d.ownedThemes)) save.ownedThemes = d.ownedThemes;
-        if (typeof d.hints === 'number') save.hints = d.hints;
       } catch (e) {}
     }
 
@@ -1294,6 +1310,7 @@
         document.documentElement.style.setProperty('--ad-h', h + 'px');
         document.body.classList.add('ad-active');
         this.active = true;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 80);
       },
       showImageBanner(imgUrl, clickUrl = '', heightPx = 56) {
         if (!imgUrl) return;
@@ -1310,6 +1327,7 @@
         document.documentElement.style.setProperty('--ad-h', '0px');
         document.body.classList.remove('ad-active');
         this.active = false;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 80);
       }
     };
 
@@ -1350,6 +1368,7 @@
         o.start(now); o.stop(now + d);
       },
       ok() { this.tone(587, 0.14, 'triangle', 0.14, 880); },
+      snap() { this.tone(740, 0.05, 'sine', 0.07); },
       bad() { this.tone(170, 0.2, 'sawtooth', 0.12, 95); },
       win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.2, 'triangle', 0.14), i * 85)); },
       coin() { this.tone(988, 0.08, 'sine', 0.12, 1318); }
@@ -1398,7 +1417,173 @@
       clearTimeout(state.toastTimer);
       state.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
-    // ===== PART 9/12: EXACT OPTICS PHYSICS ENGINE & DEEP SOLUTION POPUP =====
+    // ===== PART 9/12: PINCH-ZOOM, FREE-PAN, AUTO-SHIFT & OPTICS PHYSICS ENGINE =====
+    const cam = {
+      w: 1000, h: 560,
+      scale: 0.5, tx: 0, ty: 0,
+      minScale: 0.30, maxScale: 2.8,
+      pointers: new Map(),
+      mode: 'none', // 'pan' | 'pinch' | 'dragObj'
+      lastX: 0, lastY: 0,
+      pinchDist: 0, pinchScale: 1
+    };
+
+    function applyCamera(smooth = false) {
+      const c = document.getElementById('stage-canvas');
+      if (!c) return;
+      c.style.transition = smooth ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      c.style.transform = `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.scale})`;
+    }
+
+    // Automatically computes the EXACT open visual window between top HUD and bottom dock / slider drawer / info sheet!
+    function fitStage(smooth = false) {
+      const vp = document.getElementById('stage-viewport');
+      if (!vp) return;
+      const vpRect = vp.getBoundingClientRect();
+      const topBar = document.getElementById('top-bar');
+      const topBottom = topBar ? Math.max(0, topBar.getBoundingClientRect().bottom - vpRect.top) : 115;
+
+      let bottomEdge = vpRect.height - 80;
+      const drawer = document.getElementById('slider-drawer');
+      const sheet = document.getElementById('info-sheet');
+      const dock = document.getElementById('live-dock');
+
+      if (drawer && drawer.classList.contains('open')) {
+        bottomEdge = drawer.getBoundingClientRect().top - vpRect.top - 4;
+      } else if (sheet && sheet.classList.contains('open')) {
+        bottomEdge = sheet.getBoundingClientRect().top - vpRect.top - 4;
+      } else if (dock) {
+        bottomEdge = dock.getBoundingClientRect().top - vpRect.top - 6;
+      }
+
+      const safeTop = topBottom + 6;
+      const availW = Math.max(240, vpRect.width - 10);
+      const availH = Math.max(150, bottomEdge - safeTop);
+
+      // Fit generously so the diagram looks big, sharp, and readable even on portrait phones
+      let s = Math.min(availW / cam.w, availH / cam.h);
+      if (vpRect.width < 600 && !drawer.classList.contains('open') && !sheet.classList.contains('open')) {
+        s = Math.min(availW / 860, availH / 480);
+      }
+      cam.scale = Math.max(cam.minScale, Math.min(1.45, s));
+      cam.tx = (vpRect.width - cam.w * cam.scale) / 2;
+      cam.ty = safeTop + (availH - cam.h * cam.scale) / 2;
+      applyCamera(smooth);
+    }
+
+    function zoomStage(factor, cx = null, cy = null) {
+      const vp = document.getElementById('stage-viewport');
+      const r = vp.getBoundingClientRect();
+      const px = cx !== null ? (cx - r.left) : r.width / 2;
+      const py = cy !== null ? (cy - r.top) : r.height * 0.46;
+      const next = Math.max(cam.minScale, Math.min(cam.maxScale, cam.scale * factor));
+      const ratio = next / cam.scale;
+      cam.tx = px - (px - cam.tx) * ratio;
+      cam.ty = py - (py - cam.ty) * ratio;
+      cam.scale = next;
+      applyCamera(true);
+    }
+
+    let currentDragMeta = { x0: 640, pxPerCm: 7.3 };
+    let lastSnapped = '';
+
+    function initStageGestures() {
+      const vp = document.getElementById('stage-viewport');
+
+      vp.addEventListener('pointerdown', (e) => {
+        vp.setPointerCapture(e.pointerId);
+        cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (cam.pointers.size === 1) {
+          if (e.target.closest && e.target.closest('#dragObjGroup')) {
+            stopAutoDemo();
+            cam.mode = 'dragObj';
+          } else {
+            cam.mode = 'pan';
+            cam.lastX = e.clientX;
+            cam.lastY = e.clientY;
+          }
+        } else if (cam.pointers.size === 2) {
+          cam.mode = 'pinch';
+          const pts = [...cam.pointers.values()];
+          cam.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          cam.pinchScale = cam.scale;
+        }
+      });
+
+      vp.addEventListener('pointermove', (e) => {
+        if (!cam.pointers.has(e.pointerId)) return;
+        cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (cam.mode === 'dragObj' && cam.pointers.size === 1) {
+          const vpRect = vp.getBoundingClientRect();
+          const svgX = (e.clientX - vpRect.left - cam.tx) / cam.scale;
+          let newU = (currentDragMeta.x0 - svgX) / currentDragMeta.pxPerCm;
+          newU = Math.max(5, Math.min(50, Math.round(newU * 2) / 2));
+
+          // Smart Gentle Magnetic Snap to F and 2F (C) for curved devices
+          if (state.device !== 'plane_mirror') {
+            if (Math.abs(newU - state.f) <= 0.6) {
+              newU = state.f;
+              if (lastSnapped !== 'F') { SFX.snap(); lastSnapped = 'F'; }
+            } else if (Math.abs(newU - 2 * state.f) <= 0.7) {
+              newU = 2 * state.f;
+              if (lastSnapped !== 'C') { SFX.snap(); lastSnapped = 'C'; }
+            } else {
+              lastSnapped = '';
+            }
+          }
+
+          if (newU !== state.u) {
+            state.u = newU;
+            state.isInfinity = false;
+            document.getElementById('uSlider').value = newU;
+            updateAll();
+          }
+        } else if (cam.mode === 'pan' && cam.pointers.size === 1) {
+          const dx = e.clientX - cam.lastX;
+          const dy = e.clientY - cam.lastY;
+          cam.tx += dx;
+          cam.ty += dy;
+          cam.lastX = e.clientX;
+          cam.lastY = e.clientY;
+          applyCamera(false);
+        } else if (cam.mode === 'pinch' && cam.pointers.size === 2) {
+          const vpRect = vp.getBoundingClientRect();
+          const pts = [...cam.pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2 - vpRect.left;
+          const midY = (pts[0].y + pts[1].y) / 2 - vpRect.top;
+          if (cam.pinchDist > 10) {
+            const next = Math.max(cam.minScale, Math.min(cam.maxScale, cam.pinchScale * (dist / cam.pinchDist)));
+            const ratio = next / cam.scale;
+            cam.tx = midX - (midX - cam.tx) * ratio;
+            cam.ty = midY - (midY - cam.ty) * ratio;
+            cam.scale = next;
+            applyCamera(false);
+          }
+        }
+      });
+
+      const endPtr = (e) => {
+        cam.pointers.delete(e.pointerId);
+        if (cam.pointers.size === 0) { cam.mode = 'none'; cam.pinchDist = 0; }
+        else if (cam.pointers.size === 1) {
+          const rem = [...cam.pointers.values()][0];
+          cam.mode = 'pan';
+          cam.lastX = rem.x; cam.lastY = rem.y;
+          cam.pinchDist = 0;
+        }
+      };
+
+      vp.addEventListener('pointerup', endPtr);
+      vp.addEventListener('pointercancel', endPtr);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomStage(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY);
+      }, { passive: false });
+    }
+
     function fmtSign(num, dec = 1) {
       return `${num > 0 ? '+' : ''}${num.toFixed(dec)}`;
     }
@@ -1437,10 +1622,7 @@
       const isMirror = device.includes('mirror');
 
       if (isPlane) {
-        const u_signed = -u;
-        const v_signed = +u;
-        const m = +1.0;
-        const h_img = +h;
+        const u_signed = -u, v_signed = +u, m = +1.0, h_img = +h;
         const angleDeg = Math.atan2(h, u) * (180 / Math.PI);
         return { isPlane: true, isMirror: true, f_signed: Infinity, u_signed, v_signed, m, h_img, atFocus: false, powerD: 0, angleDeg };
       }
@@ -1449,13 +1631,9 @@
       const u_signed = isInfinity ? -Infinity : -u;
       let v_signed = 0, m = 0, atFocus = false;
 
-      if (isInfinity) {
-        v_signed = f_signed;
-        m = 0;
-      } else if (Math.abs(u - f) < 0.2 && (device === 'concave_mirror' || device === 'convex_lens')) {
-        atFocus = true;
-        v_signed = Infinity;
-        m = Infinity;
+      if (isInfinity) { v_signed = f_signed; m = 0; }
+      else if (Math.abs(u - f) < 0.2 && (device === 'concave_mirror' || device === 'convex_lens')) {
+        atFocus = true; v_signed = Infinity; m = Infinity;
       } else if (isMirror) {
         v_signed = 1 / ((1 / f_signed) - (1 / u_signed));
         m = -v_signed / u_signed;
@@ -1474,48 +1652,41 @@
       if (opt.isPlane) {
         return `<div class="m-f">🪞 સમતલ અરીસાના નિયમો (f = ∞, R = ∞, P = 0 D)</div>`
           + `1) વસ્તુ અંતર <b>u = ${opt.u_signed.toFixed(1)} cm</b> ⇒ પ્રતિબિંબ અંતર <b>v = +${Math.abs(opt.u_signed).toFixed(1)} cm</b> (અરીસા પાછળ)<br>`
-          + `2) વસ્તુ અને પ્રતિબિંબ વચ્ચેનું કુલ અંતર = 2u = <b>${(2 * state.u).toFixed(1)} cm</b><br>`
-          + `3) મોટવણી <b>m = −v/u = +1.00x</b> ⇒ પ્રતિબિંબ ઊંચાઈ <b>h' = +${opt.h_img.toFixed(1)} cm</b> (સમાન કદ & ચત્તું)<br>`
-          + `4) ધ્રુવ પર આપાતકોણ <b>∠i = ${opt.angleDeg.toFixed(1)}°</b> = પરાવર્તનકોણ <b>∠r = ${opt.angleDeg.toFixed(1)}°</b>`;
+          + `2) વસ્તુ અને પ્રતિબિંબ વચ્ચે કુલ અંતર = 2u = <b>${(2 * state.u).toFixed(1)} cm</b><br>`
+          + `3) મોટવણી <b>m = −v/u = +1.00x</b> ⇒ ઊંચાઈ <b>h' = +${opt.h_img.toFixed(1)} cm</b> (સમાન & ચત્તું)<br>`
+          + `4) આપાતકોણ <b>∠i = ${opt.angleDeg.toFixed(1)}°</b> = પરાવર્તનકોણ <b>∠r = ${opt.angleDeg.toFixed(1)}°</b>`;
       }
 
       const fTitle = opt.isMirror ? 'અરીસાનું સૂત્ર: 1/f = 1/v + 1/u' : 'લેન્સનું સૂત્ર: 1/f = 1/v − 1/u';
-      const extraLine = opt.isMirror
+      const extra = opt.isMirror
         ? `વક્રતાત્રિજ્યા <b>R = 2f = ${fmtSign(opt.f_signed * 2)} cm</b>`
         : `લેન્સનો પાવર <b>P = 100 / f = ${fmtSign(opt.powerD, 2)} D (ડાયોપ્ટર)</b>`;
 
       if (state.isInfinity) {
-        return `<div class="m-f">📐 ${fTitle}</div>`
-          + `1) વસ્તુ અનંત અંતરે (u = −∞) હોવાથી <b>1/u = 0</b><br>`
-          + `2) 1/v = 1/f ⇒ <b>v = f = ${fmtSign(opt.f_signed)} cm</b> (પ્રતિબિંબ બિંદુવત, h' ≈ 0)<br>`
-          + `3) ${extraLine}`;
+        return `<div class="m-f">📐 ${fTitle}</div>1) u = −∞ હોવાથી <b>1/u = 0</b><br>2) <b>v = f = ${fmtSign(opt.f_signed)} cm</b> (બિંદુવત, h' ≈ 0)<br>3) ${extra}`;
       }
       if (opt.atFocus) {
-        return `<div class="m-f">📐 ${fTitle}</div>`
-          + `1) વસ્તુ મુખ્ય કેન્દ્ર પર (u = −${state.f.toFixed(1)} cm) હોવાથી <b>1/v = 0</b><br>`
-          + `2) <b>v = ∞ (અનંત અંતરે)</b> અને <b>m = ∞</b> (કિરણો સમાંતર બને છે)<br>`
-          + `3) ${extraLine}`;
+        return `<div class="m-f">📐 ${fTitle}</div>1) વસ્તુ મુખ્ય કેન્દ્ર પર (u = −${state.f.toFixed(1)} cm) ⇒ <b>1/v = 0</b><br>2) <b>v = ∞ (અનંત અંતરે)</b> | કિરણો સમાંતર બને છે<br>3) ${extra}`;
       }
 
-      const fStr = fmtSign(opt.f_signed);
-      const uStr = opt.u_signed.toFixed(1);
-      const vStr = fmtSign(opt.v_signed);
-      const op = opt.isMirror ? '−' : '+';
-      const mForm = opt.isMirror ? 'm = −v / u' : 'm = v / u';
-
+      const fStr = fmtSign(opt.f_signed), uStr = opt.u_signed.toFixed(1), vStr = fmtSign(opt.v_signed);
+      const op = opt.isMirror ? '−' : '+', mForm = opt.isMirror ? 'm = −v / u' : 'm = v / u';
       return `<div class="m-f">📐 ${fTitle}</div>`
         + `1) 1/v = 1/(${fStr}) ${op} 1/(${uStr}) ⇒ <b>v = ${vStr} cm</b> (${opt.v_signed > 0 ? 'જમણી બાજુ' : 'ડાબી બાજુ'})<br>`
         + `2) મોટવણી <b>${mForm} = ${fmtSign(opt.m, 2)}x</b> | ઊંચાઈ <b>h' = ${fmtSign(opt.h_img, 1)} cm</b><br>`
-        + `3) ${extraLine}`;
+        + `3) ${extra}`;
     }
 
     function updatePlaneMirrorCalc() {
-      const ang = parseInt(document.getElementById('mirrorAngleSlider').value, 10) || 90;
+      const ang = parseInt(document.getElementById('mirrorAngleSlider').value, 10);
       document.getElementById('mirrorAngleVal').textContent = ang + '°';
-      const div = 360 / ang;
-      const n = Math.max(1, Math.floor(div) - 1);
-      document.getElementById('mirrorImgCount').innerHTML =
-        `સૂત્ર: n = (360° / ${ang}°) − 1 = <b>${n} પ્રતિબિંબ</b> દેખાશે! (θ = 0° સમાંતર હોય તો <b>અનંત ∞</b> પ્રતિબિંબ)`;
+      const out = document.getElementById('mirrorImgCount');
+      if (ang === 0) {
+        out.innerHTML = 'θ = 0° (બંને અરીસા સમાંતર) ⇒ <b>અનંત (∞) પ્રતિબિંબ</b> દેખાશે! (જેમ કે સલૂનમાં)';
+      } else {
+        const n = Math.max(1, Math.floor(360 / ang) - 1);
+        out.innerHTML = `સૂત્ર: n = (360° / ${ang}°) − 1 = <b>${n} પ્રતિબિંબ</b> દેખાશે!`;
+      }
     }
 
     function updateLiveUI(caseInfo, opt) {
@@ -1526,13 +1697,11 @@
       document.getElementById('uSlider').disabled = state.isInfinity;
       document.getElementById('fGroup').style.display = opt.isPlane ? 'none' : 'block';
 
-      // Compact Bottom Live Result Bar
       const vTxt = opt.isPlane ? `+${state.u.toFixed(1)} cm` : (state.isInfinity ? `${fmtSign(opt.f_signed)} cm` : (opt.atFocus ? '∞' : `${fmtSign(opt.v_signed)} cm`));
       const mTxt = state.isInfinity ? '≈0' : (opt.atFocus ? '∞' : `${fmtSign(opt.m, 2)}x`);
-      document.getElementById('dock-tag').textContent = `${dev.name} • વસ્તુ: ${opt.isPlane ? `u = −${state.u.toFixed(1)} cm` : caseInfo.label}`;
-      document.getElementById('dock-summary').textContent = `v = ${vTxt}  |  m = ${mTxt}  |  ${caseInfo.nature}`;
+      document.getElementById('dock-tag').textContent = `${dev.name} • ${opt.isPlane ? `u=−${state.u.toFixed(0)}cm` : caseInfo.label}`;
+      document.getElementById('dock-summary').textContent = `v = ${vTxt} • m = ${mTxt}`;
 
-      // Update Slide-Up Deep Solution Popup content live
       document.getElementById('sheet-title').textContent = `${dev.name} — ${opt.isPlane ? `u = −${state.u.toFixed(1)} cm` : caseInfo.label}`;
       document.getElementById('sheet-sub').textContent = `${dev.en} • ${dev.natureTag} • NJ Classes`;
       document.getElementById('sheet-grid').innerHTML = `
@@ -1543,7 +1712,7 @@
       `;
       document.getElementById('sheet-math').innerHTML = buildStepMathHTML(opt);
       document.getElementById('sheet-deep').innerHTML =
-        `<b>🧠 વૈજ્ઞાનિક સમજ (આવું કેમ બને?):</b> ${caseInfo.why}<br><br>`
+        `<b>🧠 વૈજ્ઞાનિક સમજ:</b> ${caseInfo.why}<br><br>`
         + `<b>⚡ ${dev.law}</b><br><span style="white-space:pre-line; opacity:0.92;">${dev.special}</span>`;
       document.getElementById('sheet-app').innerHTML = `<b>💡 વ્યવહારુ ઉપયોગ:</b> ${caseInfo.app}`;
 
@@ -1551,49 +1720,49 @@
       planeBox.classList.toggle('show', opt.isPlane);
       if (opt.isPlane) updatePlaneMirrorCalc();
 
-      // Highlight active preset pill
       document.querySelectorAll('.pre-pill').forEach((btn, idx) => {
         btn.classList.toggle('active', PRESETS[state.device][idx].id === caseInfo.id);
       });
     }
 
     function openInfoSheet() {
-      toggleSliderDrawer(false);
+      toggleSliderDrawer(false, false);
       toggleFab(false);
       document.getElementById('info-sheet').classList.add('open');
+      setTimeout(() => fitStage(true), 60);
     }
     function closeInfoSheet() {
       document.getElementById('info-sheet').classList.remove('open');
+      setTimeout(() => fitStage(true), 60);
     }
-    // ===== PART 10/12: PRECISION NEON SVG RAY-DIAGRAM RENDERER (ALL 5 DEVICES) =====
+    // ===== PART 10/12: BUG-FREE 3D PLANE MIRROR & PRECISION NEON SVG RENDERER =====
     function drawObjectVisual(x, yBase, yTip, color, labelTop, labelBot, isVirtual = false, isDraggable = false, flipH = false) {
-      const dir = yTip < yBase ? -1 : 1; // -1 erect, +1 inverted
+      const dir = yTip < yBase ? -1 : 1;
       const len = Math.abs(yTip - yBase);
       const dash = isVirtual ? 'stroke-dasharray="6,4"' : '';
       const cls = isDraggable ? 'class="draggable-obj" id="dragObjGroup"' : '';
       let s = `<g ${cls}>`;
 
       if (isDraggable) {
-        s += `<rect class="drag-halo" x="${x - 32}" y="${Math.min(yBase, yTip) - 24}" width="64" height="${len + 48}" rx="16" fill="${color}" opacity="0.14"/>`;
+        s += `<rect class="drag-halo" x="${x - 36}" y="${Math.min(yBase, yTip) - 26}" width="72" height="${len + 52}" rx="18" fill="${color}" opacity="0.16"/>`;
       }
 
       if (state.objStyle === 'letter' && len >= 16) {
-        // Bold letter 'F' to vividly demonstrate Lateral Inversion (Plane Mirror) & Vertical Inversion
-        const w = Math.max(10, Math.min(26, len * 0.42));
+        const w = Math.max(12, Math.min(28, len * 0.44));
         const sx = flipH ? -1 : 1;
         const sy = dir === -1 ? 1 : -1;
-        const op = isVirtual ? 'opacity="0.82"' : '';
+        const op = isVirtual ? 'opacity="0.86"' : '';
         s += `<g transform="translate(${x}, ${yBase}) scale(${sx}, ${sy})" ${op}>
           <path d="M 0 0 L 0 ${-len} L ${w} ${-len} M 0 ${-len * 0.54} L ${w * 0.78} ${-len * 0.54}"
-                fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${dash}/>
-          <circle cx="${w}" cy="${-len}" r="3.5" fill="#ffd700"/>
+                fill="none" stroke="${color}" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" ${dash}/>
+          <circle cx="${w}" cy="${-len}" r="4" fill="#ffd700"/>
         </g>`;
       } else if (state.objStyle === 'candle' && len >= 16) {
         const bodyH = len * 0.64;
-        const bodyW = Math.max(9, Math.min(18, len * 0.18));
+        const bodyW = Math.max(10, Math.min(18, len * 0.19));
         const bodyY = dir === -1 ? (yBase - bodyH) : yBase;
         const waxCol = isDraggable ? '#fca5a5' : '#86efac';
-        const op = isVirtual ? 'opacity="0.74"' : '';
+        const op = isVirtual ? 'opacity="0.78"' : '';
         const wickStart = yBase + dir * bodyH;
         const wickEnd = yBase + dir * (bodyH + len * 0.08);
         const flameW = bodyW * 0.65;
@@ -1606,79 +1775,102 @@
         </g>`;
       } else {
         const head = Math.min(15, Math.max(7, len * 0.25));
-        s += `<line x1="${x}" y1="${yBase}" x2="${x}" y2="${yTip}" stroke="${color}" stroke-width="4.5" stroke-linecap="round" ${dash}/>`;
+        s += `<line x1="${x}" y1="${yBase}" x2="${x}" y2="${yTip}" stroke="${color}" stroke-width="4.8" stroke-linecap="round" ${dash}/>`;
         if (len > 3) {
-          s += `<polygon points="${x},${yTip} ${x - 8},${yTip - dir * head} ${x + 8},${yTip - dir * head}" fill="${color}"/>`;
+          s += `<polygon points="${x},${yTip} ${x - 8.5},${yTip - dir * head} ${x + 8.5},${yTip - dir * head}" fill="${color}"/>`;
         }
       }
 
-      if (labelTop) s += `<text x="${x}" y="${yTip + dir * 18}" text-anchor="middle" fill="${color}" font-size="14" font-weight="900">${labelTop}</text>`;
-      if (labelBot) s += `<text x="${x}" y="${yBase - dir * 17}" text-anchor="middle" fill="${color}" font-size="14" font-weight="900">${labelBot}</text>`;
+      if (labelTop) s += `<text x="${x}" y="${yTip + dir * 19}" text-anchor="middle" fill="${color}" font-size="14.5" font-weight="900">${labelTop}</text>`;
+      if (labelBot) s += `<text x="${x}" y="${yBase - dir * 18}" text-anchor="middle" fill="${color}" font-size="14.5" font-weight="900">${labelBot}</text>`;
       s += `</g>`;
       return s;
     }
 
-    let currentDragMeta = { x0: 640, pxPerCm: 7.3 };
+    function drawObserverEye(x, y, angleDeg = 0) {
+      return `<g transform="translate(${x}, ${y}) rotate(${angleDeg})" opacity="0.9">
+        <path d="M -16 0 Q 0 -11 16 0 Q 0 11 -16 0 Z" fill="#0d1b38" stroke="#00f2fe" stroke-width="2"/>
+        <circle cx="3" cy="0" r="5" fill="#00f2fe"/><circle cx="4" cy="0" r="2.2" fill="#050916"/>
+      </g>`;
+    }
+
+    function drawAngleBadge(x, y, text, color) {
+      return `<g>
+        <rect x="${x - 32}" y="${y - 11}" width="64" height="18" rx="6" fill="rgba(5,9,22,0.86)" stroke="${color}" stroke-width="1"/>
+        <text x="${x}" y="${y + 2}" text-anchor="middle" fill="${color}" font-size="11" font-weight="900">${text}</text>
+      </g>`;
+    }
 
     function renderSVG(opt) {
       const svg = document.getElementById('simSvg');
-      const { device, f, u, h, isInfinity, showRay1, showRay2, showRay3, showLabels, showSign, showAngles, animateFlag } = state;
+      const { device, f, u, h, isInfinity, showRay1, showRay2, showRay3, showLabels, showSign, showAngles, showEye, animateFlag } = state;
       const W = 1000, H = 560;
       const y0 = 280;
       const x0 = opt.isPlane ? 500 : (opt.isMirror ? 640 : 500);
-      const fPx = opt.isMirror ? 110 : 90;
-      const pxPerCm = opt.isPlane ? 8.5 : (fPx / f);
+      const fPx = opt.isMirror ? 112 : 94;
+      const pxPerCm = opt.isPlane ? 8.6 : (fPx / f);
       const animCls = animateFlag ? 'ray-anim playing' : 'ray-anim';
-      const elH = 185;
+      const elH = 190;
 
+      // IMPORTANT: filterUnits="userSpaceOnUse" guarantees vertical lines NEVER disappear!
       let out = `<defs>
         <marker id="arr-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#facc15"/></marker>
         <marker id="arr-c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#00f2fe"/></marker>
         <marker id="arr-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#f472b6"/></marker>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <linearGradient id="pmGlass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e0fbff"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a5f"/>
+        </linearGradient>
+        <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="560">
+          <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>`;
 
-      // Subtle Blueprint Frame & NJ Classes Watermark
-      out += `<text x="${W - 18}" y="26" text-anchor="end" fill="var(--muted)" opacity="0.55" font-size="13" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
+      // Watermark
+      out += `<text x="${W - 18}" y="26" text-anchor="end" fill="var(--muted)" opacity="0.58" font-size="13" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
 
-      // Optional New Cartesian Sign Convention Overlay
+      // Optional Cartesian Sign Convention Overlay
       if (showSign) {
-        out += `<g opacity="0.9">
+        out += `<g opacity="0.92">
           <line x1="${x0}" y1="18" x2="${x0}" y2="${H - 18}" stroke="#00f2fe" stroke-width="1.4" stroke-dasharray="5,5"/>
           <rect x="24" y="14" width="228" height="26" rx="8" fill="rgba(239,68,68,0.18)" stroke="#ef4444"/>
           <text x="138" y="31" text-anchor="middle" fill="#f87171" font-size="12" font-weight="800">← ડાબી બાજુ (−X) | આપાત કિરણ →</text>
-          <rect x="${x0 + 16}" y="42" width="140" height="24" rx="8" fill="rgba(34,197,94,0.18)" stroke="#22c55e"/>
-          <text x="${x0 + 86}" y="58" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="800">જમણી બાજુ (+X) →</text>
-          <text x="${x0 + 10}" y="32" fill="#00f2fe" font-size="12" font-weight="800">↑ +Y (ચત્તું)</text>
-          <text x="${x0 + 10}" y="${H - 22}" fill="#f59e0b" font-size="12" font-weight="800">↓ −Y (ઊલટું)</text>
+          <rect x="${x0 + 18}" y="42" width="140" height="24" rx="8" fill="rgba(34,197,94,0.18)" stroke="#22c55e"/>
+          <text x="${x0 + 88}" y="58" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="800">જમણી બાજુ (+X) →</text>
+          <text x="${x0 + 14}" y="32" fill="#00f2fe" font-size="12" font-weight="800">↑ +Y (ચત્તું)</text>
+          <text x="${x0 + 14}" y="${H - 22}" fill="#f59e0b" font-size="12" font-weight="800">↓ −Y (ઊલટું)</text>
         </g>`;
       }
 
-      // Principal Axis / Normal Line
+      // Principal Axis / Normal
       out += `<line x1="20" y1="${y0}" x2="${W - 20}" y2="${y0}" stroke="var(--axis-line)" stroke-width="2" ${opt.isPlane ? 'stroke-dasharray="7,5"' : ''}/>`;
-      out += `<text x="30" y="${y0 - 9}" fill="var(--muted)" font-size="12" font-weight="800">${opt.isPlane ? 'લંબ (Normal)' : 'મુખ્ય અક્ષ (Principal Axis)'}</text>`;
+      out += `<text x="28" y="${y0 - 9}" fill="var(--muted)" font-size="12.5" font-weight="800">${opt.isPlane ? 'લંબ (Normal)' : 'મુખ્ય અક્ષ (Principal Axis)'}</text>`;
 
-      // Draw Optical Device (5 Exact Shapes)
+      // Draw Optical Element (All 5 Devices — Plane Mirror is now a crisp 3D Glass + Silver Plate!)
       const curveShift = 18;
       if (device === 'plane_mirror') {
-        out += `<line x1="${x0}" y1="${y0 - elH}" x2="${x0}" y2="${y0 + elH}" stroke="var(--glass-stroke)" stroke-width="5.5" stroke-linecap="round" filter="url(#glow)"/>`;
-        for (let yy = y0 - elH + 8; yy <= y0 + elH - 6; yy += 16) {
-          out += `<line x1="${x0 + 3}" y1="${yy}" x2="${x0 + 14}" y2="${yy - 9}" stroke="var(--mirror-back)" stroke-width="1.9"/>`;
+        // Solid Luminous Glass Mirror Plate (Front reflecting surface exactly at x = x0)
+        out += `<rect x="${x0}" y="${y0 - elH}" width="11" height="${elH * 2}" rx="2" fill="url(#pmGlass)" stroke="#00f2fe" stroke-width="1.8" filter="url(#glow)"/>`;
+        // Crisp Bright Reflecting Surface Highlight Line
+        out += `<line x1="${x0}" y1="${y0 - elH}" x2="${x0}" y2="${y0 + elH}" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`;
+        // Silvered Opaque Backing Hatch Lines
+        for (let yy = y0 - elH + 8; yy <= y0 + elH - 6; yy += 15) {
+          out += `<line x1="${x0 + 11}" y1="${yy}" x2="${x0 + 23}" y2="${yy - 9}" stroke="var(--mirror-back)" stroke-width="2"/>`;
         }
-        out += `<text x="${x0}" y="${y0 - elH - 12}" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="900">સમતલ અરીસો (Plane Mirror)</text>`;
+        // Subtle Front / Back Labels
+        out += `<text x="${x0}" y="${y0 - elH - 14}" text-anchor="middle" fill="var(--accent)" font-size="14.5" font-weight="900">🪞 સમતલ અરીસો (Plane Mirror)</text>`;
+        out += `<text x="${x0 - 65}" y="${y0 - elH + 16}" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="800">પરાવર્તક સપાટી</text>`;
+        out += `<text x="${x0 + 78}" y="${y0 - elH + 16}" text-anchor="middle" fill="#b84dff" font-size="11.5" font-weight="800">અરીસાની પાછળ (આભાસી)</text>`;
       } else if (device === 'concave_mirror') {
-        out += `<path d="M ${x0 - curveShift} ${y0 - elH} Q ${x0 + curveShift} ${y0} ${x0 - curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>`;
+        out += `<path d="M ${x0 - curveShift} ${y0 - elH} Q ${x0 + curveShift} ${y0} ${x0 - curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="5.2" stroke-linecap="round" filter="url(#glow)"/>`;
         for (let t = -0.9; t <= 0.92; t += 0.13) {
           const yy = y0 + t * elH, xx = x0 - curveShift * t * t;
-          out += `<line x1="${xx + 3}" y1="${yy}" x2="${xx + 13}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.8"/>`;
+          out += `<line x1="${xx + 3}" y1="${yy}" x2="${xx + 14}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.9"/>`;
         }
       } else if (device === 'convex_mirror') {
-        out += `<path d="M ${x0 + curveShift} ${y0 - elH} Q ${x0 - curveShift} ${y0} ${x0 + curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>`;
+        out += `<path d="M ${x0 + curveShift} ${y0 - elH} Q ${x0 - curveShift} ${y0} ${x0 + curveShift} ${y0 + elH}" fill="none" stroke="var(--glass-stroke)" stroke-width="5.2" stroke-linecap="round" filter="url(#glow)"/>`;
         for (let t = -0.9; t <= 0.92; t += 0.13) {
           const yy = y0 + t * elH, xx = x0 + curveShift * t * t;
-          out += `<line x1="${xx + 3}" y1="${yy}" x2="${xx + 13}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.8"/>`;
+          out += `<line x1="${xx + 3}" y1="${yy}" x2="${xx + 14}" y2="${yy - 8}" stroke="var(--mirror-back)" stroke-width="1.9"/>`;
         }
       } else if (device === 'convex_lens') {
         out += `<line x1="${x0}" y1="${y0 - elH - 12}" x2="${x0}" y2="${y0 + elH + 12}" stroke="var(--axis-line)" stroke-width="1.2" stroke-dasharray="4,4"/>`;
@@ -1688,7 +1880,7 @@
         out += `<path d="M ${x0 - 22} ${y0 - elH} L ${x0 + 22} ${y0 - elH} Q ${x0 + 6} ${y0} ${x0 + 22} ${y0 + elH} L ${x0 - 22} ${y0 + elH} Q ${x0 - 6} ${y0} ${x0 - 22} ${y0 - elH} Z" fill="var(--glass-fill)" stroke="var(--glass-stroke)" stroke-width="3.2"/>`;
       }
 
-      // Draw Principal Points (P, F, C or O, F1, 2F1, F2, 2F2)
+      // Draw Principal Points
       const pts = [];
       if (opt.isPlane) {
         pts.push({ x: x0, label: 'M' });
@@ -1701,106 +1893,107 @@
       }
       pts.forEach(pt => {
         out += `<circle cx="${pt.x}" cy="${y0}" r="5" fill="#ffd700" stroke="#050916" stroke-width="1.4"/>`;
-        out += `<text x="${pt.x}" y="${y0 + 24}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="900">${pt.label}</text>`;
+        out += `<text x="${pt.x}" y="${y0 + 25}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="900">${pt.label}</text>`;
       });
 
       // CASE 1: PLANE MIRROR EXACT RAY TRACING
       if (opt.isPlane) {
         const objX = x0 - u * pxPerCm;
-        const objHpx = h * pxPerCm * 2.2;
+        const objHpx = h * pxPerCm * 2.15;
         const objTipY = y0 - objHpx;
         const imgX = x0 + u * pxPerCm;
         const imgTipY = objTipY;
 
-        // Ray 1: Normal Incidence (Hits at 90°, retraces path, extends virtually)
         if (showRay1) {
           out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${objTipY}" stroke="#facc15" stroke-width="2.8" marker-end="url(#arr-y)" marker-start="url(#arr-y)"/>`;
-          out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.3" stroke-dasharray="6,5"/>`;
-          // 90-degree square marker
-          out += `<rect x="${x0 - 10}" y="${objTipY}" width="10" height="10" fill="none" stroke="#facc15" stroke-width="1.4"/>`;
+          out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.4" stroke-dasharray="6,5"/>`;
+          out += `<rect x="${x0 - 11}" y="${objTipY}" width="11" height="11" fill="none" stroke="#facc15" stroke-width="1.6"/>`;
         }
 
-        // Ray 2: Oblique Incidence to M (Angle i = Angle r!)
         if (showRay2) {
           out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${y0}" stroke="#00f2fe" stroke-width="2.8" marker-end="url(#arr-c)"/>`;
-          const xEnd = Math.max(40, objX - 60);
+          const xEnd = Math.max(48, objX - 64);
           const yEnd = y0 + (objHpx / (x0 - objX)) * (x0 - xEnd);
           out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${yEnd}" stroke="#00f2fe" stroke-width="2.8" marker-end="url(#arr-c)"/>`;
-          out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.3" stroke-dasharray="6,5"/>`;
+          out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.4" stroke-dasharray="6,5"/>`;
+
+          if (showEye && yEnd < H - 45) {
+            const eyeAng = Math.atan2(y0 - yEnd, x0 - xEnd) * (180 / Math.PI);
+            out += drawObserverEye(xEnd - 18, yEnd + 8, eyeAng);
+          }
 
           if (showAngles) {
-            const rArc = 46;
+            const rArc = Math.min(54, Math.max(28, (x0 - objX) * 0.35));
             const angRad = Math.atan2(objHpx, x0 - objX);
             const ax = x0 - rArc * Math.cos(angRad);
             const ay1 = y0 - rArc * Math.sin(angRad);
             const ay2 = y0 + rArc * Math.sin(angRad);
-            out += `<path d="M ${x0 - rArc} ${y0} A ${rArc} ${rArc} 0 0 1 ${ax} ${ay1}" fill="none" stroke="#ffd700" stroke-width="2"/>`;
-            out += `<path d="M ${x0 - rArc} ${y0} A ${rArc} ${rArc} 0 0 0 ${ax} ${ay2}" fill="none" stroke="#00ffaa" stroke-width="2"/>`;
-            out += `<text x="${x0 - 82}" y="${y0 - 12}" fill="#ffd700" font-size="12" font-weight="900">∠i=${opt.angleDeg.toFixed(0)}°</text>`;
-            out += `<text x="${x0 - 82}" y="${y0 + 22}" fill="#00ffaa" font-size="12" font-weight="900">∠r=${opt.angleDeg.toFixed(0)}°</text>`;
+            out += `<path d="M ${x0 - rArc} ${y0} A ${rArc} ${rArc} 0 0 1 ${ax} ${ay1}" fill="none" stroke="#ffd700" stroke-width="2.2"/>`;
+            out += `<path d="M ${x0 - rArc} ${y0} A ${rArc} ${rArc} 0 0 0 ${ax} ${ay2}" fill="none" stroke="#00ffaa" stroke-width="2.2"/>`;
+            out += drawAngleBadge(x0 - rArc - 38, y0 - 20, `∠i=${opt.angleDeg.toFixed(0)}°`, '#ffd700');
+            out += drawAngleBadge(x0 - rArc - 38, y0 + 24, `∠r=${opt.angleDeg.toFixed(0)}°`, '#00ffaa');
           }
         }
 
-        // Ray 3: Mid-point Oblique Verification Ray
         if (showRay3) {
           const yMid = y0 - objHpx * 0.5;
-          out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yMid}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-p)"/>`;
-          const xEnd = Math.max(40, objX - 40);
+          out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${yMid}" stroke="#f472b6" stroke-width="2.4" marker-end="url(#arr-p)"/>`;
+          const xEnd = Math.max(48, objX - 42);
           const yEnd = yMid + ((objHpx * 0.5) / (x0 - objX)) * (x0 - xEnd);
-          out += `<line class="${animCls}" x1="${x0}" y1="${yMid}" x2="${xEnd}" y2="${yEnd}" stroke="#f472b6" stroke-width="2.3" marker-end="url(#arr-p)"/>`;
-          out += `<line class="${animCls}" x1="${x0}" y1="${yMid}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2" stroke-dasharray="6,5"/>`;
+          out += `<line class="${animCls}" x1="${x0}" y1="${yMid}" x2="${xEnd}" y2="${yEnd}" stroke="#f472b6" stroke-width="2.4" marker-end="url(#arr-p)"/>`;
+          out += `<line class="${animCls}" x1="${x0}" y1="${yMid}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.1" stroke-dasharray="6,5"/>`;
         }
 
         out += drawObjectVisual(objX, y0, objTipY, '#ff4d6d', 'B', 'A', false, true, false);
         out += drawObjectVisual(imgX, y0, imgTipY, '#00ffaa', "B'", "A'", true, false, true);
 
         if (showLabels) {
-          const dY = H - 36;
-          out += `<line x1="${objX}" y1="${dY}" x2="${x0}" y2="${dY}" stroke="#ff4d6d" stroke-width="1.8" stroke-dasharray="4,3"/>`;
-          out += `<text x="${(objX + x0) / 2}" y="${dY - 6}" text-anchor="middle" fill="#ff4d6d" font-size="13" font-weight="900">u = −${u.toFixed(1)} cm</text>`;
-          out += `<line x1="${x0}" y1="${dY}" x2="${imgX}" y2="${dY}" stroke="#00ffaa" stroke-width="1.8" stroke-dasharray="4,3"/>`;
-          out += `<text x="${(x0 + imgX) / 2}" y="${dY - 6}" text-anchor="middle" fill="#00ffaa" font-size="13" font-weight="900">v = +${u.toFixed(1)} cm (સમાન)</text>`;
+          const dY = H - 34;
+          out += `<line x1="${objX}" y1="${dY}" x2="${x0}" y2="${dY}" stroke="#ff4d6d" stroke-width="2" stroke-dasharray="4,3"/>`;
+          out += `<text x="${(objX + x0) / 2}" y="${dY - 6}" text-anchor="middle" fill="#ff4d6d" font-size="13.5" font-weight="900">u = −${u.toFixed(1)} cm</text>`;
+          out += `<line x1="${x0}" y1="${dY}" x2="${imgX}" y2="${dY}" stroke="#00ffaa" stroke-width="2" stroke-dasharray="4,3"/>`;
+          out += `<text x="${(x0 + imgX) / 2}" y="${dY - 6}" text-anchor="middle" fill="#00ffaa" font-size="13.5" font-weight="900">v = +${u.toFixed(1)} cm (સમાન)</text>`;
         }
 
         svg.innerHTML = out;
         state.animateFlag = false;
-        attachDragHandlers(x0, pxPerCm);
+        currentDragMeta = { x0, pxPerCm };
         return;
       }
 
-      // CASE 2: OBJECT AT INFINITY (Curved Mirrors & Lenses)
+      // CASE 2: OBJECT AT INFINITY
       if (isInfinity) {
-        const offsets = [-105, -52, 52, 105];
-        out += `<text x="36" y="72" fill="#ff4d6d" font-size="15" font-weight="900">☀ અનંત અંતરે રહેલી વસ્તુમાંથી આવતાં સમાંતર પ્રકાશકિરણો</text>`;
+        const offsets = [-108, -54, 54, 108];
+        out += `<text x="36" y="70" fill="#ff4d6d" font-size="15" font-weight="900">☀ અનંત અંતરે રહેલી વસ્તુમાંથી આવતાં સમાંતર પ્રકાશકિરણો</text>`;
         offsets.forEach((dy, i) => {
           const yRay = y0 + dy;
           const col = i % 2 === 0 ? '#facc15' : '#00f2fe';
           const mk = i % 2 === 0 ? 'url(#arr-y)' : 'url(#arr-c)';
-          out += `<line class="${animCls}" x1="32" y1="${yRay}" x2="${x0}" y2="${yRay}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
-
+          out += `<line class="${animCls}" x1="30" y1="${yRay}" x2="${x0}" y2="${yRay}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
           if (device === 'concave_mirror') {
             const slope = (y0 - yRay) / ((x0 - fPx) - x0);
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="32" y2="${yRay + slope * (32 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="30" y2="${yRay + slope * (30 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
           } else if (device === 'convex_mirror') {
             const fx = x0 + fPx;
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#b84dff" stroke-width="2.1" stroke-dasharray="6,5"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#b84dff" stroke-width="2.2" stroke-dasharray="6,5"/>`;
             const slope = (yRay - y0) / (x0 - fx);
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="32" y2="${yRay + slope * (32 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="30" y2="${yRay + slope * (30 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
           } else if (device === 'convex_lens') {
             const slope = (y0 - yRay) / ((x0 + fPx) - x0);
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 32}" y2="${yRay + slope * (W - 32 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 30}" y2="${yRay + slope * (W - 30 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
           } else {
             const fx = x0 - fPx;
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#b84dff" stroke-width="2.1" stroke-dasharray="6,5"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${fx}" y2="${y0}" stroke="#b84dff" stroke-width="2.2" stroke-dasharray="6,5"/>`;
             const slope = (yRay - y0) / (x0 - fx);
-            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 32}" y2="${yRay + slope * (W - 32 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
+            out += `<line class="${animCls}" x1="${x0}" y1="${yRay}" x2="${W - 30}" y2="${yRay + slope * (W - 30 - x0)}" stroke="${col}" stroke-width="2.7" marker-end="${mk}"/>`;
           }
         });
         const imgX = (device === 'concave_mirror' || device === 'concave_lens') ? x0 - fPx : x0 + fPx;
-        out += `<circle cx="${imgX}" cy="${y0}" r="9" fill="#00ffaa" stroke="#fff" stroke-width="2.2" filter="url(#glow)"/>`;
+        out += `<circle cx="${imgX}" cy="${y0}" r="9.5" fill="#00ffaa" stroke="#fff" stroke-width="2.2" filter="url(#glow)"/>`;
         out += `<text x="${imgX}" y="${y0 - 18}" text-anchor="middle" fill="#00ffaa" font-size="14" font-weight="900">બિંદુવત પ્રતિબિંબ</text>`;
         svg.innerHTML = out;
         state.animateFlag = false;
+        currentDragMeta = { x0, pxPerCm };
         return;
       }
 
@@ -1815,12 +2008,11 @@
         imgTipY = y0 - opt.h_img * pxPerCm * 1.45;
       }
 
-      // Ray 1: Parallel to Principal Axis
+      // Ray 1: Parallel
       if (showRay1) {
         out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${objTipY}" stroke="#facc15" stroke-width="2.8" marker-end="url(#arr-y)"/>`;
         if (device === 'concave_mirror') {
-          const fx = x0 - fPx;
-          const slope = (y0 - objTipY) / (fx - x0);
+          const slope = (y0 - objTipY) / ((x0 - fPx) - x0);
           const xEnd = isVirtual ? 40 : Math.min(40, imgX - 40);
           out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${xEnd}" y2="${objTipY + slope * (xEnd - x0)}" stroke="#facc15" stroke-width="2.8" marker-end="url(#arr-y)"/>`;
           if (isVirtual) out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.2" stroke-dasharray="6,5"/>`;
@@ -1830,8 +2022,7 @@
           const slope = (objTipY - y0) / (x0 - fx);
           out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="40" y2="${objTipY + slope * (40 - x0)}" stroke="#facc15" stroke-width="2.8" marker-end="url(#arr-y)"/>`;
         } else if (device === 'convex_lens') {
-          const fx = x0 + fPx;
-          const slope = (y0 - objTipY) / (fx - x0);
+          const slope = (y0 - objTipY) / ((x0 + fPx) - x0);
           const xEnd = isVirtual ? W - 40 : Math.max(W - 40, imgX + 40);
           out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${xEnd}" y2="${objTipY + slope * (xEnd - x0)}" stroke="#facc15" stroke-width="2.8" marker-end="url(#arr-y)"/>`;
           if (isVirtual) out += `<line class="${animCls}" x1="${x0}" y1="${objTipY}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.2" stroke-dasharray="6,5"/>`;
@@ -1843,7 +2034,7 @@
         }
       }
 
-// Ray 2: Through Pole P (Exact Reflection) or Optical Center O (Undeviated)
+      // Ray 2: Through Pole P or Optical Center O
       if (showRay2) {
         out += `<line class="${animCls}" x1="${objX}" y1="${objTipY}" x2="${x0}" y2="${y0}" stroke="#00f2fe" stroke-width="2.8" marker-end="url(#arr-c)"/>`;
         if (opt.isMirror) {
@@ -1852,8 +2043,8 @@
           out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${yEnd}" stroke="#00f2fe" stroke-width="2.8" marker-end="url(#arr-c)"/>`;
           if (isVirtual) out += `<line class="${animCls}" x1="${x0}" y1="${y0}" x2="${imgX}" y2="${imgTipY}" stroke="#b84dff" stroke-width="2.2" stroke-dasharray="6,5"/>`;
           if (showAngles) {
-            out += `<text x="${x0 - 66}" y="${y0 - 8}" fill="#ffd700" font-size="11.5" font-weight="900">∠i=${opt.angleDeg.toFixed(0)}°</text>`;
-            out += `<text x="${x0 - 66}" y="${y0 + 18}" fill="#00ffaa" font-size="11.5" font-weight="900">∠r=${opt.angleDeg.toFixed(0)}°</text>`;
+            out += drawAngleBadge(x0 - 64, y0 - 20, `∠i=${opt.angleDeg.toFixed(0)}°`, '#ffd700');
+            out += drawAngleBadge(x0 - 64, y0 + 24, `∠r=${opt.angleDeg.toFixed(0)}°`, '#00ffaa');
           }
         } else {
           const slope = (y0 - objTipY) / (x0 - objX);
@@ -1907,58 +2098,24 @@
         out += drawObjectVisual(imgX, y0, imgTipY, '#00ffaa', "B'", "A'", isVirtual, false, false);
       } else {
         out += `<rect x="34" y="42" width="445" height="36" rx="11" fill="rgba(0,255,170,0.16)" stroke="#00ffaa"/>`;
-        out += `<text x="256" y="65" text-anchor="middle" fill="#00ffaa" font-size="13.5" font-weight="900">🔍 પ્રતિબિંબ ખૂબ દૂર (v = ${fmtSign(opt.v_signed)} cm) અને અત્યંત મોટું રચાય છે</text>`;
+        out += `<text x="256" y="65" text-anchor="middle" fill="#00ffaa" font-size="13.5" font-weight="900">🔍 પ્રતિબિંબ ખૂબ દૂર (v = ${fmtSign(opt.v_signed)} cm) અને અત્યંત મોટું</text>`;
       }
 
-      // Distance Dimension Bars
       if (showLabels) {
         const dY1 = H - 42, dY2 = H - 16;
-        out += `<line x1="${objX}" y1="${dY1}" x2="${x0}" y2="${dY1}" stroke="#ff4d6d" stroke-width="1.7" stroke-dasharray="4,3"/>`;
+        out += `<line x1="${objX}" y1="${dY1}" x2="${x0}" y2="${dY1}" stroke="#ff4d6d" stroke-width="1.8" stroke-dasharray="4,3"/>`;
         out += `<text x="${(objX + x0) / 2}" y="${dY1 - 5}" text-anchor="middle" fill="#ff4d6d" font-size="12.5" font-weight="900">u = −${u.toFixed(1)} cm</text>`;
         if (!opt.atFocus && imgX > 30 && imgX < W - 30) {
-          out += `<line x1="${x0}" y1="${dY2}" x2="${imgX}" y2="${dY2}" stroke="#00ffaa" stroke-width="1.7" stroke-dasharray="4,3"/>`;
+          out += `<line x1="${x0}" y1="${dY2}" x2="${imgX}" y2="${dY2}" stroke="#00ffaa" stroke-width="1.8" stroke-dasharray="4,3"/>`;
           out += `<text x="${(x0 + imgX) / 2}" y="${dY2 - 4}" text-anchor="middle" fill="#00ffaa" font-size="12.5" font-weight="900">v = ${fmtSign(opt.v_signed)} cm</text>`;
         }
       }
 
       svg.innerHTML = out;
       state.animateFlag = false;
-      attachDragHandlers(x0, pxPerCm);
-    }
-        // ===== PART 11/12: DRAG, AUTO-DEMO, PNG EXPORT, MISSIONS & LAB STORE =====
-    let dragging = false;
-
-    function attachDragHandlers(x0, pxPerCm) {
       currentDragMeta = { x0, pxPerCm };
-      const grp = document.getElementById('dragObjGroup');
-      if (!grp) return;
-      const startDrag = (e) => { stopAutoDemo(); dragging = true; e.preventDefault(); };
-      grp.addEventListener('mousedown', startDrag);
-      grp.addEventListener('touchstart', startDrag, { passive: false });
     }
-
-    function handleDragMove(clientX) {
-      if (!dragging) return;
-      const svg = document.getElementById('simSvg');
-      const rect = svg.getBoundingClientRect();
-      const svgX = ((clientX - rect.left) / rect.width) * 1000;
-      let newU = (currentDragMeta.x0 - svgX) / currentDragMeta.pxPerCm;
-      newU = Math.max(5, Math.min(50, Math.round(newU * 2) / 2));
-      if (newU !== state.u) {
-        state.u = newU;
-        state.isInfinity = false;
-        document.getElementById('uSlider').value = newU;
-        updateAll();
-      }
-    }
-
-    window.addEventListener('mousemove', (e) => handleDragMove(e.clientX));
-    window.addEventListener('touchmove', (e) => {
-      if (dragging && e.touches.length) { e.preventDefault(); handleDragMove(e.touches[0].clientX); }
-    }, { passive: false });
-    window.addEventListener('mouseup', () => { dragging = false; });
-    window.addEventListener('touchend', () => { dragging = false; });
-
+        // ===== PART 11/12: AUTO-DEMO (ALL 5 DEVICES), PNG EXPORT, MISSIONS & STORE =====
     function updateAll() {
       const caseInfo = classifyPosition();
       const opt = computeOptics();
@@ -2011,6 +2168,7 @@
       buildDevicePills();
       buildPresetPills();
       updateAll();
+      fitStage(true);
     }
 
     function stepVal(key, delta) {
@@ -2027,19 +2185,32 @@
       if (state.autoDemoTimer) {
         clearInterval(state.autoDemoTimer);
         state.autoDemoTimer = null;
-        document.getElementById('fab-auto-lbl').textContent = 'બંધ';
       }
+      const hudBtn = document.getElementById('hud-auto-btn');
+      if (hudBtn) { hudBtn.textContent = '▶ ઓટો'; hudBtn.classList.remove('running'); }
+      const fabLbl = document.getElementById('fab-auto-lbl');
+      if (fabLbl) fabLbl.textContent = 'બંધ';
     }
 
     function toggleAutoDemo() {
-      if (state.autoDemoTimer) { stopAutoDemo(); showToast('⏹ ઓટો-ડેમો બંધ'); return; }
+      if (state.autoDemoTimer) {
+        stopAutoDemo();
+        showToast('⏹ ઓટો-ડેમો બંધ');
+        return;
+      }
       state.isInfinity = false;
-      document.getElementById('fab-auto-lbl').textContent = 'ચાલુ';
-      showToast('▶ ઓટો-ડેમો ચાલુ — કિરણોનું પરિવર્તન જુઓ!');
+      const hudBtn = document.getElementById('hud-auto-btn');
+      if (hudBtn) { hudBtn.textContent = '⏹ રોકો'; hudBtn.classList.add('running'); }
+      const fabLbl = document.getElementById('fab-auto-lbl');
+      if (fabLbl) fabLbl.textContent = 'ચાલુ';
+      showToast(`▶ ${DEVICES[state.device].name} — લાઇવ ઓટો-ડેમો ચાલુ!`);
+
+      const minU = state.device === 'plane_mirror' ? 7 : 6.5;
+      const maxU = state.device === 'plane_mirror' ? 42 : 46;
       state.autoDemoTimer = setInterval(() => {
         let nextU = state.u + state.autoDir * 0.5;
-        if (nextU <= 7) { nextU = 7; state.autoDir = 1; }
-        if (nextU >= 45) { nextU = 45; state.autoDir = -1; }
+        if (nextU <= minU) { nextU = minU; state.autoDir = 1; }
+        if (nextU >= maxU) { nextU = maxU; state.autoDir = -1; }
         state.u = Math.round(nextU * 2) / 2;
         document.getElementById('uSlider').value = state.u;
         updateAll();
@@ -2083,15 +2254,15 @@
       } catch (e) { showToast('તમે સીધો સ્ક્રીનશોટ લઈ શકો છો'); }
     }
 
-    // ===== INTERACTIVE 20-LEVEL MISSION ENGINE =====
+    // ===== 20-LEVEL MISSION ENGINE =====
     function enterLabMode() {
       closeAllModals();
       state.mode = 'lab';
       document.getElementById('mission-card').classList.remove('active');
       document.getElementById('btn-submit-mission').classList.remove('active');
-      document.getElementById('preset-pills').style.display = 'flex';
       document.getElementById('hud-mode-badge').textContent = '🔬 LAB';
       updateAll();
+      setTimeout(() => fitStage(true), 60);
     }
 
     function startMission(id) {
@@ -2099,6 +2270,7 @@
       const ms = MISSIONS.find(m => m.id === id) || MISSIONS[0];
       closeAllModals();
       closeInfoSheet();
+      toggleSliderDrawer(false, false);
       stopAutoDemo();
 
       state.mode = 'mission';
@@ -2108,7 +2280,6 @@
 
       if (ms.lockDev) {
         selectDevice(ms.dev);
-        // Place object away from answer so student actively drags it
         state.u = ms.dev === 'plane_mirror' ? 40 : 12;
         if (ms.target === 'between_pf' || ms.target === 'between_of1') state.u = 36;
         if (ms.target === 'pl_near') state.u = 38;
@@ -2123,10 +2294,11 @@
       document.getElementById('ms-grade').textContent = ms.gr;
       document.getElementById('ms-prog').textContent = `${ms.id} / ${MISSIONS.length}`;
       document.getElementById('ms-text').textContent = ms.q;
-      document.getElementById('ms-sub').textContent = '👆 વસ્તુ ખસેડો (અથવા ઉપકરણ બદલો) અને નીચે "લોક કરો" દબાવો';
+      document.getElementById('ms-sub').textContent = '👆 વસ્તુ ખસેડો (અથવા ઉપકરણ બદલો) અને "લોક કરો" દબાવો';
       document.getElementById('ms-fill').style.width = Math.round((ms.id / MISSIONS.length) * 100) + '%';
       document.getElementById('hud-mode-badge').textContent = `🎯 Lv ${ms.id}`;
       updateAll();
+      setTimeout(() => fitStage(true), 80);
     }
 
     function submitMissionCheck() {
@@ -2171,7 +2343,7 @@
 
     function continueMission() { startMission(save.unlockedMission); }
 
-    // ===== LAB STORE (THEMES & BENEFITS) =====
+    // ===== LAB STORE =====
     const SHOP_ITEMS = [
       { id:'default', type:'theme', cost:0, icon:'🌌', name:'નિયોન ડાર્ક લેબ થીમ', desc:'ડિફોલ્ટ સાયન્સ લેબ લુક' },
       { id:'light', type:'theme', cost:0, icon:'☀️', name:'ક્લીન પેપર લાઇટ થીમ', desc:'દિવસના અભ્યાસ અને સ્ક્રીનશોટ માટે શ્રેષ્ઠ' },
@@ -2199,7 +2371,6 @@
         if (isEq) btn = `<button class="buy-btn owned">✓ ચાલુ</button>`;
         else if (owned) btn = `<button class="buy-btn owned" onclick="equipTheme('${item.id}')">લાગુ કરો</button>`;
         else if (item.id === 'unlock1' && save.unlockedMission >= MISSIONS.length) btn = `<button class="buy-btn owned">બધા ખુલ્લા</button>`;
-
         const row = document.createElement('div');
         row.className = 'shop-item';
         row.innerHTML = `<div><b>${item.icon} ${item.name}</b><span>${item.desc}</span></div>${btn}`;
@@ -2233,7 +2404,7 @@
       updateHeaderStats();
       openShopModal();
     }
-    // ===== PART 12/12: QUIZ ENGINE, REFERENCE TABLE, FAB & APP INIT =====
+    // ===== PART 12/12: QUIZ, REFERENCE TABLE, FAB & APP INIT =====
     let qIdx = 0, qScore = 0;
 
     function openQuizModal() {
@@ -2306,10 +2477,11 @@
       }
       state.animateFlag = true;
       updateAll();
+      fitStage(true);
       showToast('👁️ લાઇવ કિરણાકૃતિ ખુલી ગઈ! નીચે "સમજ" પર ટચ કરો');
     }
 
-    // ===== REFERENCE TABLE & FORMULA SHEET MODAL =====
+    // ===== REFERENCE TABLE MODAL =====
     let tblDev = 'plane_mirror';
 
     function openTableModal() {
@@ -2345,6 +2517,7 @@
           }
           state.animateFlag = true;
           updateAll();
+          fitStage(true);
         };
         tbody.appendChild(tr);
       });
@@ -2411,7 +2584,7 @@
 
     function openModal(id) {
       toggleFab(false);
-      toggleSliderDrawer(false);
+      toggleSliderDrawer(false, false);
       document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
       if (id === 'modal-home') updateHeaderStats();
       const el = document.getElementById(id);
@@ -2422,18 +2595,25 @@
       document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
     }
 
-    function toggleSliderDrawer(force) {
+    // Automatically shifts diagram UP when slider drawer opens so changes are 100% visible live!
+    function toggleSliderDrawer(force, autoFit = true) {
       const el = document.getElementById('slider-drawer');
+      const btn = document.getElementById('btn-toggle-sliders');
       const willOpen = typeof force === 'boolean' ? force : !el.classList.contains('open');
-      if (willOpen) { closeInfoSheet(); toggleFab(false); }
+      if (willOpen) {
+        document.getElementById('info-sheet').classList.remove('open');
+        toggleFab(false);
+      }
       el.classList.toggle('open', willOpen);
+      if (btn) btn.classList.toggle('active', willOpen);
+      if (autoFit) setTimeout(() => fitStage(true), 60);
     }
 
     function toggleFab(force) {
       const wrap = document.getElementById('fab-wrap');
       const bg = document.getElementById('fab-backdrop');
       const willOpen = typeof force === 'boolean' ? force : !wrap.classList.contains('open');
-      if (willOpen) toggleSliderDrawer(false);
+      if (willOpen) toggleSliderDrawer(false, false);
       wrap.classList.toggle('open', willOpen);
       bg.classList.toggle('open', willOpen);
     }
@@ -2465,13 +2645,13 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadCache();
       applyTheme(save.theme || 'default');
+      initStageGestures();
       FX.init();
 
-      // Bind sliders & checkboxes
       document.getElementById('uSlider').oninput = (e) => { stopAutoDemo(); state.u = parseFloat(e.target.value); state.isInfinity = false; updateAll(); };
       document.getElementById('fSlider').oninput = (e) => { stopAutoDemo(); state.f = parseFloat(e.target.value); updateAll(); };
       document.getElementById('hSlider').oninput = (e) => { stopAutoDemo(); state.h = parseFloat(e.target.value); updateAll(); };
-      ['Ray1', 'Ray2', 'Ray3', 'Labels', 'Sign', 'Angles'].forEach(k => {
+      ['Ray1', 'Ray2', 'Ray3', 'Labels', 'Sign', 'Angles', 'Eye'].forEach(k => {
         document.getElementById('chk' + k).onchange = (e) => { state['show' + k] = e.target.checked; updateAll(); };
       });
 
@@ -2479,6 +2659,8 @@
       buildPresetPills();
       updateHeaderStats();
       updateAll();
+      fitStage(false);
+      window.addEventListener('resize', () => fitStage(false));
     });
   </script>
 </body>
