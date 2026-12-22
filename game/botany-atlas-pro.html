@@ -1,0 +1,3299 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="author" content="Nitesh Jogal - NJ Classes">
+  <title>Botany Atlas PRO - વનસ્પતિનો જાદુગર | NJ Classes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #00ffaa;
+      --accent-2: #00e1ff;
+      --gold: #ffd700;
+      --green: #22ff88;
+      --pink: #ff3b8d;
+      --purple: #b84dff;
+      --bg-main: #04120e;
+      --bg-glow1: rgba(0, 210, 120, 0.24);
+      --bg-glow2: rgba(0, 190, 255, 0.16);
+      --bg-glow3: rgba(255, 200, 50, 0.12);
+      --glass: rgba(7, 24, 20, 0.90);
+      --glass-soft: rgba(9, 30, 25, 0.84);
+      --border: rgba(255, 255, 255, 0.15);
+      --text: #f4fff9;
+      --muted: #9bc4b6;
+      --zoom: 1;
+      --ad-h: 0px;
+    }
+
+    /* Unlockable Theme 1: Golden Blossom (સૂર્યમુખી સુવર્ણ) */
+    body.theme-blossom {
+      --accent: #ffd700;
+      --accent-2: #ff9f43;
+      --bg-main: #120d05;
+      --bg-glow1: rgba(255, 195, 0, 0.24);
+      --bg-glow2: rgba(255, 110, 50, 0.16);
+      --bg-glow3: rgba(0, 230, 140, 0.12);
+      --glass: rgba(28, 20, 9, 0.92);
+      --glass-soft: rgba(34, 24, 11, 0.85);
+      --border: rgba(255, 215, 0, 0.28);
+    }
+
+    /* Unlockable Theme 2: Sakura Petal (ગુલાબી પુષ્પ) */
+    body.theme-sakura {
+      --accent: #ff69b4;
+      --accent-2: #c084fc;
+      --bg-main: #130612;
+      --bg-glow1: rgba(255, 80, 165, 0.25);
+      --bg-glow2: rgba(184, 77, 255, 0.20);
+      --bg-glow3: rgba(0, 255, 170, 0.12);
+      --glass: rgba(28, 10, 28, 0.92);
+      --glass-soft: rgba(34, 12, 34, 0.85);
+      --border: rgba(255, 105, 180, 0.30);
+    }
+
+    /* Unlockable Theme 3: Deep Bio-Lab Cyan */
+    body.theme-biolab {
+      --accent: #00f2fe;
+      --accent-2: #4facfe;
+      --bg-main: #040a18;
+      --bg-glow1: rgba(0, 242, 254, 0.22);
+      --bg-glow2: rgba(79, 172, 254, 0.18);
+      --bg-glow3: rgba(0, 255, 170, 0.14);
+      --glass: rgba(8, 16, 38, 0.92);
+      --glass-soft: rgba(10, 20, 46, 0.85);
+      --border: rgba(0, 242, 254, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    /* 100% STEALTH TOP BANNER AD SLOT (Invisible Until App Calls NJAdBridge) */
+    #ad-banner-slot {
+      display: none !important;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 0;
+      background: #030a08;
+      border-bottom: 1px solid rgba(0, 255, 170, 0.24);
+      z-index: 95;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    body.ad-active #ad-banner-slot {
+      display: flex !important;
+      height: var(--ad-h, 56px);
+    }
+
+    /* 100% STEALTH INTERSTITIAL AD SLOT */
+    #ad-interstitial-slot {
+      display: none !important;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 6, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 120;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body.interstitial-active #ad-interstitial-slot {
+      display: flex !important;
+    }
+    .inter-card {
+      width: 100%; max-width: 440px; max-height: 82dvh;
+      background: #071b16; border: 1.5px solid var(--accent);
+      border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    }
+    .inter-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; background: rgba(255, 255, 255, 0.05);
+      font-size: 0.72rem; color: var(--muted);
+    }
+    #inter-close-btn {
+      border: none; border-radius: 999px; padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.14); color: #fff;
+      font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+    #inter-close-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #inter-body { width: 100%; min-height: 220px; display: flex; align-items: center; justify-content: center; padding: 12px; }
+
+    /* Animated Floating Bio-Pollen / Firefly Background */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw; height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 20%, var(--bg-glow1) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 76%, var(--bg-glow2) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 45%, var(--bg-glow3) 0%, transparent 58%),
+        var(--bg-main);
+    }
+
+    /* Full-Screen Smooth Pan + Pinch-Zoom Botanical Stage */
+    #stage-viewport {
+      position: fixed;
+      top: var(--ad-h, 0px);
+      left: 0; right: 0; bottom: 0;
+      overflow: hidden;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+    }
+    #stage-viewport:active { cursor: grabbing; }
+
+    /* Microscope / Blueprint Vision Filter */
+    body.vis-micro #svg-host svg {
+      filter: contrast(1.16) saturate(1.38) drop-shadow(0 0 10px rgba(0, 255, 170, 0.25));
+    }
+    body.vis-xray #svg-host svg {
+      filter: hue-rotate(155deg) saturate(1.4) contrast(1.18) brightness(1.06);
+    }
+
+    #stage-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .diagram-box { position: relative; display: block; }
+    #svg-host, #svg-host svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+    #pin-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+
+    #fx-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 45;
+    }
+    /* Floating Top HUD */
+    #top-bar {
+      position: fixed;
+      top: calc(var(--ad-h, 0px) + 8px);
+      left: 8px; right: 8px;
+      max-width: 680px; margin: 0 auto;
+      z-index: 20;
+      display: flex; flex-direction: column; gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-strip {
+      pointer-events: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 10px; border-radius: 16px;
+      background: var(--glass); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .hud-brand {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.85rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap; cursor: pointer;
+    }
+
+    .hud-chips { display: flex; align-items: center; gap: 5px; }
+    .hud-chip {
+      padding: 4px 8px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
+      font-size: 0.71rem; font-weight: 800; white-space: nowrap; cursor: pointer; color: var(--text);
+    }
+    .hud-chip.c { color: var(--accent); }
+    .hud-chip.g { color: var(--gold); }
+    .hud-chip.p { color: var(--pink); }
+    .hud-chip.auto-btn { border-color: rgba(0, 255, 170, 0.5); color: var(--green); }
+    .hud-chip.auto-btn.running { background: rgba(255, 59, 141, 0.24); border-color: var(--pink); color: #ff99c8; }
+
+    /* Scrollable 6-View Tabs */
+    .pill-scroll {
+      pointer-events: auto;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+    }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+
+    .view-pill {
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--glass);
+      color: var(--text); font-family: inherit; font-size: 0.73rem; font-weight: 800;
+      white-space: nowrap; cursor: pointer; backdrop-filter: blur(10px);
+      transition: transform 0.14s ease;
+    }
+    .view-pill:active { transform: scale(0.95); }
+    .view-pill.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #04120e; border-color: transparent;
+      box-shadow: 0 0 14px rgba(0, 255, 170, 0.36);
+    }
+
+    /* Mission Prompt Card */
+    #prompt-card {
+      pointer-events: auto; display: none; flex-direction: column; gap: 3px;
+      padding: 9px 12px; border-radius: 16px;
+      background: var(--glass); border: 1.5px solid var(--accent);
+      backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    #prompt-card.active { display: flex; }
+
+    .pm-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.67rem; color: var(--muted); }
+    .pm-tag { padding: 2px 8px; border-radius: 999px; background: rgba(0, 255, 170, 0.16); color: var(--accent); font-weight: 800; }
+    .pm-grade { padding: 2px 8px; border-radius: 999px; background: rgba(255, 215, 0, 0.16); color: var(--gold); font-weight: 800; }
+    #prompt-text { font-size: 0.94rem; font-weight: 900; line-height: 1.3; }
+    #prompt-sub { font-size: 0.71rem; color: var(--gold); }
+    .prog-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold)); transition: width 0.3s ease; }
+
+    /* Interactive Precision Botanical Pins */
+    .bot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(calc(1 / var(--zoom)));
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto; cursor: pointer; z-index: 6;
+    }
+    .pin-ring {
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--p-col, var(--accent)); opacity: 0.7;
+      animation: pinPulse 2.1s infinite ease-out;
+    }
+    .pin-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--p-col, var(--accent)); border: 2.2px solid #fff;
+      box-shadow: 0 0 14px var(--p-col, var(--accent)), 0 0 18px rgba(0, 0, 0, 0.85);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .bot-pin:active .pin-dot { transform: scale(1.32); }
+    .bot-pin.solved .pin-dot { background: var(--green); box-shadow: 0 0 14px var(--green); }
+    .bot-pin.solved .pin-ring { animation: none; opacity: 0.28; border-color: var(--green); }
+    .bot-pin.wrong .pin-dot { background: var(--pink); transform: scale(1.35); box-shadow: 0 0 20px var(--pink); }
+    .bot-pin.hinted { z-index: 12; }
+    .bot-pin.hinted .pin-ring { width: 46px; height: 46px; border-width: 3px; border-color: var(--gold); animation: pinFast 0.75s infinite ease-out; }
+    .bot-pin.hinted .pin-dot { background: var(--gold); }
+    .bot-pin.quiz-focus { z-index: 14; }
+    .bot-pin.quiz-focus .pin-dot { width: 18px; height: 18px; background: var(--gold); box-shadow: 0 0 24px var(--gold); }
+    .bot-pin.quiz-focus .pin-ring { width: 48px; height: 48px; border-width: 3px; border-color: var(--gold); animation: pinFast 0.85s infinite ease-out; }
+
+    .pin-lbl {
+      position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+      background: rgba(4, 18, 14, 0.94); border: 1px solid rgba(0, 255, 170, 0.6);
+      color: #ecfff8; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 800; white-space: nowrap;
+      pointer-events: none; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes pinPulse { 0% { transform: scale(0.65); opacity: 0.85; } 100% { transform: scale(1.55); opacity: 0; } }
+    @keyframes pinFast { 0% { transform: scale(0.55); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+
+    /* Subtle Pan Guidance */
+    #pan-hint {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(5, 22, 18, 0.82); border: 1px solid rgba(0, 255, 170, 0.35);
+      color: var(--accent); font-size: 0.69rem; font-weight: 800;
+      pointer-events: none; z-index: 18; white-space: nowrap; transition: opacity 0.35s ease;
+    }
+    #pan-hint.hide { opacity: 0; }
+
+    /* Bottom Compact Live Dock */
+    #live-dock {
+      position: fixed; left: 10px; right: 74px; bottom: 14px;
+      max-width: 580px; z-index: 24;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .dock-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+      padding: 8px 11px; border-radius: 16px;
+      background: var(--glass); border: 1px solid var(--accent);
+      backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .dock-info { min-width: 0; flex: 1; cursor: pointer; }
+    #dock-tag { font-size: 0.66rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dock-summary { font-size: 0.76rem; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .dock-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .dock-act {
+      padding: 6px 9px; border-radius: 10px; border: none;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #04120e; font-family: inherit; font-size: 0.71rem; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+    }
+    .dock-act.alt { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid var(--border); }
+    .dock-act.alt.active { border-color: var(--gold); color: var(--gold); background: rgba(255, 215, 0, 0.16); }
+    .dock-act.shield.armed { background: rgba(255, 215, 0, 0.26); border-color: var(--gold); color: var(--gold); }
+    .dock-act.submit {
+      width: 100%; padding: 9px 14px; font-size: 0.84rem;
+      background: linear-gradient(90deg, var(--green), var(--accent-2));
+      display: none; box-shadow: 0 6px 20px rgba(0, 255, 170, 0.35);
+    }
+    .dock-act.submit.active { display: block; }
+
+    /* Dynamic Live Lab Controls Drawer (Stomata Sunlight / Pollination / Phototropism Sun) */
+    #lab-drawer {
+      position: fixed; left: 10px; right: 10px; bottom: 76px;
+      max-width: 540px; margin: 0 auto; z-index: 33;
+      background: var(--glass-soft); border: 1px solid var(--accent);
+      border-radius: 18px; padding: 10px 12px;
+      backdrop-filter: blur(14px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+      display: none; flex-direction: column; gap: 8px; animation: popUp 0.18s ease;
+    }
+    #lab-drawer.open { display: flex; }
+
+    .sl-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 800; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .q-chip {
+      padding: 4px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-family: inherit; font-size: 0.69rem; font-weight: 800; cursor: pointer;
+    }
+    .q-chip:active { transform: scale(0.95); }
+
+    /* Single-Click Expandable FAB Menu */
+    #fab-backdrop { position: fixed; inset: 0; background: rgba(2, 10, 8, 0.48); z-index: 28; display: none; }
+    #fab-backdrop.open { display: block; }
+    #fab-wrap {
+      position: fixed; right: 10px; bottom: 14px; z-index: 32;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    #fab-menu {
+      display: none; flex-direction: column; gap: 6px; padding: 11px;
+      border-radius: 20px; background: var(--glass); border: 1px solid var(--accent);
+      backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+      min-width: 220px; animation: popUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #fab-wrap.open #fab-menu { display: flex; }
+    @keyframes popUp { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .fab-zoom-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .fab-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05);
+      color: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .fab-item.center { justify-content: center; padding: 7px 4px; }
+    .fab-item.hi { border-color: rgba(0, 255, 170, 0.45); color: var(--green); }
+    .fab-item.cy { border-color: rgba(0, 225, 255, 0.45); color: var(--accent-2); }
+    .fab-item.go { border-color: rgba(255, 215, 0, 0.45); color: var(--gold); }
+
+    #fab-main {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, #0b3a2c, #041913);
+      color: #fff; font-size: 1.32rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 255, 170, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #fab-wrap.open #fab-main { transform: rotate(45deg); border-color: var(--pink); }
+    /* Deep Slide-Up Botany Info Sheet */
+    #info-sheet {
+      position: fixed;
+      left: 10px; right: 10px; bottom: 10px;
+      max-width: 560px; margin: 0 auto; z-index: 38;
+      background: var(--glass); border: 1.5px solid var(--accent);
+      border-radius: 22px; padding: 14px 15px;
+      backdrop-filter: blur(16px); box-shadow: 0 18px 52px rgba(0, 0, 0, 0.82);
+      transform: translateY(135%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 60dvh; overflow-y: auto;
+    }
+    #info-sheet.open { transform: translateY(0); }
+
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .sheet-title { font-size: 1.08rem; font-weight: 900; color: var(--accent); }
+    .sheet-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .sheet-close {
+      border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; flex-shrink: 0;
+    }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    .info-box {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      border-radius: 12px; padding: 7px 9px; font-size: 0.72rem; line-height: 1.38;
+    }
+    .info-box b { display: block; font-size: 0.63rem; color: var(--gold); margin-bottom: 2px; }
+
+    .eq-box {
+      display: none;
+      background: rgba(255, 215, 0, 0.11); border: 1px solid rgba(255, 215, 0, 0.42);
+      border-radius: 13px; padding: 8px 11px; margin-bottom: 8px;
+      font-size: 0.74rem; line-height: 1.5; text-align: center;
+    }
+    .eq-box.show { display: block; }
+
+    .detail-card {
+      background: rgba(0, 255, 170, 0.08); border: 1px solid rgba(0, 255, 170, 0.28);
+      border-radius: 13px; padding: 8px 10px; font-size: 0.75rem; line-height: 1.48;
+      margin-bottom: 7px; color: #edfff8;
+    }
+    .fact-pill {
+      background: rgba(0, 225, 255, 0.1); border: 1px solid rgba(0, 225, 255, 0.36);
+      border-radius: 12px; padding: 8px 10px; font-size: 0.74rem; line-height: 1.45;
+      color: #ebfbff;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; top: calc(var(--ad-h, 0px) + 126px); left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(5, 20, 16, 0.96); border: 1px solid var(--accent); color: #fff;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 65;
+      white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(2, 10, 8, 0.86);
+      backdrop-filter: blur(10px); z-index: 55;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%; max-width: 470px; max-height: 89dvh; overflow-y: auto;
+      background: var(--glass); border: 1.5px solid var(--accent);
+      border-radius: 24px; padding: 18px 16px; text-align: center;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-title {
+      font-size: 1.44rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { font-size: 0.77rem; color: var(--muted); margin: 4px 0 10px; }
+    .rank-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14); border: 1px solid rgba(255, 215, 0, 0.5);
+      color: var(--gold); font-size: 0.73rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      border-radius: 15px; padding: 10px 6px; margin-bottom: 12px;
+    }
+    .s-lbl { font-size: 0.64rem; color: var(--muted); }
+    .s-val { font-size: 0.96rem; font-weight: 900; margin-top: 2px; }
+    .s-val.c { color: var(--accent); }
+    .s-val.g { color: var(--gold); }
+    .s-val.gr { color: var(--accent-2); }
+
+    .mode-card {
+      width: 100%; text-align: left; padding: 11px 13px; margin-bottom: 8px;
+      border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-family: inherit;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .mode-card.c1 { border-color: rgba(0, 255, 170, 0.55); background: linear-gradient(135deg, rgba(0, 255, 170, 0.18), rgba(6, 30, 24, 0.5)); }
+    .mode-card.c2 { border-color: rgba(0, 225, 255, 0.55); background: linear-gradient(135deg, rgba(0, 225, 255, 0.16), rgba(6, 26, 38, 0.5)); }
+    .mode-card.c3 { border-color: rgba(184, 77, 255, 0.55); background: linear-gradient(135deg, rgba(184, 77, 255, 0.18), rgba(20, 12, 38, 0.5)); }
+    .mode-card.c4 { border-color: rgba(255, 215, 0, 0.55); background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(28, 22, 10, 0.5)); }
+    .mode-card.c5 { border-color: rgba(255, 59, 141, 0.55); background: linear-gradient(135deg, rgba(255, 59, 141, 0.18), rgba(30, 10, 22, 0.5)); }
+    .m-t { font-size: 0.89rem; font-weight: 900; }
+    .m-d { font-size: 0.69rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-primary {
+      width: 100%; padding: 11px 14px; border: none; border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #04120e; font-family: inherit; font-size: 0.89rem; font-weight: 900; cursor: pointer; margin-top: 8px;
+    }
+    .btn-sec {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+
+    .chapter-head { text-align: left; font-size: 0.75rem; font-weight: 900; color: var(--accent); margin: 11px 0 6px; }
+    .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .lvl-card {
+      text-align: left; padding: 9px 10px; border-radius: 14px;
+      border: 1px solid rgba(0, 255, 170, 0.35); background: rgba(255, 255, 255, 0.06);
+      color: #fff; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .lvl-card.locked { opacity: 0.44; }
+    .lvl-card.done { border-color: var(--green); background: rgba(0, 255, 170, 0.11); }
+    .lvl-top { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 900; color: var(--gold); }
+    .lvl-name { font-size: 0.74rem; font-weight: 800; line-height: 1.25; }
+
+    .q-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .q-opt {
+      text-align: left; padding: 10px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: rgba(255, 255, 255, 0.07);
+      color: #fff; font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+    }
+    .q-opt.ok { background: rgba(0, 255, 170, 0.22); border-color: var(--green); }
+    .q-opt.bad { background: rgba(255, 59, 141, 0.22); border-color: var(--pink); }
+
+    .shop-grid { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .shop-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+    }
+    .shop-item b { font-size: 0.82rem; display: block; }
+    .shop-item span { font-size: 0.69rem; color: var(--muted); }
+    .buy-btn {
+      padding: 7px 11px; border-radius: 11px; border: none;
+      background: linear-gradient(90deg, var(--gold), #ff9f43); color: #140c02;
+      font-family: inherit; font-size: 0.74rem; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .buy-btn.owned { background: rgba(0, 255, 170, 0.2); color: var(--green); border: 1px solid var(--green); }
+
+    #atlas-search {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--accent); background: rgba(0, 0, 0, 0.4);
+      color: #fff; font-family: inherit; font-size: 0.82rem; margin: 8px 0; outline: none;
+    }
+    #atlas-list { display: flex; flex-direction: column; gap: 6px; max-height: 44dvh; overflow-y: auto; text-align: left; }
+    .atlas-row {
+      padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .atlas-row b { font-size: 0.82rem; color: var(--accent); display: block; }
+    .atlas-row span { font-size: 0.68rem; color: var(--muted); }
+    .stars-big { font-size: 2rem; letter-spacing: 5px; color: var(--gold); margin: 4px 0; }
+    .nj-credit { font-size: 0.7rem; color: var(--muted); margin-top: 10px; }
+    .nj-credit a { color: var(--accent); font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!-- 100% Stealth App-Controlled Top Banner Ad Slot -->
+  <div id="ad-banner-slot" aria-hidden="true"></div>
+
+  <!-- 100% Stealth App-Controlled Interstitial Ad Slot -->
+  <div id="ad-interstitial-slot" aria-hidden="true">
+    <div class="inter-card">
+      <div class="inter-top">
+        <span>Sponsored</span>
+        <button id="inter-close-btn" onclick="NJAdBridge.hideInterstitial()">✕ બંધ કરો</button>
+      </div>
+      <div id="inter-body"></div>
+    </div>
+  </div>
+
+  <!-- Animated Floating Bio-Pollen / Firefly Background -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Interactive Left-Right / Up-Down Pan & Pinch-Zoom Botanical Stage -->
+  <div id="stage-viewport">
+    <div id="stage-canvas">
+      <div id="diagram-box" class="diagram-box">
+        <div id="svg-host"></div>
+        <div id="pin-layer"></div>
+      </div>
+    </div>
+  </div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Clean Top HUD -->
+  <div id="top-bar">
+    <div class="hud-strip">
+      <div class="hud-brand" onclick="openModal('modal-home')">🌿 વનસ્પતિનો જાદુગર</div>
+      <div class="hud-chips">
+        <button class="hud-chip auto-btn" id="hud-auto-btn" onclick="toggleAutoMotion()">▶ ઓટો</button>
+        <div class="hud-chip c" id="hud-mode-badge" onclick="openLevelModal()">🌱 LAB</div>
+        <div class="hud-chip g" onclick="openShopModal()">🪙 <span id="hud-coins">60</span></div>
+        <div class="hud-chip p" id="hud-hearts">❤️❤️❤️</div>
+      </div>
+    </div>
+
+    <!-- Scrollable 6-Lab Botanical Selector -->
+    <div class="pill-scroll" id="view-pills"></div>
+
+    <!-- Mission Prompt Card -->
+    <div id="prompt-card">
+      <div class="pm-meta">
+        <span id="prompt-tag" class="pm-tag">સંપૂર્ણ વનસ્પતિ</span>
+        <span id="prompt-grade" class="pm-grade">ધો. 5-8</span>
+        <span id="prompt-progress">0 / 6</span>
+      </div>
+      <div id="prompt-text">આકૃતિમાં "પરાગાશય" શોધો</div>
+      <div id="prompt-sub"></div>
+      <div class="prog-track"><div id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Subtle Pan Guidance -->
+  <div id="pan-hint">👆 આંગળીથી ખસેડો • બે આંગળીથી ઝૂમ કરો • કોઈપણ ભાગ પર ટચ કરો</div>
+
+  <!-- Compact Bottom Live Dock -->
+  <div id="live-dock">
+    <button id="btn-submit-sim" class="dock-act submit" onclick="submitSimMission()">✓ આ પ્રયોગ લોક કરો અને ચકાસો</button>
+    <div class="dock-pill">
+      <div class="dock-info" onclick="openInfoSheetIfReady()">
+        <div id="dock-tag">🌱 સંપૂર્ણ વનસ્પતિ (લાઇવ વહન)</div>
+        <div id="dock-summary">કોઈપણ ભાગ પર ટચ કરો — ઊંડી NCERT સમજ ખુલશે!</div>
+      </div>
+      <div class="dock-btns">
+        <button id="btn-shield" class="dock-act alt shield" style="display:none;" onclick="armShield()">🛡️ <span id="shield-cnt">1</span></button>
+        <button id="btn-hint" class="dock-act alt" style="display:none;" onclick="useHint()">💡 <span id="hint-cnt">3</span></button>
+        <button id="btn-lab-ctrl" class="dock-act alt" onclick="toggleLabDrawer()">🎛️ લેબ</button>
+        <button class="dock-act" onclick="openAtlasModal()">📚 એટલાસ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Live Lab Controls Drawer (Stomata / Pollination / Phototropism / Quick Jump) -->
+  <div id="lab-drawer">
+    <div class="sl-head">
+      <span id="drawer-title" style="color:var(--accent);">🎛️ લાઇવ વનસ્પતિ પ્રયોગશાળા</span>
+      <button class="sheet-close" onclick="toggleLabDrawer(false)">✕</button>
+    </div>
+    <div id="drawer-body"></div>
+  </div>
+
+  <!-- Single-Click Expandable FAB Menu -->
+  <div id="fab-backdrop" onclick="toggleFab(false)"></div>
+  <div id="fab-wrap">
+    <div id="fab-menu">
+      <div class="fab-zoom-row">
+        <button class="fab-item center cy" onclick="zoomStage(1.26)">🔍 +</button>
+        <button class="fab-item center cy" onclick="zoomStage(0.79)">🔎 −</button>
+        <button class="fab-item center go" onclick="fitStage(true)">◎ ફિટ</button>
+      </div>
+      <button class="fab-item hi" onclick="fabAction('auto')"><span>✨ ઓટો-એનિમેશન</span><span id="fab-auto-lbl">ચાલુ</span></button>
+      <button class="fab-item cy" onclick="fabAction('vision')"><span>🔬 વિઝન મોડ</span><span id="fab-vis-lbl">નોર્મલ</span></button>
+      <button class="fab-item" onclick="fabAction('labels')"><span>🏷️ નામ લેબલ્સ</span><span id="fab-lbl-txt">ચાલુ</span></button>
+      <button class="fab-item go" onclick="fabAction('shop')"><span>🪙 બોટની સ્ટોર & થીમ</span><span id="fab-coins-lbl">60 🪙</span></button>
+      <button class="fab-item" onclick="fabAction('missions')"><span>🎯 28 ધોરણવાઈઝ મિશન</span><span>▶</span></button>
+      <button class="fab-item" onclick="fabAction('daily')"><span>🔥 દૈનિક મિશન (+50🪙)</span><span>⭐</span></button>
+      <button class="fab-item" onclick="fabAction('quiz')"><span>🧠 20 બોર્ડ IMP ક્વિઝ</span><span>⚡</span></button>
+      <button class="fab-item" onclick="fabAction('atlas')"><span>📚 બોટની એટલાસ (78)</span><span>🔍</span></button>
+      <button class="fab-item" onclick="fabAction('sound')"><span>🔊 સાઉન્ડ</span><span id="fab-sound-lbl">ચાલુ</span></button>
+      <button class="fab-item" onclick="fabAction('home')"><span>🏠 મુખ્ય મેનુ</span><span>↩</span></button>
+    </div>
+    <button id="fab-main" aria-label="ટૂલ્સ" onclick="toggleFab()">⚡</button>
+  </div>
+
+  <!-- Deep Slide-Up Botany Info Sheet -->
+  <div id="info-sheet">
+    <div class="sheet-head">
+      <div>
+        <div id="sheet-title" class="sheet-title">પર્ણરંધ્ર</div>
+        <div id="sheet-sub" class="sheet-sub">Stomata • પર્ણ રચના • ધો. 7-12</div>
+      </div>
+      <button class="sheet-close" onclick="closeInfoSheet()">✕</button>
+    </div>
+    <div id="sheet-grid" class="info-grid"></div>
+    <div id="sheet-eq-box" class="eq-box"></div>
+    <div id="sheet-detail" class="detail-card"></div>
+    <div id="sheet-fact" class="fact-pill"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- HOME MODAL -->
+  <div id="modal-home" class="modal-overlay open">
+    <div class="modal-card">
+      <div class="hero-title">🌿 Botany Atlas PRO</div>
+      <div class="hero-sub">વનસ્પતિનો જાદુગર • 6 પરફેક્ટ આકૃતિઓ • 78 ભાગો • ધો. 5 થી 12</div>
+      <div id="home-rank" class="rank-badge">🏅 પદવી: પ્રકૃતિ પ્રવાસી</div>
+
+      <div class="stat-row">
+        <div><div class="s-lbl">મિશન લેવલ</div><div id="home-lvl" class="s-val c">1 / 28</div></div>
+        <div><div class="s-lbl">સુવર્ણ મુદ્રા</div><div id="home-coins" class="s-val g">60 🪙</div></div>
+        <div><div class="s-lbl">બોટની જ્ઞાન</div><div id="home-mastery" class="s-val gr">0%</div></div>
+      </div>
+
+      <button class="mode-card c1" onclick="enterExploreMode('plant_whole')">
+        <div>
+          <div class="m-t">🌱 ફુલ-સ્ક્રીન બોટની લેબ (6 આકૃતિઓ)</div>
+          <div class="m-d">પુષ્પ • જીવંત પર્ણરંધ્ર • કોષ-હરિતકણ • જલવાહક • પ્રકાશાવર્તન</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c2" onclick="continueMission()">
+        <div>
+          <div class="m-t">🎯 28 ધોરણવાઈઝ મિશન લેવલ્સ</div>
+          <div id="home-next-lbl" class="m-d">ધો. 5-7 → 8-9 → 10 NCERT → 11-12 NEET (લોકલ કેશ સેવ)</div>
+        </div>
+        <span>▶</span>
+      </button>
+
+      <button class="mode-card c5" onclick="startDailyChallenge()">
+        <div>
+          <div class="m-t">🔥 દૈનિક બોટની ચેલેન્જ (+50 🪙)</div>
+          <div id="home-daily-lbl" class="m-d">આજના 5 વનસ્પતિ મિશન પૂરા કરી બોનસ મુદ્રા જીતો</div>
+        </div>
+        <span>⭐</span>
+      </button>
+
+      <button class="mode-card c3" onclick="openQuizModal()">
+        <div>
+          <div class="m-t">🧠 20 NCERT બોર્ડ IMP ક્વિઝ</div>
+          <div class="m-d">દરેક સાચા જવાબે મુદ્રા + એક ક્લિકમાં લાઇવ આકૃતિ જુઓ</div>
+        </div>
+        <span>⚡</span>
+      </button>
+
+      <button class="mode-card c4" onclick="openShopModal()">
+        <div>
+          <div class="m-t">🪙 બોટની સ્ટોર & પ્રીમિયમ લાભ</div>
+          <div class="m-d">મુદ્રા વાપરી થીમ, 🛡️ કવચ, 💡 હિન્ટ અને ⚡ 2x બૂસ્ટર લો</div>
+        </div>
+        <span>🛍️</span>
+      </button>
+
+      <div class="nj-credit">
+        👨‍🏫 Developed by <b>Nitesh Jogal</b> • <a href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener">📲 NJ Classes App</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 28-LEVEL MISSION MAP MODAL -->
+  <div id="modal-levels" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🎯 28 ધોરણવાઈઝ મિશન</div>
+      <div class="hero-sub">ધોરણ 5 થી 12 & NEET — દરેક લેવલ લોકલ કેશમાં સેવ થશે</div>
+      <div id="levels-container"></div>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- BOTANY STORE MODAL -->
+  <div id="modal-shop" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🪙 બોટની સ્ટોર & લાભ</div>
+      <div class="hero-sub">કમાયેલી મુદ્રાથી થીમ્સ અને પ્રીમિયમ પાવર-અપ્સ અનલોક કરો</div>
+      <div class="rank-badge" id="shop-balance">તમારી પાસે: 60 🪙</div>
+      <div id="shop-list" class="shop-grid"></div>
+      <button class="btn-sec" style="border-color:rgba(255,59,141,0.45); color:#ff8cb8;" onclick="confirmResetCache()">🗑️ લોકલ સેવ રીસેટ કરો</button>
+      <button class="btn-primary" onclick="closeAllModals()">બંધ કરો</button>
+    </div>
+  </div>
+
+  <!-- BOTANY ATLAS SEARCH MODAL -->
+  <div id="modal-atlas" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">📚 બોટની એટલાસ (78 ભાગો)</div>
+      <div class="hero-sub">કોઈપણ અંગ પસંદ કરો — આકૃતિ સીધી ત્યાં ઝૂમ થશે</div>
+      <div class="pill-scroll" id="atlas-tabs"></div>
+      <input id="atlas-search" type="text" placeholder="🔍 પરાગાશય, પર્ણરંધ્ર, હરિતકણ, જલવાહક, પાનફૂટી..." oninput="renderAtlasList()">
+      <div id="atlas-list"></div>
+      <button class="btn-sec" onclick="closeAllModals()">🌿 આકૃતિ પર પાછા જાઓ</button>
+    </div>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div id="modal-quiz" class="modal-overlay">
+    <div class="modal-card">
+      <div class="hero-title">🧠 NCERT બોર્ડ IMP ક્વિઝ</div>
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:var(--accent); margin:8px 0;">
+        <span id="q-prog">પ્રશ્ન 1 / 20</span>
+        <span id="q-score">સ્કોર: 0</span>
+      </div>
+      <div id="q-text" style="font-size:0.93rem; font-weight:900; text-align:left; line-height:1.45;"></div>
+      <div id="q-opts" class="q-opts"></div>
+      <div id="q-fb" class="fact-pill" style="display:none; text-align:left; margin-top:10px;"></div>
+      <button id="q-see-btn" class="btn-sec" style="display:none; border-color:var(--gold); color:var(--gold);" onclick="seeQuizTarget()">👁️ આકૃતિમાં લાઇવ જુઓ</button>
+      <button id="q-next-btn" class="btn-primary" style="display:none;" onclick="nextQuiz()">આગળનો પ્રશ્ન ▶</button>
+      <button id="q-restart-btn" class="btn-primary" style="display:none;" onclick="openQuizModal()">🔄 ફરીથી રમો</button>
+      <button class="btn-sec" onclick="closeAllModals()">બંધ કરો</button>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div id="modal-win" class="modal-overlay">
+    <div class="modal-card">
+      <div id="win-stars" class="stars-big">⭐⭐⭐</div>
+      <div id="win-title" class="hero-title">મિશન સફળ!</div>
+      <div id="win-sub" class="hero-sub">તમારી પ્રગતિ લોકલ કેશમાં સેવ થઈ ગઈ છે!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">મળેલી મુદ્રા</div><div id="win-coins" class="s-val g">+45 🪙</div></div>
+        <div><div class="s-lbl">ચોકસાઈ</div><div id="win-acc" class="s-val gr">100%</div></div>
+        <div><div class="s-lbl">XP બોનસ</div><div id="win-xp" class="s-val c">+60</div></div>
+      </div>
+      <button id="btn-next-lvl" class="btn-primary">આગળનું મિશન ▶</button>
+      <button class="btn-sec" onclick="openShopModal()">🛍️ મુદ્રા વાપરો (બોટની સ્ટોર)</button>
+      <button class="btn-sec" onclick="openLevelModal()">🎯 તમામ 28 મિશન</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="modal-over" class="modal-overlay">
+    <div class="modal-card">
+      <div style="font-size:2.3rem;">🥀</div>
+      <div class="hero-title">લાઇફ પૂરી થઈ ગઈ!</div>
+      <div class="hero-sub">બોટની સ્ટોરમાંથી 🛡️ કવચ લઈને ફરી પ્રયાસ કરો!</div>
+      <div class="stat-row">
+        <div><div class="s-lbl">કમાયેલી મુદ્રા</div><div id="over-coins" class="s-val g">+0 🪙</div></div>
+        <div><div class="s-lbl">સાચા જવાબ</div><div id="over-ok" class="s-val gr">0</div></div>
+        <div><div class="s-lbl">બેસ્ટ સ્ટ્રીક</div><div id="over-streak" class="s-val c">0x</div></div>
+      </div>
+      <button id="btn-retry-lvl" class="btn-primary">🔄 ફરીથી પ્રયાસ કરો</button>
+      <button class="btn-sec" onclick="openShopModal()">🛡️ બોટની સ્ટોર ખોલો</button>
+      <button class="btn-sec" onclick="openModal('modal-home')">🏠 મુખ્ય મેનુ</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== PART 5/12: PRECISION BOTANICAL SVG GENERATORS A (PLANT, FLOWER, STOMATA) =====
+    const SVG_VIEWS = {
+      plant_whole:    { w: 760, h: 860, title: '🌱 સંપૂર્ણ વનસ્પતિ' },
+      flower:         { w: 760, h: 740, title: '🌺 પુષ્પનો છેદ (NCERT)' },
+      leaf_stomata:   { w: 840, h: 720, title: '🍃 પર્ણ & જીવંત પર્ણરંધ્ર' },
+      plant_cell:     { w: 840, h: 760, title: '🔬 વનસ્પતિ કોષ & હરિતકણ' },
+      transport_stem: { w: 880, h: 660, title: '💧 જલવાહક-અન્નવાહક & બીજ' },
+      tropism_repro:  { w: 880, h: 660, title: '☀️ પ્રકાશાવર્તન & પ્રજનન' }
+    };
+
+    // 1. COMPLETE FLOWERING PLANT (Shoot System + Root System + Live Xylem/Phloem Flow)
+    function buildWholePlantSVG(flowPhase = 0) {
+      const fUp = (flowPhase * 42) % 300;
+      const fDn = (flowPhase * 34) % 280;
+      return `<svg viewBox="0 0 760 860" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pwSoil" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4d321c"/><stop offset="45%" stop-color="#301d10"/><stop offset="100%" stop-color="#170d07"/>
+          </linearGradient>
+          <linearGradient id="pwStem" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1f7a44"/><stop offset="50%" stop-color="#3cd070"/><stop offset="100%" stop-color="#165e33"/>
+          </linearGradient>
+          <linearGradient id="pwLeaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#44f088"/><stop offset="60%" stop-color="#1aa858"/><stop offset="100%" stop-color="#0d5c30"/>
+          </linearGradient>
+          <radialGradient id="pwFruit" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ff8a75"/><stop offset="65%" stop-color="#e63946"/><stop offset="100%" stop-color="#7a111d"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Clean Botanical Blueprint Frame -->
+        <rect x="16" y="16" width="728" height="828" rx="22" fill="rgba(0,255,170,0.03)" stroke="rgba(0,255,170,0.22)" stroke-width="1.5"/>
+
+        <!-- Soil Horizon (Below Ground = Root System) -->
+        <rect x="26" y="530" width="708" height="304" rx="14" fill="url(#pwSoil)" stroke="#8c5e35" stroke-width="2"/>
+        <line x1="26" y1="530" x2="734" y2="530" stroke="#44f088" stroke-width="4"/>
+        <text x="58" y="514" fill="#44f088" font-size="13" font-weight="900">▲ પ્રરોહતંત્ર (Shoot System — જમીન ઉપર)</text>
+        <text x="58" y="556" fill="#e6b88a" font-size="13" font-weight="900">▼ મૂળતંત્ર (Root System — જમીન નીચે)</text>
+
+        <!-- ROOT SYSTEM (Taproot, Lateral Roots, Root Hairs, Root Cap) -->
+        <!-- Lateral Secondary & Tertiary Roots -->
+        <g fill="none" stroke="#c9935b" stroke-linecap="round">
+          <path d="M 374 585 Q 305 605 242 645 M 310 608 Q 285 655 268 708" stroke-width="9"/>
+          <path d="M 386 600 Q 455 615 524 648 M 456 618 Q 485 668 504 714" stroke-width="9"/>
+          <path d="M 374 665 Q 315 695 270 742 M 386 680 Q 445 712 486 756" stroke-width="7"/>
+          <path d="M 376 735 Q 332 762 308 794 M 384 745 Q 426 774 452 802" stroke-width="5"/>
+        </g>
+        <!-- Microscopic Root Hairs (Water Absorption Filaments) -->
+        <g stroke="#fff2cc" stroke-width="1.8" opacity="0.88">
+          <line x1="482" y1="630" x2="496" y2="614"/><line x1="494" y1="636" x2="512" y2="622"/>
+          <line x1="504" y1="642" x2="522" y2="634"/><line x1="490" y1="644" x2="504" y2="660"/>
+          <line x1="478" y1="640" x2="486" y2="658"/><line x1="258" y1="634" x2="242" y2="622"/>
+          <line x1="252" y1="640" x2="234" y2="638"/><line x1="266" y1="644" x2="254" y2="662"/>
+        </g>
+        <!-- Primary Central Taproot -->
+        <path d="M 362 530 L 398 530 L 389 794 Q 380 812 371 794 Z" fill="#d9a46c" stroke="#7a4c22" stroke-width="2"/>
+        <!-- Protective Root Cap at Tip -->
+        <path d="M 368 788 C 368 818 392 818 392 788 Q 380 798 368 788 Z" fill="#ffd700" stroke="#7a4c22" stroke-width="1.8"/>
+
+        <!-- MAIN STEM WITH XYLEM (BLUE UP) & PHLOEM (GOLD BIDIRECTIONAL) CUTAWAY -->
+        <path d="M 364 530 L 368 186 Q 380 176 392 186 L 396 530 Z" fill="url(#pwStem)" stroke="#9affc2" stroke-width="1.8"/>
+        <!-- Xylem & Phloem Cutaway Channels inside Lower Stem -->
+        <rect x="371" y="250" width="7" height="280" rx="3" fill="rgba(0, 210, 255, 0.35)" stroke="#00e1ff" stroke-width="1.2"/>
+        <rect x="382" y="250" width="7" height="280" rx="3" fill="rgba(255, 215, 0, 0.32)" stroke="#ffd700" stroke-width="1.2"/>
+        <!-- Animated Water Droplets (Xylem UP) & Sucrose Dots (Phloem DOWN) -->
+        <g fill="#00f2fe">
+          <circle cx="374.5" cy="${(525 - fUp).toFixed(1)}" r="3.6"/>
+          <circle cx="374.5" cy="${(525 - ((fUp + 100) % 300)).toFixed(1)}" r="3.6"/>
+          <circle cx="374.5" cy="${(525 - ((fUp + 200) % 300)).toFixed(1)}" r="3.6"/>
+        </g>
+        <g fill="#ffd700">
+          <circle cx="385.5" cy="${(255 + fDn).toFixed(1)}" r="3.4"/>
+          <circle cx="385.5" cy="${(255 + ((fDn + 140) % 280)).toFixed(1)}" r="3.4"/>
+        </g>
+
+        <!-- Nodes (Swollen Stem Joints at y=415 and y=305) -->
+        <ellipse cx="380" cy="415" rx="18" ry="6" fill="#22c55e" stroke="#d4ffe6" stroke-width="1.5"/>
+        <ellipse cx="380" cy="305" rx="16" ry="5.5" fill="#22c55e" stroke="#d4ffe6" stroke-width="1.5"/>
+        <!-- Internode Bracket Indicator -->
+        <path d="M 346 310 L 336 310 L 336 410 L 346 410" fill="none" stroke="#ffd700" stroke-width="1.8"/>
+
+        <!-- Axillary Bud (At Leaf Axil on Right Node) -->
+        <path d="M 392 412 Q 414 398 404 384 Q 390 396 392 412 Z" fill="#a3ff57" stroke="#ffffff" stroke-width="1.4"/>
+        <!-- Lower Right Small Leaf -->
+        <path d="M 394 415 Q 456 426 516 402 Q 464 374 394 415 Z" fill="url(#pwLeaf)" stroke="#b8ffd6" stroke-width="1.5"/>
+
+        <!-- LARGE DETAILED LEAF ON RIGHT (Petiole + Midrib + Reticulate Venation) -->
+        <path d="M 392 304 Q 422 296 446 286" fill="none" stroke="#3cd070" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 442 288 C 478 214 574 196 664 228 C 606 306 516 340 442 288 Z"
+              fill="url(#pwLeaf)" stroke="#b8ffd6" stroke-width="2.2"/>
+        <!-- Midrib & Lateral Veins -->
+        <path d="M 442 288 Q 550 254 654 230" fill="none" stroke="#e2ffec" stroke-width="2.8" stroke-linecap="round"/>
+        <g stroke="#c6ffe0" stroke-width="1.4" opacity="0.85" fill="none">
+          <path d="M 484 274 L 510 236"/><path d="M 526 262 L 558 224"/><path d="M 574 248 L 604 222"/>
+          <path d="M 496 271 L 534 300"/><path d="M 544 257 L 580 284"/><path d="M 588 245 L 616 264"/>
+        </g>
+
+        <!-- LEFT BRANCH WITH APICAL BUD & CUTAWAY FRUIT (SEEDS INSIDE) -->
+        <path d="M 372 224 Q 332 192 308 144" fill="none" stroke="#3cd070" stroke-width="10" stroke-linecap="round"/>
+        <!-- Apical / Terminal Bud at Shoot Tip -->
+        <path d="M 294 146 Q 305 104 318 146 Q 305 156 294 146 Z" fill="#d9ff66" stroke="#ffffff" stroke-width="1.8"/>
+        <path d="M 298 148 Q 272 132 282 118 Q 298 130 304 146 Z" fill="#44f088" stroke="#fff" stroke-width="1.2"/>
+
+        <!-- Fruit Branch & Cutaway Fruit showing Seeds -->
+        <path d="M 368 310 Q 290 296 244 268" fill="none" stroke="#3cd070" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="215" cy="285" r="46" fill="url(#pwFruit)" stroke="#ffd6d9" stroke-width="2.2"/>
+        <ellipse cx="215" cy="288" rx="28" ry="30" fill="#fff0d4" stroke="#ff7a85" stroke-width="1.6"/>
+        <ellipse cx="204" cy="284" rx="5" ry="9" transform="rotate(-15 204 284)" fill="#5c2d12"/>
+        <ellipse cx="226" cy="284" rx="5" ry="9" transform="rotate(15 226 284)" fill="#5c2d12"/>
+        <ellipse cx="215" cy="300" rx="5" ry="8" fill="#5c2d12"/>
+
+        <!-- TOP RIGHT VIBRANT FLOWER -->
+        <path d="M 384 196 Q 422 172 454 148" fill="none" stroke="#3cd070" stroke-width="9" stroke-linecap="round"/>
+        <g transform="translate(470, 135)">
+          <ellipse cx="0" cy="-38" rx="20" ry="34" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="1.6"/>
+          <ellipse cx="36" cy="-12" rx="20" ry="34" transform="rotate(72 36 -12)" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="1.6"/>
+          <ellipse cx="22" cy="31" rx="20" ry="34" transform="rotate(144 22 31)" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="1.6"/>
+          <ellipse cx="-22" cy="31" rx="20" ry="34" transform="rotate(216 -22 31)" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="1.6"/>
+          <ellipse cx="-36" cy="-12" rx="20" ry="34" transform="rotate(288 -36 -12)" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="1.6"/>
+          <circle cx="0" cy="0" r="18" fill="#ffd700" stroke="#fff8cc" stroke-width="2"/>
+        </g>
+      </svg>`;
+    }
+
+    // 2. NCERT LONGITUDINAL SECTION OF BISEXUAL FLOWER (With Live Pollen Tube Growth!)
+    function buildFlowerSVG(pollinationPct = 70) {
+      const tubeEndY = 148 + (pollinationPct / 100) * 336;
+      const fertGlow = pollinationPct >= 95 ? `<circle cx="380" cy="492" r="24" fill="rgba(255,215,0,0.45)" stroke="#ffd700" stroke-width="2.5"/>` : '';
+      return `<svg viewBox="0 0 760 740" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="flPet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff6bb5"/><stop offset="55%" stop-color="#e61c78"/><stop offset="100%" stop-color="#8c0d49"/>
+          </linearGradient>
+          <linearGradient id="flCarp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8ff85"/><stop offset="55%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/>
+          </linearGradient>
+          <radialGradient id="flOv" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8d6"/><stop offset="100%" stop-color="#f5b841"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="16" y="16" width="728" height="708" rx="22" fill="rgba(255,59,141,0.04)" stroke="rgba(255,105,180,0.28)" stroke-width="1.5"/>
+
+        <!-- Live Pollination Status Banner -->
+        <rect x="44" y="30" width="672" height="38" rx="12" fill="rgba(8,22,18,0.86)" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="380" y="54" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="900">
+          ${pollinationPct >= 95 ? '✨ ફલન પૂર્ણ (Fertilization)! નર જન્યુ + અંડકોષ → યુગ્મનજ (બીજ)' : `🌺 પરાગનલિકા વૃદ્ધિ: ${Math.round(pollinationPct)}% (પરાગાસન → અંડક તરફ)`}
+        </text>
+
+        <!-- Vibrant Corolla Petals (Left, Right & Back) -->
+        <path d="M 332 560 C 168 518 82 356 122 188 C 166 138 264 176 322 330 L 348 552 Z" fill="url(#flPet)" stroke="#ffd4e8" stroke-width="2.2"/>
+        <path d="M 428 560 C 592 518 678 356 638 188 C 594 138 496 176 438 330 L 412 552 Z" fill="url(#flPet)" stroke="#ffd4e8" stroke-width="2.2"/>
+        <path d="M 272 280 C 266 136 334 78 380 82 C 426 78 494 136 488 280 L 420 510 L 340 510 Z" fill="url(#flPet)" opacity="0.52" stroke="#ffc2e0" stroke-width="1.5"/>
+
+        <!-- Pedicel (Flower Stalk) & Swollen Thalamus (Receptacle) -->
+        <rect x="364" y="612" width="32" height="96" rx="8" fill="#1e8449" stroke="#9affc2" stroke-width="2"/>
+        <path d="M 314 562 Q 380 546 446 562 C 436 608 408 622 380 622 C 352 622 324 608 314 562 Z" fill="#27ae60" stroke="#b8ffd6" stroke-width="2"/>
+
+        <!-- Calyx / Sepals (Green Protective Leaves) -->
+        <path d="M 326 572 C 254 576 218 544 206 502 C 256 518 294 532 334 556 Z" fill="#16a34a" stroke="#bbf7d0" stroke-width="2"/>
+        <path d="M 434 572 C 506 576 542 544 554 502 C 504 518 466 532 426 556 Z" fill="#16a34a" stroke="#bbf7d0" stroke-width="2"/>
+
+        <!-- Nectaries (Golden Nectar Glands at Base) -->
+        <circle cx="316" cy="545" r="9" fill="#ffd700" stroke="#fff6b8" stroke-width="1.5"/>
+        <circle cx="444" cy="545" r="9" fill="#ffd700" stroke="#fff6b8" stroke-width="1.5"/>
+
+        <!-- ANDROECIUM: STAMENS (Filaments + Bilobed Anthers + Pollen Grains) -->
+        <!-- Left & Right Long Stamens -->
+        <path d="M 324 552 C 266 472 222 356 226 226" fill="none" stroke="#fef08a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 436 552 C 494 472 538 356 534 226" fill="none" stroke="#fef08a" stroke-width="8" stroke-linecap="round"/>
+        <!-- Inner Pair Stamens -->
+        <path d="M 340 548 C 304 468 278 364 282 268" fill="none" stroke="#fde047" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M 420 548 C 456 468 482 364 478 268" fill="none" stroke="#fde047" stroke-width="6.5" stroke-linecap="round"/>
+
+        <!-- Bilobed Anthers -->
+        <g fill="#f59e0b" stroke="#fff6b8" stroke-width="2">
+          <ellipse cx="216" cy="214" rx="14" ry="24"/><ellipse cx="234" cy="214" rx="14" ry="24"/>
+          <ellipse cx="526" cy="214" rx="14" ry="24"/><ellipse cx="544" cy="214" rx="14" ry="24"/>
+          <ellipse cx="274" cy="262" rx="11" ry="19"/><ellipse cx="288" cy="262" rx="11" ry="19"/>
+          <ellipse cx="472" cy="262" rx="11" ry="19"/><ellipse cx="486" cy="262" rx="11" ry="19"/>
+        </g>
+
+        <!-- Floating Pollen Grains (Pollination Arc from Anther to Stigma) -->
+        <path d="M 526 188 Q 462 114 396 130" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 5"/>
+        <g fill="#ffe047" stroke="#b45309" stroke-width="1.2">
+          <circle cx="496" cy="162" r="6"/><circle cx="472" cy="146" r="6.5"/><circle cx="436" cy="132" r="6"/>
+          <circle cx="380" cy="126" r="7" stroke="#fff" stroke-width="1.6"/>
+        </g>
+
+        <!-- GYNOECIUM / PISTIL (Central Cutaway: Stigma -> Style -> Ovary -> Ovule -> Egg Cell) -->
+        <path d="M 340 132 C 340 112 420 112 420 132 C 420 154 398 160 396 178 L 398 378
+                 C 456 406 468 508 424 556 L 336 556 C 292 508 304 406 362 378 L 364 178
+                 C 362 160 340 154 340 132 Z"
+              fill="url(#flCarp)" stroke="#e4ffec" stroke-width="2.4"/>
+
+        <!-- Inner Ovary Cavity Cutaway -->
+        <ellipse cx="380" cy="472" rx="56" ry="68" fill="#0d3b20" stroke="#a3ff57" stroke-width="2"/>
+        <!-- Ovule (Megasporangium / Future Seed) inside Ovary -->
+        <ellipse cx="380" cy="472" rx="34" ry="44" fill="url(#flOv)" stroke="#fff" stroke-width="2"/>
+        <!-- Embryo Sac & Female Egg Cell (Nucleus) -->
+        <ellipse cx="380" cy="474" rx="20" ry="28" fill="#ffe699" stroke="#d97706" stroke-width="1.5"/>
+        ${fertGlow}
+        <circle cx="380" cy="492" r="9" fill="#ff2a85" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="380" cy="466" r="5" fill="#00e1ff"/><circle cx="372" cy="452" r="3.5" fill="#7c3aed"/><circle cx="388" cy="452" r="3.5" fill="#7c3aed"/>
+
+        <!-- Live Growing Pollen Tube from Stigma down Style to Ovule -->
+        <path d="M 380 134 L 380 ${tubeEndY.toFixed(1)}" fill="none" stroke="#ffd700" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="380" cy="${tubeEndY.toFixed(1)}" r="5" fill="#ffffff" stroke="#ff2a85" stroke-width="2"/>
+      </svg>`;
+    }
+
+    // 3. NCERT LEAF CROSS-SECTION + LIVE INTERACTIVE STOMATA (Open/Close with Sunlight!)
+    function buildStomataSVG(sunPct = 80) {
+      const openF = Math.max(0, Math.min(1, sunPct / 100));
+      const poreRx = 2 + openF * 28; // Opens from 2px (closed) to 30px (wide open)!
+      const guardShift = openF * 20;
+      const statusTxt = openF >= 0.65
+        ? '☀️ પૂર્ણ સૂર્યપ્રકાશ — રક્ષક કોષો ફૂલ્યા • પર્ણરંધ્ર ખુલ્લું (પ્રકાશસંશ્લેષણ ઝડપી!)'
+        : (openF <= 0.2 ? '🌙 અંધારું / પાણીની અછત — રક્ષક કોષો ઢીલા • પર્ણરંધ્ર બંધ (બાષ્પોત્સર્જન અટક્યું)' : '⛅ મધ્યમ પ્રકાશ — પર્ણરંધ્ર અંશતઃ ખુલ્લું');
+
+      // Generate Palisade & Spongy cells cleanly
+      let palisade = '';
+      for (let i = 0; i < 14; i++) {
+        if (i >= 6 && i <= 7) continue; // Space for Vascular Bundle
+        const x = 44 + i * 54;
+        palisade += `<rect x="${x}" y="102" width="46" height="86" rx="10" fill="#18a854" stroke="#9affc2" stroke-width="1.5"/>
+          <circle cx="${x + 14}" cy="126" r="5" fill="#00ff88"/><circle cx="${x + 32}" cy="148" r="5" fill="#00ff88"/><circle cx="${x + 16}" cy="168" r="5" fill="#00ff88"/>`;
+      }
+
+      return `<svg viewBox="0 0 840 720" xmlns="http://www.w3.org/2000/svg">
+        <!-- TOP PANEL: LEAF CROSS SECTION (T.S. OF LEAF) -->
+        <rect x="16" y="16" width="808" height="346" rx="20" fill="rgba(0,255,170,0.04)" stroke="rgba(0,255,170,0.32)" stroke-width="1.6"/>
+        <text x="420" y="42" text-anchor="middle" fill="#00ffaa" font-size="15.5" font-weight="900">🍃 પર્ણનો આડો છેદ (Leaf Cross-Section — NCERT)</text>
+
+        <!-- Upper Waxy Cuticle -->
+        <rect x="36" y="58" width="768" height="14" rx="6" fill="#ffd700" opacity="0.82"/>
+        <!-- Upper Epidermis -->
+        <rect x="36" y="72" width="768" height="28" rx="4" fill="#6ee7b7" stroke="#065f46" stroke-width="1.6"/>
+        <!-- Mesophyll Air Chamber Background -->
+        <rect x="36" y="100" width="768" height="204" fill="#072219"/>
+        <!-- Palisade Parenchyma Row -->
+        ${palisade}
+
+        <!-- Spongy Parenchyma Cells (Loosely Arranged with Air Spaces) -->
+        <g fill="#22c55e" stroke="#bbf7d0" stroke-width="1.6">
+          <circle cx="88" cy="230" r="24"/><circle cx="164" cy="252" r="26"/><circle cx="242" cy="226" r="22"/>
+          <circle cx="332" cy="264" r="24"/><circle cx="510" cy="260" r="25"/><circle cx="590" cy="230" r="26"/>
+          <circle cx="672" cy="256" r="24"/><circle cx="748" cy="228" r="25"/>
+        </g>
+
+        <!-- Central Vascular Bundle (Midrib Vein: Xylem Top Blue, Phloem Bottom Gold) -->
+        <circle cx="420" cy="196" r="56" fill="#12382b" stroke="#ffd700" stroke-width="3"/>
+        <g fill="#00e1ff" stroke="#fff" stroke-width="1.2">
+          <circle cx="404" cy="176" r="10"/><circle cx="424" cy="172" r="11"/><circle cx="442" cy="182" r="9"/>
+        </g>
+        <g fill="#ffd700" stroke="#5c3a0a" stroke-width="1.2">
+          <circle cx="404" cy="214" r="8"/><circle cx="420" cy="222" r="9"/><circle cx="438" cy="214" r="8"/>
+        </g>
+
+        <!-- Lower Epidermis with Mini Stoma Opening -->
+        <rect x="36" y="304" width="346" height="28" rx="4" fill="#6ee7b7" stroke="#065f46" stroke-width="1.6"/>
+        <rect x="458" y="304" width="346" height="28" rx="4" fill="#6ee7b7" stroke="#065f46" stroke-width="1.6"/>
+        <ellipse cx="394" cy="318" rx="14" ry="12" fill="#00ffaa" stroke="#fff" stroke-width="1.5"/>
+        <ellipse cx="446" cy="318" rx="14" ry="12" fill="#00ffaa" stroke="#fff" stroke-width="1.5"/>
+
+        <!-- BOTTOM PANEL: LIVE INTERACTIVE STOMATA (Opens & Closes with Sunlight Slider!) -->
+        <rect x="16" y="378" width="808" height="326" rx="20" fill="rgba(0,225,255,0.04)" stroke="rgba(0,225,255,0.34)" stroke-width="1.6"/>
+        <text x="420" y="408" text-anchor="middle" fill="#ffd700" font-size="14.5" font-weight="900">${statusTxt}</text>
+
+        <!-- Surrounding Subsidiary Epidermal Cells -->
+        <g fill="#123d30" stroke="#4ade80" stroke-width="2" opacity="0.82">
+          <ellipse cx="264" cy="545" rx="76" ry="96"/>
+          <ellipse cx="576" cy="545" rx="76" ry="96"/>
+        </g>
+
+        <!-- Central Stomatal Pore Opening -->
+        <ellipse cx="420" cy="545" rx="${poreRx.toFixed(1)}" ry="74" fill="#030a08" stroke="#ffd700" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <!-- Left & Right Kidney-Shaped Guard Cells (Dynamically Bow Outward!) -->
+        <path d="M 420 456 C ${(332 - guardShift).toFixed(1)} 456 ${(306 - guardShift).toFixed(1)} 634 420 634
+                 C ${(416 - poreRx).toFixed(1)} 602 ${(416 - poreRx).toFixed(1)} 488 420 456 Z"
+              fill="#19c36a" stroke="#e4ffec" stroke-width="3"/>
+        <path d="M 420 456 C ${(508 + guardShift).toFixed(1)} 456 ${(534 + guardShift).toFixed(1)} 634 420 634
+                 C ${(424 + poreRx).toFixed(1)} 602 ${(424 + poreRx).toFixed(1)} 488 420 456 Z"
+              fill="#19c36a" stroke="#e4ffec" stroke-width="3"/>
+
+             <!-- Guard Cell Nuclei & Green Chloroplasts -->
+        <g fill="#00ff88" stroke="#064e3b" stroke-width="1.2">
+          <circle cx="${(366 - guardShift * 0.7).toFixed(1)}" cy="496" r="8"/><circle cx="${(352 - guardShift * 0.8).toFixed(1)}" cy="545" r="10" fill="#ffd700"/>
+          <circle cx="${(366 - guardShift * 0.7).toFixed(1)}" cy="594" r="8"/>
+          <circle cx="${(474 + guardShift * 0.7).toFixed(1)}" cy="496" r="8"/><circle cx="${(488 + guardShift * 0.8).toFixed(1)}" cy="545" r="10" fill="#ffd700"/>
+          <circle cx="${(474 + guardShift * 0.7).toFixed(1)}" cy="594" r="8"/>
+        </g>
+
+        <!-- Dynamic Gas Exchange Arrows (Visible when Stomata is Open!) -->
+        <g opacity="${Math.max(0.12, openF).toFixed(2)}">
+          <path d="M 105 516 H 196 M 182 506 L 198 516 L 182 526" fill="none" stroke="#ffd700" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="148" y="498" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="900">CO₂ અંદર →</text>
+
+          <path d="M 642 516 H 736 M 722 506 L 738 516 L 722 526" fill="none" stroke="#00ffaa" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="690" y="498" text-anchor="middle" fill="#00ffaa" font-size="13" font-weight="900">O₂ બહાર →</text>
+
+          <path d="M 642 586 H 736 M 722 576 L 738 586 L 722 596" fill="none" stroke="#00e1ff" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="690" y="570" text-anchor="middle" fill="#00e1ff" font-size="13" font-weight="900">H₂O બાષ્પ →</text>
+        </g>
+      </svg>`;
+    }
+        // ===== PART 6/12: PRECISION BOTANICAL SVG GENERATORS B (CELL, TRANSPORT/SEED, TROPISM) =====
+    // 4. NCERT HEXAGONAL PLANT CELL + ZOOMED CHLOROPLAST CUTAWAY
+    function buildPlantCellSVG() {
+      return `<svg viewBox="0 0 840 760" xmlns="http://www.w3.org/2000/svg">
+        <!-- TOP PANEL: HEXAGONAL PLANT CELL -->
+        <rect x="16" y="14" width="808" height="446" rx="22" fill="rgba(0,255,170,0.03)" stroke="rgba(0,255,170,0.28)" stroke-width="1.5"/>
+        <text x="420" y="42" text-anchor="middle" fill="#00ffaa" font-size="15.5" font-weight="900">🔬 વનસ્પતિ કોષની રચના (Plant Cell — NCERT)</text>
+
+        <!-- Rigid Outer Cellulose Cell Wall (Hexagonal) -->
+        <polygon points="184,66 656,66 742,246 656,432 184,432 98,246" fill="#0d4f32" stroke="#4ade80" stroke-width="11" stroke-linejoin="round"/>
+        <!-- Inner Flexible Plasma Membrane -->
+        <polygon points="196,82 644,82 722,246 644,416 196,416 118,246" fill="#102b24" stroke="#ffd700" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Plasmodesmata Channels Piercing Cell Wall -->
+        <g stroke="#00f2fe" stroke-width="4.5">
+          <line x1="686" y1="156" x2="708" y2="146"/><line x1="704" y1="194" x2="726" y2="184"/>
+          <line x1="126" y1="312" x2="148" y2="302"/>
+        </g>
+
+        <!-- LARGE CENTRAL VACUOLE (Takes 60% of Plant Cell, pushing Nucleus to the side!) -->
+        <path d="M 380 144 C 460 108 648 118 672 222 C 690 318 608 386 490 374 C 392 364 352 296 364 216 Z"
+              fill="rgba(0, 210, 255, 0.28)" stroke="#6beeff" stroke-width="3.2"/>
+        <text x="520" y="256" text-anchor="middle" fill="#b8f6ff" font-size="15" font-weight="900">મોટી કેન્દ્રીય રસધાની (Vacuole)</text>
+
+        <!-- Endoplasmic Reticulum Ribbons around Nucleus -->
+        <path d="M 192 178 Q 168 232 200 288 Q 238 326 306 312 M 176 194 Q 152 246 188 302"
+              fill="none" stroke="#4facfe" stroke-width="9" stroke-linecap="round"/>
+
+        <!-- Side-Pushed Nucleus & Nucleolus -->
+        <circle cx="268" cy="212" r="56" fill="#7c3aed" stroke="#e9d5ff" stroke-width="3.5" stroke-dasharray="14 4"/>
+        <circle cx="282" cy="206" r="19" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="2"/>
+
+        <!-- Green Chloroplasts inside Cytoplasm -->
+        <g transform="translate(385, 118) rotate(-8)">
+          <ellipse cx="0" cy="0" rx="34" ry="18" fill="#16a34a" stroke="#a3ff57" stroke-width="2.2"/>
+          <rect x="-18" y="-9" width="10" height="18" rx="3" fill="#4ade80"/><rect x="-2" y="-10" width="10" height="20" rx="3" fill="#4ade80"/><rect x="14" y="-8" width="10" height="16" rx="3" fill="#4ade80"/>
+        </g>
+        <g transform="translate(612, 378) rotate(-22)">
+          <ellipse cx="0" cy="0" rx="30" ry="15" fill="#16a34a" stroke="#a3ff57" stroke-width="2"/>
+        </g>
+
+        <!-- Mitochondria (Powerhouse) -->
+        <g transform="translate(315, 355) rotate(14)">
+          <ellipse cx="0" cy="0" rx="38" ry="19" fill="#ff6b35" stroke="#ffd9c4" stroke-width="2"/>
+          <path d="M -26 0 Q -16 -10 -8 0 Q 0 10 8 0 Q 16 -10 26 0" fill="none" stroke="#fff3b0" stroke-width="2.6"/>
+        </g>
+
+        <!-- Golgi Apparatus (Dictyosome) -->
+        <g fill="none" stroke="#ffd700" stroke-width="6.5" stroke-linecap="round">
+          <path d="M 410 384 Q 445 372 480 386"/><path d="M 416 398 Q 445 388 474 400"/><path d="M 424 410 Q 445 402 466 412"/>
+        </g>
+
+        <!-- BOTTOM PANEL: ZOOMED CHLOROPLAST CUTAWAY (Grana, Thylakoids, Stroma, Lamellae) -->
+        <rect x="16" y="474" width="808" height="270" rx="22" fill="rgba(0,225,255,0.04)" stroke="rgba(0,225,255,0.34)" stroke-width="1.6"/>
+        <text x="420" y="502" text-anchor="middle" fill="#ffd700" font-size="15.5" font-weight="900">🌿 હરિતકણની સૂક્ષ્મ રચના (Chloroplast — પ્રકાશસંશ્લેષણનું રસોડું)</text>
+
+        <!-- Outer & Inner Chloroplast Membranes -->
+        <ellipse cx="420" cy="618" rx="316" ry="102" fill="#0d4f32" stroke="#4ade80" stroke-width="6"/>
+        <ellipse cx="420" cy="618" rx="298" ry="88" fill="#133d2c" stroke="#a3ff57" stroke-width="2.5"/>
+
+        <!-- Stroma Lamellae Bridges -->
+        <path d="M 250 612 H 604 M 266 636 H 588 M 280 588 H 566" stroke="#86efac" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Stacked Coin-Like Thylakoids forming Grana (3 Tall Stacks) -->
+        <g fill="#22c55e" stroke="#e4ffec" stroke-width="1.6">
+          <!-- Granum 1 -->
+          <rect x="218" y="576" width="64" height="14" rx="7"/><rect x="218" y="592" width="64" height="14" rx="7"/>
+          <rect x="218" y="608" width="64" height="14" rx="7"/><rect x="218" y="624" width="64" height="14" rx="7"/>
+          <rect x="218" y="640" width="64" height="14" rx="7"/>
+          <!-- Granum 2 -->
+          <rect x="308" y="566" width="64" height="14" rx="7"/><rect x="308" y="582" width="64" height="14" rx="7"/>
+          <rect x="308" y="598" width="64" height="14" rx="7"/><rect x="308" y="614" width="64" height="14" rx="7"/>
+          <rect x="308" y="630" width="64" height="14" rx="7"/><rect x="308" y="646" width="64" height="14" rx="7"/>
+          <!-- Granum 3 -->
+          <rect x="556" y="574" width="64" height="14" rx="7"/><rect x="556" y="590" width="64" height="14" rx="7"/>
+          <rect x="556" y="606" width="64" height="14" rx="7"/><rect x="556" y="622" width="64" height="14" rx="7"/>
+          <rect x="556" y="638" width="64" height="14" rx="7"/>
+        </g>
+        <!-- Circular Chloroplast DNA & Starch Granule inside Stroma -->
+        <circle cx="486" cy="566" r="14" fill="none" stroke="#ffd700" stroke-width="2.6" stroke-dasharray="6 3"/>
+        <ellipse cx="525" cy="656" rx="22" ry="12" fill="#fef08a" opacity="0.85"/>
+      </svg>`;
+    }
+
+    // 5. XYLEM vs PHLOEM VASCULAR TRANSPORT + DICOT SEED ANATOMY & GERMINATION
+    function buildTransportSeedSVG(flowPhase = 0) {
+      const wUp = (flowPhase * 45) % 280;
+      const fUp = (flowPhase * 32) % 260;
+      const fDn = (flowPhase * 38) % 260;
+      return `<svg viewBox="0 0 880 660" xmlns="http://www.w3.org/2000/svg">
+        <!-- LEFT PANEL: XYLEM & PHLOEM VASCULAR TISSUES -->
+        <rect x="16" y="16" width="414" height="628" rx="22" fill="rgba(0,225,255,0.04)" stroke="rgba(0,225,255,0.34)" stroke-width="1.6"/>
+        <text x="223" y="46" text-anchor="middle" fill="#00e1ff" font-size="15.5" font-weight="900">💧 જલવાહક (Xylem) vs અન્નવાહક (Phloem)</text>
+
+        <!-- XYLEM VESSEL (Left Column — Unidirectional Water UP, Thick Lignin Rings) -->
+        <rect x="78" y="92" width="80" height="364" rx="10" fill="#0a2e47" stroke="#00e1ff" stroke-width="4.5"/>
+        <path d="M 78 140 Q 118 152 158 140 M 78 210 Q 118 222 158 210 M 78 280 Q 118 292 158 280 M 78 350 Q 118 362 158 350 M 78 410 Q 118 422 158 410"
+              fill="none" stroke="#a8f6ff" stroke-width="3" opacity="0.7"/>
+        <!-- Upward Water Flow Arrows -->
+        <g fill="#00f2fe">
+          <circle cx="118" cy="${(435 - wUp).toFixed(1)}" r="7"/><circle cx="118" cy="${(435 - ((wUp + 140) % 280)).toFixed(1)}" r="7"/>
+        </g>
+        <text x="118" y="80" text-anchor="middle" fill="#00f2fe" font-size="12.5" font-weight="900">▲ પાણી &amp; ક્ષાર (એકમાર્ગી)</text>
+
+        <!-- PHLOEM SIEVE TUBE + COMPANION CELLS (Right Column — Bidirectional Food!) -->
+        <rect x="262" y="92" width="78" height="364" rx="10" fill="#38280b" stroke="#ffd700" stroke-width="3.5"/>
+        <!-- Perforated Sieve Plates -->
+        <line x1="262" y1="210" x2="340" y2="210" stroke="#ffd700" stroke-width="6" stroke-dasharray="8 6"/>
+        <line x1="262" y1="340" x2="340" y2="340" stroke="#ffd700" stroke-width="6" stroke-dasharray="8 6"/>
+        <!-- Companion Cells Attached to Sieve Tube -->
+        <rect x="344" y="96" width="44" height="110" rx="8" fill="#186e46" stroke="#a3ff57" stroke-width="2"/>
+        <circle cx="366" cy="150" r="10" fill="#ffd700"/>
+        <rect x="344" y="214" width="44" height="122" rx="8" fill="#186e46" stroke="#a3ff57" stroke-width="2"/>
+        <circle cx="366" cy="274" r="10" fill="#ffd700"/>
+        <rect x="344" y="344" width="44" height="110" rx="8" fill="#186e46" stroke="#a3ff57" stroke-width="2"/>
+        <circle cx="366" cy="398" r="10" fill="#ffd700"/>
+        <!-- Bidirectional Sucrose Flow Dots -->
+        <circle cx="288" cy="${(425 - fUp).toFixed(1)}" r="6" fill="#00ffaa"/>
+        <circle cx="316" cy="${(115 + fDn).toFixed(1)}" r="6" fill="#ffd700"/>
+        <text x="312" y="80" text-anchor="middle" fill="#ffd700" font-size="12.5" font-weight="900">▲▼ ખોરાક (દ્વિમાર્ગી)</text>
+
+        <!-- Stem Cross Section Ring (Bottom Left) -->
+        <circle cx="220" cy="560" r="64" fill="#123d2c" stroke="#4ade80" stroke-width="4"/>
+        <circle cx="220" cy="560" r="42" fill="none" stroke="#ffd700" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <g>
+          <circle cx="220" cy="518" r="9" fill="#ffd700"/><circle cx="220" cy="532" r="7" fill="#00e1ff"/>
+          <circle cx="262" cy="560" r="9" fill="#ffd700"/><circle cx="248" cy="560" r="7" fill="#00e1ff"/>
+          <circle cx="220" cy="602" r="9" fill="#ffd700"/><circle cx="220" cy="588" r="7" fill="#00e1ff"/>
+          <circle cx="178" cy="560" r="9" fill="#ffd700"/><circle cx="192" cy="560" r="7" fill="#00e1ff"/>
+        </g>
+
+        <!-- RIGHT PANEL: DICOT BEAN SEED CUTAWAY & GERMINATION -->
+        <rect x="448" y="16" width="416" height="628" rx="22" fill="rgba(255,215,0,0.04)" stroke="rgba(255,215,0,0.34)" stroke-width="1.6"/>
+        <text x="656" y="46" text-anchor="middle" fill="#ffd700" font-size="15.5" font-weight="900">🫘 દ્વિદળી બીજની રચના &amp; અંકુરણ (NCERT)</text>
+
+        <!-- Kidney-Shaped Bean Seed Cutaway (Top Right) -->
+        <path d="M 556 124 C 660 66 814 114 812 232 C 810 344 656 382 558 318 C 516 286 520 250 562 236 C 520 214 514 156 556 124 Z"
+              fill="#a15226" stroke="#ffd700" stroke-width="5"/>
+        <!-- Inner Cream Cotyledon (Stored Food) -->
+        <path d="M 568 138 C 658 88 794 128 792 232 C 790 326 654 360 570 304 C 540 282 544 252 578 238 C 544 218 538 164 568 138 Z"
+              fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <!-- Hilum & Micropyle Pore -->
+        <ellipse cx="564" cy="238" rx="8" ry="18" fill="#5c2d12" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="574" cy="252" r="5" fill="#00e1ff"/>
+
+        <!-- Embryo: Plumule (Future Leaves) + Radicle (Future Root) -->
+        <path d="M 606 238 Q 612 184 646 178 Q 630 212 612 238 Z" fill="#16a34a" stroke="#065f46" stroke-width="2"/>
+        <path d="M 606 238 Q 624 196 658 206 Q 630 226 610 242 Z" fill="#22c55e" stroke="#065f46" stroke-width="2"/>
+        <path d="M 606 238 Q 596 286 626 306 Q 620 272 614 238 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+
+        <!-- Bottom Right: Germination Progression (Seed -> Radicle -> Seedling) -->
+        <rect x="468" y="518" width="376" height="106" rx="14" fill="#3a2313" stroke="#8c5e35" stroke-width="1.8"/>
+        <line x1="468" y1="518" x2="844" y2="518" stroke="#4ade80" stroke-width="3"/>
+        <!-- Stage 1 -->
+        <ellipse cx="536" cy="542" rx="18" ry="11" fill="#d97706" stroke="#fde68a" stroke-width="1.5"/>
+        <path d="M 536 552 Q 534 574 542 590" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+        <!-- Stage 2: Growing Shoot + Cotyledons + Root -->
+        <path d="M 656 518 L 656 446" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 656 452 Q 624 426 604 446 Q 630 468 656 456 Z" fill="#4ade80" stroke="#fff" stroke-width="1.4"/>
+        <path d="M 656 452 Q 688 426 708 446 Q 682 468 656 456 Z" fill="#4ade80" stroke="#fff" stroke-width="1.4"/>
+        <path d="M 656 518 Q 656 566 656 608 M 656 554 L 632 578 M 656 562 L 680 584" fill="none" stroke="#f5d0a9" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Monocot vs Dicot Mini Badge -->
+        <circle cx="792" cy="482" r="24" fill="#184e38" stroke="#00ffaa" stroke-width="2"/>
+        <text x="792" y="487" text-anchor="middle" fill="#ffd700" font-size="12" font-weight="900">1 vs 2</text>
+      </svg>`;
+    }
+
+    // 6. LIVE INTERACTIVE PHOTOTROPISM (Bends Toward Sun!) + GEOTROPISM + VEGETATIVE REPRODUCTION
+    function buildTropismSVG(sunDeg = 25) {
+      // sunDeg: -65 (Left) to +65 (Right) -> Plant stem bends smoothly toward sun!
+      const rad = ((sunDeg - 90) * Math.PI) / 180;
+      const sunX = 230 + Math.cos(rad) * 168;
+      const sunY = 265 + Math.sin(rad) * 148;
+      const bendX = 225 + (sunDeg / 65) * 78;
+      const bendY = 205 + Math.abs(sunDeg / 65) * 16;
+      const auxinSideX = sunDeg >= 0 ? (216 + (sunDeg / 65) * 20) : (234 + (sunDeg / 65) * 20);
+      const dirTxt = sunDeg < -12 ? '⬅️ સૂર્ય ડાબે — જમણી છાંયડા બાજુ ઓક્સિન જમા થઈ પ્રકાંડ ડાબે વળ્યું!'
+        : (sunDeg > 12 ? '➡️ સૂર્ય જમણે — ડાબી છાંયડા બાજુ ઓક્સિન જમા થઈ પ્રકાંડ જમણે વળ્યું!' : '⬆️ સૂર્ય માથે — પ્રકાંડ સીધું ઉપર વધે છે!');
+
+      return `<svg viewBox="0 0 880 660" xmlns="http://www.w3.org/2000/svg">
+        <!-- LEFT PANEL: LIVE TROPISM LAB -->
+        <rect x="16" y="16" width="432" height="628" rx="22" fill="rgba(0,255,170,0.04)" stroke="rgba(0,255,170,0.34)" stroke-width="1.6"/>
+        <text x="232" y="44" text-anchor="middle" fill="#ffd700" font-size="13.5" font-weight="900">${dirTxt}</text>
+
+        <!-- Movable Sun & Rays -->
+        <circle cx="${sunX.toFixed(1)}" cy="${sunY.toFixed(1)}" r="30" fill="#ffd700" stroke="#fff7c2" stroke-width="3"/>
+        <line x1="${sunX.toFixed(1)}" y1="${sunY.toFixed(1)}" x2="${bendX.toFixed(1)}" y2="${bendY.toFixed(1)}" stroke="#ffd700" stroke-width="2" stroke-dasharray="6 5" opacity="0.72"/>
+
+        <!-- Soil Chamber & Water Source (Hydrotropism) -->
+        <rect x="34" y="418" width="396" height="206" rx="14" fill="#3a2313" stroke="#8c5e35" stroke-width="2"/>
+        <line x1="34" y1="418" x2="430" y2="418" stroke="#4ade80" stroke-width="3.5"/>
+        <!-- Water Reservoir on Right for Hydrotropism -->
+        <rect x="328" y="468" width="76" height="72" rx="12" fill="rgba(0,210,255,0.45)" stroke="#00f2fe" stroke-width="2.5"/>
+        <text x="366" y="510" text-anchor="middle" fill="#e0fbff" font-size="13" font-weight="900">💧 પાણી</text>
+
+        <!-- Bending Phototropic Stem -->
+        <path d="M 225 418 Q 225 312 ${bendX.toFixed(1)} ${bendY.toFixed(1)}" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round"/>
+        <!-- Auxin Hormone Glowing Dots on Shaded Side -->
+        <g fill="#ffd700">
+          <circle cx="${auxinSideX.toFixed(1)}" cy="316" r="4.5"/><circle cx="${auxinSideX.toFixed(1)}" cy="334" r="4.5"/><circle cx="${auxinSideX.toFixed(1)}" cy="352" r="4.5"/>
+        </g>
+        <!-- Shoot Tip Leaves -->
+        <ellipse cx="${(bendX - 24).toFixed(1)}" cy="${(bendY - 4).toFixed(1)}" rx="24" ry="11" transform="rotate(-24 ${bendX.toFixed(1)} ${bendY.toFixed(1)})" fill="#4ade80" stroke="#fff" stroke-width="1.4"/>
+        <ellipse cx="${(bendX + 24).toFixed(1)}" cy="${(bendY - 4).toFixed(1)}" rx="24" ry="11" transform="rotate(24 ${bendX.toFixed(1)} ${bendY.toFixed(1)})" fill="#4ade80" stroke="#fff" stroke-width="1.4"/>
+
+        <!-- Positive Geotropism (Main Root Down) & Hydrotropism (Root Bending to Water!) -->
+        <path d="M 225 418 Q 204 495 184 576" fill="none" stroke="#d9a46c" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 225 450 Q 278 498 326 502" fill="none" stroke="#00f2fe" stroke-width="6.5" stroke-linecap="round"/>
+
+        <!-- Thigmotropism (Pea Tendril Coiling around Wooden Support Stick) -->
+        <rect x="378" y="218" width="12" height="200" rx="4" fill="#9c6638" stroke="#e6b88a" stroke-width="1.5"/>
+        <path d="M 326 364 C 362 344 406 340 374 318 C 350 302 408 292 374 274 C 352 260 404 252 382 238"
+              fill="none" stroke="#a3ff57" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Mimosa Pudica (Touch-me-not / લજામણી) Icon on Left -->
+        <g transform="translate(90, 385)">
+          <line x1="0" y1="33" x2="0" y2="-28" stroke="#4ade80" stroke-width="4"/>
+          <ellipse cx="-14" cy="-16" rx="12" ry="5" transform="rotate(25 -14 -16)" fill="#86efac"/>
+          <ellipse cx="14" cy="-16" rx="12" ry="5" transform="rotate(-25 14 -16)" fill="#86efac"/>
+          <ellipse cx="-14" cy="0" rx="12" ry="5" transform="rotate(25 -14 0)" fill="#86efac"/>
+          <ellipse cx="14" cy="0" rx="12" ry="5" transform="rotate(-25 14 0)" fill="#86efac"/>
+        </g>
+
+        <!-- RIGHT PANEL: VEGETATIVE & ASEXUAL PLANT REPRODUCTION -->
+        <rect x="464" y="16" width="400" height="628" rx="22" fill="rgba(184,77,255,0.04)" stroke="rgba(184,77,255,0.34)" stroke-width="1.6"/>
+        <text x="664" y="46" text-anchor="middle" fill="#e6c4ff" font-size="15.5" font-weight="900">🌱 વાનસ્પતિક &amp; અલિંગી પ્રજનન (NCERT)</text>
+
+        <!-- 1. Bryophyllum (પાનફૂટી — Leaf Notch Adventitious Buds) -->
+        <path d="M 508 232 C 500 144 552 104 598 112 C 638 148 634 226 568 258 Z" fill="#16a34a" stroke="#a3ff57" stroke-width="2.2"/>
+        <g fill="#ffd700" stroke="#fff" stroke-width="1.2">
+          <circle cx="520" cy="158" r="8"/><circle cx="556" cy="116" r="8"/><circle cx="614" cy="148" r="8"/><circle cx="618" cy="204" r="8"/>
+        </g>
+
+        <!-- 2. Potato Tuber (બટાકાની આંખો) -->
+        <ellipse cx="756" cy="180" rx="68" ry="48" fill="#c9935b" stroke="#fde68a" stroke-width="2.2"/>
+        <g fill="#4ade80" stroke="#fff" stroke-width="1.2">
+          <circle cx="722" cy="166" r="7"/><circle cx="764" cy="152" r="7"/><circle cx="788" cy="192" r="7"/><circle cx="742" cy="204" r="6"/>
+        </g>
+
+        <!-- 3. Grafting (કલમ — Stock & Scion) -->
+        <g transform="translate(568, 412)">
+          <path d="M -22 64 L -22 6 L 0 -14 L 22 6 L 22 64 Z" fill="#8c5e35" stroke="#fde68a" stroke-width="2"/>
+          <path d="M -20 -66 L -20 -10 L 0 -28 L 20 -10 L 20 -66 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2"/>
+          <rect x="-26" y="-12" width="52" height="16" rx="4" fill="#ffd700" opacity="0.85"/>
+        </g>
+
+        <!-- 4. Rhizopus Spore Formation (બીજાણુ નિર્માણ — બ્રેડ મોલ્ડ) -->
+        <g transform="translate(756, 412)">
+          <line x1="-54" y1="62" x2="54" y2="62" stroke="#c9935b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="0" y1="62" x2="0" y2="-28" stroke="#e2e8f0" stroke-width="5"/>
+          <circle cx="0" cy="-38" r="24" fill="#ff3b8d" stroke="#ffd2e6" stroke-width="2.2"/>
+          <g fill="#ffd700">
+            <circle cx="-32" cy="-58" r="4"/><circle cx="-16" cy="-74" r="4"/><circle cx="24" cy="-68" r="4"/><circle cx="38" cy="-48" r="4"/>
+          </g>
+        </g>
+
+        <!-- 5. Tissue Culture & Pollination Cards (Bottom Right) -->
+        <rect x="488" y="534" width="106" height="84" rx="14" fill="rgba(0,255,170,0.12)" stroke="#00ffaa" stroke-width="1.8"/>
+        <text x="541" y="576" text-anchor="middle" fill="#00ffaa" font-size="22">🐝🦋</text>
+        <text x="541" y="604" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">પરાગનયન વાહકો</text>
+
+        <rect x="614" y="534" width="224" height="84" rx="14" fill="rgba(0,225,255,0.12)" stroke="#00e1ff" stroke-width="1.8"/>
+        <text x="726" y="576" text-anchor="middle" fill="#00e1ff" font-size="22">🧪🌱</text>
+        <text x="726" y="604" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">પેશી સંવર્ધન (Tissue Culture)</text>
+      </svg>`;
+    }
+    // ===== PART 7/12: DEEP BOTANY DATABASE A (PLANT 13 + FLOWER 14 + STOMATA 13 = 40) =====
+    const DB_PLANT = [
+      { id:'pw_flower', v:'plant_whole', x:470, y:135, name:'પુષ્પ (લિંગી પ્રજનન અંગ)', en:'Flower (Reproductive Organ)', gr:'ધો. 5-10',
+        loc:'પ્રરોહતંત્રના અગ્ર ભાગે', fn:'પરાગનયન અને ફલન દ્વારા ફળ તથા બીજનું નિર્માણ કરવું',
+        detail:'પુષ્પ એ સપુષ્પી વનસ્પતિ (આવૃત બીજધારી) નું સૌથી આકર્ષક અને મુખ્ય લિંગી પ્રજનન અંગ છે. તેના ચાર ચક્રો: વજ્રચક્ર, દલચક્ર, પુંકેસર અને સ્ત્રીકેસર.',
+        fact:'NCERT ધો. 10: ફલન પછી પુષ્પનું બીજાશય ફળમાં અને અંડક બીજમાં રૂપાંતરિત થાય છે!' },
+      { id:'pw_apical', v:'plant_whole', x:305, y:132, name:'અગ્રકલિકા (વૃદ્ધિ શિખર)', en:'Apical / Terminal Bud', gr:'ધો. 6-11',
+        loc:'પ્રકાંડ અને ડાળીની સૌથી ઊંચી ટોચ પર', fn:'અગ્રસ્થ વર્ધનશીલ પેશી દ્વારા વનસ્પતિની ઊંચાઈમાં વૃદ્ધિ કરવી',
+        detail:'અગ્રકલિકામાં ઓક્સિન (Auxin) અંતઃસ્રાવ ઉત્પન્ન થાય છે જે છોડને ઉપર તરફ વધારે છે અને બાજુની કલિકાઓની વૃદ્ધિને નિયંત્રિત (અગ્રસ્થ પ્રભુત્વ) કરે છે.',
+        fact:'ચાના બગીચામાં અને વાડ કાપતી વખતે અગ્રકલિકા કાપી નાખવાથી બાજુની ડાળીઓ વધુ ફૂટે છે અને છોડ ઘટાદાર બને છે!' },
+      { id:'pw_fruit', v:'plant_whole', x:190, y:260, name:'ફળ (પરિપક્વ બીજાશય)', en:'Fruit (Ripened Ovary)', gr:'ધો. 5-12',
+        loc:'ફલન બાદ પુષ્પના સ્થાન પર વિકસતો માંસલ ભાગ', fn:'અંદર રહેલા નાજુક બીજનું રક્ષણ અને પ્રાણીઓ દ્વારા બીજ વિકિરણ',
+        detail:'ફળની દીવાલને ફલાવરણ (Pericarp) કહે છે. જ્યારે ફળ માત્ર બીજાશયમાંથી બને ત્યારે સત્ય ફળ (કેરી, ટામેટું) અને પુષ્પાસનમાંથી બને ત્યારે કૂટ ફળ (સફરજન) કહેવાય.',
+        fact:'કેળાં જેવા કેટલાક ફળો ફલન વગર જ બને છે, જેને અસંયોગીફલન (Parthenocarpy — બીજવિહીન ફળ) કહેવાય છે.' },
+      { id:'pw_seed', v:'plant_whole', x:222, y:294, name:'બીજ (ભવિષ્યનો છોડ)', en:'Seed (Ripened Ovule)', gr:'ધો. 5-10',
+        loc:'ફળની અંદર સુરક્ષિત', fn:'ભ્રૂણ અને સંગ્રહિત ખોરાક ધરાવી નવા છોડનો જન્મ આપવો',
+        detail:'અનુકૂળ પાણી, ઓક્સિજન અને તાપમાન મળતાં બીજનું અંકુરણ થાય છે અને તેમાંથી નવો છોડ વિકસે છે.',
+        fact:'એક બીજપત્ર હોય તેને એકદળી (મકાઈ, ઘઉં) અને બે બીજપત્ર હોય તેને દ્વિદળી (ચણા, વાલ, મગ) કહે છે.' },
+      { id:'pw_leaf', v:'plant_whole', x:565, y:256, name:'પર્ણપત્ર & શિરાવિન્યાસ', en:'Leaf Lamina & Venation', gr:'ધો. 6-11',
+        loc:'પ્રકાંડની ગાંઠ પરથી નીકળતો લીલો ચપટો ભાગ', fn:'હરિતદ્રવ્ય દ્વારા પ્રકાશસંશ્લેષણ (ખોરાક બનાવવો) અને બાષ્પોત્સર્જન', eq:true,
+        detail:'પર્ણમાં રહેલી મધ્યશિરા અને શાખાઓ પાણી-ખોરાક વહન કરે છે. જાળાકાર શિરાવિન્યાસ દ્વિદળીમાં (પીપળો) અને સમાંતર શિરાવિન્યાસ એકદળીમાં (ઘાસ, કેળ) હોય છે.',
+        fact:'પર્ણને "વનસ્પતિનું રસોડું" (Kitchen of the Plant) કહેવામાં આવે છે!' },
+      { id:'pw_petiole', v:'plant_whole', x:424, y:294, name:'પર્ણદંડ (પીટિઓલ)', en:'Petiole (Leaf Stalk)', gr:'ધો. 6-11',
+        loc:'પર્ણપત્રને પ્રકાંડની ગાંઠ સાથે જોડતી દાંડી', fn:'પર્ણને સૂર્યપ્રકાશ તરફ ધરી રાખવું અને પવનમાં ફરકાવી ઠંડક આપવી',
+        detail:'પર્ણદંડમાંથી જલવાહક અને અન્નવાહક પેશીઓ પ્રકાંડથી સીધી પર્ણની મધ્યશિરા સુધી પહોંચે છે.',
+        fact:'જે પર્ણમાં પર્ણદંડ હોય તેને સદંડી (પીપળો, જાસૂદ) અને ન હોય તેને અદંડી (આંકડો, ઘઉં) કહેવાય છે.' },
+      { id:'pw_axillary', v:'plant_whole', x:400, y:398, name:'કક્ષકલિકા', en:'Axillary / Lateral Bud', gr:'ધો. 6-11',
+        loc:'પ્રકાંડ અને પર્ણદંડ વચ્ચેના ખૂણા (કક્ષ) માં', fn:'નવી શાખાઓ, પાંદડા કે પુષ્પની રચના કરવી',
+        detail:'કક્ષકલિકા આગળ વિકસીને વનસ્પતિને બાજુઓમાં ફેલાવે છે; કેટલીક વેલાઓમાં તે સૂત્રો (Tendrils) કે કાંટામાં રૂપાંતરિત થાય છે.',
+        fact:'બટાકા પર દેખાતી "આંખો" પણ હકીકતમાં ભૂમિગત પ્રકાંડની કક્ષકલિકાઓ જ છે!' },
+      { id:'pw_node', v:'plant_whole', x:380, y:415, name:'ગાંઠ (નોડ)', en:'Node', gr:'ધો. 6-11',
+        loc:'પ્રકાંડ પર જે સ્થળેથી પર્ણ કે ડાળી નીકળે છે તે ઉપસેલો ભાગ', fn:'પર્ણ, કક્ષકલિકા અને શાખાઓને જન્મ આપવો',
+        detail:'શેરડી અને વાંસના પ્રકાંડમાં ગાંઠો અત્યંત સ્પષ્ટ દેખાય છે. ગાંઠ પરથી જ નવા મૂળ કે કલમ ફૂટે છે.',
+        fact:'આદું, હળદર અને બટાકા પર ગાંઠો અને આંતરગાંઠો હોવાથી જ તેઓ મૂળ નહીં પરંતુ "ભૂમિગત પ્રકાંડ" ગણાય છે!' },
+      { id:'pw_internode', v:'plant_whole', x:342, y:360, name:'આંતરગાંઠ (ઇન્ટરનોડ)', en:'Internode', gr:'ધો. 6-11',
+        loc:'પ્રકાંડ પર બે ક્રમિક ગાંઠો વચ્ચેનો ખાલી ભાગ', fn:'વનસ્પતિની લંબાઈ વધારવી અને પર્ણો વચ્ચે યોગ્ય અંતર રાખવું',
+        detail:'આંતરગાંઠની લંબાઈ વધારવામાં જિબરેલિન (Gibberellin) અંતઃસ્રાવ અને આંતરવિષ્ટ વર્ધનશીલ પેશી મહત્ત્વની ભૂમિકા ભજવે છે.',
+        fact:'પાંદડા એકબીજા પર છાંયડો ન પાડે તે માટે આંતરગાંઠો યોગ્ય ઊંચાઈ જાળવી રાખે છે.' },
+      { id:'pw_stem', v:'plant_whole', x:380, y:472, name:'પ્રકાંડ (જલવાહક-અન્નવાહક માર્ગ)', en:'Stem (Vascular Highway)', gr:'ધો. 5-10',
+        loc:'મૂળ અને પર્ણોને જોડતો મુખ્ય ઊભો આધારસ્તંભ', fn:'વનસ્પતિને સીધો ટેકો આપવો અને પાણી-ખોરાકનું દ્વિમાર્ગી વહન કરવું',
+        detail:'પ્રકાંડની અંદર જલવાહક નળીઓ મૂળથી પાણી ઉપર લઈ જાય છે અને અન્નવાહક નળીઓ પર્ણમાં બનેલો ખોરાક નીચે-ઉપર બધે પહોંચાડે છે.',
+        fact:'રણની વનસ્પતિ ફાફડાથોર (Cactus) માં પાણી બચાવવા પર્ણો કાંટામાં ફેરવાય છે અને લીલું પ્રકાંડ પ્રકાશસંશ્લેષણ કરે છે!' },
+      { id:'pw_taproot', v:'plant_whole', x:380, y:650, name:'સોટીમૂળ (પ્રાથમિક મૂળ)', en:'Primary Taproot', gr:'ધો. 6-11',
+        loc:'જમીનમાં સીધું ઊંડે ઉતરતું મુખ્ય જાડું મૂળ', fn:'વનસ્પતિને જમીનમાં મજબૂત જકડી રાખવી અને ઊંડેથી પાણી શોષવું',
+        detail:'દ્વિદળી વનસ્પતિઓ (આંબો, લીમડો, ગાજર, મૂળો) માં સોટીમૂળ હોય છે, જ્યારે એકદળી (ઘાસ, ઘઉં, મકાઈ) માં તંતુમૂળ (Fibrous Roots) હોય છે.',
+        fact:'યાદ રાખવાની ટ્રિક: જાળાકાર શિરાવિન્યાસ = સોટીમૂળ; સમાંતર શિરાવિન્યાસ = તંતુમૂળ!' },
+      { id:'pw_hairs', v:'plant_whole', x:502, y:634, name:'મૂળરોમ (શોષણ તંતુઓ)', en:'Root Hairs', gr:'ધો. 7-12',
+        loc:'પાર્શ્વ મૂળના છેડે આવેલા એકકોષીય સૂક્ષ્મ વાળ જેવા તંતુઓ', fn:'જમીનમાંથી આશૃતિ (Osmosis) દ્વારા પાણી અને ખનિજ ક્ષારોનું શોષણ',
+        detail:'મૂળરોમ અત્યંત પાતળી દીવાલવાળા અને કરોડોની સંખ્યામાં હોવાથી પાણી શોષવાની સપાટીનું ક્ષેત્રફળ હજારો ગણું વધારી દે છે.',
+        fact:'છોડને ઉખાડીને બીજે રોપતી વખતે મૂળરોમ તૂટી જાય તો થોડા દિવસ છોડ કરમાઈ જાય છે!' },
+      { id:'pw_rootcap', v:'plant_whole', x:380, y:800, name:'મૂળટોપ (રૂટ કેપ)', en:'Root Cap (Calyptra)', gr:'ધો. 9-12',
+        loc:'મૂળની સૌથી નીચેની અણી પર અંગૂઠાના કવચ જેવી રચના', fn:'કઠણ માટીમાં ઊંડે ઉતરતી વખતે નાજુક વર્ધનશીલ કોષોનું રક્ષણ કરવું',
+        detail:'તે ચીકણો શ્લેષ્મ સ્રવે છે જેનાથી મૂળ માટીમાં સરળતાથી ઘર્ષણ વગર આગળ વધી શકે છે અને ગુરુત્વાકર્ષણ (ભૂ-આવર્તન) પારખે છે.',
+        fact:'પાણીમાં તરતી જળકુંભી (Pistia) જેવી વનસ્પતિઓમાં મૂળટોપને બદલે "મૂળકોથળી" (Root Pocket) હોય છે.' }
+    ];
+
+    const DB_FLOWER = [
+      { id:'fl_petal', v:'flower', x:176, y:305, name:'દલપત્ર (પાંખડી / દલચક્ર)', en:'Petal (Corolla)', gr:'ધો. 6-12',
+        loc:'પુષ્પનો સૌથી મોટો, રંગીન અને સુગંધિત ભાગ', fn:'મધમાખી, પતંગિયા જેવા કીટકોને પરાગનયન માટે આકર્ષવા',
+        detail:'રાત્રે ખીલતા ફૂલો (રાતરાણી, મોગરો) સફેદ રંગના અને તીવ્ર સુગંધવાળા હોય છે જેથી અંધારામાં પણ કીટકો આકર્ષાય.',
+        fact:'પુષ્પમાં દલપત્ર અને વજ્રપત્ર સહાયક ચક્રો છે, જ્યારે પુંકેસર અને સ્ત્રીકેસર આવશ્યક પ્રજનન ચક્રો છે.' },
+      { id:'fl_sepal', v:'flower', x:256, y:544, name:'વજ્રપત્ર (વજ્રચક્ર)', en:'Sepal (Calyx)', gr:'ધો. 6-12',
+        loc:'પુષ્પના તળિયે આવેલું સૌથી બહારનું લીલું ચક્ર', fn:'કળી અવસ્થામાં અંદરના નાજુક પુષ્પનું રક્ષણ અને પ્રકાશસંશ્લેષણ',
+        detail:'કળી બંધ હોય ત્યારે લીલા વજ્રપત્રો તેને તડકા, વરસાદ અને જંતુઓથી ઢાંકીને સુરક્ષિત રાખે છે.',
+        fact:'રીંગણ અને ટામેટામાં ફળ બન્યા પછી પણ ઉપર લીલા વજ્રપત્રો (ડીંટું) ચોંટેલા રહે છે!' },
+      { id:'fl_pedicel', v:'flower', x:380, y:668, name:'પુષ્પદંડ (ફૂલની દાંડી)', en:'Pedicel (Flower Stalk)', gr:'ધો. 6-11',
+        loc:'પુષ્પને પ્રકાંડ કે ડાળી સાથે જોડતી લીલી દાંડી', fn:'પુષ્પને આધાર અને પાણી-પોષક તત્ત્વો પૂરા પાડવા',
+        detail:'પુષ્પદંડનો ઉપલો ફૂલેલો ભાગ પુષ્પાસન બનાવે છે જ્યાં પુષ્પના તમામ અંગો ગોઠવાયેલા હોય છે.',
+        fact:'જે પુષ્પમાં પુષ્પદંડ ન હોય (જેમ કે ઘઉં, ચોખા) તેને અદંડી પુષ્પ (Sessile Flower) કહેવાય છે.' },
+      { id:'fl_thalamus', v:'flower', x:380, y:588, name:'પુષ્પાસન (થેલેમસ)', en:'Thalamus (Receptacle)', gr:'ધો. 7-12',
+        loc:'પુષ્પદંડનો ઉપલો ગાદી જેવો ફૂલેલો ભાગ', fn:'વજ્રપત્ર, દલપત્ર, પુંકેસર અને સ્ત્રીકેસર ચારેયને આધાર આપવો',
+        detail:'સફરજન, નાસપતી અને સ્ટ્રોબેરીમાં આપણે જે મીઠો માંસલ ભાગ ખાઈએ છીએ તે ખરેખર ફૂલેલું "પુષ્પાસન" હોય છે!',
+        fact:'NCERT ધો. 12: સફરજન એ કૂટ ફળ (False Fruit) છે કારણ કે તેમાં પુષ્પાસન ફળ નિર્માણમાં ભાગ લે છે.' },
+      { id:'fl_nectary', v:'flower', x:444, y:545, name:'મધુગ્રંથિ (મકરંદ કોષ)', en:'Nectary (Nectar Gland)', gr:'ધો. 7-12',
+        loc:'બીજાશય અને દલપત્રના તળિયા પાસે', fn:'મીઠો મકરંદ (Nectar) ઉત્પન્ન કરી પરાગનયન કરનાર કીટકોને પુરસ્કાર આપવો',
+        detail:'મધમાખી મકરંદ ચૂસવા ફૂલમાં ઊંડે જાય છે ત્યારે તેના શરીર પર પરાગરજ ચોંટી જાય છે અને પર-પરાગનયન થાય છે.',
+        fact:'મધમાખીઓ ફૂલોના આ જ મકરંદને એકત્ર કરી મધપૂડામાં મધ બનાવે છે!' },
+      { id:'fl_anther', v:'flower', x:225, y:214, name:'પરાગાશય (પુંકેસરનું શીર્ષ)', en:'Anther (Male Organ)', gr:'ધો. 7-12',
+        loc:'પુંકેસરના તંતુની ટોચ પર દ્વિખંડીય કોથળી', fn:'નર જન્યુઓ ધરાવતી પીળી પરાગરજ (Pollen Grains) ઉત્પન્ન કરવી',
+        detail:'પરાગાશયમાં સામાન્ય રીતે બે ખંડ અને ચાર લઘુબીજાણુધાનીઓ હોય છે. પરિપક્વ થતાં તે ફાટીને પરાગરજ મુક્ત કરે છે.',
+        fact:'NCERT ધો. 10: પુંકેસર એ નર પ્રજનન અંગ છે, જે બે ભાગોનું બનેલું છે — પરાગાશય અને તંતુ.' },
+      { id:'fl_filament', v:'flower', x:245, y:392, name:'તંતુ (ફિલામેન્ટ)', en:'Filament', gr:'ધો. 7-12',
+        loc:'પુષ્પાસનથી પરાગાશય સુધીની પાતળી લાંબી દાંડી', fn:'પરાગાશયને ઊંચે ધરી રાખવું જેથી પવન કે કીટક પરાગરજ સરળતાથી લઈ જાય',
+        detail:'તંતુ પરાગાશયને જરૂરી પોષણ પહોંચાડે છે અને તેની લંબાઈ પુષ્પની જાત પ્રમાણે અલગ અલગ હોય છે.',
+        fact:'જાસૂદમાં બધા પુંકેસરના તંતુઓ જોડાઈને એક નળી (એકગુચ્છી) બનાવે છે, જ્યારે વટાણામાં 9+1 (દ્વિગુચ્છી) હોય છે.' },
+      { id:'fl_pollen', v:'flower', x:472, y:146, name:'પરાગરજ (નર જન્યુવાહક)', en:'Pollen Grain', gr:'ધો. 7-12',
+        loc:'પરાગાશયમાંથી મુક્ત થઈ પરાગાસન તરફ જતા પીળા સૂક્ષ્મ કણો', fn:'નર પ્રજનન કોષો (નર જન્યુ) ને સ્ત્રીકેસર સુધી સુરક્ષિત પહોંચાડવા',
+        detail:'પરાગરજનું બાહ્ય આવરણ "સ્પોરોપોલેનિન" નું બનેલું અત્યંત મજબૂત હોય છે, જે તેને એસિડ કે ઊંચા તાપમાનમાં પણ નષ્ટ થવા દેતું નથી!',
+        fact:'પરાગરજનું પરાગાશયથી પરાગાસન સુધી સ્થાનાંતરણ "પરાગનયન" (સ્વ-પરાગનયન અથવા પર-પરાગનયન) કહેવાય છે.' },
+      { id:'fl_stigma', v:'flower', x:380, y:130, name:'પરાગાસન (સ્ત્રીકેસરનું શિખર)', en:'Stigma', gr:'ધો. 7-12',
+        loc:'સ્ત્રીકેસરની સૌથી ટોચ પર ચીકણું અને ખરબચડું મંચ', fn:'હવા કે કીટક દ્વારા આવતી પરાગરજને પકડી રાખવી અને અંકુરિત કરવી',
+        detail:'પરાગાસન પર શર્કરાયુક્ત ચીકણું પ્રવાહી હોય છે જે માત્ર પોતાની જ જાતિની યોગ્ય પરાગરજને ઓળખી પરાગનલિકા ઉગાડવા દે છે.',
+        fact:'NCERT ધો. 10: સ્ત્રીકેસર એ માદા પ્રજનન અંગ છે, જેના 3 ભાગ છે — પરાગાસન, પરાગવાહિની અને બીજાશય.' },
+      { id:'fl_style', v:'flower', x:380, y:248, name:'પરાગવાહિની (સ્ટાઇલ)', en:'Style', gr:'ધો. 7-12',
+        loc:'પરાગાસન અને બીજાશયને જોડતો મધ્ય નળી જેવો ભાગ', fn:'પરાગનલિકાને પરાગાસનથી બીજાશય સુધી નીચે ઉતરવાનો માર્ગ આપવો',
+        detail:'તેની લંબાઈ પરાગાસનને યોગ્ય ઊંચાઈએ રાખે છે. મકાઈના ડોડામાં દેખાતા લાંબા રેશમી વાળ (Silk) એ સૌથી લાંબી પરાગવાહિનીઓ છે!',
+        fact:'પરાગવાહિનીમાંથી પરાગનલિકા રસાયણો તરફ આકર્ષાઈને આગળ વધે છે, જેને "રસાયણાવર્તન" (Chemotropism) કહે છે!' },
+      { id:'fl_tube', v:'flower', x:380, y:340, name:'પરાગનલિકા (પોલન ટ્યુબ)', en:'Pollen Tube', gr:'ધો. 10-12',
+        loc:'પરાગરજમાંથી ઊગી પરાગવાહિનીમાં નીચે જતી નળી', fn:'બે નર જન્યુઓને સીધા અંડકના અંડકોષ સુધી પહોંચાડવા',
+        detail:'પરાગનલિકા અંડકના બીજછિદ્ર (Micropyle) દ્વારા અંદર પ્રવેશી બે નર જન્યુ મુક્ત કરે છે, જેનાથી સપુષ્પી વનસ્પતિમાં અનોખું "બેવડું ફલન" થાય છે!',
+        fact:'NCERT ધો. 10 ની મોસ્ટ IMP આકૃતિ: પરાગાસન પર પરાગરજનું અંકુરણ અને પરાગનલિકાની વૃદ્ધિ!' },
+      { id:'fl_ovary', v:'flower', x:424, y:472, name:'બીજાશય (ઓવરી)', en:'Ovary', gr:'ધો. 7-12',
+        loc:'સ્ત્રીકેસરનો તળિયાનો ફૂલેલો ગોળાકાર ભાગ', fn:'અંડકોનું રક્ષણ કરવું અને ફલન બાદ ફળ (Fruit) માં વિકસવું',
+        detail:'બીજાશયમાં એક (કેરી, ઘઉં) અથવા અનેક (પપૈયું, તરબૂચ, ટામેટું) અંડકો આવેલા હોઈ શકે છે.',
+        fact:'પરીક્ષાનો પ્રિય પ્રશ્ન: ફલન બાદ બીજાશય ફળ બને છે અને બીજાશયની દીવાલ ફળની છાલ/ગર બને છે.' },
+      { id:'fl_ovule', v:'flower', x:350, y:472, name:'અંડક (ઓવ્યુલ / ભાવી બીજ)', en:'Ovule (Future Seed)', gr:'ધો. 7-12',
+        loc:'બીજાશયના પોલાણની અંદર', fn:'માદા અંડકોષને સમાવવો અને ફલન બાદ બીજ (Seed) માં રૂપાંતરિત થવું',
+        detail:'અંડકની અંદર 7-કોષીય, 8-કોષકેન્દ્રીય ભ્રૂણપૂટ આવેલો હોય છે; ફલન બાદ અંડકના આવરણો સખત બીજાવરણ બને છે.',
+        fact:'જે ફળમાં જેટલા બીજ હોય (જેમ કે વટાણાની શીંગમાં 6-8 દાણા), તેના બીજાશયમાં તેટલા જ અંડકોનું ફલન થયું હોય છે!' },
+      { id:'fl_egg', v:'flower', x:380, y:492, name:'અંડકોષ & બેવડું ફલન', en:'Egg Cell & Double Fertilization', gr:'ધો. 10-12',
+        loc:'અંડકના ભ્રૂણપૂટના નીચેના છેડે', fn:'નર જન્યુ સાથે જોડાઈ યુગ્મનજ (Zygote → ભ્રૂણ) નું નિર્માણ કરવું',
+        detail:'એક નર જન્યુ + અંડકોષ → યુગ્મનજ (2n); બીજો નર જન્યુ + બે ધ્રુવીય કોષકેન્દ્રો → ભ્રૂણપોષ (3n, ભ્રૂણનો ખોરાક). આને "બેવડું ફલન" કહે છે!',
+        fact:'બેવડું ફલન (Double Fertilization) માત્ર આવૃત બીજધારી (સપુષ્પી) વનસ્પતિઓની જ અનોખી લાક્ષણિકતા છે.' }
+    ];
+
+    const DB_STOMATA = [
+      { id:'ls_cuticle', v:'leaf_stomata', x:165, y:65, name:'મીણયુક્ત ક્યુટિકલ', en:'Waxy Cuticle', gr:'ધો. 9-12',
+        loc:'પર્ણની સૌથી ઉપરની પારદર્શક મીણ જેવી પાતળી સપાટી', fn:'વધારાના પાણીનો વ્યય (બાષ્પોત્સર્જન) અટકાવવો અને પર્ણને સુરક્ષા આપવી',
+        detail:'તે જળ-અપ્રવેશશીલ (Waterproof) સ્તર છે; રણની વનસ્પતિઓમાં પાણી બચાવવા આ ક્યુટિકલ ખૂબ જાડું હોય છે.',
+        fact:'કમળના પાન પર પાણીના ટીપાં મોતીની જેમ સરકી જાય છે તેનું કારણ આ જ મીણયુક્ત ક્યુટિકલ છે!' },
+      { id:'ls_up_epi', v:'leaf_stomata', x:310, y:86, name:'ઉપરી અધિસ્તર', en:'Upper Epidermis', gr:'ધો. 9-12',
+        loc:'ક્યુટિકલની બરાબર નીચે એકસ્તરીય પારદર્શક કોષોની હરોળ', fn:'પર્ણની અંદરની પેશીઓનું રક્ષણ કરવું અને સૂર્યપ્રકાશને અંદર જવા દેવો',
+        detail:'આ કોષોમાં સામાન્ય રીતે હરિતકણ હોતા નથી, તેથી સૂર્યપ્રકાશ સીધો નીચેની લંબોતક પેશી સુધી પહોંચે છે.',
+        fact:'દ્વિદળી પર્ણોમાં ઉપરી અધિસ્તર પર પર્ણરંધ્રો ખૂબ ઓછા અથવા ગેરહાજર હોય છે જેથી તડકામાં પાણી ઓછું ઊડે.' },
+      { id:'ls_palisade', v:'leaf_stomata', x:176, y:146, name:'લંબોતક પેશી (Palisade)', en:'Palisade Mesophyll', gr:'ધો. 10-12',
+        loc:'ઉપરી અધિસ્તરની નીચે ઊભા, પાસપાસે ગોઠવાયેલા લંબચોરસ કોષો', fn:'સૌથી વધુ હરિતકણો ધરાવી મહત્તમ પ્રકાશસંશ્લેષણ કરવું', eq:true,
+        detail:'આ કોષો હરિતકણોથી ખીચોખીચ ભરેલા હોવાથી પર્ણની ઉપલી સપાટી નીચલી સપાટી કરતાં વધુ ઘેરી લીલી દેખાય છે.',
+        fact:'પર્ણનું ≈80% પ્રકાશસંશ્લેષણ આ જ લંબોતક કોષોમાં થાય છે!' },
+      { id:'ls_spongy', v:'leaf_stomata', x:242, y:228, name:'શિથિલોતક પેશી (Spongy)', en:'Spongy Mesophyll', gr:'ધો. 10-12',
+        loc:'લંબોતક અને અધઃ અધિસ્તર વચ્ચે છૂટાછવાયા ગોળાકાર કોષો', fn:'વાયુઓનું પ્રસરણ સરળ બનાવવું અને પ્રકાશસંશ્લેષણમાં મદદ કરવી',
+        detail:'આ કોષો વચ્ચે મોટા આંતરકોષીય અવકાશો હોવાથી CO₂ અને O₂ સરળતાથી દરેક કોષ સુધી પહોંચે છે.',
+        fact:'લંબોતક અને શિથિલોતક — આ બંને મળીને "પર્ણમધ્યપેશી" (Mesophyll Tissue) બનાવે છે.' },
+      { id:'ls_airspace', v:'leaf_stomata', x:635, y:268, name:'આંતરકોષીય વાયુકોટરો', en:'Intercellular Air Spaces', gr:'ધો. 10-12',
+        loc:'શિથિલોતક કોષો વચ્ચેની ખાલી જગ્યાઓ', fn:'પર્ણરંધ્રથી આવતા CO₂ ને લંબોતક સુધી અને O₂ તથા જળબાષ્પને બહાર મોકલવા',
+        detail:'આ વાયુકોટરો પર્ણની અંદર ફેફસાં જેવું વાયુ-સંચાર જાળું બનાવે છે.',
+        fact:'જલીય વનસ્પતિઓ (જેમ કે જળકુંભી, કમળ) માં આ વાયુકોટરો (વાયુતક) ખૂબ મોટા હોવાથી પાન પાણી પર તરે છે!' },
+      { id:'ls_xylem', v:'leaf_stomata', x:420, y:176, name:'પર્ણ જલવાહક (શિરાનો ઉપલો ભાગ)', en:'Leaf Xylem', gr:'ધો. 9-12',
+        loc:'પર્ણની મધ્યશિરાના વાહીપુલમાં ઉપરના ભાગે', fn:'મૂળથી આવેલું પાણી અને ખનિજ ક્ષારો પર્ણના દરેક કોષ સુધી પહોંચાડવા',
+        detail:'પ્રકાશસંશ્લેષણ માટે જરૂરી પાણી (H₂O) જલવાહક દ્વારા સીધું લંબોતક કોષોને મળે છે.',
+        fact:'બાષ્પોત્સર્જન ખેંચાણને લીધે જ જલવાહકમાં પાણી 100 મીટર ઊંચા વૃક્ષના ટોચના પાન સુધી પહોંચે છે!' },
+      { id:'ls_phloem', v:'leaf_stomata', x:420, y:218, name:'પર્ણ અન્નવાહક (શિરાનો નીચલો ભાગ)', en:'Leaf Phloem', gr:'ધો. 9-12',
+        loc:'પર્ણની મધ્યશિરાના વાહીપુલમાં નીચેના ભાગે', fn:'પર્ણમાં બનેલા ગ્લુકોઝ/સુક્રોઝ ખોરાકને ફળ, પ્રકાંડ અને મૂળ સુધી લઈ જવો',
+        detail:'ખોરાકના વહનની આ ક્રિયાને "સ્થાનાંતરણ" (Translocation) કહેવાય છે, જેમાં ATP ઊર્જા વપરાય છે.',
+        fact:'વાહીપુલમાં જલવાહક ઉપર અને અન્નવાહક નીચે ગોઠવાયેલું હોય છે!' },
+      { id:'ls_low_epi', v:'leaf_stomata', x:210, y:318, name:'અધઃ અધિસ્તર', en:'Lower Epidermis', gr:'ધો. 9-12',
+        loc:'પર્ણની સૌથી નીચેની છાંયડાવાળી સપાટી', fn:'અસંખ્ય પર્ણરંધ્રો ધરાવવા અને વાયુ વિનિમયનું નિયમન કરવું',
+        detail:'નીચલી સપાટી પર સીધો તડકો ન પડતો હોવાથી અહીં પર્ણરંધ્રોની સંખ્યા સૌથી વધુ હોય છે.',
+        fact:'પાણીમાં તરતા કમળના પાનમાં પર્ણરંધ્રો માત્ર "ઉપલી" સપાટી પર જ હોય છે!' },
+      { id:'ls_pore', v:'leaf_stomata', x:420, y:545, name:'પર્ણરંધ્ર છિદ્ર (Stomatal Pore)', en:'Stomatal Pore', gr:'ધો. 7-12',
+        loc:'બે રક્ષક કોષોની વચ્ચેનું સૂક્ષ્મ ખુલતું-બંધ થતું છિદ્ર', fn:'CO₂ અંદર લેવો, O₂ બહાર કાઢવો અને વધારાનું પાણી બાષ્પ રૂપે કાઢવું', eq:true,
+        detail:'ઉપરના 🎛️ લેબ સ્લાઇડરથી સૂર્યપ્રકાશ વધારી-ઘટાડીને જુઓ કે પર્ણરંધ્ર કેવી રીતે ખુલે છે અને બંધ થાય છે!',
+        fact:'NCERT ધો. 10: દિવસ દરમિયાન પ્રકાશસંશ્લેષણ માટે પર્ણરંધ્રો ખુલ્લા અને રાત્રે (રણની વનસ્પતિ સિવાય) બંધ રહે છે.' },
+      { id:'ls_guard', v:'leaf_stomata', x:354, y:545, name:'રક્ષક કોષો (Guard Cells)', en:'Guard Cells (Kidney-Shaped)', gr:'ધો. 7-12',
+        loc:'પર્ણરંધ્ર છિદ્રની બંને બાજુ આવેલા વાલના દાણા જેવા બે કોષો', fn:'પાણી ભરાઈ ફૂલીને (આશૂન) પર્ણરંધ્ર ખોલવું અને સંકોચાઈને બંધ કરવું',
+        detail:'રક્ષક કોષોની અંદરની દીવાલ જાડી અને બહારની દીવાલ પાતળી હોય છે. પાણી અંદર આવતાં તેઓ બહારની તરફ વળીને છિદ્ર ખોલી દે છે!',
+        fact:'NCERT ધો. 10 નો મોસ્ટ IMP પ્રશ્ન: પર્ણરંધ્રનું ખુલવું અને બંધ થવું કોણ નિયંત્રિત કરે છે? જવાબ: રક્ષક કોષો!' },
+      { id:'ls_chlor', v:'leaf_stomata', x:484, y:496, name:'રક્ષક કોષના હરિતકણ', en:'Chloroplasts in Guard Cells', gr:'ધો. 10-12',
+        loc:'રક્ષક કોષોના કોષરસમાં લીલા કણો', fn:'પ્રકાશમાં શર્કરા/K⁺ આયન સંકેન્દ્રણ વધારી પાણી અંદર ખેંચવું',
+        detail:'અધિસ્તરના અન્ય કોષોમાં હરિતકણ હોતા નથી, પરંતુ રક્ષક કોષોમાં હરિતકણ હોવાથી જ તેઓ પ્રકાશ ઓળખી શકે છે.',
+        fact:'પોટેશિયમ આયન (K⁺) નો પ્રવાહ રક્ષક કોષોને ફુલાવવામાં મુખ્ય રાસાયણિક ભૂમિકા ભજવે છે.' },
+      { id:'ls_sub', v:'leaf_stomata', x:264, y:545, name:'સહાયક કોષો (Subsidiary Cells)', en:'Subsidiary Epidermal Cells', gr:'ધો. 11-12',
+        loc:'રક્ષક કોષોની આજુબાજુ આવેલા વિશિષ્ટ અધિસ્તરીય કોષો', fn:'રક્ષક કોષોને પાણી અને K⁺ આયનો પૂરા પાડવા તથા યાંત્રિક ટેકો આપવો',
+        detail:'પર્ણરંધ્ર છિદ્ર + બે રક્ષક કોષો + સહાયક કોષો — આ બધાં મળીને "વાયુરંધ્ર પ્રસાધન" (Stomatal Apparatus) બનાવે છે.',
+        fact:'ઘાસ જેવી એકદળી વનસ્પતિમાં રક્ષક કોષો વાલના દાણા જેવા નહીં પણ "ડમ્બેલ" (Dumbbell) આકારના હોય છે!' },
+      { id:'ls_transp', v:'leaf_stomata', x:690, y:545, name:'વાયુ વિનિમય & બાષ્પોત્સર્જન', en:'Gas Exchange & Transpiration', gr:'ધો. 7-12',
+        loc:'ખુલ્લા પર્ણરંધ્રમાંથી બહાર નીકળતા O₂ અને H₂O બાષ્પ', fn:'છોડનું તાપમાન ઠંડું રાખવું અને મૂળથી પાણી ખેંચવાનું ચૂષણબળ પેદા કરવું', eq:true,
+        detail:'વનસ્પતિ મૂળ દ્વારા શોષેલા પાણીનો ≈98% ભાગ બાષ્પોત્સર્જન દ્વારા બાષ્પ રૂપે વાતાવરણમાં મુક્ત કરે છે, જેનાથી વરસાદ અને ઠંડક રહે છે!',
+        fact:'એક મોટું વૃક્ષ ઉનાળાના એક જ દિવસમાં બાષ્પોત્સર્જન દ્વારા 200 થી 400 લિટર પાણી હવામાં બાષ્પ રૂપે છોડે છે!' }
+    ];
+    // ===== PART 8/12: DEEP BOTANY DATABASE B (CELL 14 + TRANSPORT/SEED 12 + TROPISM 12 = 38) =====
+    const DB_CELL = [
+      { id:'pc_wall', v:'plant_cell', x:140, y:162, name:'કોષદીવાલ (સેલ્યુલોઝ કવચ)', en:'Cellulose Cell Wall', gr:'ધો. 8-12',
+        loc:'વનસ્પતિ કોષનું સૌથી બહારનું સખત, નિર્જીવ, ષટ્કોણીય આવરણ', fn:'કોષને ચોક્કસ આકાર, યાંત્રિક મજબૂતાઈ અને ફાટતા અટકાવવાનું રક્ષણ',
+        detail:'સેલ્યુલોઝ નામના જટિલ કાર્બોદિતની બનેલી કોષદીવાલ માત્ર વનસ્પતિ કોષમાં જ હોય છે (પ્રાણી કોષમાં હોતી નથી).',
+        fact:'NCERT ધો. 9: પાણી વધારે શોષાવા છતાં વનસ્પતિ કોષ ફાટી જતો નથી તેનું કારણ મજબૂત કોષદીવાલ છે!' },
+      { id:'pc_memb', v:'plant_cell', x:158, y:246, name:'કોષરસપટલ', en:'Plasma Membrane', gr:'ધો. 8-12',
+        loc:'કોષદીવાલની બરાબર અંદર આવેલું જીવંત લવચીક પડ', fn:'પસંદગીમાન પ્રવેશશીલ પડદા તરીકે દ્રવ્યોની અવરજવરનું નિયંત્રણ',
+        detail:'જ્યારે વનસ્પતિ કોષ અતિસાંદ્ર દ્રાવણમાં પાણી ગુમાવે ત્યારે કોષરસ સંકોચાઈને કોષદીવાલથી દૂર ખસે છે, જેને "રસસંકોચન" (Plasmolysis) કહે છે.',
+        fact:'કોષદીવાલ સંપૂર્ણ પ્રવેશશીલ છે, જ્યારે કોષરસપટલ પસંદગીમાન (અર્ધ) પ્રવેશશીલ છે.' },
+      { id:'pc_plasmo', v:'plant_cell', x:704, y:164, name:'પ્લાઝ્મોડેસ્મેટા (કોષીય પુલ)', en:'Plasmodesmata', gr:'ધો. 11-12',
+        loc:'કોષદીવાલને વીંધીને બાજુના કોષ સાથે જોડતી સૂક્ષ્મ નલિકાઓ', fn:'પાસપાસેના બે વનસ્પતિ કોષો વચ્ચે પાણી, પોષક દ્રવ્યો અને સંદેશાની આપ-લે',
+        detail:'કોષદીવાલ સખત હોવા છતાં આ સૂક્ષ્મ કોષરસીય તંતુઓ સમગ્ર વનસ્પતિના કોષોને એક જીવંત નેટવર્કમાં જોડી રાખે છે.',
+        fact:'આ કોષરસીય જોડાણ દ્વારા થતા વહનને "સિમ્પ્લાસ્ટ પથ" (Symplast Pathway) કહેવામાં આવે છે.' },
+      { id:'pc_vacuole', v:'plant_cell', x:520, y:245, name:'મોટી કેન્દ્રીય રસધાની', en:'Large Central Vacuole', gr:'ધો. 8-12',
+        loc:'વનસ્પતિ કોષના મધ્યમાં 50% થી 90% જગ્યા રોકતી વિશાળ કોથળી', fn:'પાણી, શર્કરા, ખનિજ ક્ષારોનો સંગ્રહ અને કોષને આશૂન (ફૂલેલો) રાખવો',
+        detail:'આ વિશાળ રસધાનીને લીધે જ વનસ્પતિ કોષમાં કોષકેન્દ્ર મધ્યમાં નહીં પરંતુ એક બાજુ (પરિઘ તરફ) ધકેલાયેલું હોય છે!',
+        fact:'NCERT ધો. 9: રસધાનીમાં ભરેલા કોષરસ (Cell Sap) ને લીધે પાંદડા અને ફૂલો તાજા અને ટટ્ટાર રહે છે.' },
+      { id:'pc_tono', v:'plant_cell', x:648, y:212, name:'ટોનોપ્લાસ્ટ (રસધાની પટલ)', en:'Tonoplast', gr:'ધો. 11-12',
+        loc:'કેન્દ્રીય રસધાનીની ફરતે આવેલું એકસ્તરીય પટલ', fn:'કોષરસમાંથી આયનોને સાંદ્રતા ઢોળાંશ વિરુદ્ધ રસધાનીમાં પંપ કરવા',
+        detail:'ટોનોપ્લાસ્ટને કારણે રસધાનીની અંદર ક્ષારો અને એન્થોસાયનિન જેવા રંગદ્રવ્યોની સાંદ્રતા વધુ જળવાઈ રહે છે.',
+        fact:'ગુલાબ અને બીટ જેવા ફૂલ-મૂળના રંગીન પાણીમાં દ્રાવ્ય રંજકદ્રવ્યો (એન્થોસાયનિન) રસધાનીમાં સંગ્રહાય છે!' },
+      { id:'pc_nucleus', v:'plant_cell', x:244, y:212, name:'કોષકેન્દ્ર (પરિઘીય)', en:'Peripheral Nucleus', gr:'ધો. 8-12',
+        loc:'મોટી રસધાનીને લીધે કોષની એક બાજુએ ગોઠવાયેલું', fn:'DNA દ્વારા સમગ્ર કોષની ક્રિયાઓ અને આનુવંશિકતાનું નિયંત્રણ',
+        detail:'બેવડા છિદ્રાળુ કોષકેન્દ્રપટલથી ઘેરાયેલું આ કેન્દ્ર કોષવિભાજન અને પ્રોટીન નિર્માણના આદેશ આપે છે.',
+        fact:'પ્રાણીકોષમાં કોષકેન્દ્ર બરાબર વચ્ચે હોય છે, જ્યારે પુખ્ત વનસ્પતિ કોષમાં તે એક બાજુ (પરિઘ પર) હોય છે!' },
+      { id:'pc_nucleolus', v:'plant_cell', x:282, y:206, name:'કોષકેન્દ્રિકા', en:'Nucleolus', gr:'ધો. 9-12',
+        loc:'કોષકેન્દ્રની અંદર ઘેરી ગોળાકાર પટલવિહીન રચના', fn:'રિબોઝોમ (rRNA) નું નિર્માણ કરવું',
+        detail:'તે પ્રોટીન બનાવતા રિબોઝોમની ફેક્ટરી તરીકે કાર્ય કરે છે.',
+        fact:'કોષકેન્દ્રિકા પટલવિહીન હોવાથી કોષવિભાજન વખતે અદ્રશ્ય થઈ નવા કોષમાં ફરી નિર્માણ પામે છે.' },
+      { id:'pc_er', v:'plant_cell', x:186, y:266, name:'અંતઃકોષરસજાળ (ER)', en:'Endoplasmic Reticulum', gr:'ધો. 9-12',
+        loc:'કોષકેન્દ્રપટલ સાથે જોડાયેલી નલિકાઓની જાળ', fn:'પ્રોટીન (RER) અને લિપિડ (SER) નું સંશ્લેષણ તથા પરિવહન',
+        detail:'ખરબચડી ER પર રિબોઝોમ ચોંટેલા હોય છે જે પ્રોટીન બનાવે છે, જ્યારે લીસી ER ચરબી બનાવે છે.',
+        fact:'અંતઃકોષરસજાળ કોષની અંદર હાઇવે નેટવર્કની જેમ દ્રવ્યોનું પરિવહન કરે છે.' },
+      { id:'pc_chloroplast', v:'plant_cell', x:385, y:118, name:'હરિતકણ (રંજકકણ)', en:'Chloroplast (Plastid)', gr:'ધો. 8-12',
+        loc:'માત્ર વનસ્પતિ કોષના કોષરસમાં આવેલી બેવડા પટલવાળી લીલી અંગિકા', fn:'સૌર ઊર્જાને રાસાયણિક ઊર્જા (ગ્લુકોઝ) માં ફેરવવી (પ્રકાશસંશ્લેષણ)', eq:true,
+        detail:'રંજકકણ (Plastids) 3 પ્રકારના છે: હરિતકણ (લીલા — ખોરાક), વર્ણકણ (રંગીન — ફૂલ/ફળ) અને રંગહીનકણ (સફેદ — સ્ટાર્ચ સંગ્રહ).',
+        fact:'હરિતકણમાં પોતાનું વલયાકાર DNA અને 70S રિબોઝોમ હોવાથી તેને "અર્ધ-સ્વાયત્ત અંગિકા" કહેવાય છે!' },
+      { id:'pc_mito', v:'plant_cell', x:315, y:355, name:'કણાભસૂત્ર (શક્તિઘર)', en:'Mitochondria', gr:'ધો. 8-12',
+        loc:'કોષરસમાં બેવડા પટલવાળી અંગિકા', fn:'ગ્લુકોઝનું વિઘટન કરી ATP સ્વરૂપે ઊર્જા ઉત્પન્ન કરવી (શ્વસન)',
+        detail:'વનસ્પતિઓ દિવસ દરમિયાન પ્રકાશસંશ્લેષણ કરે છે, પણ કણાભસૂત્ર દ્વારા દિવસ-રાત 24 કલાક શ્વસન કરે છે!',
+        fact:'હરિતકણ અને કણાભસૂત્ર — આ બંને અંગિકાઓમાં પોતાનું અલગ DNA હોય છે.' },
+      { id:'pc_golgi', v:'plant_cell', x:445, y:392, name:'ગોલ્ગીપ્રસાધન (ડિક્ટિયોઝોમ)', en:'Golgi Body (Dictyosome)', gr:'ધો. 9-12',
+        loc:'કોષરસમાં છૂટીછવાઈ થપ્પીરૂપ કોથળીઓ', fn:'પ્રોટીનનું પેકેજિંગ અને કોષવિભાજન વખતે નવી કોષદીવાલ (Cell Plate) બનાવવી',
+        detail:'વનસ્પતિ કોષમાં ગોલ્ગીપ્રસાધન નાના એકમો રૂપે ફેલાયેલું હોય છે જેને "ડિક્ટિયોઝોમ" (Dictyosomes) કહેવામાં આવે છે.',
+        fact:'નવા બનતા વનસ્પતિ કોષો વચ્ચે કોષપટ્ટિકા (Cell Plate) બનાવવાનું મહત્ત્વનું કાર્ય ડિક્ટિયોઝોમ કરે છે.' },
+      { id:'pc_grana', v:'plant_cell', x:340, y:610, name:'ગ્રેના & થાઇલેકોઇડ (પ્રકાશ પ્રક્રિયા)', en:'Grana & Thylakoids', gr:'ધો. 10-12',
+        loc:'હરિતકણની અંદર સિક્કાની થપ્પી જેવી ગોઠવણી', fn:'ક્લોરોફિલ દ્વારા સૂર્યપ્રકાશ શોષી ATP, NADPH અને O₂ બનાવવો (પ્રકાશ પ્રક્રિયા)', eq:true,
+        detail:'એક સિક્કા જેવી કોથળીને "થાઇલેકોઇડ" અને તેની આખી થપ્પીને "ગ્રેનમ" (બહુવચન: ગ્રેના) કહે છે. અહીં જ ક્લોરોફિલ-a હોય છે.',
+        fact:'NEET IMP: પ્રકાશસંશ્લેષણની પ્રકાશ પ્રક્રિયા (Light Reaction — પાણીનું પ્રકાશવિઘટન અને O₂ મુક્તિ) ગ્રેનામાં થાય છે!' },
+      { id:'pc_stroma', v:'plant_cell', x:450, y:650, name:'સ્ટ્રોમા / આધારક (અંધકાર પ્રક્રિયા)', en:'Stroma (Calvin Cycle)', gr:'ધો. 10-12',
+        loc:'હરિતકણની અંદર ગ્રેનાની ફરતે ભરેલું ઉત્સેચકયુક્ત પ્રવાહી', fn:'કેલ્વિન ચક્ર (અંધકાર પ્રક્રિયા) દ્વારા CO₂ માંથી ગ્લુકોઝ-સ્ટાર્ચ બનાવવો', eq:true,
+        detail:'સ્ટ્રોમામાં RuBisCO નામનો પૃથ્વી પરનો સૌથી વધુ માત્રામાં મળતો ઉત્સેચક હોય છે જે CO₂ નું સ્થાપન કરી શર્કરા બનાવે છે.',
+        fact:'NEET IMP: પ્રકાશ પ્રક્રિયા ગ્રેનામાં અને અંધકાર પ્રક્રિયા (Calvin Cycle) સ્ટ્રોમામાં થાય છે!' },
+      { id:'pc_lamellae', v:'plant_cell', x:486, y:566, name:'સ્ટ્રોમા લેમેલી & ક્લોરોપ્લાસ્ટ DNA', en:'Stroma Lamellae & cpDNA', gr:'ધો. 11-12',
+        loc:'બે ગ્રેનાને જોડતી પટલમય નલિકાઓ અને વલયાકાર DNA', fn:'ગ્રેના વચ્ચે ઊર્જા-દ્રવ્યનું જોડાણ અને હરિતકણનું સ્વયં-વિભાજન',
+        detail:'ક્લોરોફિલના અણુના કેન્દ્રમાં મેગ્નેશિયમ (Mg) ધાતુનો પરમાણુ આવેલો હોય છે; Mg ની ઊણપથી પાન પીળા પડે છે.',
+        fact:'પરીક્ષાનો પ્રિય પ્રશ્ન: હરિતદ્રવ્ય (ક્લોરોફિલ) ના કેન્દ્રમાં કયું તત્ત્વ હોય છે? જવાબ: મેગ્નેશિયમ (Mg)!' }
+    ];
+
+    const DB_TRANSPORT = [
+      { id:'tr_xylem', v:'transport_stem', x:118, y:265, name:'જલવાહક વાહિનીઓ (Xylem)', en:'Xylem Vessels & Tracheids', gr:'ધો. 7-12',
+        loc:'મૂળથી પ્રકાંડ થઈ પર્ણો સુધીની સળંગ પોલાણયુક્ત નળીઓ', fn:'પાણી અને ખનિજ ક્ષારોનું માત્ર ઉપર તરફ (એકમાર્ગી) વહન',
+        detail:'જલવાહક વાહિનીઓ અને જલવાહિનીકીઓ મૃત કોષોની બનેલી હોય છે, જેમની વચ્ચે આડી દીવાલો ન હોવાથી પાઇપની જેમ પાણી ઉપર ચડે છે.',
+        fact:'NCERT ધો. 10: જલવાહકમાં વહન "એકમાર્ગી" (મૂળ → પર્ણ) હોય છે અને તેમાં કોઈ ATP ઊર્જા વપરાતી નથી (મૂળદાબ & બાષ્પોત્સર્જન ખેંચાણ).' },
+      { id:'tr_lignin', v:'transport_stem', x:118, y:144, name:'લિગ્નિનયુક્ત જાડી દીવાલ', en:'Lignified Thick Walls', gr:'ધો. 9-12',
+        loc:'જલવાહક વાહિનીઓની અંદર વલયાકાર/સર્પિલ જાડાઈ', fn:'ઊંચા ચૂષણ દબાણમાં નળીને દબાઈ જતી રોકવી અને વૃક્ષને લાકડાની મજબૂતાઈ આપવી',
+        detail:'વૃક્ષનું મુખ્ય લાકડું (Wood) હકીકતમાં દ્વિતીયક જલવાહક (Secondary Xylem) પેશીનું જ બનેલું હોય છે!',
+        fact:'વૃક્ષના થડમાં બનતા વાર્ષિક વલયો (Annual Rings) ગણીને વૃક્ષની ચોક્કસ ઉંમર (Dendrochronology) જાણી શકાય છે!' },
+      { id:'tr_sieve', v:'transport_stem', x:300, y:265, name:'ચાલની નલિકા (Phloem)', en:'Phloem Sieve Tube', gr:'ધો. 9-12',
+        loc:'અન્નવાહક પેશીની જીવંત નળીઓ', fn:'પર્ણમાં બનેલા સુક્રોઝ ખોરાકનું ઉપર-નીચે (દ્વિમાર્ગી) સ્થાનાંતરણ',
+        detail:'પુખ્ત ચાલની નલિકાના કોષો જીવંત હોવા છતાં તેમાં "કોષકેન્દ્ર" હોતું નથી — જેથી ખોરાક વહેવા માટે વધુ જગ્યા મળે!',
+        fact:'NCERT ધો. 10: અન્નવાહકમાં ખોરાકનું વહન "દ્વિમાર્ગી" (ઉપર અને નીચે બંને) થાય છે અને તેમાં ATP ઊર્જા વપરાય છે!' },
+      { id:'tr_plate', v:'transport_stem', x:300, y:210, name:'ચાલની પટ્ટિકા (Sieve Plate)', en:'Perforated Sieve Plate', gr:'ધો. 9-12',
+        loc:'બે ચાલની નલિકા કોષોની વચ્ચે આવેલી છિદ્રાળુ દીવાલ', fn:'ચાળણીની જેમ છિદ્રો દ્વારા ખોરાકના દ્રાવણને આગળ વહેવડાવવું',
+        detail:'આ છિદ્રાળુ આડી દીવાલોને કારણે જ આ નલિકાઓને "ચાલની નલિકા" (Sieve Tubes) નામ મળ્યું છે.',
+        fact:'છોડમાં ખોરાક ગ્લુકોઝ રૂપે બને છે, "સુક્રોઝ" રૂપે વહન પામે છે અને "સ્ટાર્ચ" રૂપે સંગ્રહાય છે!' },
+      { id:'tr_comp', v:'transport_stem', x:366, y:274, name:'સાથી કોષ (Companion Cell)', en:'Companion Cell', gr:'ધો. 9-12',
+        loc:'દરેક ચાલની નલિકાની બાજુમાં ચોંટેલો મોટા કોષકેન્દ્રવાળો કોષ', fn:'કોષકેન્દ્રવિહીન ચાલની નલિકાની ક્રિયાઓ અને દબાણનું નિયંત્રણ કરવું',
+        detail:'સાથી કોષો ચાલની નલિકામાં સુક્રોઝ ભરવા (Loading) માટે ATP ઊર્જા પૂરી પાડે છે.',
+        fact:'ચાલની નલિકા અને સાથી કોષ એક જ માતૃકોષમાંથી બનતાં હોવાથી જીવનભર એકબીજા પર આધારિત રહે છે!' },
+      { id:'tr_bundle', v:'transport_stem', x:220, y:560, name:'વાહીપુલ વલય & એધા (Cambium)', en:'Vascular Bundle Ring', gr:'ધો. 9-12',
+        loc:'દ્વિદળી પ્રકાંડના આડા છેદમાં ગોળાકાર ગોઠવણી', fn:'જલવાહક-અન્નવાહકને ગોઠવવા અને એધા દ્વારા થડની જાડાઈ વધારવી',
+        detail:'દ્વિદળી પ્રકાંડમાં વાહીપુલો એક સુંદર વલય (Ring) માં ગોઠવાયેલા હોય છે; જ્યારે એકદળી પ્રકાંડ (મકાઈ) માં તેઓ વિખેરાયેલા હોય છે.',
+        fact:'થડની જાડાઈ વધારતી પેશીને "પાર્શ્વીય વર્ધનશીલ પેશી" અથવા "એધા" (Cambium) કહેવામાં આવે છે.' },
+      { id:'tr_testa', v:'transport_stem', x:722, y:108, name:'બીજાવરણ (Seed Coat)', en:'Seed Coat (Testa & Tegmen)', gr:'ધો. 7-12',
+        loc:'બીજની સૌથી બહારની કઠણ રક્ષણાત્મક છાલ', fn:'અંદરના નાજુક ભ્રૂણને ગરમી, ઠંડી, સૂકાપણું અને જીવાતોથી બચાવવું',
+        detail:'બીજાવરણ બે પડનું હોય છે: બહારનું સખત "ટેસ્ટા" (Testa) અને અંદરનું પાતળું "ટેગ્મેન" (Tegmen).',
+        fact:'બીજને પાણીમાં પલાળવાથી બીજાવરણ નરમ પડીને ફાટે છે અને અંકુરણ શરૂ થાય છે.' },
+      { id:'tr_coty', v:'transport_stem', x:724, y:244, name:'બીજપત્ર (ખોરાકનો ભંડાર)', en:'Cotyledons (Food Storage)', gr:'ધો. 6-12',
+        loc:'બીજની અંદર આવેલા બે માંસલ દળ (ફાડા)', fn:'પ્રથમ લીલા પાન ફૂટે ત્યાં સુધી અંકુરિત થતા ભ્રૂણને પોષણ પૂરું પાડવું',
+        detail:'ચણા, વાલ, મગ અને મગફળીમાં બે બીજપત્રો (દ્વિદળી) હોય છે જે સ્ટાર્ચ અને પ્રોટીનથી ભરપૂર હોય છે.',
+        fact:'NCERT ધો. 10: બીજપત્રો નવા ઉગતા બાળ-છોડ માટે "ટિફિન બોક્સ" (ખોરાક સંગ્રહ) નું કામ કરે છે!' },
+      { id:'tr_hilum', v:'transport_stem', x:564, y:245, name:'નાભિ & બીજછિદ્ર (Micropyle)', en:'Hilum & Micropyle', gr:'ધો. 10-12',
+        loc:'બીજની અંદરની ખાંચ પરનું નિશાન અને સૂક્ષ્મ છિદ્ર', fn:'બીજછિદ્ર દ્વારા અંકુરણ માટે પાણી અને ઓક્સિજન અંદર ખેંચવા',
+        detail:'નાભિ (Hilum) એ સ્થળ છે જ્યાં બીજ ફળની શીંગ સાથે જોડાયેલું હતું; તેની બરાબર નીચે સૂક્ષ્મ બીજછિદ્ર હોય છે.',
+        fact:'પલાળેલા ચણાને આંગળીથી દબાવતાં જે નાના કાણામાંથી પાણીનું ટીપું બહાર આવે તે જ "બીજછિદ્ર" છે!' },
+      { id:'tr_plumule', v:'transport_stem', x:638, y:190, name:'ભ્રૂણાગ્ર (ભાવી પ્રરોહ)', en:'Plumule (Future Shoot)', gr:'ધો. 7-12',
+        loc:'ભ્રૂણના ઉપરના છેડે નાના પાંદડા જેવી રચના', fn:'અંકુરણ બાદ ઉપર વધીને પ્રકાંડ, ડાળીઓ અને પાંદડા (પ્રરોહતંત્ર) બનાવવું',
+        detail:'ભ્રૂણાગ્ર પ્રકાશ તરફ ઉપર વધે છે (ધન પ્રકાશાવર્તન અને ઋણ ભૂ-આવર્તન).',
+        fact:'NCERT ધો. 10 ની પ્રસિદ્ધ જોડી: ભ્રૂણાગ્ર → ભાવી પ્રરોહ (પ્રકાંડ) અને ભ્રૂણમૂળ → ભાવી મૂળ!' },
+      { id:'tr_radicle', v:'transport_stem', x:614, y:286, name:'ભ્રૂણમૂળ (ભાવી મૂળ)', en:'Radicle (Future Root)', gr:'ધો. 7-12',
+        loc:'ભ્રૂણના નીચેના અણીદાર છેડે', fn:'બીજ અંકુરણ સમયે સૌથી પહેલાં બહાર આવી જમીનમાં મૂળતંત્ર બનાવવું',
+        detail:'અંકુરિત મગ કે ચણામાં જે સફેદ પૂંછડી સૌથી પહેલાં બહાર નીકળે છે તે ભ્રૂણમૂળ છે, જે જમીનમાં નીચે ઉતરે છે.',
+        fact:'અંકુરણ વખતે હંમેશા ભ્રૂણમૂળ પહેલાં નીકળે છે જેથી છોડ જમીન પકડી પાણી શોષવાનું શરૂ કરી શકે!' },
+      { id:'tr_germ', v:'transport_stem', x:656, y:480, name:'બીજ અંકુરણ & અંકુર', en:'Seed Germination', gr:'ધો. 5-10',
+        loc:'જમીનમાં ભ્રૂણમૂળ નીચે અને ભ્રૂણાગ્ર ઉપર વધવાની પ્રક્રિયા', fn:'સુષુપ્ત બીજમાંથી જીવંત લીલા છોડનું નિર્માણ કરવું',
+        detail:'બીજ અંકુરણ માટે ત્રણ બાબતો અનિવાર્ય છે: (1) પાણી (ભેજ), (2) ઓક્સિજન (હવા) અને (3) યોગ્ય ઊષ્મા (તાપમાન).',
+        fact:'પ્રારંભિક અંકુરણ માટે સૂર્યપ્રકાશ જરૂરી નથી (જમીન નીચે અંધારામાં થાય છે), પણ પ્રથમ પાન ખૂલ્યા પછી પ્રકાશ અનિવાર્ય છે!' }
+    ];
+
+    const DB_TROPISM = [
+      { id:'tp_photo', v:'tropism_repro', x:230, y:228, name:'પ્રકાશાવર્તન (Phototropism)', en:'Positive Phototropism', gr:'ધો. 10-12',
+        loc:'પ્રકાંડનું સૂર્યપ્રકાશની દિશામાં વળવું', fn:'પાંદડાને મહત્તમ સૂર્યપ્રકાશ મળે તે દિશામાં વૃદ્ધિ કરવી',
+        detail:'નીચેના 🎛️ લેબ સ્લાઇડરથી સૂર્યને ડાબે-જમણે ખસેડીને જુઓ કે છોડનું પ્રકાંડ કેવી રીતે સૂર્ય તરફ વળે છે!',
+        fact:'NCERT ધો. 10: પ્રકાંડ "ધન પ્રકાશાવર્તન" (પ્રકાશ તરફ) અને મૂળ "ઋણ પ્રકાશાવર્તન" (પ્રકાશથી દૂર) દર્શાવે છે.' },
+      { id:'tp_auxin', v:'tropism_repro', x:226, y:334, name:'ઓક્સિન & વનસ્પતિ અંતઃસ્રાવો', en:'Auxin & Plant Hormones', gr:'ધો. 10-12',
+        loc:'પ્રકાંડના છાંયડાવાળા ભાગે જમા થતો વૃદ્ધિ અંતઃસ્રાવ', fn:'છાંયડા તરફના કોષોની લંબાઈ વધારી પ્રકાંડને પ્રકાશ તરફ વાળવું',
+        detail:'મુખ્ય 4 વનસ્પતિ અંતઃસ્રાવો: (1) ઓક્સિન — કોષ લંબાઈ (2) જિબરેલિન — પ્રકાંડ વૃદ્ધિ (3) સાયટોકાઇનિન — કોષવિભાજન (4) એબ્સિસિક એસિડ (ABA) — વૃદ્ધિ અવરોધક (પાન કરમાવા).',
+        fact:'NCERT ધો. 10 નો બોર્ડ પ્રશ્ન: કયો અંતઃસ્રાવ વૃદ્ધિ અવરોધક છે? જવાબ: એબ્સિસિક એસિડ (ABA)!' },
+      { id:'tp_geo', v:'tropism_repro', x:194, y:540, name:'ભૂ-આવર્તન (Geotropism)', en:'Positive Geotropism', gr:'ધો. 10-12',
+        loc:'જમીનની અંદર ગુરુત્વાકર્ષણ તરફ નીચે વધતું મૂળ', fn:'મૂળને જમીનમાં ઊંડે ઉતારી આધાર અને પાણી મેળવવા',
+        detail:'કૂંડાને આડું પાડી દો તો પણ થોડા દિવસમાં મૂળ આપમેળે નીચે (ધન ભૂ-આવર્તન) અને પ્રકાંડ ઉપર (ઋણ ભૂ-આવર્તન) વળી જાય છે!',
+        fact:'ગુરુત્વાકર્ષણ પ્રત્યેના પ્રતિભાવને "ભૂ-આવર્તન" (Gravitropism / Geotropism) કહેવામાં આવે છે.' },
+      { id:'tp_hydro', v:'tropism_repro', x:345, y:504, name:'જલાવર્તન (Hydrotropism)', en:'Hydrotropism', gr:'ધો. 10-12',
+        loc:'જમીનમાં પાણીના સ્રોત તરફ વળતું પાર્શ્વ મૂળ', fn:'ભેજ અને પાણીની શોધમાં મૂળની દિશા બદલવી',
+        detail:'જ્યારે માટીમાં એક તરફ પાણીનું માટલું કે ભેજ હોય ત્યારે મૂળ ગુરુત્વાકર્ષણ કરતાં પણ વધુ પ્રબળતાથી પાણી તરફ વળે છે!',
+        fact:'મૂળ માટે જલાવર્તનની અસર ભૂ-આવર્તન કરતાં પણ વધુ પ્રબળ હોય છે.' },
+      { id:'tp_thigmo', v:'tropism_repro', x:384, y:300, name:'સ્પર્શાવર્તન (વટાણાના સૂત્રો)', en:'Thigmotropism (Tendrils)', gr:'ધો. 10-12',
+        loc:'લાકડીના આધાર ફરતે વીંટળાયેલા વટાણાના સૂત્રો', fn:'નબળા પ્રકાંડવાળી વેલાઓને આધાર પકડી ઊંચે ચડવામાં મદદ કરવી',
+        detail:'સૂત્રનો જે ભાગ આધારને સ્પર્શે છે તે ધીમે વધે છે અને સામેનો ભાગ ઝડપથી વધીને સૂત્રને આધાર ફરતે ગોળ વીંટાળી દે છે!',
+        fact:'NCERT ધો. 10: વટાણા, દૂધી અને દ્રાક્ષની વેલાઓ સૂત્રો (Tendrils) દ્વારા સ્પર્શાવર્તન દર્શાવે છે.' },
+      { id:'tp_mimosa', v:'tropism_repro', x:90, y:385, name:'લજામણી — વૃદ્ધિમુક્ત હલનચલન', en:'Touch-Me-Not (Mimosa pudica)', gr:'ધો. 10-12',
+        loc:'ડાબી બાજુએ આવેલો સંવેદનશીલ લજામણીનો છોડ', fn:'સ્પર્શ થતાં જ વીજ-રાસાયણિક સંકેતથી પાણીનું પ્રમાણ બદલી પાન બીડાઈ જવા',
+        detail:'લજામણીના પર્ણને અડતાં જ તેના તળિયાના કોષોમાંથી પાણી બહાર નીકળી જતાં કોષો ઢીલા પડી પાંદડા તરત બીડાઈ જાય છે — આમાં વૃદ્ધિ થતી નથી!',
+        fact:'NCERT ધો. 10: લજામણીનું હલનચલન "દિશાહીન અને વૃદ્ધિથી મુક્ત" (Nastic Movement) હોય છે, જ્યારે પ્રકાશાવર્તન વૃદ્ધિઆધારિત હોય છે.' },
+      { id:'tp_bryo', v:'tropism_repro', x:565, y:175, name:'પાનફૂટી (પર્ણકલિકા પ્રજનન)', en:'Bryophyllum (Leaf Buds)', gr:'ધો. 7-12',
+        loc:'પાનફૂટીના પર્ણની ખાંચો (કિનારી) પર ઊગતી કલિકાઓ', fn:'પર્ણ જમીન પર પડતાં દરેક કલિકામાંથી નવો સ્વતંત્ર છોડ ઉગાડવો',
+        detail:'આ અલિંગી વાનસ્પતિક પ્રજનનનું શ્રેષ્ઠ ઉદાહરણ છે, જેમાં બીજ વગર જ પર્ણ દ્વારા અસંખ્ય નવા છોડ બને છે.',
+        fact:'NCERT ધો. 10: પર્ણની કિનારીની ખાંચોમાં કલિકાઓ વિકસાવી વાનસ્પતિક પ્રજનન કરતી વનસ્પતિ "પાનફૂટી" (Bryophyllum) છે!' },
+      { id:'tp_potato', v:'tropism_repro', x:756, y:180, name:'બટાકાની આંખો (ગ્રંથિલ)', en:'Potato Tuber (Eyes)', gr:'ધો. 7-10',
+        loc:'બટાકાની સપાટી પર આવેલા ખાડા (આંખો / કક્ષકલિકાઓ)', fn:'ભૂમિગત પ્રકાંડ દ્વારા વાનસ્પતિક પ્રજનન કરી નવા બટાકાના છોડ ઉગાડવા',
+        detail:'બટાકાનો આંખવાળો ટુકડો ભીની માટીમાં વાવવાથી થોડા દિવસમાં મૂળ અને નવો લીલો છોડ ફૂટી નીકળે છે.',
+        fact:'બટાકું (ગ્રંથિલ), આદું (ગાંઠામૂળી) અને ડુંગળી (કંદ) — આ ત્રણેય ભૂમિગત પ્રકાંડ છે, મૂળ નથી!' },
+      { id:'tp_graft', v:'tropism_repro', x:568, y:412, name:'કલમ પદ્ધતિ (Grafting)', en:'Grafting (Stock & Scion)', gr:'ધો. 7-12',
+        loc:'બે અલગ છોડના પ્રકાંડને જોડીને એક વૃક્ષ બનાવવાની કળા', fn:'ગુલાબ, આંબો, લીંબુમાં ઝડપથી ઉચ્ચ ગુણવત્તાવાળા ફળ-ફૂલ મેળવવા',
+        detail:'જમીનમાં મૂળ ધરાવતા નીચલા ભાગને "સ્ટોક" (Stock) અને ઉપર જોડેલી ઉચ્ચ જાતની ડાળીને "સાયન" (Scion) કહે છે.',
+        fact:'વાનસ્પતિક પ્રજનનથી ઊગેલા છોડ બીજથી ઊગેલા છોડ કરતાં વહેલા ફૂલ-ફળ આપે છે અને માતૃછોડ જેવા જ આનુવંશિક ગુણ ધરાવે છે.' },
+      { id:'tp_spore', v:'tropism_repro', x:756, y:380, name:'બીજાણુ નિર્માણ (રાઇઝોપસ)', en:'Spore Formation (Rhizopus)', gr:'ધો. 7-12',
+        loc:'વાસી ભીની બ્રેડ પર ઊગતી ફૂગની ગોળાકાર બીજાણુધાની', fn:'જાડી દીવાલવાળા અસંખ્ય બીજાણુઓ બનાવી હવા દ્વારા ઝડપી ફેલાવો કરવો',
+        detail:'બીજાણુઓ ફરતે જાડું રક્ષણાત્મક આવરણ હોવાથી તેઓ પ્રતિકૂળ ગરમીમાં પણ જીવંત રહે છે અને ભેજ મળતાં તરત ઊગી નીકળે છે.',
+        fact:'NCERT ધો. 10: બ્રેડ મોલ્ડ (રાઇઝોપસ) માં દોરા જેવા ભાગને "કવકતંતુ" અને ટોચના ગોળાને "બીજાણુધાની" કહે છે.' },
+      { id:'tp_poll', v:'tropism_repro', x:541, y:578, name:'પરાગનયન વાહકો (કીટક/પવન/પાણી)', en:'Pollination Agents', gr:'ધો. 7-12',
+        loc:'ફૂલથી ફૂલ સુધી પરાગરજ લઈ જતા કુદરતી વાહકો', fn:'પર-પરાગનયન (Cross-Pollination) દ્વારા જૈવવિવિધતા અને મજબૂત બીજ સર્જવા',
+        detail:'કીટક પરાગિત ફૂલો રંગીન-સુગંધિત (સૂર્યમુખી), પવન પરાગિત ફૂલો હળવી પરાગરજવાળા (મકાઈ, ઘઉં) અને જળ પરાગિત (વેલિસ્નેરિયા) હોય છે.',
+        fact:'વિશ્વના ≈75% ખાદ્ય પાકોના ઉત્પાદનમાં મધમાખી અને કીટકો દ્વારા થતું પરાગનયન અત્યંત નિર્ણાયક ભૂમિકા ભજવે છે!' },
+      { id:'tp_tissue', v:'tropism_repro', x:726, y:578, name:'પેશી સંવર્ધન (Tissue Culture)', en:'Micropropagation / Tissue Culture', gr:'ધો. 10-12',
+        loc:'પ્રયોગશાળામાં પોષક માધ્યમની કસનળીમાં છોડ ઉછેર', fn:'એક જ છોડની થોડી પેશીમાંથી હજારો રોગમુક્ત છોડ ઝડપથી તૈયાર કરવા',
+        detail:'વનસ્પતિની ટોચના કોષોને પોષક માધ્યમમાં મૂકતાં "કેલસ" (Callus) બને છે, જેને અંતઃસ્રાવ આપી રોગમુક્ત નાના છોડ બનાવાય છે.',
+        fact:'કેળાં, ઓર્કિડ અને શેરડીના રોગમુક્ત અને વધુ ઉત્પાદન આપતા રોપા આ પદ્ધતિથી જ તૈયાર થાય છે!' }
+    ];
+
+    const ALL_BOTANY = [...DB_PLANT, ...DB_FLOWER, ...DB_STOMATA, ...DB_CELL, ...DB_TRANSPORT, ...DB_TROPISM];
+    const BOTANY_MAP = Object.fromEntries(ALL_BOTANY.map(b => [b.id, b]));
+    // ===== PART 9/12: 28 GRADE-WISE MISSIONS, 20 IMP QUIZ, CACHE, SFX & AMBIENT =====
+    const MISSIONS = [
+      // પ્રકરણ 1: ધોરણ 5-7 — વનસ્પતિના ભાગો અને બીજ અંકુરણ (1-7)
+      { id:1, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 5-7', title:'પ્રરોહતંત્રના મુખ્ય ભાગો', view:'plant_whole', mode:'pin',
+        ids:['pw_flower','pw_apical','pw_fruit','pw_seed','pw_leaf','pw_petiole','pw_stem'] },
+      { id:2, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 5-7', title:'મૂળતંત્ર, ગાંઠ & આંતરગાંઠ', view:'plant_whole', mode:'pin',
+        ids:['pw_axillary','pw_node','pw_internode','pw_taproot','pw_hairs','pw_rootcap'] },
+      { id:3, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 5-7', title:'પુષ્પના મુખ્ય ચક્રો (ઓળખ)', view:'flower', mode:'pin',
+        ids:['fl_petal','fl_sepal','fl_pedicel','fl_anther','fl_filament','fl_stigma','fl_ovary'] },
+      { id:4, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 5-7', title:'બીજની રચના & અંકુરણ', view:'transport_stem', mode:'pin',
+        ids:['tr_testa','tr_coty','tr_hilum','tr_plumule','tr_radicle','tr_germ'] },
+      { id:5, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 6-7', title:'☀️ લાઇવ પ્રયોગ: પર્ણરંધ્ર પૂર્ણ ખોલો!', view:'leaf_stomata', mode:'sim',
+        q:'સૂર્યપ્રકાશ વધારીને રક્ષક કોષોને ફુલાવો અને પ્રકાશસંશ્લેષણ માટે પર્ણરંધ્ર પૂર્ણ (80%+) ખોલો!',
+        hint:'નીચેના સ્લાઇડરમાં સૂર્યપ્રકાશ 80% થી 100% વચ્ચે લાવો!',
+        check:(st) => st.sunPct >= 78 },
+      { id:6, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 6-7', title:'🌙 લાઇવ પ્રયોગ: બાષ્પોત્સર્જન રોકો (બંધ)', view:'leaf_stomata', mode:'sim',
+        q:'રાત્રે કે પાણીની અછતમાં રક્ષક કોષોને ઢીલા કરી પર્ણરંધ્ર બંધ (15% થી ઓછું) કરો!',
+        hint:'નીચેના સ્લાઇડરમાં સૂર્યપ્રકાશ 0% થી 15% વચ્ચે લાવો!',
+        check:(st) => st.sunPct <= 16 },
+      { id:7, ch:'પ્રકરણ 1: ધોરણ 5-7 (વનસ્પતિનો પાયો)', gr:'ધો. 6-7', title:'વનસ્પતિના ભાગો: કાર્ય કસોટી', view:'plant_whole', mode:'clue',
+        ids:['pw_flower','pw_apical','pw_leaf','pw_node','pw_stem','pw_taproot','pw_hairs','pw_rootcap'] },
+
+      // પ્રકરણ 2: ધોરણ 8-9 — વનસ્પતિ કોષ, જલવાહક-અન્નવાહક & પ્રજનન (8-14)
+      { id:8, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'વનસ્પતિ કોષની મુખ્ય અંગિકાઓ', view:'plant_cell', mode:'pin',
+        ids:['pc_wall','pc_memb','pc_vacuole','pc_nucleus','pc_er','pc_chloroplast','pc_mito','pc_golgi'] },
+      { id:9, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'કોષ અંગિકાઓ: કાર્ય & તફાવત', view:'plant_cell', mode:'clue',
+        ids:['pc_wall','pc_memb','pc_vacuole','pc_nucleus','pc_chloroplast','pc_mito','pc_golgi','pc_plasmo'] },
+      { id:10, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'જલવાહક vs અન્નવાહક પેશી', view:'transport_stem', mode:'pin',
+        ids:['tr_xylem','tr_lignin','tr_sieve','tr_plate','tr_comp','tr_bundle'] },
+      { id:11, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'વાનસ્પતિક & અલિંગી પ્રજનન', view:'tropism_repro', mode:'pin',
+        ids:['tp_bryo','tp_potato','tp_graft','tp_spore','tp_poll','tp_tissue'] },
+      { id:12, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'🌺 લાઇવ પ્રયોગ: પરાગનલિકા ફલન!', view:'flower', mode:'sim',
+        q:'પરાગનલિકાને પરાગાસનથી છેક અંડકના અંડકોષ (95%+) સુધી ઉગાડી ફલન પૂર્ણ કરો!',
+        hint:'નીચેના સ્લાઇડરને 95% થી 100% સુધી ખેંચો!',
+        check:(st) => st.pollinationPct >= 95 },
+      { id:13, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'વાહક પેશી & બીજ કાર્ય કસોટી', view:'transport_stem', mode:'clue',
+        ids:['tr_xylem','tr_sieve','tr_comp','tr_testa','tr_coty','tr_hilum','tr_plumule','tr_radicle'] },
+      { id:14, ch:'પ્રકરણ 2: ધોરણ 8-9 (કોષ, પેશી & પ્રજનન)', gr:'ધો. 8-9', title:'પાનફૂટી, કલમ & બીજાણુ કસોટી', view:'tropism_repro', mode:'clue',
+        ids:['tp_bryo','tp_potato','tp_graft','tp_spore','tp_poll','tp_tissue'] },
+
+      // પ્રકરણ 3: ધોરણ 10 NCERT — બોર્ડ પરીક્ષા સ્પેશિયલ (15-22)
+      { id:15, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'સંપૂર્ણ પુષ્પનો છેદ (તમામ 14 ભાગ)', view:'flower', mode:'pin',
+        ids:['fl_petal','fl_sepal','fl_pedicel','fl_thalamus','fl_nectary','fl_anther','fl_filament','fl_pollen','fl_stigma','fl_style','fl_tube','fl_ovary','fl_ovule','fl_egg'] },
+      { id:16, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'પરાગનયન & બેવડું ફલન કસોટી', view:'flower', mode:'clue',
+        ids:['fl_petal','fl_sepal','fl_anther','fl_pollen','fl_stigma','fl_style','fl_tube','fl_ovary','fl_ovule','fl_egg'] },
+      { id:17, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'પર્ણ છેદ & પર્ણરંધ્ર (તમામ 13)', view:'leaf_stomata', mode:'pin',
+        ids:['ls_cuticle','ls_up_epi','ls_palisade','ls_spongy','ls_airspace','ls_xylem','ls_phloem','ls_low_epi','ls_pore','ls_guard','ls_chlor','ls_sub','ls_transp'] },
+      { id:18, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'પર્ણરંધ્ર & પ્રકાશસંશ્લેષણ કાર્ય', view:'leaf_stomata', mode:'clue',
+        ids:['ls_cuticle','ls_palisade','ls_xylem','ls_phloem','ls_pore','ls_guard','ls_chlor','ls_transp'] },
+      { id:19, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'☀️ લાઇવ પ્રયોગ: જમણી તરફ પ્રકાશાવર્તન!', view:'tropism_repro', mode:'sim',
+        q:'સૂર્યને જમણી બાજુ (+40° થી +65°) ખસેડી ઓક્સિન દ્વારા પ્રકાંડને જમણે વાળો!',
+        hint:'નીચેના સ્લાઇડરને જમણી તરફ +45° થી +65° પર લાવો!',
+        check:(st) => st.sunDeg >= 40 },
+      { id:20, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'⬅️ લાઇવ પ્રયોગ: ડાબી તરફ પ્રકાશાવર્તન!', view:'tropism_repro', mode:'sim',
+        q:'સૂર્યને ડાબી બાજુ (−40° થી −65°) ખસેડી પ્રકાંડને ડાબી તરફ વાળો!',
+        hint:'નીચેના સ્લાઇડરને ડાબી તરફ −45° થી −65° પર લાવો!',
+        check:(st) => st.sunDeg <= -40 },
+      { id:21, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'આવર્તનો (પ્રકાશ, ભૂ, જલ, સ્પર્શ)', view:'tropism_repro', mode:'pin',
+        ids:['tp_photo','tp_auxin','tp_geo','tp_hydro','tp_thigmo','tp_mimosa'] },
+      { id:22, ch:'પ્રકરણ 3: ધોરણ 10 NCERT (બોર્ડ સ્પેશિયલ)', gr:'ધો. 10 બોર્ડ', title:'અંતઃસ્રાવો & લજામણી બોર્ડ ટેસ્ટ', view:'tropism_repro', mode:'clue',
+        ids:['tp_photo','tp_auxin','tp_geo','tp_hydro','tp_thigmo','tp_mimosa'] },
+
+      // પ્રકરણ 4: ધોરણ 11-12 & NEET — હરિતકણ & ઊંડું બોટની (23-28)
+      { id:23, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'ધો. 11-12 / NEET', title:'હરિતકણ સૂક્ષ્મ રચના (ગ્રેના-સ્ટ્રોમા)', view:'plant_cell', mode:'pin',
+        ids:['pc_wall','pc_plasmo','pc_vacuole','pc_tono','pc_nucleus','pc_nucleolus','pc_chloroplast','pc_grana','pc_stroma','pc_lamellae'] },
+      { id:24, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'ધો. 11-12 / NEET', title:'પ્રકાશ vs અંધકાર પ્રક્રિયા (NEET)', view:'plant_cell', mode:'fact',
+        ids:['pc_wall','pc_tono','pc_chloroplast','pc_mito','pc_golgi','pc_grana','pc_stroma','pc_lamellae'] },
+      { id:25, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'ધો. 11-12 / NEET', title:'પુષ્પ & ફલન NCERT તથ્ય કસોટી', view:'flower', mode:'fact',
+        ids:['fl_thalamus','fl_nectary','fl_anther','fl_pollen','fl_style','fl_tube','fl_ovary','fl_ovule','fl_egg'] },
+      { id:26, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'ધો. 11-12 / NEET', title:'જલવાહક-અન્નવાહક & બીજ તથ્યો', view:'transport_stem', mode:'fact',
+        ids:['tr_xylem','tr_lignin','tr_sieve','tr_plate','tr_comp','tr_bundle','tr_coty','tr_hilum','tr_plumule','tr_radicle'] },
+      { id:27, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'ધો. 11-12 / NEET', title:'પર્ણ & બાષ્પોત્સર્જન NEET ટેસ્ટ', view:'leaf_stomata', mode:'fact',
+        ids:['ls_cuticle','ls_palisade','ls_airspace','ls_xylem','ls_low_epi','ls_pore','ls_guard','ls_sub','ls_transp'] },
+      { id:28, ch:'પ્રકરણ 4: ધોરણ 11-12 & NEET (ઊંડું બોટની)', gr:'👑 બોટની ગ્રાન્ડમાસ્ટર', title:'👑 વનસ્પતિનો જાદુગર ફાઇનલ', view:'tropism_repro', mode:'fact',
+        ids:['tp_photo','tp_auxin','tp_geo','tp_hydro','tp_thigmo','tp_mimosa','tp_bryo','tp_potato','tp_graft','tp_spore','tp_poll','tp_tissue'] }
+    ];
+
+    const QUIZ_DATA = [
+      { q:'પર્ણરંધ્રનું ખુલવું અને બંધ થવું કોના દ્વારા નિયંત્રિત થાય છે?', opts:['જલવાહક કોષો','રક્ષક કોષો (Guard Cells)','લંબોતક કોષો','ક્યુટિકલ'], ans:1,
+        exp:'રક્ષક કોષોમાં પાણી ભરાઈને ફૂલતાં પર્ણરંધ્ર ખુલે છે અને સંકોચાતાં બંધ થાય છે.', target:'ls_guard' },
+      { q:'ફલન પછી પુષ્પનું "બીજાશય" અને "અંડક" અનુક્રમે શામાં રૂપાંતરિત થાય છે?', opts:['બીજ અને ફળ','ફળ અને બીજ','દલપત્ર અને વજ્રપત્ર','પુંકેસર અને સ્ત્રીકેસર'], ans:1,
+        exp:'ફલન બાદ બીજાશય (Ovary) ફળમાં અને અંડક (Ovule) બીજમાં વિકસે છે!', target:'fl_ovary' },
+      { q:'વનસ્પતિમાં પાણી અને ખનિજ ક્ષારોનું વહન કઈ પેશી દ્વારા થાય છે?', opts:['અન્નવાહક (Phloem)','જલવાહક (Xylem)','મૃદૂતક','સ્થૂલકોણક'], ans:1,
+        exp:'જલવાહક પેશી (Xylem) મૂળથી પર્ણ સુધી એકમાર્ગી રીતે પાણી અને ક્ષારોનું વહન કરે છે.', target:'tr_xylem' },
+      { q:'પર્ણમાં તૈયાર થયેલા ખોરાકનું વનસ્પતિના અન્ય ભાગોમાં "સ્થાનાંતરણ" કોણ કરે છે?', opts:['જલવાહક','અન્નવાહક (Phloem)','ક્યુટિકલ','મૂળટોપ'], ans:1,
+        exp:'અન્નવાહક પેશી (ચાલની નલિકા + સાથી કોષ) ATP ઊર્જા વાપરી દ્વિમાર્ગી રીતે ખોરાકનું વહન કરે છે.', target:'tr_sieve' },
+      { q:'પાનફૂટી (Bryophyllum) માં વાનસ્પતિક પ્રજનન કયા ભાગ દ્વારા થાય છે?', opts:['મૂળ','પ્રકાંડ','પર્ણની કિનારીની ખાંચોમાં રહેલી કલિકાઓ','પુષ્પ'], ans:2,
+        exp:'પાનફૂટીના પાનની કિનારી પર અસ્થાનિક કલિકાઓ ઊગે છે જે જમીન પર પડતાં નવો છોડ બનાવે છે.', target:'tp_bryo' },
+      { q:'નીચેનામાંથી કયો વનસ્પતિ અંતઃસ્રાવ "વૃદ્ધિ અવરોધક" (Growth Inhibitor) છે?', opts:['ઓક્સિન','જિબરેલિન','સાયટોકાઇનિન','એબ્સિસિક એસિડ (ABA)'], ans:3,
+        exp:'એબ્સિસિક એસિડ (ABA) વૃદ્ધિ અવરોધે છે અને પર્ણોનું કરમાવું તથા ખરવું પ્રેરે છે.', target:'tp_auxin' },
+      { q:'પરાગનલિકાનું અંડક તરફ વૃદ્ધિ પામવું એ કયા પ્રકારના આવર્તનનું ઉદાહરણ છે?', opts:['પ્રકાશાવર્તન','ભૂ-આવર્તન','રસાયણાવર્તન (Chemotropism)','જલાવર્તન'], ans:2,
+        exp:'અંડકમાંથી સ્રવતા રસાયણો તરફ પરાગનલિકાનું આકર્ષણ એ "રસાયણાવર્તન" છે.', target:'fl_style' },
+      { q:'હરિતદ્રવ્ય (ક્લોરોફિલ) ના અણુના કેન્દ્રમાં કયું ધાતુ તત્ત્વ આવેલું હોય છે?', opts:['લોખંડ (Fe)','મેગ્નેશિયમ (Mg)','કેલ્શિયમ (Ca)','તાંબુ (Cu)'], ans:1,
+        exp:'ક્લોરોફિલના કેન્દ્રમાં મેગ્નેશિયમ (Mg) હોય છે, જેમ હિમોગ્લોબિનમાં લોખંડ (Fe) હોય છે!', target:'pc_lamellae' },
+      { q:'પ્રકાશસંશ્લેષણની પ્રકાશ પ્રક્રિયા (Light Reaction) અને અંધકાર પ્રક્રિયા (Calvin Cycle) અનુક્રમે ક્યાં થાય છે?', opts:['સ્ટ્રોમા અને ગ્રેના','ગ્રેના (થાઇલેકોઇડ) અને સ્ટ્રોમા','કણાભસૂત્ર અને કોષરસ','રસધાની અને કોષકેન્દ્ર'], ans:1,
+        exp:'હરિતકણના ગ્રેનામાં પ્રકાશ પ્રક્રિયા (O₂ મુક્તિ) અને સ્ટ્રોમામાં અંધકાર પ્રક્રિયા (ગ્લુકોઝ નિર્માણ) થાય છે.', target:'pc_grana' },
+      { q:'બીજના અંકુરણ સમયે ભાવી મૂળ અને ભાવી પ્રરોહ અનુક્રમે શામાંથી વિકસે છે?', opts:['ભ્રૂણાગ્ર અને ભ્રૂણમૂળ','ભ્રૂણમૂળ (Radicle) અને ભ્રૂણાગ્ર (Plumule)','બીજપત્ર અને બીજાવરણ','નાભિ અને બીજછિદ્ર'], ans:1,
+        exp:'ભ્રૂણમૂળ (Radicle) માંથી મૂળ અને ભ્રૂણાગ્ર (Plumule) માંથી પ્રકાંડ-પાંદડા (પ્રરોહ) બને છે.', target:'tr_plumule' },
+      { q:'વનસ્પતિ કોષની કોષદીવાલ મુખ્યત્વે શાની બનેલી હોય છે?', opts:['પ્રોટીન','સ્ટાર્ચ','સેલ્યુલોઝ','કાઇટિન'], ans:2,
+        exp:'વનસ્પતિ કોષદીવાલ સેલ્યુલોઝની બનેલી હોય છે, જ્યારે ફૂગની કોષદીવાલ કાઇટિનની બનેલી હોય છે.', target:'pc_wall' },
+      { q:'સફરજનને "કૂટ ફળ" (False Fruit) કેમ કહેવામાં આવે છે?', opts:['તેમાં બીજ નથી હોતા','તેના નિર્માણમાં બીજાશય સાથે પુષ્પાસન ભાગ લે છે','તે ફલન વગર બને છે','તે મૂળમાં ઊગે છે'], ans:1,
+        exp:'સફરજનનો ખાદ્ય માંસલ ભાગ ફૂલેલું પુષ્પાસન (Thalamus) છે, તેથી તે કૂટ ફળ ગણાય છે.', target:'fl_thalamus' },
+      { q:'લજામણી (Touch-me-not) ના પાનને સ્પર્શ કરતાં જ તે કેમ બીડાઈ જાય છે?', opts:['ઓક્સિન અંતઃસ્રાવને લીધે','કોષોમાં પાણીના પ્રમાણમાં ત્વરિત ફેરફારને લીધે','પ્રકાશસંશ્લેષણ અટકી જવાથી','ચેતાકોષોને લીધે'], ans:1,
+        exp:'વીજ-રાસાયણિક સંકેતથી કોષો પાણી ગુમાવી ઢીલા પડતાં પાન તરત બીડાઈ જાય છે (વૃદ્ધિમુક્ત હલનચલન).', target:'tp_mimosa' },
+      { q:'રાઇઝોપસ (બ્રેડ મોલ્ડ) માં અલિંગી પ્રજનન કઈ પદ્ધતિથી થાય છે?', opts:['દ્વિભાજન','કલિકાસર્જન','બીજાણુ નિર્માણ (Spore Formation)','અવખંડન'], ans:2,
+        exp:'રાઇઝોપસમાં બીજાણુધાનીમાં બનેલા અસંખ્ય બીજાણુઓ હવા દ્વારા ફેલાઈને નવી ફૂગ બનાવે છે.', target:'tp_spore' },
+      { q:'જે વનસ્પતિના પર્ણમાં જાળાકાર શિરાવિન્યાસ હોય તેમાં કયા પ્રકારના મૂળ હોય છે?', opts:['તંતુમૂળ','સોટીમૂળ (Taproot)','અવલંબન મૂળ','શ્વસનમૂળ'], ans:1,
+        exp:'દ્વિદળી વનસ્પતિઓમાં જાળાકાર શિરાવિન્યાસ અને સોટીમૂળની જોડી હોય છે (જેમ કે પીપળો, આંબો).', target:'pw_taproot' },
+      { q:'બટાકું, આદું અને હળદર વનસ્પતિનો કયો રૂપાંતરિત ભાગ છે?', opts:['મૂળ','ભૂમિગત પ્રકાંડ','પર્ણ','ફળ'], ans:1,
+        exp:'તેમના પર ગાંઠો, આંતરગાંઠો અને કક્ષકલિકાઓ (બટાકાની આંખો) હોવાથી તેઓ ભૂમિગત પ્રકાંડ છે.', target:'tp_potato' },
+      { q:'પ્રકાશસંશ્લેષણમાં મુક્ત થતો ઓક્સિજન (O₂) શાના વિઘટનથી મળે છે?', opts:['કાર્બન ડાયોક્સાઇડ (CO₂)','પાણી (H₂O)','ગ્લુકોઝ','ક્લોરોફિલ'], ans:1,
+        exp:'પ્રકાશ પ્રક્રિયા દરમિયાન પાણીના અણુના પ્રકાશવિઘટન (Photolysis of H₂O) થી ઓક્સિજન મુક્ત થાય છે!', target:'ls_transp' },
+      { q:'અન્નવાહકની ચાલની નલિકાની ક્રિયાઓનું નિયંત્રણ કયા જીવંત કોષો કરે છે?', opts:['જલવાહિની','સાથી કોષો (Companion Cells)','રક્ષક કોષો','દ્રઢોતક'], ans:1,
+        exp:'પુખ્ત ચાલની નલિકામાં કોષકેન્દ્ર ન હોવાથી બાજુના કોષકેન્દ્રયુક્ત "સાથી કોષો" તેનું નિયંત્રણ કરે છે.', target:'tr_comp' },
+      { q:'વનસ્પતિ કોષમાં રસધાનીના એકસ્તરીય પટલને શું કહેવામાં આવે છે?', opts:['ક્યુટિકલ','ટોનોપ્લાસ્ટ','પ્લાઝ્મોડેસ્મેટા','થાઇલેકોઇડ'], ans:1,
+        exp:'રસધાનીની ફરતે આવેલા પટલને ટોનોપ્લાસ્ટ (Tonoplast) કહેવામાં આવે છે.', target:'pc_tono' },
+      { q:'પરાગાશયમાં શું આવેલું હોય છે?', opts:['વજ્રપત્રો','અંડકો','સ્ત્રીકેસર','પરાગરજ (Pollen Grains)'], ans:3,
+        exp:'NCERT ધો. 10 સ્વાધ્યાય MCQ: પરાગાશયમાં નર જન્યુઓ ધરાવતી પરાગરજ આવેલી હોય છે.', target:'fl_anther' }
+    ];
+
+    const RANKS = [
+      { xp: 0, name: 'પ્રકૃતિ પ્રવાસી 🌱' },
+      { xp: 200, name: 'પર્ણ સાધક 🍃' },
+      { xp: 520, name: 'પુષ્પ વિજ્ઞાની 🌺' },
+      { xp: 950, name: 'બોટની સ્ટાર ⭐' },
+      { xp: 1550, name: 'હરિત સંશોધક 🔬' },
+      { xp: 2400, name: 'વનસ્પતિનો જાદુગર 👑' }
+    ];
+
+    const CACHE_KEY = 'botany_atlas_pro_cache_v1';
+    const save = {
+      unlockedMission: 1,
+      missions: {},
+      discovered: [],
+      coins: 60,
+      xp: 0,
+      bestQuiz: 0,
+      bestStreak: 0,
+      soundOn: true,
+      showLabels: true,
+      vision: 'normal',
+      theme: 'default',
+      ownedThemes: ['default'],
+      shields: 1,
+      extraHints: 0,
+      doubleCoinRuns: 0,
+      dailyDoneDate: ''
+    };
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.unlockedMission === 'number') save.unlockedMission = Math.min(MISSIONS.length, Math.max(1, d.unlockedMission));
+        if (d.missions && typeof d.missions === 'object') save.missions = d.missions;
+        if (Array.isArray(d.discovered)) save.discovered = d.discovered;
+        if (typeof d.coins === 'number') save.coins = Math.max(0, d.coins);
+        if (typeof d.xp === 'number') save.xp = d.xp;
+        if (typeof d.bestQuiz === 'number') save.bestQuiz = d.bestQuiz;
+        if (typeof d.bestStreak === 'number') save.bestStreak = d.bestStreak;
+        if (typeof d.soundOn === 'boolean') save.soundOn = d.soundOn;
+        if (typeof d.showLabels === 'boolean') save.showLabels = d.showLabels;
+        if (d.vision) save.vision = d.vision;
+        if (d.theme) save.theme = d.theme;
+        if (Array.isArray(d.ownedThemes)) save.ownedThemes = d.ownedThemes;
+        if (typeof d.shields === 'number') save.shields = Math.max(0, d.shields);
+        if (typeof d.extraHints === 'number') save.extraHints = Math.max(0, d.extraHints);
+        if (typeof d.doubleCoinRuns === 'number') save.doubleCoinRuns = Math.max(0, d.doubleCoinRuns);
+        if (typeof d.dailyDoneDate === 'string') save.dailyDoneDate = d.dailyDoneDate;
+      } catch (e) {}
+    }
+
+    function persistCache() {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(save)); } catch (e) {}
+    }
+
+    function markDiscovered(id) {
+      if (!save.discovered.includes(id)) {
+        save.discovered.push(id);
+        persistCache();
+      }
+    }
+
+    function getRank(xp) {
+      let cur = RANKS[0].name;
+      for (const r of RANKS) if (xp >= r.xp) cur = r.name;
+      return cur;
+    }
+
+    const SFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, d, type = 'sine', vol = 0.13, slide = null) {
+        if (!save.soundOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, now);
+        if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + d);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(now); o.stop(now + d);
+      },
+      ok(streak = 1) {
+        const notes = [440, 523, 587, 659, 784, 880, 1046];
+        const f = notes[Math.min(notes.length - 1, Math.max(0, streak - 1))];
+        this.tone(f, 0.16, 'triangle', 0.14, f * 1.25);
+      },
+      coin() { this.tone(988, 0.08, 'sine', 0.12, 1318); },
+      shield() { this.tone(520, 0.18, 'triangle', 0.14, 780); },
+      bad() { this.tone(165, 0.2, 'sawtooth', 0.12, 90); },
+      hint() { this.tone(660, 0.14, 'sine', 0.12, 920); },
+      win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.14), i * 85)); },
+      over() { [290, 220, 160].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.11), i * 110)); }
+    };
+
+    const FX = {
+      canvas: null, ctx: null, list: [],
+      init() {
+        this.canvas = document.getElementById('fx-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame(() => this.loop());
+      },
+      resize() { if (this.canvas) { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; } },
+      burst(x, y, color = '#00ffaa', n = 20) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const s = 2 + Math.random() * 4.5;
+          this.list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2.4 + Math.random() * 3, life: 1, dec: 0.028 + Math.random() * 0.02, color });
+        }
+      },
+      loop() {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.list.length - 1; i >= 0; i--) {
+            const p = this.list[i];
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life -= p.dec;
+            if (p.life <= 0) { this.list.splice(i, 1); continue; }
+            this.ctx.globalAlpha = p.life;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+          this.ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    // Animated Floating Bio-Pollen / Firefly Background
+    const AMBIENT = {
+      canvas: null, ctx: null, motes: [],
+      init() {
+        this.canvas = document.getElementById('ambient-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        requestAnimationFrame((t) => this.draw(t));
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+        this.motes = Array.from({ length: 58 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: Math.random() * this.canvas.height,
+          r: 1 + Math.random() * 2.2,
+          vy: -0.15 - Math.random() * 0.25,
+          ph: Math.random() * Math.PI * 2,
+          col: Math.random() > 0.4 ? '0, 255, 170' : '255, 215, 0'
+        }));
+      },
+      draw(t) {
+        if (this.ctx) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (const m of this.motes) {
+            m.y += m.vy;
+            if (m.y < -10) { m.y = this.canvas.height + 10; m.x = Math.random() * this.canvas.width; }
+            const x = m.x + Math.sin(t * 0.001 + m.ph) * 14;
+            const alpha = 0.18 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.002 + m.ph));
+            this.ctx.fillStyle = `rgba(${m.col}, ${alpha.toFixed(2)})`;
+            this.ctx.beginPath();
+            this.ctx.arc(x, m.y, m.r, 0, Math.PI * 2);
+            this.ctx.fill();
+          }
+        }
+        requestAnimationFrame((nt) => this.draw(nt));
+      }
+    };
+        // ===== PART 10/12: DUAL STEALTH AD BRIDGE + PAN/ZOOM STAGE + LIVE LAB CONTROLS =====
+    window.NJAdBridge = {
+      bannerActive: false,
+      interstitialActive: false,
+      interTimer: null,
+      onAdTrigger: null,
+
+      showBanner(htmlContent, heightPx = 56) {
+        const slot = document.getElementById('ad-banner-slot');
+        if (!slot) return;
+        const h = Math.max(40, Math.min(90, Number(heightPx) || 56));
+        slot.innerHTML = htmlContent || '';
+        slot.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.setProperty('--ad-h', h + 'px');
+        document.body.classList.add('ad-active');
+        this.bannerActive = true;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 70);
+      },
+      showImageBanner(imgUrl, clickUrl = '', heightPx = 56) {
+        if (!imgUrl) return;
+        const imgTag = `<img src="${imgUrl}" alt="" style="max-height:100%;max-width:100%;object-fit:contain;display:block;">`;
+        const html = clickUrl
+          ? `<a href="${clickUrl}" target="_blank" rel="noopener" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${imgTag}</a>`
+          : imgTag;
+        this.showBanner(html, heightPx);
+      },
+      reserveTopSpace(heightPx = 56) { this.showBanner('', heightPx); },
+      hideBanner() {
+        const slot = document.getElementById('ad-banner-slot');
+        if (slot) { slot.innerHTML = ''; slot.setAttribute('aria-hidden', 'true'); }
+        document.documentElement.style.setProperty('--ad-h', '0px');
+        document.body.classList.remove('ad-active');
+        this.bannerActive = false;
+        if (typeof fitStage === 'function') setTimeout(() => fitStage(true), 70);
+      },
+
+      showInterstitial(htmlContent, countdownSec = 3) {
+        const slot = document.getElementById('ad-interstitial-slot');
+        const body = document.getElementById('inter-body');
+        const closeBtn = document.getElementById('inter-close-btn');
+        if (!slot || !body || !closeBtn) return;
+
+        body.innerHTML = htmlContent || '';
+        slot.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('interstitial-active');
+        this.interstitialActive = true;
+
+        clearInterval(this.interTimer);
+        let left = Math.max(0, Number(countdownSec) || 0);
+        if (left > 0) {
+          closeBtn.disabled = true;
+          closeBtn.textContent = `${left}s`;
+          this.interTimer = setInterval(() => {
+            left--;
+            if (left <= 0) {
+              clearInterval(this.interTimer);
+              closeBtn.disabled = false;
+              closeBtn.textContent = '✕ બંધ કરો';
+            } else {
+              closeBtn.textContent = `${left}s`;
+            }
+          }, 1000);
+        } else {
+          closeBtn.disabled = false;
+          closeBtn.textContent = '✕ બંધ કરો';
+        }
+      },
+      showImageInterstitial(imgUrl, clickUrl = '', countdownSec = 3) {
+        if (!imgUrl) return;
+        const img = `<img src="${imgUrl}" alt="" style="max-width:100%;max-height:66dvh;border-radius:12px;object-fit:contain;display:block;">`;
+        const html = clickUrl
+          ? `<a href="${clickUrl}" target="_blank" rel="noopener" style="display:flex;justify-content:center;">${img}</a>`
+          : img;
+        this.showInterstitial(html, countdownSec);
+      },
+      hideInterstitial() {
+        clearInterval(this.interTimer);
+        const slot = document.getElementById('ad-interstitial-slot');
+        const body = document.getElementById('inter-body');
+        if (body) body.innerHTML = '';
+        if (slot) slot.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('interstitial-active');
+        this.interstitialActive = false;
+      },
+      notifyAppBreak(eventName, meta = {}) {
+        try {
+          if (typeof this.onAdTrigger === 'function') this.onAdTrigger(eventName, meta);
+          if (window.NJApp && typeof window.NJApp.postMessage === 'function') {
+            window.NJApp.postMessage(JSON.stringify({ type: 'NJ_AD_OPPORTUNITY', event: eventName, ...meta }));
+          } else if (window.parent && window.parent !== window) {
+            window.parent.postMessage(JSON.stringify({ type: 'NJ_AD_OPPORTUNITY', event: eventName, ...meta }), '*');
+          }
+        } catch (e) {}
+      }
+    };
+
+    window.addEventListener('message', (e) => {
+      try {
+        const msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'NJ_SHOW_AD') {
+          if (msg.imgUrl) window.NJAdBridge.showImageBanner(msg.imgUrl, msg.clickUrl, msg.height);
+          else window.NJAdBridge.showBanner(msg.html || '', msg.height);
+        } else if (msg.type === 'NJ_RESERVE_AD') window.NJAdBridge.reserveTopSpace(msg.height);
+        else if (msg.type === 'NJ_HIDE_AD') window.NJAdBridge.hideBanner();
+        else if (msg.type === 'NJ_SHOW_INTERSTITIAL') {
+          if (msg.imgUrl) window.NJAdBridge.showImageInterstitial(msg.imgUrl, msg.clickUrl, msg.countdown);
+          else window.NJAdBridge.showInterstitial(msg.html || '', msg.countdown);
+        } else if (msg.type === 'NJ_HIDE_INTERSTITIAL') window.NJAdBridge.hideInterstitial();
+      } catch (err) {}
+    });
+
+    // ===== SMOOTH PAN + PINCH-ZOOM STAGE =====
+    const stage = {
+      viewKey: 'plant_whole',
+      w: 760, h: 860,
+      scale: 0.72, tx: 0, ty: 0,
+      minScale: 0.34, maxScale: 2.8,
+      pointers: new Map(),
+      dragging: false,
+      lastX: 0, lastY: 0,
+      pinchDist: 0, pinchScale: 1,
+      autoMotion: true,
+      flowPhase: 0,
+      pollinationPct: 72,
+      pollDir: 1,
+      sunPct: 82,
+      sunDir: -1,
+      sunDeg: 28,
+      tropDir: 1,
+      animTimer: null
+    };
+
+    function applyStageTransform(smooth = false) {
+      const c = document.getElementById('stage-canvas');
+      if (!c) return;
+      c.style.transition = smooth ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      c.style.transform = `translate(${stage.tx}px, ${stage.ty}px) scale(${stage.scale})`;
+      const pinZoom = Math.max(0.75, Math.min(2.3, stage.scale));
+      document.documentElement.style.setProperty('--zoom', pinZoom.toFixed(3));
+    }
+
+    function fitStage(smooth = false) {
+      const vp = document.getElementById('stage-viewport');
+      if (!vp) return;
+      const vpRect = vp.getBoundingClientRect();
+      const topBar = document.getElementById('top-bar');
+      const topBottom = topBar ? Math.max(0, topBar.getBoundingClientRect().bottom - vpRect.top) : 112;
+
+      let bottomEdge = vpRect.height - 76;
+      const drawer = document.getElementById('lab-drawer');
+      const sheet = document.getElementById('info-sheet');
+      const dock = document.getElementById('live-dock');
+
+      if (drawer && drawer.classList.contains('open')) bottomEdge = drawer.getBoundingClientRect().top - vpRect.top - 4;
+      else if (sheet && sheet.classList.contains('open')) bottomEdge = sheet.getBoundingClientRect().top - vpRect.top - 4;
+      else if (dock) bottomEdge = dock.getBoundingClientRect().top - vpRect.top - 6;
+
+      const safeTop = topBottom + 6;
+      const availW = Math.max(240, vpRect.width - 14);
+      const availH = Math.max(170, bottomEdge - safeTop);
+
+      const s = Math.min(availW / stage.w, availH / stage.h, 1.32);
+      stage.scale = Math.max(stage.minScale, s);
+      stage.tx = (vpRect.width - stage.w * stage.scale) / 2;
+      stage.ty = safeTop + (availH - stage.h * stage.scale) / 2;
+      applyStageTransform(smooth);
+    }
+
+    function zoomStage(factor, cx = null, cy = null) {
+      const vp = document.getElementById('stage-viewport');
+      const r = vp.getBoundingClientRect();
+      const px = cx !== null ? (cx - r.left) : r.width / 2;
+      const py = cy !== null ? (cy - r.top) : r.height * 0.46;
+      const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.scale * factor));
+      const ratio = next / stage.scale;
+      stage.tx = px - (px - stage.tx) * ratio;
+      stage.ty = py - (py - stage.ty) * ratio;
+      stage.scale = next;
+      applyStageTransform(true);
+    }
+
+    function focusPoint(x, y, targetScale = 1.05) {
+      const vp = document.getElementById('stage-viewport');
+      const r = vp.getBoundingClientRect();
+      stage.scale = Math.max(stage.minScale, Math.min(stage.maxScale, targetScale));
+      stage.tx = r.width / 2 - x * stage.scale;
+      stage.ty = r.height * 0.42 - y * stage.scale;
+      applyStageTransform(true);
+    }
+
+    function initStageGestures() {
+      const vp = document.getElementById('stage-viewport');
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest && e.target.closest('.bot-pin')) return;
+        document.getElementById('pan-hint').classList.add('hide');
+        vp.setPointerCapture(e.pointerId);
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1) {
+          stage.dragging = true;
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+        } else if (stage.pointers.size === 2) {
+          stage.dragging = false;
+          const pts = [...stage.pointers.values()];
+          stage.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          stage.pinchScale = stage.scale;
+        }
+      });
+
+      vp.addEventListener('pointermove', (e) => {
+        if (!stage.pointers.has(e.pointerId)) return;
+        stage.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (stage.pointers.size === 1 && stage.dragging) {
+          stage.tx += (e.clientX - stage.lastX);
+          stage.ty += (e.clientY - stage.lastY);
+          stage.lastX = e.clientX;
+          stage.lastY = e.clientY;
+          applyStageTransform(false);
+        } else if (stage.pointers.size === 2) {
+          const r = vp.getBoundingClientRect();
+          const pts = [...stage.pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2 - r.left;
+          const midY = (pts[0].y + pts[1].y) / 2 - r.top;
+          if (stage.pinchDist > 10) {
+            const next = Math.max(stage.minScale, Math.min(stage.maxScale, stage.pinchScale * (dist / stage.pinchDist)));
+            const ratio = next / stage.scale;
+            stage.tx = midX - (midX - stage.tx) * ratio;
+            stage.ty = midY - (midY - stage.ty) * ratio;
+            stage.scale = next;
+            applyStageTransform(false);
+          }
+        }
+      });
+
+      const endPtr = (e) => {
+        stage.pointers.delete(e.pointerId);
+        if (stage.pointers.size < 2) stage.pinchDist = 0;
+        if (stage.pointers.size === 0) stage.dragging = false;
+      };
+      vp.addEventListener('pointerup', endPtr);
+      vp.addEventListener('pointercancel', endPtr);
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomStage(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY);
+      }, { passive: false });
+    }
+
+    function renderCurrentSVG() {
+      const host = document.getElementById('svg-host');
+      if (stage.viewKey === 'plant_whole') host.innerHTML = buildWholePlantSVG(stage.flowPhase);
+      else if (stage.viewKey === 'flower') host.innerHTML = buildFlowerSVG(stage.pollinationPct);
+      else if (stage.viewKey === 'leaf_stomata') host.innerHTML = buildStomataSVG(stage.sunPct);
+      else if (stage.viewKey === 'plant_cell') host.innerHTML = buildPlantCellSVG();
+      else if (stage.viewKey === 'transport_stem') host.innerHTML = buildTransportSeedSVG(stage.flowPhase);
+      else host.innerHTML = buildTropismSVG(stage.sunDeg);
+    }
+
+    function loadBotanyView(viewKey, shouldFit = true) {
+      const meta = SVG_VIEWS[viewKey] || SVG_VIEWS.plant_whole;
+      stage.viewKey = viewKey;
+      stage.w = meta.w;
+      stage.h = meta.h;
+      const box = document.getElementById('diagram-box');
+      box.style.width = meta.w + 'px';
+      box.style.height = meta.h + 'px';
+      document.getElementById('pin-layer').innerHTML = '';
+      renderCurrentSVG();
+      buildViewPills();
+      buildLabDrawerContent();
+      if (shouldFit) fitStage(true);
+    }
+
+    function startBioTicker() {
+      clearInterval(stage.animTimer);
+      stage.animTimer = setInterval(() => {
+        if (!stage.autoMotion) return;
+        if (document.querySelector('.modal-overlay.open')) return;
+
+        if (stage.viewKey === 'plant_whole' || stage.viewKey === 'transport_stem') {
+          stage.flowPhase += 0.08;
+          renderCurrentSVG();
+        } else if (stage.viewKey === 'flower' && game.activity !== 'sim_mission') {
+          stage.pollinationPct += stage.pollDir * 2.2;
+          if (stage.pollinationPct >= 100) { stage.pollinationPct = 100; stage.pollDir = -1; }
+          if (stage.pollinationPct <= 10) { stage.pollinationPct = 10; stage.pollDir = 1; }
+          const sl = document.getElementById('sl-poll'); if (sl) sl.value = Math.round(stage.pollinationPct);
+          const lb = document.getElementById('lbl-poll'); if (lb) lb.textContent = Math.round(stage.pollinationPct) + '%';
+          renderCurrentSVG();
+        } else if (stage.viewKey === 'leaf_stomata' && game.activity !== 'sim_mission') {
+          stage.sunPct += stage.sunDir * 2.5;
+          if (stage.sunPct >= 100) { stage.sunPct = 100; stage.sunDir = -1; }
+          if (stage.sunPct <= 0) { stage.sunPct = 0; stage.sunDir = 1; }
+          const sl = document.getElementById('sl-sun'); if (sl) sl.value = Math.round(stage.sunPct);
+          const lb = document.getElementById('lbl-sun'); if (lb) lb.textContent = Math.round(stage.sunPct) + '%';
+          renderCurrentSVG();
+        } else if (stage.viewKey === 'tropism_repro' && game.activity !== 'sim_mission') {
+          stage.sunDeg += stage.tropDir * 2.2;
+          if (stage.sunDeg >= 62) { stage.sunDeg = 62; stage.tropDir = -1; }
+          if (stage.sunDeg <= -62) { stage.sunDeg = -62; stage.tropDir = 1; }
+          const sl = document.getElementById('sl-trop'); if (sl) sl.value = Math.round(stage.sunDeg);
+          const lb = document.getElementById('lbl-trop'); if (lb) lb.textContent = Math.round(stage.sunDeg) + '°';
+          renderCurrentSVG();
+        }
+      }, 65);
+    }
+
+    function toggleAutoMotion(force) {
+      stage.autoMotion = typeof force === 'boolean' ? force : !stage.autoMotion;
+      const btn = document.getElementById('hud-auto-btn');
+      if (btn) {
+        btn.textContent = stage.autoMotion ? '⏹ ઓટો' : '▶ ઓટો';
+        btn.classList.toggle('running', stage.autoMotion);
+      }
+      document.getElementById('fab-auto-lbl').textContent = stage.autoMotion ? 'ચાલુ' : 'બંધ';
+      showToast(stage.autoMotion ? '✨ જીવંત બોટની એનિમેશન ચાલુ!' : '⏸️ એનિમેશન સ્થિર');
+    }
+
+    function applyVisionMode(mode) {
+      save.vision = mode || 'normal';
+      document.body.classList.remove('vis-micro', 'vis-xray');
+      if (mode === 'micro') document.body.classList.add('vis-micro');
+      else if (mode === 'xray') document.body.classList.add('vis-xray');
+      const labels = { normal: 'નોર્મલ', micro: 'માઇક્રોસ્કોપ', xray: 'X-Ray' };
+      const el = document.getElementById('fab-vis-lbl');
+      if (el) el.textContent = labels[mode] || 'નોર્મલ';
+    }
+
+    function cycleVisionMode() {
+      const order = ['normal', 'micro', 'xray'];
+      const next = order[(order.indexOf(save.vision) + 1) % order.length];
+      applyVisionMode(next);
+      persistCache();
+      showToast('🔬 વિઝન મોડ: ' + document.getElementById('fab-vis-lbl').textContent);
+    }
+
+    function buildLabDrawerContent() {
+      const title = document.getElementById('drawer-title');
+      const body = document.getElementById('drawer-body');
+
+      if (stage.viewKey === 'leaf_stomata') {
+        title.textContent = '☀️ જીવંત પર્ણરંધ્ર પ્રયોગ (સૂર્યપ્રકાશ નિયંત્રણ)';
+        body.innerHTML = `
+          <div class="sl-head"><span>સૂર્યપ્રકાશ &amp; પાણીની માત્રા</span><span id="lbl-sun" style="color:var(--gold);">${Math.round(stage.sunPct)}%</span></div>
+          <input id="sl-sun" type="range" min="0" max="100" step="1" value="${Math.round(stage.sunPct)}" oninput="setSunPct(this.value)">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="setSunPct(100)">☀️ બપોર (100% ખુલ્લું)</button>
+            <button class="q-chip" onclick="setSunPct(45)">⛅ વાદળછાયું (45%)</button>
+            <button class="q-chip" onclick="setSunPct(0)">🌙 રાત્રિ (0% બંધ)</button>
+          </div>`;
+      } else if (stage.viewKey === 'flower') {
+        title.textContent = '🌺 પરાગનલિકા વૃદ્ધિ & બેવડું ફલન પ્રયોગ';
+        body.innerHTML = `
+          <div class="sl-head"><span>પરાગનલિકા વૃદ્ધિ (પરાગાસન → અંડક)</span><span id="lbl-poll" style="color:var(--gold);">${Math.round(stage.pollinationPct)}%</span></div>
+          <input id="sl-poll" type="range" min="0" max="100" step="1" value="${Math.round(stage.pollinationPct)}" oninput="setPollPct(this.value)">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="setPollPct(10)">🌼 પરાગનયન (10%)</button>
+            <button class="q-chip" onclick="setPollPct(55)">🌱 વૃદ્ધિ (55%)</button>
+            <button class="q-chip" onclick="setPollPct(100)">✨ ફલન પૂર્ણ (100%)</button>
+          </div>`;
+      } else if (stage.viewKey === 'tropism_repro') {
+        title.textContent = '☀️ જીવંત પ્રકાશાવર્તન પ્રયોગ (સૂર્યની દિશા)';
+        body.innerHTML = `
+          <div class="sl-head"><span>સૂર્યની દિશા (ડાબે −65° ↔ જમણે +65°)</span><span id="lbl-trop" style="color:var(--gold);">${Math.round(stage.sunDeg)}°</span></div>
+          <input id="sl-trop" type="range" min="-65" max="65" step="1" value="${Math.round(stage.sunDeg)}" oninput="setTropDeg(this.value)">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" onclick="setTropDeg(-55)">⬅️ ડાબે સૂર્ય</button>
+            <button class="q-chip" onclick="setTropDeg(0)">⬆️ માથે સૂર્ય</button>
+            <button class="q-chip" onclick="setTropDeg(55)">➡️ જમણે સૂર્ય</button>
+          </div>`;
+      } else if (stage.viewKey === 'plant_whole') {
+        title.textContent = '🌱 સંપૂર્ણ વનસ્પતિ — ઝડપી ઝૂમ';
+        body.innerHTML = `<div class="quick-row">
+          <button class="q-chip" onclick="jumpToBotany('pw_flower')">🌺 પુષ્પ</button>
+          <button class="q-chip" onclick="jumpToBotany('pw_fruit')">🍎 ફળ &amp; બીજ</button>
+          <button class="q-chip" onclick="jumpToBotany('pw_leaf')">🍃 પર્ણપત્ર</button>
+          <button class="q-chip" onclick="jumpToBotany('pw_stem')">💧 પ્રકાંડ વહન</button>
+          <button class="q-chip" onclick="jumpToBotany('pw_taproot')">🌿 સોટીમૂળ</button>
+          <button class="q-chip" onclick="jumpToBotany('pw_rootcap')">🛡️ મૂળટોપ</button>
+        </div>`;
+      } else if (stage.viewKey === 'plant_cell') {
+        title.textContent = '🔬 વનસ્પતિ કોષ & હરિતકણ — ઝડપી ઝૂમ';
+        body.innerHTML = `<div class="quick-row">
+          <button class="q-chip" onclick="jumpToBotany('pc_wall')">🧱 કોષદીવાલ</button>
+          <button class="q-chip" onclick="jumpToBotany('pc_vacuole')">💧 મોટી રસધાની</button>
+          <button class="q-chip" onclick="jumpToBotany('pc_chloroplast')">🌿 હરિતકણ</button>
+          <button class="q-chip" onclick="jumpToBotany('pc_grana')">🪙 ગ્રેના (પ્રકાશ)</button>
+          <button class="q-chip" onclick="jumpToBotany('pc_stroma')">🧪 સ્ટ્રોમા (અંધકાર)</button>
+        </div>`;
+ } else {
+        title.textContent = '💧 જલવાહક-અન્નવાહક & બીજ — ઝડપી ઝૂમ';
+        body.innerHTML = `<div class="quick-row">
+          <button class="q-chip" onclick="jumpToBotany('tr_xylem')">💧 જલવાહક</button>
+          <button class="q-chip" onclick="jumpToBotany('tr_sieve')">🍯 અન્નવાહક</button>
+          <button class="q-chip" onclick="jumpToBotany('tr_coty')">🫘 બીજપત્ર</button>
+          <button class="q-chip" onclick="jumpToBotany('tr_plumule')">🌱 ભ્રૂણાગ્ર</button>
+          <button class="q-chip" onclick="jumpToBotany('tr_radicle')">🌿 ભ્રૂણમૂળ</button>
+        </div>`;
+      }
+    }
+
+    function setSunPct(v) {
+      toggleAutoMotion(false);
+      stage.sunPct = Number(v);
+      const sl = document.getElementById('sl-sun'); if (sl) sl.value = stage.sunPct;
+      const lb = document.getElementById('lbl-sun'); if (lb) lb.textContent = Math.round(stage.sunPct) + '%';
+      renderCurrentSVG();
+    }
+    function setPollPct(v) {
+      toggleAutoMotion(false);
+      stage.pollinationPct = Number(v);
+      const sl = document.getElementById('sl-poll'); if (sl) sl.value = stage.pollinationPct;
+      const lb = document.getElementById('lbl-poll'); if (lb) lb.textContent = Math.round(stage.pollinationPct) + '%';
+      renderCurrentSVG();
+    }
+    function setTropDeg(v) {
+      toggleAutoMotion(false);
+      stage.sunDeg = Number(v);
+      const sl = document.getElementById('sl-trop'); if (sl) sl.value = stage.sunDeg;
+      const lb = document.getElementById('lbl-trop'); if (lb) lb.textContent = Math.round(stage.sunDeg) + '°';
+      renderCurrentSVG();
+    }
+        // ===== PART 11/12: GAMEPLAY, PHOTOSYNTHESIS EQUATION, MISSIONS & BOTANY STORE =====
+    const game = {
+      activity: 'explore', // 'explore' | 'pin_mission' | 'sim_mission' | 'daily'
+      missionObj: null,
+      queue: [],
+      qIndex: 0,
+      coinsEarned: 0,
+      hearts: 3,
+      hints: 3,
+      shieldArmed: false,
+      doubleActive: false,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      attempts: 0,
+      locked: false,
+      selectedItem: null,
+      toastTimer: null
+    };
+
+    const VIEW_COL = {
+      plant_whole: '#00ffaa', flower: '#ff3b8d', leaf_stomata: '#ffd700',
+      plant_cell: '#00e1ff', transport_stem: '#4facfe', tropism_repro: '#b84dff'
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(game.toastTimer);
+      game.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function addPin(item, onTap, showLabel = true, cls = '') {
+      const layer = document.getElementById('pin-layer');
+      const el = document.createElement('div');
+      el.id = 'pin_' + item.id;
+      el.className = 'bot-pin' + (cls ? ' ' + cls : '');
+      el.style.left = item.x + 'px';
+      el.style.top = item.y + 'px';
+      el.style.setProperty('--p-col', VIEW_COL[item.v] || '#00ffaa');
+      el.innerHTML = `<div class="pin-ring"></div><div class="pin-dot"></div>${showLabel ? `<div class="pin-lbl">${item.name}</div>` : ''}`;
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        onTap(item, el, e);
+      });
+      layer.appendChild(el);
+      return el;
+    }
+
+    function setPinState(item, cls = '', showLabel = false) {
+      const el = document.getElementById('pin_' + item.id);
+      if (!el) return;
+      el.className = 'bot-pin' + (cls ? ' ' + cls : '');
+      let lbl = el.querySelector('.pin-lbl');
+      if (showLabel && !lbl) {
+        lbl = document.createElement('div');
+        lbl.className = 'pin-lbl';
+        lbl.textContent = item.name;
+        el.appendChild(lbl);
+      } else if (!showLabel && lbl) {
+        lbl.remove();
+      }
+    }
+
+    function updateHUD() {
+      const isMission = game.activity === 'pin_mission' || game.activity === 'sim_mission' || game.activity === 'daily';
+      document.getElementById('hud-mode-badge').textContent =
+        game.activity === 'daily' ? '🔥 DAILY' :
+        (isMission && game.missionObj ? `🎯 Lv ${game.missionObj.id}` : '🌱 LAB');
+      document.getElementById('hud-coins').textContent = save.coins;
+      document.getElementById('hud-hearts').textContent = isMission
+        ? ('❤️'.repeat(Math.max(0, game.hearts)) + '🖤'.repeat(Math.max(0, 3 - game.hearts)))
+        : 'NJ';
+
+      const showTools = game.activity === 'pin_mission' || game.activity === 'daily';
+      document.getElementById('btn-shield').style.display = showTools ? 'inline-block' : 'none';
+      document.getElementById('btn-hint').style.display = showTools ? 'inline-block' : 'none';
+      document.getElementById('shield-cnt').textContent = save.shields;
+      document.getElementById('btn-shield').classList.toggle('armed', game.shieldArmed);
+      document.getElementById('hint-cnt').textContent = game.hints + save.extraHints;
+      document.getElementById('fab-coins-lbl').textContent = save.coins + ' 🪙';
+      document.getElementById('fab-sound-lbl').textContent = save.soundOn ? 'ચાલુ' : 'બંધ';
+      document.getElementById('fab-lbl-txt').textContent = save.showLabels ? 'ચાલુ' : 'બંધ';
+    }
+
+    function showInfoSheet(item, badge = '') {
+      game.selectedItem = item;
+      markDiscovered(item.id);
+      toggleLabDrawer(false, false);
+
+      document.getElementById('sheet-title').textContent = (badge ? badge + ' ' : '') + item.name;
+      document.getElementById('sheet-sub').textContent = `${item.en} • ${SVG_VIEWS[item.v].title} • ${item.gr}`;
+      document.getElementById('sheet-grid').innerHTML = `
+        <div class="info-box"><b>📍 ચોક્કસ સ્થાન</b>${item.loc}</div>
+        <div class="info-box"><b>⚙️ મુખ્ય કાર્ય</b>${item.fn}</div>
+      `;
+
+      const eqBox = document.getElementById('sheet-eq-box');
+      if (item.eq) {
+        eqBox.innerHTML = `<b style="color:var(--gold);">☀️ પ્રકાશસંશ્લેષણનું NCERT સમીકરણ:</b><br>`
+          + `<b>6CO₂ + 12H₂O</b> ──(સૂર્યપ્રકાશ / ક્લોરોફિલ)──▶ <b style="color:var(--green);">C₆H₁₂O₆ (ગ્લુકોઝ) + 6O₂↑ + 6H₂O</b>`;
+        eqBox.classList.add('show');
+      } else {
+        eqBox.classList.remove('show');
+      }
+
+      document.getElementById('sheet-detail').innerHTML = `<b>🔬 ઊંડાણપૂર્વક સમજ:</b> ${item.detail}`;
+      document.getElementById('sheet-fact').innerHTML = `<b>💡 NCERT / પરીક્ષાલક્ષી તથ્ય:</b> ${item.fact}`;
+      document.getElementById('info-sheet').classList.add('open');
+      setTimeout(() => fitStage(true), 60);
+    }
+
+    function openInfoSheetIfReady() {
+      if (game.selectedItem) document.getElementById('info-sheet').classList.add('open');
+      else openAtlasModal();
+    }
+
+    function closeInfoSheet() {
+      document.getElementById('info-sheet').classList.remove('open');
+      setTimeout(() => fitStage(true), 60);
+    }
+
+    // ===== EXPLORE MODE (ALL 6 BOTANY LABS) =====
+    function enterExploreMode(viewKey = 'plant_whole') {
+      SFX.init();
+      closeAllModals();
+      closeInfoSheet();
+      game.activity = 'explore';
+      game.missionObj = null;
+
+      document.getElementById('prompt-card').classList.remove('active');
+      document.getElementById('btn-submit-sim').classList.remove('active');
+      document.getElementById('view-pills').style.display = 'flex';
+      document.getElementById('pan-hint').classList.remove('hide');
+
+      loadBotanyView(viewKey, true);
+      renderExplorePins(viewKey);
+      document.getElementById('dock-tag').textContent = SVG_VIEWS[viewKey].title;
+      document.getElementById('dock-summary').textContent = 'કોઈપણ ચમકતા બિંદુ પર ટચ કરો — ઊંડી NCERT સમજ ખુલશે!';
+      updateHUD();
+    }
+
+    function renderExplorePins(viewKey) {
+      document.getElementById('pin-layer').innerHTML = '';
+      ALL_BOTANY.filter(b => b.v === viewKey).forEach(item => {
+        addPin(item, (it, el, ev) => {
+          SFX.ok(1);
+          FX.burst(ev.clientX, ev.clientY, '#00ffaa', 14);
+          showInfoSheet(it, '🌿');
+        }, save.showLabels, 'solved');
+      });
+    }
+
+    function jumpToBotany(id) {
+      const item = BOTANY_MAP[id];
+      if (!item) return;
+      closeAllModals();
+      toggleLabDrawer(false, false);
+      if (stage.viewKey !== item.v || game.activity !== 'explore') enterExploreMode(item.v);
+      focusPoint(item.x, item.y, 1.15);
+      showInfoSheet(item, '🌿');
+    }
+
+    // ===== 28-LEVEL MISSION ENGINE (PIN + 3 LIVE LAB SIMULATIONS) =====
+    function startMission(id) {
+      SFX.init();
+      const ms = MISSIONS.find(m => m.id === id) || MISSIONS[0];
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+
+      game.missionObj = ms;
+      game.coinsEarned = 0;
+      game.hearts = 3;
+      game.hints = 3;
+      game.shieldArmed = false;
+      game.doubleActive = save.doubleCoinRuns > 0;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+
+      document.getElementById('view-pills').style.display = 'none';
+      document.getElementById('prompt-card').classList.add('active');
+
+      if (ms.mode === 'sim') {
+        game.activity = 'sim_mission';
+        toggleAutoMotion(false);
+        if (ms.view === 'leaf_stomata') stage.sunPct = ms.id === 5 ? 10 : 90;
+        if (ms.view === 'flower') stage.pollinationPct = 15;
+        if (ms.view === 'tropism_repro') stage.sunDeg = ms.id === 19 ? -45 : 45;
+        loadBotanyView(ms.view, true);
+        document.getElementById('btn-submit-sim').classList.add('active');
+        document.getElementById('prompt-tag').textContent = `મિશન ${ms.id}: ${ms.title}`;
+        document.getElementById('prompt-grade').textContent = ms.gr;
+        document.getElementById('prompt-progress').textContent = 'લાઇવ પ્રયોગ';
+        document.getElementById('prompt-text').textContent = ms.q;
+        document.getElementById('prompt-sub').textContent = '🎛️ નીચેના સ્લાઇડરથી ગોઠવો અને "લોક કરો" દબાવો';
+        document.getElementById('progress-fill').style.width = '50%';
+        toggleLabDrawer(true, true);
+      } else {
+        game.activity = 'pin_mission';
+        game.queue = shuffle(ms.ids);
+        game.qIndex = 0;
+        document.getElementById('btn-submit-sim').classList.remove('active');
+        toggleLabDrawer(false, false);
+        loadBotanyView(ms.view, true);
+        ms.ids.forEach(pid => {
+          const item = BOTANY_MAP[pid];
+          if (item) addPin(item, handlePinTap, false, '');
+        });
+        showNextPrompt();
+      }
+
+      updateHUD();
+      showToast(`🌿 મિશન ${ms.id}: ${ms.title}`);
+    }
+
+    function submitSimMission() {
+      const ms = game.missionObj;
+      if (!ms || ms.mode !== 'sim') return;
+      game.attempts++;
+      if (ms.check(stage)) {
+        game.correctCount = 1;
+        game.coinsEarned = 20;
+        save.coins += 20;
+        toggleLabDrawer(false, false);
+        document.getElementById('btn-submit-sim').classList.remove('active');
+        onMissionWin();
+      } else {
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+        document.getElementById('prompt-sub').textContent = '💡 હિન્ટ: ' + ms.hint;
+        showToast('❌ હજી ચોક્કસ ગોઠવણી નથી! હિન્ટ વાંચી ફરી સેટ કરો');
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function startDailyChallenge() {
+      SFX.init();
+      const today = getTodayStr();
+      if (save.dailyDoneDate === today) {
+        showToast('✅ આજની દૈનિક ચેલેન્જ પૂરી થઈ ગઈ છે! કાલે ફરી આવજો');
+        return;
+      }
+      const views = ['plant_whole', 'flower', 'leaf_stomata', 'plant_cell', 'transport_stem', 'tropism_repro'];
+      const chosen = views[new Date().getDate() % views.length];
+      const pool = shuffle(ALL_BOTANY.filter(b => b.v === chosen)).slice(0, 5).map(b => b.id);
+
+      closeAllModals();
+      closeInfoSheet();
+      toggleFab(false);
+      toggleLabDrawer(false, false);
+
+      game.activity = 'daily';
+      game.missionObj = { id: 'DAILY', gr: '🔥 દૈનિક મિશન', title: SVG_VIEWS[chosen].title, view: chosen, mode: 'clue', ids: pool };
+      game.queue = pool;
+      game.qIndex = 0;
+      game.coinsEarned = 0;
+      game.hearts = 3;
+      game.hints = 2;
+      game.shieldArmed = false;
+      game.doubleActive = save.doubleCoinRuns > 0;
+      game.streak = 0;
+      game.maxStreak = 0;
+      game.correctCount = 0;
+      game.attempts = 0;
+      game.locked = false;
+
+      document.getElementById('view-pills').style.display = 'none';
+      document.getElementById('btn-submit-sim').classList.remove('active');
+      document.getElementById('prompt-card').classList.add('active');
+
+      loadBotanyView(chosen, true);
+      pool.forEach(pid => {
+        const item = BOTANY_MAP[pid];
+        if (item) addPin(item, handlePinTap, false, '');
+      });
+      updateHUD();
+      showNextPrompt();
+      showToast('🔥 દૈનિક બોટની મિશન: પૂરું કરો અને +50 🪙 જીતો!');
+    }
+
+    function showNextPrompt() {
+      const total = game.queue.length;
+      if (game.qIndex >= total) { onMissionWin(); return; }
+      const target = BOTANY_MAP[game.queue[game.qIndex]];
+      const mode = game.missionObj.mode;
+
+      document.getElementById('progress-fill').style.width = Math.round((game.qIndex / total) * 100) + '%';
+      document.getElementById('prompt-tag').textContent = game.missionObj.title;
+      document.getElementById('prompt-grade').textContent = game.missionObj.gr;
+      document.getElementById('prompt-progress').textContent = `${game.qIndex + 1} / ${total}`;
+
+      let qText = `આકૃતિમાં "${target.name}" (${target.en}) શોધો`;
+      let sub = target.loc;
+      if (mode === 'clue') {
+        qText = `કાર્ય: ${target.fn}`;
+        sub = 'આ કાર્ય કરતો સાચો વનસ્પતિ ભાગ ટચ કરો';
+      } else if (mode === 'fact') {
+        qText = `💡 તથ્ય: ${target.fact}`;
+        sub = 'આ NCERT તથ્ય કયા ભાગ માટે સાચું છે? ટચ કરો';
+      }
+
+      document.getElementById('prompt-text').textContent = qText;
+      document.getElementById('prompt-sub').textContent = sub;
+    }
+
+    function armShield() {
+      if (game.shieldArmed) { showToast('🛡️ કવચ પહેલેથી સક્રિય છે!'); return; }
+      if (save.shields <= 0) { showToast('🛡️ કવચ નથી — બોટની સ્ટોરમાંથી મુદ્રા વડે લો!'); openShopModal(); return; }
+      save.shields--;
+      game.shieldArmed = true;
+      persistCache();
+      SFX.shield();
+      updateHUD();
+      showToast('🛡️ કવચ સક્રિય! 1 ખોટા જવાબમાં લાઇફ બચી જશે');
+    }
+
+    function handlePinTap(clicked, el, ev) {
+      if ((game.activity !== 'pin_mission' && game.activity !== 'daily') || game.locked) return;
+      const targetId = game.queue[game.qIndex];
+      const target = BOTANY_MAP[targetId];
+      if (!target) return;
+
+      if (game.queue.slice(0, game.qIndex).includes(clicked.id)) {
+        showInfoSheet(clicked, '📘');
+        return;
+      }
+
+      game.attempts++;
+      if (clicked.id === targetId) {
+        game.locked = true;
+        game.streak++;
+        game.maxStreak = Math.max(game.maxStreak, game.streak);
+        game.correctCount++;
+        const earned = (game.doubleActive ? 2 : 1) * (5 + Math.min(7, game.streak));
+        game.coinsEarned += earned;
+        save.coins += earned;
+        persistCache();
+
+        setPinState(target, 'solved', true);
+        SFX.ok(game.streak);
+        if (navigator.vibrate) navigator.vibrate(14);
+        FX.burst(ev.clientX, ev.clientY, '#00ffaa', 20);
+        showInfoSheet(target, `✅ +${earned}🪙`);
+
+        game.qIndex++;
+        updateHUD();
+        setTimeout(() => {
+          game.locked = false;
+          if (game.qIndex >= game.queue.length) {
+            closeInfoSheet();
+            onMissionWin();
+          } else {
+            showNextPrompt();
+          }
+        }, 1350);
+      } else {
+        setPinState(clicked, 'wrong', true);
+        setTimeout(() => {
+          if (!game.queue.slice(0, game.qIndex).includes(clicked.id)) setPinState(clicked, '', false);
+        }, 900);
+
+        if (game.shieldArmed) {
+          game.shieldArmed = false;
+          SFX.shield();
+          showToast(`🛡️ કવચે બચાવ્યા! તે "${clicked.name}" છે`);
+          updateHUD();
+          return;
+        }
+        game.streak = 0;
+        game.hearts--;
+        SFX.bad();
+        if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
+        showToast(`❌ તે "${clicked.name}" છે! ફરી પ્રયાસ કરો`);
+        updateHUD();
+        if (game.hearts <= 0) onGameOver();
+      }
+    }
+
+    function useHint() {
+      if ((game.activity !== 'pin_mission' && game.activity !== 'daily') || game.locked) return;
+      if (game.hints > 0) game.hints--;
+      else if (save.extraHints > 0) { save.extraHints--; persistCache(); }
+      else { SFX.bad(); showToast('💡 હિન્ટ પૂરી! બોટની સ્ટોરમાંથી મુદ્રા વડે લો'); openShopModal(); return; }
+
+      const target = BOTANY_MAP[game.queue[game.qIndex]];
+      if (!target) return;
+      updateHUD();
+      SFX.hint();
+      setPinState(target, 'hinted', false);
+      focusPoint(target.x, target.y, Math.max(stage.scale, 1.0));
+      showToast('💡 સોનેરી ચમકતું નિશાન જુઓ!');
+    }
+
+    function onMissionWin() {
+      const ms = game.missionObj;
+      const isDaily = game.activity === 'daily';
+      const acc = game.attempts ? Math.round((game.correctCount / game.attempts) * 100) : 100;
+      const stars = game.hearts === 3 ? 3 : (game.hearts === 2 ? 2 : 1);
+
+      let bonus = isDaily ? 50 : (15 + stars * 10);
+      if (game.doubleActive) { bonus *= 2; save.doubleCoinRuns = Math.max(0, save.doubleCoinRuns - 1); }
+      const totalCoins = game.coinsEarned + bonus;
+      const xpGain = isDaily ? 80 : (40 + stars * 20 + ms.id * 4);
+
+      save.coins += bonus;
+      save.xp += xpGain;
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+
+      if (isDaily) {
+        save.dailyDoneDate = getTodayStr();
+      } else {
+        if (ms.id >= save.unlockedMission && ms.id < MISSIONS.length) save.unlockedMission = ms.id + 1;
+        const prev = save.missions[ms.id] || { stars: 0 };
+        save.missions[ms.id] = { done: true, stars: Math.max(prev.stars, stars) };
+      }
+      persistCache();
+      updateHUD();
+
+      SFX.win();
+      FX.burst(window.innerWidth * 0.3, window.innerHeight * 0.35, '#00ffaa', 26);
+      FX.burst(window.innerWidth * 0.7, window.innerHeight * 0.35, '#ffd700', 26);
+
+      document.getElementById('win-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('win-title').textContent = isDaily ? '🔥 દૈનિક મિશન જીત્યા!' : `મિશન ${ms.id} સફળ!`;
+      document.getElementById('win-sub').textContent = `${ms.title} — લોકલ કેશમાં સેવ!`;
+      document.getElementById('win-coins').textContent = `+${totalCoins} 🪙`;
+      document.getElementById('win-acc').textContent = acc + '%';
+      document.getElementById('win-xp').textContent = '+' + xpGain;
+
+      const nextBtn = document.getElementById('btn-next-lvl');
+      if (!isDaily && ms.id < MISSIONS.length) {
+        nextBtn.textContent = `મિશન ${ms.id + 1} શરૂ કરો ▶`;
+        nextBtn.onclick = () => startMission(ms.id + 1);
+      } else {
+        nextBtn.textContent = '🏠 મુખ્ય મેનુ પર જાઓ';
+        nextBtn.onclick = () => openModal('modal-home');
+      }
+      openModal('modal-win');
+      window.NJAdBridge.notifyAppBreak('mission_complete', { missionId: ms.id, stars });
+    }
+
+    function onGameOver() {
+      SFX.over();
+      save.bestStreak = Math.max(save.bestStreak, game.maxStreak);
+      persistCache();
+      document.getElementById('over-coins').textContent = `+${game.coinsEarned} 🪙`;
+      document.getElementById('over-ok').textContent = game.correctCount;
+      document.getElementById('over-streak').textContent = game.maxStreak + 'x';
+      document.getElementById('btn-retry-lvl').onclick = () => {
+        if (game.activity === 'daily') startDailyChallenge();
+        else startMission(game.missionObj.id);
+      };
+      openModal('modal-over');
+      window.NJAdBridge.notifyAppBreak('game_over', { missionId: game.missionObj?.id });
+    }
+
+    // ===== BOTANY STORE (COINS -> REAL BENEFITS & THEMES) =====
+    const SHOP_ITEMS = [
+      { id:'hints3', type:'consumable', cost:30, icon:'💡', name:'3 સ્માર્ટ હિન્ટ પેક', desc:'અઘરા મિશનમાં સીધું ઝૂમ કરીને જવાબ બતાવે' },
+      { id:'shield2', type:'consumable', cost:40, icon:'🛡️', name:'2 નેચર કવચ (Shield)', desc:'ખોટા જવાબમાં લાઇફ બચાવી 3-સ્ટાર જાળવે' },
+      { id:'double2', type:'consumable', cost:60, icon:'⚡', name:'2x મુદ્રા બૂસ્ટર (2 મિશન)', desc:'આગામી 2 મિશનમાં બમણી સુવર્ણ મુદ્રા મળે' },
+      { id:'unlock1', type:'consumable', cost:110, icon:'🔑', name:'અર્લી મિશન અનલોક ચાવી', desc:'આગળનું બંધ મિશન તરત અનલોક કરો' },
+      { id:'blossom', type:'theme', cost:90, icon:'🌻', name:'ગોલ્ડન બ્લોસમ થીમ', desc:'સુવર્ણ સૂર્યમુખી અને હૂંફાળો ગ્લો લુક' },
+      { id:'sakura', type:'theme', cost:120, icon:'🌸', name:'સાકુરા ગુલાબી પુષ્પ થીમ', desc:'આકર્ષક ગુલાબી-જાંબલી ફ્લોરલ થીમ' },
+      { id:'biolab', type:'theme', cost:150, icon:'🔬', name:'ડીપ બાયો-લેબ સાયન થીમ', desc:'હાઇ-ટેક નિયોન માઇક્રોસ્કોપ લેબ થીમ' }
+    ];
+
+    function applyTheme(key) {
+      save.theme = key || 'default';
+      document.body.classList.remove('theme-blossom', 'theme-sakura', 'theme-biolab');
+      if (key === 'blossom') document.body.classList.add('theme-blossom');
+      else if (key === 'sakura') document.body.classList.add('theme-sakura');
+      else if (key === 'biolab') document.body.classList.add('theme-biolab');
+    }
+
+    function openShopModal() {
+      document.getElementById('shop-balance').textContent =
+        `તમારી પાસે: ${save.coins} 🪙 | 🛡️ ${save.shields} | 💡 +${save.extraHints} | ⚡ 2x: ${save.doubleCoinRuns}`;
+      const list = document.getElementById('shop-list');
+      list.innerHTML = '';
+
+      if (save.theme !== 'default') {
+        const dRow = document.createElement('div');
+        dRow.className = 'shop-item';
+        dRow.innerHTML = `<div><b>🌿 ડિફોલ્ટ એમેરાલ્ડ ફોરેસ્ટ થીમ</b><span>મૂળ લીલો બોટની-નિયોન લુક</span></div>
+          <button class="buy-btn owned" onclick="equipTheme('default')">લાગુ કરો</button>`;
+        list.appendChild(dRow);
+      }
+
+      SHOP_ITEMS.forEach(item => {
+        const owned = item.type === 'theme' && save.ownedThemes.includes(item.id);
+        const isEq = owned && save.theme === item.id;
+        let btn = `<button class="buy-btn" onclick="buyShopItem('${item.id}')">${item.cost} 🪙</button>`;
+        if (isEq) btn = `<button class="buy-btn owned">✓ ચાલુ</button>`;
+        else if (owned) btn = `<button class="buy-btn owned" onclick="equipTheme('${item.id}')">લાગુ કરો</button>`;
+        else if (item.id === 'unlock1' && save.unlockedMission >= MISSIONS.length) btn = `<button class="buy-btn owned">બધા ખુલ્લા</button>`;
+        const row = document.createElement('div');
+        row.className = 'shop-item';
+        row.innerHTML = `<div><b>${item.icon} ${item.name}</b><span>${item.desc}</span></div>${btn}`;
+        list.appendChild(row);
+      });
+      openModal('modal-shop');
+    }
+
+    function equipTheme(key) {
+      applyTheme(key);
+      persistCache();
+      SFX.coin();
+      showToast('🎨 નવી બોટની થીમ લાગુ થઈ ગઈ!');
+      openShopModal();
+    }
+
+    function buyShopItem(id) {
+      const item = SHOP_ITEMS.find(x => x.id === id);
+      if (!item || save.coins < item.cost) { SFX.bad(); showToast('🪙 પૂરતી મુદ્રા નથી! મિશન કે ક્વિઝ રમો'); return; }
+      save.coins -= item.cost;
+      if (id === 'hints3') { save.extraHints += 3; showToast('💡 +3 હિન્ટ ઉમેરાઈ!'); }
+      else if (id === 'shield2') { save.shields += 2; showToast('🛡️ +2 કવચ ઉમેરાયા!'); }
+      else if (id === 'double2') { save.doubleCoinRuns += 2; showToast('⚡ 2x મુદ્રા બૂસ્ટર ચાલુ!'); }
+      else if (id === 'unlock1') { save.unlockedMission = Math.min(MISSIONS.length, save.unlockedMission + 1); showToast(`🔑 મિશન ${save.unlockedMission} અનલોક!`); }
+      else if (item.type === 'theme') {
+        if (!save.ownedThemes.includes(id)) save.ownedThemes.push(id);
+        applyTheme(id);
+        showToast(`🎨 ${item.name} અનલોક!`);
+      }
+      persistCache();
+      SFX.coin();
+      updateHUD();
+      openShopModal();
+    }
+        // ===== PART 12/12: QUIZ, 78-ITEM ATLAS, LEVELS UI, FAB & APP INIT =====
+    let qIdx = 0, qScore = 0;
+
+    function openQuizModal() {
+      qIdx = 0; qScore = 0;
+      renderQuizQ();
+      openModal('modal-quiz');
+    }
+
+    function renderQuizQ() {
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('q-prog').textContent = `પ્રશ્ન ${qIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById('q-score').textContent = `સ્કોર: ${qScore}`;
+      document.getElementById('q-text').textContent = item.q;
+      const fb = document.getElementById('q-fb');
+      fb.style.display = 'none';
+      document.getElementById('q-see-btn').style.display = 'none';
+      document.getElementById('q-next-btn').style.display = 'none';
+      document.getElementById('q-restart-btn').style.display = 'none';
+
+      const opts = document.getElementById('q-opts');
+      opts.innerHTML = '';
+      item.opts.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'q-opt';
+        b.textContent = `${['A', 'B', 'C', 'D'][i]}. ${txt}`;
+        b.onclick = () => {
+          document.querySelectorAll('.q-opt').forEach((btn, bi) => {
+            btn.disabled = true;
+            if (bi === item.ans) btn.classList.add('ok');
+          });
+          if (i === item.ans) {
+            qScore++;
+            save.coins += 5;
+            save.xp += 10;
+            if (qScore > save.bestQuiz) save.bestQuiz = qScore;
+            persistCache();
+            updateHUD();
+            SFX.ok(qScore);
+            fb.innerHTML = `<b style="color:var(--green);">✅ સાચો જવાબ! (+5 🪙)</b><br>${item.exp}`;
+          } else {
+            b.classList.add('bad');
+            SFX.bad();
+            fb.innerHTML = `<b style="color:var(--pink);">❌ ખોટો જવાબ.</b><br>${item.exp}`;
+          }
+          document.getElementById('q-score').textContent = `સ્કોર: ${qScore}`;
+          fb.style.display = 'block';
+          document.getElementById('q-see-btn').style.display = 'block';
+          if (qIdx < QUIZ_DATA.length - 1) document.getElementById('q-next-btn').style.display = 'block';
+          else {
+            fb.innerHTML += `<br><br>🏆 <b>ક્વિઝ પૂર્ણ! કુલ સ્કોર: ${qScore} / ${QUIZ_DATA.length}</b>`;
+            document.getElementById('q-restart-btn').style.display = 'block';
+            window.NJAdBridge.notifyAppBreak('quiz_complete', { score: qScore });
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+
+    function nextQuiz() { qIdx++; renderQuizQ(); }
+    function seeQuizTarget() { jumpToBotany(QUIZ_DATA[qIdx].target); }
+
+    // ===== 78-ITEM BOTANY ATLAS =====
+    let atlasTab = 'plant_whole';
+    const ATLAS_TABS = [
+      { k:'plant_whole',    l:'🌱 સંપૂર્ણ છોડ (13)' },
+      { k:'flower',         l:'🌺 પુષ્પ છેદ (14)' },
+      { k:'leaf_stomata',   l:'🍃 પર્ણરંધ્ર (13)' },
+      { k:'plant_cell',     l:'🔬 કોષ-હરિતકણ (14)' },
+      { k:'transport_stem', l:'💧 વાહક-બીજ (12)' },
+      { k:'tropism_repro',  l:'☀️ આવર્તન-પ્રજનન (12)' }
+    ];
+
+    function openAtlasModal() {
+      const tabs = document.getElementById('atlas-tabs');
+      tabs.innerHTML = '';
+      ATLAS_TABS.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'view-pill' + (atlasTab === t.k ? ' active' : '');
+        b.textContent = t.l;
+        b.onclick = () => { atlasTab = t.k; openAtlasModal(); };
+        tabs.appendChild(b);
+      });
+      renderAtlasList();
+      openModal('modal-atlas');
+    }
+
+    function renderAtlasList() {
+      const q = (document.getElementById('atlas-search').value || '').trim().toLowerCase();
+      const src = q ? ALL_BOTANY : ALL_BOTANY.filter(b => b.v === atlasTab);
+      const filtered = src.filter(b =>
+        !q || b.name.toLowerCase().includes(q) || b.en.toLowerCase().includes(q) ||
+        b.fn.toLowerCase().includes(q) || b.detail.toLowerCase().includes(q) || b.fact.toLowerCase().includes(q)
+      );
+      document.getElementById('atlas-list').innerHTML = filtered.map(b => `
+        <div class="atlas-row" onclick="jumpToBotany('${b.id}')">
+          <div><b>${b.name} (${b.en})</b><span>${b.gr} • ${b.loc}</span></div>
+          <span>🌿</span>
+        </div>
+      `).join('') || '<div style="padding:14px; color:#9bc4b6; text-align:center;">કોઈ ભાગ મળ્યો નથી</div>';
+    }
+
+    function buildViewPills() {
+      const wrap = document.getElementById('view-pills');
+      wrap.innerHTML = '';
+      Object.keys(SVG_VIEWS).forEach(k => {
+        const b = document.createElement('button');
+        b.className = 'view-pill' + (stage.viewKey === k ? ' active' : '');
+        b.textContent = SVG_VIEWS[k].title;
+        b.onclick = () => enterExploreMode(k);
+        wrap.appendChild(b);
+      });
+    }
+
+    function openLevelModal() {
+      const wrap = document.getElementById('levels-container');
+      wrap.innerHTML = '';
+      const chapters = [...new Set(MISSIONS.map(m => m.ch))];
+      chapters.forEach(ch => {
+        const h = document.createElement('div');
+        h.className = 'chapter-head';
+        h.textContent = ch;
+        wrap.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'level-grid';
+        MISSIONS.filter(m => m.ch === ch).forEach(ms => {
+          const rec = save.missions[ms.id];
+          const unlocked = ms.id <= save.unlockedMission;
+          const b = document.createElement('button');
+          b.className = 'lvl-card' + (!unlocked ? ' locked' : (rec && rec.done ? ' done' : ''));
+          const stTxt = rec && rec.stars ? '⭐'.repeat(rec.stars) : (unlocked ? '▶ ખુલ્લું' : '🔒 લોક');
+          b.innerHTML = `<div class="lvl-top"><span>Lv ${ms.id}</span><span>${stTxt}</span></div><div class="lvl-name">${ms.title}</div>`;
+          b.onclick = () => {
+            if (!unlocked) { SFX.bad(); showToast(`🔒 પહેલાં મિશન ${ms.id - 1} પૂરું કરો (અથવા 🔑 ચાવી લો)`); return; }
+            startMission(ms.id);
+          };
+          grid.appendChild(b);
+        });
+        wrap.appendChild(grid);
+      });
+      openModal('modal-levels');
+    }
+
+    function updateHomeStats() {
+      const mastery = Math.round((save.discovered.length / ALL_BOTANY.length) * 100);
+      document.getElementById('home-rank').textContent = '🏅 પદવી: ' + getRank(save.xp);
+      document.getElementById('home-lvl').textContent = `${save.unlockedMission} / ${MISSIONS.length}`;
+      document.getElementById('home-coins').textContent = `${save.coins} 🪙`;
+      document.getElementById('home-mastery').textContent = `${mastery}%`;
+      const curMs = MISSIONS.find(m => m.id === save.unlockedMission) || MISSIONS[0];
+      document.getElementById('home-next-lbl').textContent = `મિશન ${curMs.id} (${curMs.gr}): ${curMs.title}`;
+      const doneToday = save.dailyDoneDate === getTodayStr();
+      document.getElementById('home-daily-lbl').textContent = doneToday
+        ? '✅ આજની ચેલેન્જ પૂરી! આવતીકાલે નવું બોટની મિશન'
+        : 'આજના 5 વનસ્પતિ મિશન પૂરા કરી +50 બોનસ મુદ્રા જીતો';
+    }
+
+    function confirmResetCache() {
+      if (confirm('શું તમે ખરેખર તમામ સેવ કરેલા મિશન, મુદ્રા અને થીમ્સ રીસેટ કરવા માંગો છો?')) {
+        localStorage.removeItem(CACHE_KEY);
+        save.unlockedMission = 1; save.missions = {}; save.discovered = []; save.coins = 60; save.xp = 0;
+        save.bestQuiz = 0; save.bestStreak = 0; save.theme = 'default'; save.ownedThemes = ['default'];
+        save.shields = 1; save.extraHints = 0; save.doubleCoinRuns = 0; save.dailyDoneDate = '';
+        applyTheme('default');
+        applyVisionMode('normal');
+        updateHUD();
+        updateHomeStats();
+        showToast('🗑️ લોકલ સેવ રીસેટ થઈ ગયો!');
+        openModal('modal-home');
+      }
+    }
+
+    function continueMission() { startMission(save.unlockedMission); }
+
+    function openModal(id) {
+      toggleFab(false);
+      toggleLabDrawer(false, false);
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      if (id === 'modal-home') updateHomeStats();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function toggleLabDrawer(force, autoFit = true) {
+      const el = document.getElementById('lab-drawer');
+      const btn = document.getElementById('btn-lab-ctrl');
+      const willOpen = typeof force === 'boolean' ? force : !el.classList.contains('open');
+      if (willOpen) {
+        document.getElementById('info-sheet').classList.remove('open');
+        toggleFab(false);
+      }
+      el.classList.toggle('open', willOpen);
+      if (btn) btn.classList.toggle('active', willOpen);
+      if (autoFit) setTimeout(() => fitStage(true), 60);
+    }
+
+    function toggleFab(force) {
+      const wrap = document.getElementById('fab-wrap');
+      const bg = document.getElementById('fab-backdrop');
+      const willOpen = typeof force === 'boolean' ? force : !wrap.classList.contains('open');
+      if (willOpen) toggleLabDrawer(false, false);
+      wrap.classList.toggle('open', willOpen);
+      bg.classList.toggle('open', willOpen);
+    }
+
+    function fabAction(act) {
+      toggleFab(false);
+      if (act === 'auto') toggleAutoMotion();
+      else if (act === 'vision') cycleVisionMode();
+      else if (act === 'labels') {
+        save.showLabels = !save.showLabels;
+        persistCache();
+        updateHUD();
+        if (game.activity === 'explore') renderExplorePins(stage.viewKey);
+        showToast(save.showLabels ? '🏷️ નામ લેબલ્સ ચાલુ' : '🏷️ નામ લેબલ્સ બંધ');
+      }
+      else if (act === 'shop') openShopModal();
+      else if (act === 'missions') openLevelModal();
+      else if (act === 'daily') startDailyChallenge();
+      else if (act === 'quiz') openQuizModal();
+      else if (act === 'atlas') openAtlasModal();
+      else if (act === 'sound') {
+        save.soundOn = !save.soundOn;
+        persistCache();
+        updateHUD();
+        showToast(save.soundOn ? '🔊 સાઉન્ડ ચાલુ' : '🔇 સાઉન્ડ બંધ');
+      }
+      else if (act === 'home') { closeInfoSheet(); openModal('modal-home'); }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCache();
+      applyTheme(save.theme || 'default');
+      applyVisionMode(save.vision || 'normal');
+      AMBIENT.init();
+      FX.init();
+      initStageGestures();
+      buildViewPills();
+      loadBotanyView('plant_whole', true);
+      renderExplorePins('plant_whole');
+      startBioTicker();
+      updateHUD();
+      updateHomeStats();
+      const autoBtn = document.getElementById('hud-auto-btn');
+      if (autoBtn) { autoBtn.textContent = '⏹ ઓટો'; autoBtn.classList.add('running'); }
+      window.addEventListener('resize', () => fitStage(false));
+    });
+  </script>
+</body>
+</html>
