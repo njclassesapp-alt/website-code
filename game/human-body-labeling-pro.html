@@ -2,446 +2,359 @@
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="author" content="Nitesh Jogal - NJ Classes">
-<meta name="description" content="NJ Classes માનવ અંગતંત્રો લેબલિંગ પઝલ PRO — હૃદય, પાચનતંત્ર, ઉત્સર્જનતંત્ર, ચેતાકોષ, શ્વસનતંત્ર અને મગજ Drag & Drop બોર્ડ પ્રેક્ટિસ ગેમ">
-<title>NJ Classes — માનવ અંગતંત્રો લેબલિંગ પઝલ PRO | Nitesh Jogal</title>
+<title>માનવ અંગતંત્ર લેબલિંગ પઝલ PRO MAX — NJ Classes</title>
 <style>
   :root {
-    --bg: #070d1a;
-    --surface: #111b30;
-    --surface-2: #1c2944;
-    --canvas-bg: #060b16;
-    --grid-line: rgba(148, 163, 184, 0.07);
+    --bg-1: #050a18;
+    --bg-2: #0f1f45;
+    --surface: #0d1730;
+    --surface-2: #18274d;
+    --canvas-bg: #070e20;
+    --grid-line: rgba(148, 163, 184, 0.08);
     --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --border: rgba(255, 255, 255, 0.13);
+    --muted: #94a3b8;
     --accent: #38bdf8;
     --accent-2: #818cf8;
+    --gold: #facc15;
     --green: #22c55e;
-    --amber: #facc15;
-    --red: #ef4444;
-    --pink: #ec4899;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --red: #ff3d68;
+    --border: rgba(56, 189, 248, 0.28);
   }
 
-  body.light-mode {
-    --bg: #f1f5f9;
+  body.th-light {
+    --bg-1: #e2e8f0;
+    --bg-2: #f8fafc;
     --surface: #ffffff;
-    --surface-2: #e2e8f0;
+    --surface-2: #eef2f6;
     --canvas-bg: #f8fafc;
     --grid-line: rgba(15, 23, 42, 0.06);
     --text: #0f172a;
-    --text-muted: #475569;
-    --border: rgba(15, 23, 42, 0.14);
+    --muted: #475569;
     --accent: #0284c7;
     --accent-2: #4f46e5;
-    --shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+    --border: rgba(15, 23, 42, 0.16);
+  }
+
+  body.th-gold {
+    --bg-1: #140a03;
+    --bg-2: #331a06;
+    --surface: #211106;
+    --surface-2: #3a1f0b;
+    --canvas-bg: #170c04;
+    --grid-line: rgba(250, 204, 21, 0.07);
+    --accent: #facc15;
+    --accent-2: #fb923c;
+    --border: rgba(250, 204, 21, 0.34);
+  }
+
+  body.th-emerald {
+    --bg-1: #03120c;
+    --bg-2: #073322;
+    --surface: #072117;
+    --surface-2: #0e3b2a;
+    --canvas-bg: #041710;
+    --grid-line: rgba(52, 211, 153, 0.08);
+    --accent: #34d399;
+    --accent-2: #2dd4bf;
+    --border: rgba(52, 211, 153, 0.34);
+  }
+
+  body.th-plasma {
+    --bg-1: #11051f;
+    --bg-2: #2d0e4d;
+    --surface: #1b0a30;
+    --surface-2: #321457;
+    --canvas-bg: #120622;
+    --grid-line: rgba(232, 121, 249, 0.08);
+    --accent: #e879f9;
+    --accent-2: #38bdf8;
+    --border: rgba(232, 121, 249, 0.35);
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
   html, body {
-    overflow-x: hidden;
-  }
-
-  body {
-    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-1);
     color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 28px;
-    line-height: 1.45;
-    transition: background 0.25s ease, color 0.25s ease;
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Nirmala UI', system-ui, -apple-system, sans-serif;
   }
 
-  /* Header */
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 48%, #7c3aed 100%);
-    color: #fff;
-    padding: 12px 16px;
-    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.4);
-    position: sticky;
-    top: 0;
-    z-index: 60;
-  }
-
-  .header-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .brand-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 4px;
-  }
-
-  .nj-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.77rem;
-    font-weight: 800;
-    color: #fff;
-    text-decoration: none;
-    backdrop-filter: blur(6px);
-  }
-  .nj-badge:hover { background: rgba(255, 255, 255, 0.28); }
-
-  .creator-pill {
-    font-size: 0.73rem;
-    font-weight: 800;
-    background: rgba(250, 204, 21, 0.22);
-    border: 1px solid rgba(250, 204, 21, 0.6);
-    color: #fef08a;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  .brand h1 { font-size: 1.24rem; font-weight: 800; }
-  .brand p { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
-
-  .header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .btn {
-    border: none;
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-    font-family: inherit;
-    transition: transform 0.13s, filter 0.18s;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .btn:active { transform: scale(0.94); }
-  .btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.32); }
-  .btn-glass:hover { background: rgba(255, 255, 255, 0.26); }
-  .btn-amber { background: linear-gradient(135deg, #f59e0b, #eab308); color: #0f172a; }
-  .btn-emerald { background: linear-gradient(135deg, #10b981, #22c55e); color: #052e16; }
-  .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
-  .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
-
-  /* Main Container */
-  .container {
-    max-width: 1440px;
-    margin: 13px auto 0;
-    padding: 0 12px;
+  #appShell {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 55%);
     display: flex;
     flex-direction: column;
-    gap: 11px;
-  }
-
-  /* 6 Organ Systems Selector Bar */
-  .organ-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-  }
-
-  .organ-tab {
-    background: var(--surface);
-    color: var(--text);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 9px 10px;
-    cursor: pointer;
-    font-family: inherit;
-    text-align: left;
-    transition: all 0.18s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-  }
-  .organ-tab:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .organ-tab.active {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(124, 58, 237, 0.25));
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-  }
-  body.light-mode .organ-tab.active {
-    background: linear-gradient(135deg, #eff6ff, #eef2ff);
-    border-color: #2563eb;
-  }
-
-  .organ-ico {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-    flex-shrink: 0;
-  }
-  .organ-name { font-size: 0.84rem; font-weight: 800; line-height: 1.2; }
-  .organ-cnt { font-size: 0.69rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
-  .done-tick {
-    position: absolute;
-    top: 5px;
-    right: 6px;
-    font-size: 0.72rem;
-    display: none;
-  }
-  .organ-tab.mastered .done-tick { display: inline; }
-
-  /* Mode & Live HUD Strip */
-  .mode-hud-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 9px 13px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 9px;
-    box-shadow: var(--shadow);
-  }
-
-  .mode-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .mode-pill {
-    border: 1.5px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.16s;
-  }
-  .mode-pill.active {
-    background: linear-gradient(135deg, #0284c7, #6366f1);
-    color: #fff;
-    border-color: transparent;
-    box-shadow: 0 3px 12px rgba(56, 189, 248, 0.35);
-  }
-
-  .hud-stats {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .stat-chip {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.79rem;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .stat-chip.exam-only { display: none; border-color: rgba(245, 158, 11, 0.55); color: #facc15; }
-  /* Workspace Grid */
-  .workspace {
-    display: grid;
-    grid-template-columns: 1fr 345px;
-    gap: 12px;
-    align-items: start;
-  }
-
-  /* Interactive Diagram Stage */
-  .stage-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 11px;
-    box-shadow: var(--shadow);
-  }
-
-  .stage-topbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .stage-guide {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  .stage-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .mini-btn {
-    background: var(--surface-2);
-    color: var(--accent);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .mini-btn:hover { border-color: var(--accent); }
-
-  .progress-track {
-    width: 100%;
-    height: 7px;
-    background: var(--surface-2);
-    border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 9px;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #38bdf8, #22c55e);
-    transition: width 0.3s ease;
-  }
-
-  .svg-frame {
-    width: 100%;
-    background: var(--canvas-bg);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  svg#diagramSvg {
-    width: 100%;
-    height: auto;
-    display: block;
-    user-select: none;
     touch-action: manipulation;
   }
 
-  /* SVG Drop Zone & Interactive States */
-  .dz-group { cursor: pointer; }
-  .dz-rect { transition: stroke 0.16s, fill 0.16s, stroke-width 0.16s; }
-  .dz-group:hover .dz-rect { stroke: #facc15; stroke-width: 2.5; }
-  .dz-group.hover-snap .dz-rect { stroke: #facc15; fill: rgba(250, 204, 21, 0.25); stroke-width: 3; }
-  .dz-group.wrong-shake { animation: shakeBox 0.35s ease; }
-
-  @keyframes shakeBox {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+  /* Slim Top Progress Strip */
+  #progressRail {
+    width: 100%;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.16);
+    flex-shrink: 0;
+  }
+  #progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    transition: width 0.25s ease;
   }
 
-  @keyframes pulsePin {
-    0%, 100% { r: 5.5; opacity: 1; }
-    50% { r: 8.5; opacity: 0.55; }
-  }
-  .pin-pulse { animation: pulsePin 1.7s infinite; }
-
-  /* Right Side Panel: Label Tray + Live Function Card */
-  .side-panel {
+  /* Clean Single-Line Top HUD with Top-Left Back Button */
+  #topHud {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 8px;
     background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex-shrink: 0;
+    z-index: 40;
+  }
+
+  .hud-left, .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .back-btn {
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .back-btn:active { transform: scale(0.92); background: var(--accent); color: #051224; }
+
+  .hud-pill {
+    background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 13px;
-    box-shadow: var(--shadow);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .hud-pill.lvl { border-color: var(--accent); color: var(--accent); cursor: pointer; }
+  .hud-pill.gold { color: #d97706; border-color: rgba(245, 158, 11, 0.55); cursor: pointer; }
+  body:not(.th-light) .hud-pill.gold { color: var(--gold); }
+  .hud-pill.timer { color: #ef4444; border-color: rgba(239, 68, 68, 0.6); display: none; }
+  .hud-pill.lives { border-color: rgba(239, 68, 68, 0.5); display: none; letter-spacing: 1px; }
+  .hud-pill.combo { color: #f97316; border-color: rgba(249, 115, 22, 0.6); display: none; }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    height: 30px;
+    min-width: 30px;
+    padding: 0 7px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.active { background: var(--accent); color: #04101f; border-color: #fff; }
+  .icon-btn.shop-btn { border-color: rgba(250, 204, 21, 0.65); color: #f59e0b; }
+  /* Main Single-Screen Workspace */
+  #workspace {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 6px 8px;
+    display: grid;
+    grid-template-columns: minmax(340px, 1.38fr) minmax(265px, 0.62fr);
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  /* Left: Interactive Zoomable Diagram Stage */
+  .stage-col {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 5px;
+    min-height: 0;
+    min-width: 0;
   }
 
-  .panel-head {
+  .stage-bar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  .panel-head h3 { font-size: 0.94rem; font-weight: 800; color: var(--accent); }
-
-  .tray-hint {
-    font-size: 0.76rem;
-    color: var(--text-muted);
-    background: var(--bg);
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    padding: 7px 10px;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 0 2px;
   }
 
-  /* Draggable & Tappable Label Chips Grid */
-  .label-tray {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+  #stageTitle {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #stageTitle.boss { color: var(--red); }
+
+  .stage-bar-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
-  .label-chip {
-    background: linear-gradient(145deg, var(--surface-2), var(--bg));
+  .mini-pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--text);
-    border: 2px solid rgba(56, 189, 248, 0.38);
-    border-radius: 11px;
-    padding: 9px 8px;
-    font-size: 0.82rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.69rem;
     font-weight: 800;
-    text-align: center;
-    cursor: grab;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-pill-btn.active { background: var(--accent); color: #051324; border-color: transparent; }
+
+  #svgWrap {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    background: var(--canvas-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
     touch-action: none;
-    user-select: none;
-    transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s, opacity 0.2s;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-  }
-  .label-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .label-chip.selected {
-    border-color: #facc15;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(37, 99, 235, 0.28));
-    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45);
-    transform: scale(1.03);
-  }
-  .label-chip.placed {
-    opacity: 0.3;
-    pointer-events: none;
-    border-color: var(--green);
-    text-decoration: line-through;
   }
 
-  /* Floating Ghost Pill While Dragging */
+  svg#diagramSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  /* Floating Zoom In / Out / Reset Bar inside SVG Corner */
+  .zoom-dock {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 18;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(8, 14, 32, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 5px;
+  }
+  body.th-light .zoom-dock { background: rgba(255, 255, 255, 0.92); }
+
+  .z-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .z-btn:active { transform: scale(0.9); background: var(--accent); color: #04101f; }
+  .z-pct {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 34px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .magnet-banner {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 16;
+    background: rgba(245, 158, 11, 0.92);
+    color: #0f172a;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    display: none;
+  }
+
+  /* SVG Interactive Drop Zones */
+  .dz-group { cursor: pointer; }
+  .dz-rect { transition: stroke 0.14s, fill 0.14s; }
+  .dz-group.hover-snap .dz-rect {
+    stroke: #facc15 !important;
+    fill: rgba(250, 204, 21, 0.34) !important;
+    stroke-width: 3.5 !important;
+  }
+  .dz-group.magnet-glow .dz-rect {
+    stroke: #facc15 !important;
+    fill: rgba(250, 204, 21, 0.25) !important;
+    stroke-width: 3.2 !important;
+  }
+  .dz-group.wrong-flash .dz-rect {
+    stroke: #ef4444 !important;
+    fill: rgba(239, 68, 68, 0.36) !important;
+  }
+
+  /* Finger-Free Offset Floating Drag Ghost (Always Above Finger Tip!) */
   #dragGhost {
     position: fixed;
     left: 0;
@@ -450,618 +363,952 @@
     pointer-events: none;
     display: none;
     background: linear-gradient(135deg, #0284c7, #7c3aed);
-    color: #fff;
+    color: #ffffff;
     border: 2px solid #facc15;
     border-radius: 999px;
-    padding: 8px 16px;
-    font-size: 0.88rem;
+    padding: 7px 14px;
+    font-size: 0.84rem;
     font-weight: 900;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-    transform: translate(-50%, -125%);
+    transform: translate(-50%, -100%);
     white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+  #dragGhost::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    transform: translateX(-50%);
+    border-width: 8px 7px 0 7px;
+    border-style: solid;
+    border-color: #facc15 transparent transparent transparent;
+  }
+  /* Right / Bottom: Label Tray & Organ Function Card */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    min-width: 0;
   }
 
-  /* Organ Function Explanation Card */
-  .func-card {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
-    border: 1.5px solid rgba(56, 189, 248, 0.35);
-    border-radius: 13px;
-    padding: 11px 12px;
-  }
-  .func-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: #0f172a;
-    background: #38bdf8;
-    padding: 2px 9px;
-    border-radius: 999px;
-    margin-bottom: 5px;
-  }
-  .func-title { font-size: 0.96rem; font-weight: 900; color: var(--text); margin-bottom: 4px; }
-  .func-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
-
-  /* Board Tip Banner */
-  .board-banner {
+  .tray-card {
+    flex: 1;
+    min-height: 0;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 5px solid #facc15;
-    border-radius: 14px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    box-shadow: var(--shadow);
-  }
-  .board-banner strong { color: var(--accent); font-size: 0.84rem; display: block; margin-bottom: 2px; }
-  .board-banner p { font-size: 0.88rem; font-weight: 600; }
-
-  /* NJ Classes Footer Card */
-  .nj-footer-card {
-    background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), rgba(109, 40, 217, 0.2));
-    border: 1.5px solid rgba(56, 189, 248, 0.36);
+    border: 1.5px solid var(--border);
     border-radius: 16px;
-    padding: 14px 18px;
+    padding: 8px;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+
+  .tray-head {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 6px;
+    flex-shrink: 0;
   }
-  .nj-footer-info h3 { font-size: 0.96rem; font-weight: 800; color: var(--accent); }
-  .nj-footer-info p { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+  #trayHeading {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
 
-  .playstore-cta {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 0.84rem;
+  #labelTray {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: 2px;
+  }
+
+  .label-chip {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.8px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 6px;
+    font-size: 0.76rem;
     font-weight: 800;
-    text-decoration: none;
+    text-align: center;
+    cursor: grab;
+    touch-action: none;
+    line-height: 1.25;
+    transition: transform 0.12s, border-color 0.15s, opacity 0.18s;
+  }
+  .label-chip:active { transform: scale(0.95); }
+  .label-chip.selected {
+    border-color: var(--gold);
+    background: rgba(250, 204, 21, 0.22);
+    color: var(--text);
+  }
+  .label-chip.placed {
+    opacity: 0.28;
+    pointer-events: none;
+    border-color: var(--green);
+    text-decoration: line-through;
+  }
+
+  /* Compact Live Organ Function Card */
+  .func-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 13px;
+    padding: 7px 10px;
+    flex-shrink: 0;
+  }
+  .func-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  #funcBadge {
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: #051324;
+    background: var(--accent);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  #funcTitle {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #funcDesc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Bottom Power-Up Dock */
+  #bottomDock {
+    padding: 5px 8px 7px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+
+  .pu-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pu-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+  .pu-btn.active-pu { border-color: var(--gold); background: rgba(250, 204, 21, 0.18); }
+  .pu-badge {
+    background: var(--accent);
+    color: #04101f;
+    font-size: 0.63rem;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
   }
 
-  /* Modals (Board Notes & Completion Scorecard) */
-  .modal-backdrop {
+  /* Lightweight Solid Overlays (Zero WebView GPU Crash!) */
+  .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.82);
-    backdrop-filter: blur(6px);
+    z-index: 120;
+    background: rgba(4, 8, 22, 0.94);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 12px;
-    z-index: 120;
+    overflow-y: auto;
   }
-  .modal-backdrop.open { display: flex; }
+  .overlay.open { display: flex; }
 
-  .modal {
+  .modal-card {
+    width: 100%;
+    max-width: 470px;
+    max-height: 90dvh;
+    overflow-y: auto;
     background: var(--surface);
     color: var(--text);
-    width: 100%;
-    max-width: 780px;
-    max-height: 88vh;
-    overflow-y: auto;
-    border-radius: 18px;
     border: 1.5px solid var(--border);
-    box-shadow: var(--shadow);
+    border-radius: 22px;
+    padding: 18px 16px;
+    text-align: center;
+    margin: auto;
   }
-  .modal-head {
-    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
-    color: #fff;
-    padding: 13px 18px;
+  .modal-card.wide { max-width: 620px; }
+
+  .m-head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 5;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
   }
-  .modal-head h2 { font-size: 1.04rem; font-weight: 800; }
-  .close-btn {
-    background: rgba(0, 0, 0, 0.28);
-    color: #fff;
-    border: none;
-    width: 32px;
-    height: 32px;
+  .m-title { font-size: 1.2rem; font-weight: 900; color: var(--accent); text-align: left; }
+  .m-close {
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    font-size: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .card-sub { font-size: 0.81rem; color: var(--muted); margin: 5px 0 12px; line-height: 1.48; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+  .st-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 5px; }
+  .st-box span { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 700; }
+  .st-box strong { font-size: 1rem; font-weight: 900; color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 900;
     cursor: pointer;
   }
-  .modal-body { padding: 16px; }
+  .btn-primary.amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+  .btn-primary.green { background: linear-gradient(135deg, #10b981, #059669); }
+
+  .btn-ghost {
+    width: 100%;
+    margin-top: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* 20-Level Progression Map Grid */
+  .lvl-sec-lbl {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 8px 0 6px;
+  }
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lvl-cell {
+    background: var(--surface-2);
+    border: 1.6px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 4px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .lvl-cell.current { border-color: var(--gold); }
+  .lvl-cell.boss { border-color: var(--red); }
+  .lvl-cell.cleared { border-color: var(--green); }
+  .lvl-cell.locked { opacity: 0.34; cursor: not-allowed; }
+  .lvl-ico { font-size: 1.05rem; }
+  .lvl-num { font-size: 0.78rem; font-weight: 900; }
+  .lvl-stars { font-size: 0.58rem; color: var(--gold); }
+  .lvl-name { font-size: 0.56rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  /* Coin Shop Grid */
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .shop-item {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .shop-item.equipped { border-color: var(--green); }
+  .si-top { display: flex; align-items: center; gap: 7px; }
+  .si-ico { font-size: 1.35rem; flex-shrink: 0; }
+  .si-name { font-size: 0.8rem; font-weight: 900; color: var(--text); }
+  .si-desc { font-size: 0.67rem; color: var(--muted); line-height: 1.35; }
+  .si-buy {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: none;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .si-buy.equip { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+  .si-buy.done { background: rgba(34, 197, 94, 0.25); color: #4ade80; cursor: default; }
 
   .note-row {
-    background: var(--bg);
-    border: 1px solid var(--border);
+    text-align: left;
+    background: var(--surface-2);
     border-left: 4px solid var(--accent);
     border-radius: 10px;
-    padding: 9px 12px;
-    margin-bottom: 8px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
   }
-  .note-row strong { color: var(--accent); font-size: 0.88rem; display: block; margin-bottom: 2px; }
-  .note-row span { font-size: 0.81rem; color: var(--text-muted); }
+  .note-row strong { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 2px; }
+  .note-row span { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
 
-  .score-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 14px 0;
+  #toastMsg {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+    background: #0f172a;
+    color: #fef08a;
+    border: 1.5px solid var(--gold);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    z-index: 9998;
+    transition: opacity 0.2s, transform 0.2s;
+    white-space: nowrap;
   }
-  .sc-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 6px;
-    text-align: center;
-  }
-  .sc-box span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
-  .sc-box strong { font-size: 1.25rem; font-weight: 900; color: var(--accent); }
+  #toastMsg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* Responsive */
-  @media (max-width: 1120px) {
-    .organ-grid { grid-template-columns: repeat(3, 1fr); }
-    .workspace { grid-template-columns: 1fr; }
-    .label-tray { grid-template-columns: repeat(3, 1fr); }
+  /* Mobile Portrait: Guaranteed Full Single-Screen Fit */
+  @media (max-width: 860px) {
+    #workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 5px 7px;
+    }
+    .stage-col {
+      flex: 1 1 54%;
+      min-height: 225px;
+    }
+    .side-col {
+      flex: 0 0 auto;
+      max-height: 41%;
+    }
+    .tray-card { padding: 6px 7px; }
+    #labelTray {
+      grid-template-columns: repeat(3, 1fr);
+      max-height: 112px;
+      gap: 5px;
+    }
+    .label-chip { padding: 7px 4px; font-size: 0.71rem; }
   }
-  @media (max-width: 640px) {
-    header { padding: 10px 12px; position: static; }
-    .brand h1 { font-size: 1.04rem; }
-    .brand p { font-size: 0.72rem; }
-    .header-actions { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .header-actions .btn { padding: 6px 5px; font-size: 0.7rem; }
-    .container { padding: 0 8px; gap: 9px; }
-    .organ-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .organ-tab { padding: 7px 8px; }
-    .organ-ico { width: 28px; height: 28px; font-size: 0.95rem; }
-    .organ-name { font-size: 0.78rem; }
-    .label-tray { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .label-chip { padding: 8px 6px; font-size: 0.77rem; }
-    .nj-footer-card { flex-direction: column; text-align: center; }
-    .playstore-cta { width: 100%; justify-content: center; }
+  @media (max-width: 480px) {
+    .hud-pill { padding: 2px 6px; font-size: 0.67rem; }
+    .icon-btn { height: 28px; min-width: 28px; font-size: 0.7rem; padding: 0 6px; }
+    .back-btn { height: 28px; padding: 0 7px; font-size: 0.72rem; }
+    #labelTray { grid-template-columns: repeat(2, 1fr); max-height: 116px; }
+    .level-grid { grid-template-columns: repeat(4, 1fr); }
+    .shop-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-top">
-        <a class="nj-badge" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">📱 NJ Classes App</a>
-        <span class="creator-pill">👨‍🏫 By Nitesh Jogal</span>
-      </div>
-      <h1>🧬 માનવ અંગતંત્રો લેબલિંગ પઝલ PRO (NCERT બોર્ડ પ્રેક્ટિસ)</h1>
-      <p>હૃદય, પાચનતંત્ર, ઉત્સર્જનતંત્ર, ચેતાકોષ, શ્વસનતંત્ર અને મગજની આકૃતિમાં અંગોના નામ Drag &amp; Drop કરી શીખો</p>
+<div id="appShell">
+  <div id="progressRail"><div id="progressFill"></div></div>
+
+  <!-- Single-Line Top HUD with Top-Left Back Button -->
+  <div id="topHud">
+    <div class="hud-left">
+      <button class="back-btn" id="btnBack" title="પાછા જાઓ">← બેક</button>
+      <button class="hud-pill lvl" id="btnLevels" title="૨૦ લેવલ મેપ">🗺️ L<b id="hudLevel">1</b>▾</button>
+      <button class="hud-pill gold" id="btnCoinsShop" title="દુકાન ખોલો">🪙<b id="hudCoins">100</b></button>
+      <span class="hud-pill">🎯<b id="hudPlaced">0/10</b></span>
+      <span class="hud-pill timer" id="hudTimerPill">⏱️<b id="hudTimer">90s</b></span>
+      <span class="hud-pill lives" id="hudLivesPill">❤️❤️❤️</span>
+      <span class="hud-pill combo" id="hudCombo">🔥2x</span>
     </div>
-    <div class="header-actions">
-      <button class="btn btn-amber" id="notesModalBtn">📚 બોર્ડ નોટ્સ</button>
-      <button class="btn btn-glass" id="soundBtn">🔊 અવાજ</button>
-      <button class="btn btn-glass" id="fullscreenBtn">⛶ ફુલસ્ક્રીન</button>
-      <button class="btn btn-glass" id="themeBtn">☀️ લાઇટ</button>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <!-- 6 NCERT Std 10 Board IMP Diagrams Selector -->
-  <div class="organ-grid" id="organTabs">
-    <button class="organ-tab active" data-organ="heart">
-      <div class="organ-ico">❤️</div>
-      <div>
-        <div class="organ-name">માનવ હૃદય</div>
-        <div class="organ-cnt">૧૦ ભાગ • પ્રકરણ ૬</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-
-    <button class="organ-tab" data-organ="digestive">
-      <div class="organ-ico">🍽️</div>
-      <div>
-        <div class="organ-name">પાચનતંત્ર</div>
-        <div class="organ-cnt">૧૦ ભાગ • પ્રકરણ ૬</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-
-    <button class="organ-tab" data-organ="excretory">
-      <div class="organ-ico">🫘</div>
-      <div>
-        <div class="organ-name">ઉત્સર્જનતંત્ર</div>
-        <div class="organ-cnt">૮ ભાગ • પ્રકરણ ૬</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-
-    <button class="organ-tab" data-organ="neuron">
-      <div class="organ-ico">⚡</div>
-      <div>
-        <div class="organ-name">ચેતાકોષ</div>
-        <div class="organ-cnt">૮ ભાગ • પ્રકરણ ૭</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-
-    <button class="organ-tab" data-organ="respiratory">
-      <div class="organ-ico">🫁</div>
-      <div>
-        <div class="organ-name">શ્વસનતંત્ર</div>
-        <div class="organ-cnt">૯ ભાગ • પ્રકરણ ૬</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-
-    <button class="organ-tab" data-organ="brain">
-      <div class="organ-ico">🧠</div>
-      <div>
-        <div class="organ-name">માનવ મગજ</div>
-        <div class="organ-cnt">૯ ભાગ • પ્રકરણ ૭</div>
-      </div>
-      <span class="done-tick">✅</span>
-    </button>
-  </div>
-
-  <!-- Mode Switcher & Live HUD -->
-  <div class="mode-hud-bar">
-    <div class="mode-pills">
-      <button class="mode-pill active" data-mode="practice">🧩 લેબલિંગ પઝલ</button>
-      <button class="mode-pill" data-mode="study">📖 અભ્યાસ મોડ (કાર્ય જુઓ)</button>
-      <button class="mode-pill" data-mode="exam">⏱️ બોર્ડ એક્ઝામ ટેસ્ટ</button>
-    </div>
-    <div class="hud-stats">
-      <span class="stat-chip">⭐ સ્કોર: <b id="scoreVal" style="color:#facc15;">0</b></span>
-      <span class="stat-chip">🎯 ગોઠવેલા: <b id="placedVal" style="color:#22c55e;">0 / 10</b></span>
-      <span class="stat-chip exam-only" id="timerChip">⏱️ <b id="timerVal">90s</b></span>
-      <span class="stat-chip exam-only" id="livesChip">❤️❤️❤️</span>
+    <div class="hud-right">
+      <button class="icon-btn shop-btn" id="btnShop" title="સિક્કાની દુકાન (Shop)">🛒</button>
+      <button class="icon-btn" id="btnNotes" title="બોર્ડ IMP નોટ્સ">📚</button>
+      <button class="icon-btn" id="btnSound" title="અવાજ ચાલુ/બંધ">🔊</button>
+      <button class="icon-btn" id="btnFs" title="ફુલસ્ક્રીન">⛶</button>
     </div>
   </div>
 
-  <!-- Main Workspace -->
-  <div class="workspace">
-    <!-- Left: High-Detail SVG Diagram Stage -->
-    <div class="stage-card">
-      <div class="stage-topbar">
-        <div class="stage-guide" id="stageGuide">👆 નામ ખેંચીને સાચા ખાનામાં મૂકો અથવા નામ પર ટચ કરી ખાના પર ટચ કરો!</div>
-        <div class="stage-actions">
-          <button class="mini-btn" id="hintBtn">💡 હિન્ટ</button>
-          <button class="mini-btn" id="resetDiagramBtn">↺ રીસેટ</button>
-          <button class="mini-btn" id="downloadPngBtn">📥 PNG સેવ</button>
+  <!-- Main Responsive Workspace -->
+  <div id="workspace">
+    <!-- Left / Top: Zoomable & Pannable High-Detail SVG Stage -->
+    <div class="stage-col">
+      <div class="stage-bar">
+        <span id="stageTitle">❤️ લેવલ 1 • માનવ હૃદય</span>
+        <div class="stage-bar-btns">
+          <button class="mini-pill-btn" id="btnStudyToggle" title="અભ્યાસ મોડ ચાલુ/બંધ">📖 અભ્યાસ</button>
+          <button class="mini-pill-btn" id="btnResetLvl" title="આકૃતિ રીસેટ">↺</button>
+          <button class="mini-pill-btn" id="btnDownloadPng" title="PNG સેવ">📥</button>
         </div>
       </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+      <div id="svgWrap">
+        <div class="magnet-banner" id="magnetBanner">🧲 મેગ્નેટ સ્કેનર ON (15s)</div>
+        <svg id="diagramSvg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
 
-      <div class="svg-frame">
-        <svg id="diagramSvg" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
-    </div>
-
-    <!-- Right: Draggable Label Tray & Organ Function Box -->
-    <div class="side-panel">
-      <div class="panel-head">
-        <h3 id="trayHeading">🏷️ અંગોના નામ (Drag / Tap)</h3>
-        <button class="mini-btn" id="shuffleBtn">🔀 ક્રમ બદલો</button>
-      </div>
-
-      <div class="tray-hint" id="trayHint">
-        💡 <b>સરળ રીત:</b> નીચેના કોઈપણ નામ પર આંગળી રાખી આકૃતિના ખાના પર મૂકો, અથવા નામ પર ટચ કરી ખાના પર ટચ કરો.
-      </div>
-
-      <div class="label-tray" id="labelTray"></div>
-
-      <div class="func-card" id="funcCard">
-        <span class="func-badge" id="funcBadge">🧬 અંગનું કાર્ય અને બોર્ડ IMP</span>
-        <div class="func-title" id="funcTitle">કોઈપણ અંગ સાચું ગોઠવો અથવા ક્લિક કરો</div>
-        <div class="func-desc" id="funcDesc">તમે જે અંગને સાચી જગ્યાએ મૂકશો (અથવા અભ્યાસ મોડમાં જેના પર ક્લિક કરશો), તેનું NCERT મુજબ મુખ્ય કાર્ય અહીં તરત દેખાશે.</div>
+        <!-- Floating Zoom In / Zoom Out / Reset Controls -->
+        <div class="zoom-dock">
+          <button class="z-btn" id="btnZoomOut" title="ઝૂમ આઉટ">−</button>
+          <span class="z-pct" id="zoomBadge" title="100% રીસેટ">100%</span>
+          <button class="z-btn" id="btnZoomIn" title="ઝૂમ ઇન">+</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Board Exam Tip Banner -->
-  <div class="board-banner">
-    <div style="font-size:1.5rem; flex-shrink:0;">🏆</div>
-    <div>
-      <strong>ધોરણ ૧૦ બોર્ડ પરીક્ષા ખાસ ટિપ (NCERT):</strong>
-      <p id="boardTipText">હૃદયની આકૃતિમાં હંમેશા યાદ રાખો: દર્શકની ડાબી બાજુ 'જમણું કર્ણક-ક્ષેપક' (અશુદ્ધ રુધિર - વાદળી) અને જમણી બાજુ 'ડાબું કર્ણક-ક્ષેપક' (શુદ્ધ રુધિર - લાલ) દર્શાવવામાં આવે છે.</p>
+    <!-- Right / Bottom: Label Tray & Compact Live Function Card -->
+    <div class="side-col">
+      <div class="tray-card">
+        <div class="tray-head">
+          <span id="trayHeading">🏷️ નામ ખેંચો અથવા ટચ કરો</span>
+          <button class="mini-pill-btn" id="btnShuffle">🔀 ક્રમ બદલો</button>
+        </div>
+        <div id="labelTray"></div>
+      </div>
+
+      <div class="func-card">
+        <div class="func-top">
+          <span id="funcBadge">🧬 NCERT કાર્ય</span>
+          <span style="font-size:0.68rem; color:var(--gold); font-weight:800;" id="hudScoreInline">⭐ સ્કોર: 0</span>
+        </div>
+        <div id="funcTitle">કોઈપણ અંગ ગોઠવો અથવા ક્લિક કરો</div>
+        <div id="funcDesc">નામ પર આંગળી રાખી આકૃતિના ખાના પર મૂકો (નામ આંગળીથી ઉપર દેખાશે જેથી આંગળી આડી ન આવે!).</div>
+      </div>
     </div>
   </div>
 
-  <!-- NJ Classes Official Credit Footer -->
-  <div class="nj-footer-card">
-    <div class="nj-footer-info">
-      <h3>🌟 Created &amp; Developed by Nitesh Jogal — NJ Classes</h3>
-      <p>ધોરણ ૧૦ વિજ્ઞાન (પ્રકરણ ૬: જૈવિક ક્રિયાઓ • પ્રકરણ ૭: નિયંત્રણ અને સંકલન) • ૬ બોર્ડ IMP આકૃતિઓ • ૧૦૦% ઓફલાઇન</p>
-    </div>
-    <a class="playstore-cta" href="https://play.google.com/store/apps/details?id=com.njclasses.app" target="_blank" rel="noopener noreferrer">
-      📲 NJ Classes App ડાઉનલોડ કરો
-    </a>
+  <!-- Bottom Usable Power-Up Bar (Items Bought in Shop Work Here!) -->
+  <div id="bottomDock">
+    <button class="pu-btn" id="puHint" title="૧ અંગ આપમેળે ગોઠવે">💡 હિન્ટ <span class="pu-badge" id="cntHint">3</span></button>
+    <button class="pu-btn" id="puMagnet" title="સાચું ખાનું ચમકાવી બતાવે (15s)">🧲 મેગ્નેટ <span class="pu-badge" id="cntMagnet">1</span></button>
+    <button class="pu-btn" id="puFreeze" title="બોસ લેવલમાં +30s અને સમય ફ્રીઝ">⏱️ ફ્રીઝ <span class="pu-badge" id="cntFreeze">1</span></button>
+    <button class="pu-btn" id="puShield" title="૧ ખોટા જવાબથી લાઇફ બચાવે">🛡️ શીલ્ડ <span class="pu-badge" id="cntShield">1</span></button>
   </div>
 </div>
 
-<!-- Floating Ghost Element for Smooth Touch/Mouse Dragging -->
+<!-- Finger-Free Floating Drag Pill -->
 <div id="dragGhost"></div>
-
-<!-- Board Quick Revision Notes Modal -->
-<div class="modal-backdrop" id="notesModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="notesModalTitle">📚 બોર્ડ IMP અંગો અને તેમના કાર્યો — NJ Classes</h2>
-      <button class="close-btn" id="closeNotesModal">✕</button>
+<div id="toastMsg">સંદેશ</div>
+<!-- 1. INTRO HOME OVERLAY -->
+<div class="overlay open" id="introOverlay">
+  <div class="modal-card">
+    <div style="font-size:3rem; margin-bottom:4px;">🧬</div>
+    <h1 style="font-size:1.45rem; font-weight:900; color:var(--accent);">માનવ અંગતંત્ર લેબલિંગ PRO MAX</h1>
+    <p class="card-sub">
+      <b>૧૦ પરફેક્ટ NCERT બોર્ડ આકૃતિઓ</b> • ૨૦ પ્રોપર લેવલ્સ • ઝૂમ ઇન-આઉટ • ફિંગર-ફ્રી Drag &amp; Drop અને <b>સિક્કાની દુકાન (Shop)</b>!
+    </p>
+    <div class="stats-row">
+      <div class="st-box"><span>અનલોક લેવલ</span><strong id="introMaxLvl">1 / 20</strong></div>
+      <div class="st-box"><span>કુલ સ્ટાર</span><strong id="introStars" style="color:var(--gold);">0 ⭐</strong></div>
+      <div class="st-box"><span>તમારા સિક્કા</span><strong id="introCoins" style="color:var(--green);">100 🪙</strong></div>
     </div>
-    <div class="modal-body" id="notesModalBody"></div>
+    <div style="font-size:0.78rem; font-weight:800; color:var(--gold); margin-bottom:12px;" id="introRank">🏅 રેન્ક: 🌱 બાયો શિખાઉ</div>
+    <button class="btn-primary amber" id="btnPlayContinue">લેવલ 1 શરૂ કરો ▶️</button>
+    <button class="btn-ghost" id="btnIntroMap">🗺️ ૨૦ લેવલ મેપ (૧૦ NCERT આકૃતિઓ)</button>
+    <button class="btn-ghost" id="btnIntroShop">🛒 સિક્કાની દુકાન (પાવર-અપ્સ &amp; થીમ્સ)</button>
   </div>
 </div>
 
-<!-- Diagram Completion / Exam Result Modal -->
-<div class="modal-backdrop" id="resultModal">
-  <div class="modal" style="max-width:500px; text-align:center;">
-    <div class="modal-head">
-      <h2 id="resModalTitle">🎉 અભિનંદન! આકૃતિ પૂર્ણ થઈ</h2>
-      <button class="close-btn" id="closeResultModal">✕</button>
+<!-- 2. 20-LEVEL PROGRESSION MAP OVERLAY -->
+<div class="overlay" id="levelOverlay">
+  <div class="modal-card wide">
+    <div class="m-head">
+      <div class="m-title">🗺️ ૨૦ લેવલ સફર (૧૦ NCERT આકૃતિઓ)</div>
+      <button class="m-close" id="btnCloseLevels">✕</button>
     </div>
-    <div class="modal-body">
-      <div id="resEmoji" style="font-size:3rem; margin-bottom:4px;">🏆</div>
-      <h3 id="resHeadline" style="font-size:1.25rem; color:var(--accent); margin-bottom:4px;">શાનદાર પ્રદર્શન!</h3>
-      <p id="resSub" style="font-size:0.84rem; color:var(--text-muted);"></p>
-      <div class="score-grid">
-        <div class="sc-box"><span>કુલ સ્કોર</span><strong id="resScore" style="color:#facc15;">0</strong></div>
-        <div class="sc-box"><span>ચોકસાઈ</span><strong id="resAcc" style="color:#22c55e;">100%</strong></div>
-        <div class="sc-box"><span>બોર્ડ રેન્ક</span><strong id="resRank" style="font-size:0.92rem;">ટોપર</strong></div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px;">
-        <button class="btn btn-emerald" id="resNextOrganBtn">આગળની આકૃતિ ➔</button>
-        <button class="btn btn-amber" id="resReplayBtn">🔄 ફરી પ્રેક્ટિસ</button>
-        <button class="btn btn-primary" id="resStudyBtn">📖 કાર્યો વાંચો</button>
-      </div>
-    </div>
+    <div style="font-size:0.77rem; color:var(--muted); margin-bottom:6px;" id="levelMapStats">⭐ 0 / 60 સ્ટાર • 🪙 100 સિક્કા</div>
+
+    <div class="lvl-sec-lbl">🌱 વિભાગ ૧: માસ્ટરી લેવલ્સ (લેવલ 1 – 10 • પ્રેક્ટિસ અને શીખો)</div>
+    <div class="level-grid" id="levelGrid1"></div>
+
+    <div class="lvl-sec-lbl" style="color:#ff6b8b;">👑 વિભાગ ૨: બોર્ડ એક્ઝામ બોસ લેવલ્સ (લેવલ 11 – 20 • 90s ટાઇમર • 2x સિક્કા)</div>
+    <div class="level-grid" id="levelGrid2"></div>
   </div>
 </div>
+
+<!-- 3. COIN SHOP & THEME STORE OVERLAY -->
+<div class="overlay" id="shopOverlay">
+  <div class="modal-card wide">
+    <div class="m-head">
+      <div class="m-title">🛒 સિક્કાની દુકાન (ખરીદો અને વાપરો)</div>
+      <button class="m-close" id="btnCloseShop">✕</button>
+    </div>
+    <div style="background:var(--surface-2); border:1px solid var(--gold); border-radius:12px; padding:7px 12px; margin-bottom:10px; font-size:0.86rem; font-weight:900; color:var(--gold);">
+      🪙 તમારું બેલેન્સ: <span id="shopCoinsVal">100</span> સિક્કા
+    </div>
+
+    <div class="lvl-sec-lbl">⚡ ગેમમાં ઉપયોગી પાવર-અપ્સ (ખરીદીને તરત વાપરો)</div>
+    <div class="shop-grid" id="shopPowerGrid"></div>
+
+    <div class="lvl-sec-lbl">🎨 પ્રીમિયમ બાયો લેબ થીમ્સ (એકવાર ખરીદો, કાયમ વાપરો)</div>
+    <div class="shop-grid" id="shopThemeGrid"></div>
+
+    <button class="btn-ghost" id="btnResetCache" style="color:#fda4af; border-color:rgba(255,61,104,0.45);">🗑️ સેવ કરેલ પ્રોગ્રેસ રીસેટ કરો</button>
+  </div>
+</div>
+
+<!-- 4. BOARD IMP REVISION NOTES MODAL -->
+<div class="overlay" id="notesOverlay">
+  <div class="modal-card wide">
+    <div class="m-head">
+      <div class="m-title" id="notesTitle">📚 બોર્ડ IMP નોટ્સ — NJ Classes</div>
+      <button class="m-close" id="btnCloseNotes">✕</button>
+    </div>
+    <div id="notesTipBox" style="text-align:left; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.4); border-radius:10px; padding:8px 10px; font-size:0.77rem; margin-bottom:10px; color:var(--text);"></div>
+    <div id="notesBody"></div>
+  </div>
+</div>
+
+<!-- 5. LEVEL RESULT / COMPLETION MODAL -->
+<div class="overlay" id="resultOverlay">
+  <div class="modal-card">
+    <div id="resEmoji" style="font-size:2.8rem; margin-bottom:2px;">🏆</div>
+    <div id="resStars" style="font-size:2rem; letter-spacing:6px; margin-bottom:4px;">⭐⭐⭐</div>
+    <h2 id="resTitle" style="font-size:1.35rem; font-weight:900; color:#4ade80;">લેવલ 1 પૂર્ણ! 🎉</h2>
+    <p class="card-sub" id="resSub">શાનદાર! આગળનું લેવલ અનલોક થઈ ગયું છે.</p>
+    <div class="stats-row">
+      <div class="st-box"><span>ચોકસાઈ</span><strong id="resAcc" style="color:#22c55e;">100%</strong></div>
+      <div class="st-box"><span>મળેલા સિક્કા</span><strong id="resCoins" style="color:var(--gold);">+35 🪙</strong></div>
+      <div class="st-box"><span>કુલ સ્કોર</span><strong id="resScore">0</strong></div>
+    </div>
+    <button class="btn-primary green" id="btnResNext">આગળનું લેવલ ➔</button>
+    <button class="btn-ghost" id="btnResReplay">🔄 ફરી રમી ૩ સ્ટાર મેળવો</button>
+    <button class="btn-ghost" id="btnResShop">🛒 દુકાનમાંથી પાવર-અપ ખરીદો</button>
+    <button class="btn-ghost" id="btnResMap">🗺️ લેવલ મેપ</button>
+  </div>
+</div>
+
 <script>
-// --- 1. AUDIO SYNTHESIS ENGINE ---
+// ============================================================================
+// 1. WEB AUDIO SYNTHESIZER (100% OFFLINE)
+// ============================================================================
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 
 function playTone(type) {
-  if (!state.soundOn) return;
+  if (!saveData.soundOn) return;
   try {
     if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
     if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
 
     if (type === 'pick') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(700, now + 0.06);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.linearRampToValueAtTime(0, now + 0.07);
-      osc.start(now); osc.stop(now + 0.07);
+      o.type = 'sine'; o.frequency.setValueAtTime(560, now); o.frequency.exponentialRampToValueAtTime(760, now + 0.05);
+      g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      o.start(now); o.stop(now + 0.065);
     } else if (type === 'ok') {
       [523, 659, 784].forEach((f, i) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.055);
-        g.gain.setValueAtTime(0.16, now + i * 0.055);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.25);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.26);
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now + i * 0.05);
+        gn.gain.setValueAtTime(0.12, now + i * 0.05);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.22);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.05); osc.stop(now + i * 0.05 + 0.23);
       });
+    } else if (type === 'buy' || type === 'power') {
+      o.type = 'sine'; o.frequency.setValueAtTime(620, now); o.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+      g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      o.start(now); o.stop(now + 0.17);
+    } else if (type === 'err') {
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(180, now); o.frequency.linearRampToValueAtTime(80, now + 0.2);
+      g.gain.setValueAtTime(0.13, now); g.gain.linearRampToValueAtTime(0, now + 0.22);
+      o.start(now); o.stop(now + 0.23);
     } else if (type === 'win') {
       [523, 659, 784, 1046].forEach((f, i) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.08);
-        g.gain.setValueAtTime(0.18, now + i * 0.08);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.45);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.46);
+        const osc = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(f, now + i * 0.07);
+        gn.gain.setValueAtTime(0.14, now + i * 0.07);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.34);
+        osc.connect(gn); gn.connect(audioCtx.destination);
+        osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.36);
       });
-    } else if (type === 'err') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(180, now);
-      osc.frequency.linearRampToValueAtTime(75, now + 0.24);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.linearRampToValueAtTime(0, now + 0.25);
-      osc.start(now); osc.stop(now + 0.25);
     }
-  } catch (e) {}
+  } catch (_) {}
 }
 
-// --- 2. APP STATE & PERSISTENCE ---
-const state = {
-  organKey: 'heart',
-  mode: 'practice', // 'practice', 'study', 'exam'
-  score: 0,
-  placedIds: new Set(),
-  selectedLabelId: null,
-  activeHighlightId: null,
-  attempts: 0,
-  corrects: 0,
-  masteredOrgans: new Set(),
+// ============================================================================
+// 2. SHOP ITEMS, 5 THEMES & LOCALSTORAGE PERSISTENCE
+// ============================================================================
+const SHOP_POWERUPS = [
+  { key: 'hint', ico: '💡', name: 'સ્માર્ટ હિન્ટ', desc: '૧ બાકી અંગ આપમેળે સાચી જગ્યાએ ગોઠવી આપે.', price: 20 },
+  { key: 'magnet', ico: '🧲', name: 'મેગ્નેટ સ્કેનર', desc: '૧૫ સેકન્ડ માટે પસંદ કરેલા નામનું સાચું ખાનું ચમકે.', price: 35 },
+  { key: 'freeze', ico: '⏱️', name: 'ટાઇમ ફ્રીઝ (+30s)', desc: 'બોસ એક્ઝામ લેવલમાં +30s ઉમેરે અને સમય ૧૦s રોકે.', price: 30 },
+  { key: 'shield', ico: '🛡️', name: 'લાઇફ શીલ્ડ', desc: 'ખોટા જવાબમાં લાઇફ (❤️) બચાવે અથવા +1 લાઇફ આપે.', price: 35 }
+];
+
+const SHOP_THEMES = [
+  { id: 'cyber', cls: '', ico: '🌌', name: 'સાયબર બાયો', desc: 'ડીપ નેવી & ઇલેક્ટ્રિક સાયન', price: 0 },
+  { id: 'light', cls: 'th-light', ico: '☀️', name: 'મેડિકલ લાઇટ', desc: 'સ્વચ્છ પેપર સ્ટડી લુક', price: 0 },
+  { id: 'gold', cls: 'th-gold', ico: '👑', name: 'રોયલ ગોલ્ડ લેબ', desc: 'લક્ઝરી સુવર્ણ બાયો લેબ', price: 80 },
+  { id: 'emerald', cls: 'th-emerald', ico: '🧬', name: 'એમેરાલ્ડ DNA', desc: 'ક્રિસ્ટલ ગ્રીન સાયન્સ થીમ', price: 110 },
+  { id: 'plasma', cls: 'th-plasma', ico: '⚡', name: 'પ્લાઝ્મા ન્યુરોન', desc: 'નિયોન પર્પલ & વાયોલેટ', price: 140 }
+];
+
+const CACHE_KEY = 'nj_bio_labeling_promax_v2';
+let saveData = {
+  maxUnlocked: 1,
+  currentLevel: 1,
+  stars: {},
+  coins: 100,
+  bestScore: 0,
   soundOn: true,
-  examTimer: null,
-  examTimeLeft: 90,
-  examLives: 3,
-  shuffledOrder: []
+  themeId: 'cyber',
+  ownedThemes: ['cyber', 'light'],
+  inventory: { hint: 3, magnet: 1, freeze: 1, shield: 1 }
 };
 
-function loadSavedMastery() {
+function loadCache() {
   try {
-    const saved = JSON.parse(localStorage.getItem('nj_bio_puzzle_v1') || '{}');
-    if (Array.isArray(saved.mastered)) state.masteredOrgans = new Set(saved.mastered);
-    if (typeof saved.score === 'number') state.score = saved.score;
-  } catch (e) {}
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      saveData = {
+        ...saveData, ...p,
+        stars: p.stars || {},
+        ownedThemes: Array.isArray(p.ownedThemes) ? p.ownedThemes : ['cyber', 'light'],
+        inventory: { ...saveData.inventory, ...(p.inventory || {}) }
+      };
+    }
+  } catch (_) {}
+  applyTheme();
 }
 
-function saveMastery() {
-  try {
-    localStorage.setItem('nj_bio_puzzle_v1', JSON.stringify({
-      mastered: Array.from(state.masteredOrgans),
-      score: state.score
-    }));
-  } catch (e) {}
+function saveCache() {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(saveData)); } catch (_) {}
 }
 
-// --- 3A. DIAGRAM 1: માનવ હૃદય (HUMAN HEART — 10 NCERT PARTS) ---
+function getTotalStars() {
+  return Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+}
+
+function getBioRank() {
+  const st = getTotalStars();
+  if (st >= 50) return '👑 બાયો ગ્રાન્ડમાસ્ટર';
+  if (st >= 35) return '🩺 જુનિયર સર્જન PRO';
+  if (st >= 20) return '🏆 NCERT બોર્ડ ટોપર';
+  if (st >= 8) return '🔬 વિજ્ઞાન સંશોધક';
+  return '🌱 બાયો શિખાઉ';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toastMsg');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._bioToastT);
+  window._bioToastT = setTimeout(() => t.classList.remove('show'), 2100);
+}
+
+// ============================================================================
+// 3. 20 STRUCTURED LEVELS (L1-10: MASTERY | L11-20: BOARD EXAM BOSS 2X COINS)
+// ============================================================================
+const ORGAN_SEQUENCE = [
+  'heart', 'digestive', 'excretory', 'nephron', 'respiratory',
+  'neuron', 'brain', 'eye', 'flower', 'reflex'
+];
+
+const LEVELS = [];
+ORGAN_SEQUENCE.forEach((orgKey, idx) => {
+  LEVELS.push({
+    level: idx + 1,
+    organKey: orgKey,
+    isBoss: false,
+    timeSec: 0,
+    lives: 0,
+    coinMult: 1
+  });
+});
+ORGAN_SEQUENCE.forEach((orgKey, idx) => {
+  LEVELS.push({
+    level: idx + 11,
+    organKey: orgKey,
+    isBoss: true,
+    timeSec: 95 - Math.min(20, idx * 2),
+    lives: 3,
+    coinMult: 2
+  });
+});
+// ============================================================================
+// 4. SHARED SVG GRADIENTS + HIGH-DETAIL NCERT ANATOMICAL DIAGRAMS (10 TOTAL)
+// ============================================================================
+const SVG_SHARED_DEFS = `
+  <defs>
+    <linearGradient id="gBlueV" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="gRedV" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
+    <linearGradient id="gHeartWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+    <linearGradient id="gLiver" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#5c1111"/></linearGradient>
+    <linearGradient id="gStomach" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></linearGradient>
+    <linearGradient id="gLung" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(251,113,133,0.48)"/><stop offset="100%" stop-color="rgba(190,18,60,0.28)"/></linearGradient>
+    <linearGradient id="gBrain" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#be185d"/></linearGradient>
+    <linearGradient id="gPetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#fda4af"/></linearGradient>
+    <radialGradient id="gEyeBall" cx="45%" cy="45%" r="55%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#93c5fd"/></radialGradient>
+    <radialGradient id="gLens" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#38bdf8"/></radialGradient>
+  </defs>
+`;
+
+// DIAGRAM 1: માનવ હૃદય (Human Heart — 10 NCERT Parts)
 const ORGAN_HEART = {
-  key: 'heart',
+  key: 'heart', icon: '❤️', shortName: 'હૃદય',
   title: 'માનવ હૃદયનો છેદ (Human Heart)',
   chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ',
-  boardTip: 'હૃદયની આકૃતિમાં દર્શકની ડાબી બાજુ જમણાં ખંડો (અશુદ્ધ રુધિર - વાદળી) અને જમણી બાજુ ડાબાં ખંડો (શુદ્ધ રુધિર - લાલ) આવે છે. ડાબા ક્ષેપકની દીવાલ સૌથી જાડી હોય છે.',
+  boardTip: 'દર્શકની ડાબી બાજુ જમણાં ખંડો (અશુદ્ધ રુધિર - વાદળી) અને જમણી બાજુ ડાબાં ખંડો (શુદ્ધ રુધિર - લાલ) આવે છે. ડાબા ક્ષેપકની દીવાલ સૌથી જાડી હોય છે.',
   artwork: `
-    <!-- Superior & Inferior Vena Cava (Deoxygenated - Blue) -->
-    <path d="M 385 78 L 385 215 L 430 215 L 430 78 Z" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/>
-    <path d="M 392 430 L 392 545 L 430 545 L 430 430 Z" fill="#1d4ed8" stroke="#60a5fa" stroke-width="3"/>
-    <!-- Aorta Arch (Oxygenated - Red) -->
-    <path d="M 480 260 C 480 95, 595 85, 595 190 L 595 545 L 555 545 L 555 192 C 555 132, 520 135, 520 260 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
-    <rect x="498" y="86" width="16" height="40" rx="6" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="526" y="78" width="16" height="44" rx="6" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-    <rect x="554" y="88" width="16" height="40" rx="6" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
-    <!-- Pulmonary Artery (Blue - splits left & right) -->
-    <path d="M 465 320 L 465 182 C 465 150, 565 142, 650 154 L 650 186 C 580 176, 512 184, 512 204 L 512 320 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="3"/>
-    <path d="M 465 170 L 352 155 L 352 184 L 465 198 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
-    <!-- Pulmonary Veins (Red - entering Left Atrium) -->
-    <path d="M 605 228 L 692 214 L 692 238 L 605 250 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2.5"/>
-    <path d="M 605 262 L 692 260 L 692 284 L 605 284 Z" fill="#ef4444" stroke="#fecaca" stroke-width="2.5"/>
-    <!-- Outer Heart Muscle Wall (Myocardium) -->
-    <path d="M 422 195 C 335 215, 325 340, 388 430 C 430 490, 488 532, 528 532 C 580 532, 648 452, 655 345 C 660 250, 622 205, 558 195 Z" fill="#7f1d1d" stroke="#f87171" stroke-width="4.5"/>
-    <!-- Right Atrium (Viewer Left Top) -->
-    <path d="M 366 238 C 362 292, 392 325, 456 322 L 462 225 C 415 214, 372 216, 366 238 Z" fill="#1e40af" stroke="#60a5fa" stroke-width="2.5"/>
-    <!-- Left Atrium (Viewer Right Top) -->
-    <path d="M 526 226 L 526 320 C 594 322, 628 292, 622 242 C 614 214, 566 212, 526 226 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="2.5"/>
-    <!-- Right Ventricle (Viewer Left Bottom) -->
-    <path d="M 382 342 C 378 408, 425 466, 484 488 L 484 342 Z" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
-    <!-- Left Ventricle (Viewer Right Bottom - Thick Wall) -->
-    <path d="M 516 342 L 516 492 C 578 468, 616 408, 614 342 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="2.5"/>
-    <!-- Muscular Septum (Dividing Wall) -->
-    <path d="M 484 225 L 516 225 L 516 502 L 484 502 Z" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
-    <!-- Valves (Tricuspid & Bicuspid) -->
+    <path d="M 384 74 L 384 218 L 430 218 L 430 74 Z" fill="url(#gBlueV)" stroke="#93c5fd" stroke-width="2.5"/>
+    <path d="M 392 432 L 392 548 L 430 548 L 430 432 Z" fill="url(#gBlueV)" stroke="#93c5fd" stroke-width="2.5"/>
+    <path d="M 480 262 C 480 92, 598 84, 598 192 L 598 548 L 556 548 L 556 194 C 556 132, 520 134, 520 262 Z" fill="url(#gRedV)" stroke="#fecaca" stroke-width="2.5"/>
+    <rect x="498" y="84" width="16" height="40" rx="6" fill="#dc2626" stroke="#fecaca" stroke-width="2"/>
+    <rect x="526" y="76" width="16" height="44" rx="6" fill="#dc2626" stroke="#fecaca" stroke-width="2"/>
+    <rect x="554" y="86" width="16" height="40" rx="6" fill="#dc2626" stroke="#fecaca" stroke-width="2"/>
+    <path d="M 465 322 L 465 182 C 465 150, 565 142, 650 154 L 650 186 C 580 176, 512 184, 512 204 L 512 322 Z" fill="url(#gBlueV)" stroke="#93c5fd" stroke-width="2.5"/>
+    <path d="M 465 170 L 352 156 L 352 184 L 465 198 Z" fill="url(#gBlueV)" stroke="#93c5fd" stroke-width="2.2"/>
+    <path d="M 604 228 L 692 214 L 692 238 L 604 250 Z" fill="url(#gRedV)" stroke="#fecaca" stroke-width="2.2"/>
+    <path d="M 604 262 L 692 260 L 692 284 L 604 284 Z" fill="url(#gRedV)" stroke="#fecaca" stroke-width="2.2"/>
+    <path d="M 422 195 C 335 215, 325 342, 388 432 C 430 492, 488 534, 528 534 C 580 534, 650 452, 656 346 C 662 250, 622 204, 558 195 Z" fill="url(#gHeartWall)" stroke="#f87171" stroke-width="4"/>
+    <path d="M 366 238 C 362 292, 392 325, 456 322 L 462 225 C 415 214, 372 216, 366 238 Z" fill="#1e40af" stroke="#60a5fa" stroke-width="2.4"/>
+    <path d="M 526 226 L 526 320 C 594 322, 628 292, 622 242 C 614 214, 566 212, 526 226 Z" fill="#b91c1c" stroke="#fca5a5" stroke-width="2.4"/>
+    <path d="M 382 342 C 378 408, 425 468, 484 488 L 484 342 Z" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.4"/>
+    <path d="M 516 342 L 516 492 C 578 468, 616 408, 614 342 Z" fill="#991b1b" stroke="#fca5a5" stroke-width="2.4"/>
+    <path d="M 484 225 L 516 225 L 516 504 L 484 504 Z" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
     <path d="M 386 326 L 424 342 L 462 326" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
     <path d="M 530 326 L 568 342 L 606 326" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
-    <!-- Blood Flow Direction Arrows -->
-    <text x="415" y="280" fill="#93c5fd" font-size="22" font-weight="900">↓</text>
-    <text x="564" y="280" fill="#fecaca" font-size="22" font-weight="900">↓</text>
-    <text x="500" y="576" text-anchor="middle" fill="var(--text-muted)" font-size="13" font-weight="800">🔵 જમણો ભાગ (અશુદ્ધ CO₂ યુક્ત રુધિર)  |  🔴 ડાબો ભાગ (શુદ્ધ O₂ યુક્ત રુધિર)</text>
+    <text x="415" y="282" fill="#93c5fd" font-size="22" font-weight="900">↓</text>
+    <text x="564" y="282" fill="#fecaca" font-size="22" font-weight="900">↓</text>
+    <text x="500" y="576" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="800">🔵 જમણો ભાગ (અશુદ્ધ CO₂ રુધિર) | 🔴 ડાબો ભાગ (શુદ્ધ O₂ રુધિર)</text>
   `,
   labels: [
-    { id:'h1', name:'અગ્ર મહાશિરા', en:'Superior Vena Cava', bx:16, by:85, tx:406, ty:122, fn:'શરીરના ઉપલા ભાગોમાંથી ઓક્સિજનવિહીન (અશુદ્ધ) રુધિરને હૃદયના જમણા કર્ણકમાં લાવે છે.' },
-    { id:'h2', name:'ફુપ્ફુસીય ધમની', en:'Pulmonary Artery', bx:16, by:185, tx:410, ty:176, fn:'જમણા ક્ષેપકમાંથી અશુદ્ધ રુધિરને શુદ્ધ થવા માટે ફેફસાં તરફ લઈ જતી એકમાત્ર અશુદ્ધ રુધિરવાહિની.' },
-    { id:'h3', name:'જમણું કર્ણક', en:'Right Atrium', bx:16, by:285, tx:412, ty:266, fn:'મહાશિરાઓ દ્વારા શરીરમાંથી આવતું અશુદ્ધ રુધિર સૌપ્રથમ અહીં એકત્ર થાય છે.' },
-    { id:'h4', name:'ત્રિદલ/દ્વિદલ વાલ્વ', en:'Heart Valves', bx:16, by:385, tx:426, ty:338, fn:'રુધિરને કર્ણકમાંથી ક્ષેપકમાં જવા દે છે અને તેનો ઊલટો પ્રવાહ (Backflow) અટકાવે છે.' },
-    { id:'h5', name:'જમણું ક્ષેપક', en:'Right Ventricle', bx:16, by:485, tx:435, ty:415, fn:'જમણા કર્ણકમાંથી આવેલા અશુદ્ધ રુધિરને દબાણપૂર્વક ફુપ્ફુસીય ધમની દ્વારા ફેફસાંમાં મોકલે છે.' },
-    { id:'h6', name:'મહાધમની (ધમનીકાંડ)', en:'Aorta', bx:774, by:85, tx:542, ty:118, fn:'શરીરની સૌથી મોટી ધમની; ડાબા ક્ષેપકમાંથી ઓક્સિજનયુક્ત શુદ્ધ રુધિર આખા શરીરમાં પહોંચાડે છે.' },
-    { id:'h7', name:'ફુપ્ફુસીય શિરા', en:'Pulmonary Vein', bx:774, by:185, tx:658, ty:245, fn:'ફેફસાંમાંથી ઓક્સિજનયુક્ત શુદ્ધ રુધિરને હૃદયના ડાબા કર્ણકમાં લાવતી એકમાત્ર શુદ્ધ રુધિરવાહિની.' },
-    { id:'h8', name:'ડાબું કર્ણક', en:'Left Atrium', bx:774, by:285, tx:576, ty:268, fn:'ફેફસાંમાંથી ફુપ્ફુસીય શિરા દ્વારા આવતું શુદ્ધ રુધિર અહીં ઝીલાય છે અને ડાબા ક્ષેપકમાં જાય છે.' },
-    { id:'h9', name:'ડાબું ક્ષેપક', en:'Left Ventricle', bx:774, by:385, tx:572, ty:410, fn:'સૌથી જાડી સ્નાયુલ દીવાલ ધરાવે છે; શુદ્ધ રુધિરને ઊંચા દબાણે આખા શરીરમાં પંપ કરે છે.' },
-    { id:'h10', name:'વિભાજક પટલ', en:'Septum', bx:774, by:485, tx:500, ty:440, fn:'હૃદયના જમણા અને ડાબા ભાગને અલગ પાડતો સ્નાયુલ પડદો, જે શુદ્ધ અને અશુદ્ધ રુધિરને ભળતું અટકાવે છે.' }
+    { id:'h1', name:'અગ્ર મહાશિરા', en:'Superior Vena Cava', bx:14, by:74, tx:406, ty:122, fn:'શરીરના ઉપલા ભાગોમાંથી ઓક્સિજનવિહીન (અશુદ્ધ) રુધિરને હૃદયના જમણા કર્ણકમાં લાવે છે.' },
+    { id:'h2', name:'ફુપ્ફુસીય ધમની', en:'Pulmonary Artery', bx:14, by:176, tx:408, ty:176, fn:'જમણા ક્ષેપકમાંથી અશુદ્ધ રુધિરને શુદ્ધ થવા માટે ફેફસાં તરફ લઈ જતી એકમાત્ર અશુદ્ધ રુધિરવાહિની.' },
+    { id:'h3', name:'જમણું કર્ણક', en:'Right Atrium', bx:14, by:278, tx:412, ty:266, fn:'મહાશિરાઓ દ્વારા શરીરમાંથી આવતું અશુદ્ધ રુધિર સૌપ્રથમ અહીં એકત્ર થાય છે.' },
+    { id:'h4', name:'ત્રિદલ/દ્વિદલ વાલ્વ', en:'Heart Valves', bx:14, by:380, tx:426, ty:338, fn:'રુધિરને કર્ણકમાંથી ક્ષેપકમાં જવા દે છે અને તેનો ઊલટો પ્રવાહ (Backflow) અટકાવે છે.' },
+    { id:'h5', name:'જમણું ક્ષેપક', en:'Right Ventricle', bx:14, by:482, tx:435, ty:415, fn:'જમણા કર્ણકમાંથી આવેલા અશુદ્ધ રુધિરને દબાણપૂર્વક ફુપ્ફુસીય ધમની દ્વારા ફેફસાંમાં મોકલે છે.' },
+    { id:'h6', name:'મહાધમની', en:'Aorta', bx:770, by:74, tx:542, ty:118, fn:'શરીરની સૌથી મોટી ધમની; ડાબા ક્ષેપકમાંથી ઓક્સિજનયુક્ત શુદ્ધ રુધિર આખા શરીરમાં પહોંચાડે છે.' },
+    { id:'h7', name:'ફુપ્ફુસીય શિરા', en:'Pulmonary Vein', bx:770, by:176, tx:658, ty:245, fn:'ફેફસાંમાંથી ઓક્સિજનયુક્ત શુદ્ધ રુધિરને હૃદયના ડાબા કર્ણકમાં લાવતી એકમાત્ર શુદ્ધ રુધિરવાહિની.' },
+    { id:'h8', name:'ડાબું કર્ણક', en:'Left Atrium', bx:770, by:278, tx:576, ty:268, fn:'ફેફસાંમાંથી ફુપ્ફુસીય શિરા દ્વારા આવતું શુદ્ધ રુધિર અહીં ઝીલાય છે અને ડાબા ક્ષેપકમાં જાય છે.' },
+    { id:'h9', name:'ડાબું ક્ષેપક', en:'Left Ventricle', bx:770, by:380, tx:572, ty:410, fn:'સૌથી જાડી સ્નાયુલ દીવાલ ધરાવે છે; શુદ્ધ રુધિરને ઊંચા દબાણે આખા શરીરમાં પંપ કરે છે.' },
+    { id:'h10', name:'વિભાજક પટલ', en:'Septum', bx:770, by:482, tx:500, ty:445, fn:'હૃદયના જમણા અને ડાબા ભાગને અલગ પાડતો પડદો, જે શુદ્ધ અને અશુદ્ધ રુધિરને ભળતું અટકાવે છે.' }
   ]
 };
 
-// --- 3B. DIAGRAM 2: માનવ પાચનતંત્ર (HUMAN DIGESTIVE SYSTEM — 10 NCERT PARTS) ---
+// DIAGRAM 2: પાચનતંત્ર (Human Digestive System — 10 NCERT Parts)
 const ORGAN_DIGESTIVE = {
-  key: 'digestive',
+  key: 'digestive', icon: '🍽️', shortName: 'પાચનતંત્ર',
   title: 'માનવ પાચનતંત્ર (Human Digestive System)',
   chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ',
-  boardTip: 'ખોરાકના પાચનની શરૂઆત મુખમાં (લાળરસ એમાયલેઝ દ્વારા સ્ટાર્ચનું પાચન) થાય છે અને સંપૂર્ણ પાચન તથા શોષણ નાના આંતરડામાં (રસાંકુરો દ્વારા) થાય છે.',
+  boardTip: 'ખોરાકના પાચનની શરૂઆત મુખમાં (લાળરસ એમાયલેઝ દ્વારા સ્ટાર્ચનું પાચન) થાય છે અને સંપૂર્ણ પાચન તથા શોષણ નાના આંતરડામાં થાય છે.',
   artwork: `
-    <!-- Head & Torso Subtle Silhouette -->
-    <path d="M 435 62 C 435 32, 545 32, 555 82 C 562 115, 535 142, 520 156 L 520 185 C 598 196, 646 240, 646 330 L 635 545 L 365 545 L 354 330 C 354 240, 402 196, 480 185 L 480 156 C 455 148, 435 112, 435 62 Z" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.25)" stroke-width="2"/>
-    <!-- Mouth Cavity & Tongue -->
+    <path d="M 435 60 C 435 32, 545 32, 555 82 C 562 115, 535 142, 520 156 L 520 185 C 598 196, 646 240, 646 330 L 635 552 L 365 552 L 354 330 C 354 240, 402 196, 480 185 L 480 156 C 455 148, 435 112, 435 60 Z" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
     <path d="M 442 96 Q 486 84 505 104 Q 484 122 442 114 Z" fill="#f43f5e" stroke="#fda4af" stroke-width="2"/>
-    <!-- Salivary Glands -->
     <ellipse cx="520" cy="112" rx="13" ry="18" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>
     <circle cx="486" cy="130" r="8" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
-    <!-- Oesophagus (Food Pipe) -->
     <path d="M 494 114 L 494 252 Q 494 268 512 276" fill="none" stroke="#fb7185" stroke-width="16" stroke-linecap="round"/>
     <path d="M 494 114 L 494 252 Q 494 268 512 276" fill="none" stroke="#fda4af" stroke-width="3" stroke-dasharray="6,6"/>
-    <!-- Liver (Left side of diagram = Anatomical Right) -->
-    <path d="M 388 260 C 392 214, 470 212, 492 238 C 482 268, 444 298, 396 296 Z" fill="#991b1b" stroke="#f87171" stroke-width="2.5"/>
-    <!-- Gall Bladder (Green pear sac under liver) -->
+    <path d="M 386 262 C 390 212, 472 212, 492 238 C 482 268, 444 298, 396 296 Z" fill="url(#gLiver)" stroke="#f87171" stroke-width="2.5"/>
     <ellipse cx="445" cy="296" rx="14" ry="10" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
-    <!-- Stomach (J-shaped organ) -->
-    <path d="M 508 262 C 562 246, 610 278, 594 334 C 580 374, 514 378, 492 346 C 484 330, 502 308, 510 286 Z" fill="#ea580c" stroke="#fdba74" stroke-width="3"/>
-    <!-- Pancreas (Leaf-like yellow gland behind/below stomach) -->
+    <path d="M 508 262 C 562 246, 610 278, 594 334 C 580 374, 514 378, 492 346 C 484 330, 502 308, 510 286 Z" fill="url(#gStomach)" stroke="#fed7aa" stroke-width="3"/>
     <path d="M 490 364 Q 548 352 590 370 Q 552 390 492 380 Z" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
-    <!-- Large Intestine (Outer Frame) -->
-    <path d="M 426 498 L 418 408 C 418 390, 442 386, 502 388 C 564 388, 586 392, 586 414 L 584 490 C 584 510, 520 508, 502 518 L 502 552" fill="none" stroke="#c084fc" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 426 498 L 418 408 C 418 390, 442 386, 502 388 C 564 388, 586 392, 586 414 L 584 490 C 584 510, 520 508, 502 518 L 502 552" fill="none" stroke="#a855f7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 426 498 L 418 408 C 418 390, 442 386, 502 388 C 564 388, 586 392, 586 414 L 584 490 C 584 510, 520 508, 502 518 L 502 552" fill="none" stroke="#e9d5ff" stroke-width="3" stroke-dasharray="8,10"/>
-    <!-- Small Intestine (Coiled center tubes) -->
     <path d="M 476 376 C 442 406, 558 408, 552 430 C 546 450, 446 436, 448 456 C 450 476, 556 462, 552 482 C 548 498, 456 488, 442 496" fill="none" stroke="#fb923c" stroke-width="15" stroke-linecap="round"/>
-    <path d="M 476 376 C 442 406, 558 408, 552 430 C 546 450, 446 436, 448 456 C 450 476, 556 462, 552 482 C 548 498, 456 488, 442 496" fill="none" stroke="#fed7aa" stroke-width="2"/>
-    <!-- Rectum / Anus end -->
-    <ellipse cx="502" cy="548" rx="14" ry="10" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
+    <ellipse cx="502" cy="548" rx="14" ry="10" fill="#9333ea" stroke="#f3e8ff" stroke-width="2"/>
   `,
   labels: [
-    { id:'d1', name:'મુખ અને જીભ', en:'Mouth & Tongue', bx:16, by:80, tx:462, ty:104, fn:'દાંત વડે ખોરાક ચાવીને બારીક બને છે અને જીભ ખોરાકમાં લાળરસ ભેળવે છે.' },
-    { id:'d2', name:'અન્નનળી', en:'Oesophagus', bx:16, by:180, tx:494, ty:192, fn:'તરંગવત સંકોચન (Peristalsis) દ્વારા ખોરાકને મુખમાંથી જઠર સુધી પહોંચાડે છે.' },
-    { id:'d3', name:'યકૃત (લિવર)', en:'Liver', bx:16, by:280, tx:436, ty:252, fn:'શરીરની સૌથી મોટી ગ્રંથિ; પિત્તરસનો સ્રાવ કરે છે જે ચરબીનું તેલોદીકરણ (Emulsification) કરે છે.' },
-    { id:'d4', name:'પિત્તાશય', en:'Gall Bladder', bx:16, by:380, tx:445, ty:296, fn:'યકૃત દ્વારા ઉત્પન્ન થયેલા પિત્તરસનો સંગ્રહ કરે છે અને તેને નાના આંતરડામાં મુક્ત કરે છે.' },
-    { id:'d5', name:'નાનું આંતરડું', en:'Small Intestine', bx:16, by:480, tx:495, ty:456, fn:'પાચનમાર્ગનો સૌથી લાંબો ભાગ (~6.5m); કાર્બોદિત, પ્રોટીન અને ચરબીનું સંપૂર્ણ પાચન તથા રસાંકુરો દ્વારા શોષણ થાય છે.' },
-    { id:'d6', name:'લાળગ્રંથિ', en:'Salivary Gland', bx:774, by:80, tx:522, ty:112, fn:'લાળરસમાં રહેલો એમાયલેઝ (ટાયલિન) ઉત્સેચક જટિલ સ્ટાર્ચનું સરળ શર્કરામાં પાચન કરે છે.' },
-    { id:'d7', name:'જઠર', en:'Stomach', bx:774, by:180, tx:558, ty:312, fn:'HCl (જંતુનાશક અને એસિડિક માધ્યમ), પેપ્સિન (પ્રોટીન પાચન) અને શ્લેષ્મનો સ્રાવ કરે છે.' },
-    { id:'d8', name:'સ્વાદુપિંડ', en:'Pancreas', bx:774, by:280, tx:556, ty:372, fn:'ટ્રિપ્સિન (પ્રોટીન), લાયપેઝ (ચરબી) ઉત્સેચકો તથા રુધિરમાં શર્કરા નિયંત્રિત કરતો ઇન્સ્યુલિન અંતઃસ્રાવ આપે છે.' },
-    { id:'d9', name:'મોટું આંતરડું', en:'Large Intestine', bx:774, by:380, tx:586, ty:448, fn:'અપાચિત ખોરાકમાંથી વધારાના પાણી અને ક્ષારનું શોષણ કરે છે.' },
-    { id:'d10', name:'મળાશય અને મળદ્વાર', en:'Rectum & Anus', bx:774, by:480, tx:504, ty:546, fn:'અપાચિત ઘન કચરાનો કામચલાઉ સંગ્રહ કરે છે અને મળદ્વારના મુદ્રિકા સ્નાયુ દ્વારા નિકાલ કરે છે.' }
+    { id:'d1', name:'મુખ અને જીભ', en:'Mouth & Tongue', bx:14, by:74, tx:462, ty:104, fn:'દાંત વડે ખોરાક ચાવીને બારીક બને છે અને જીભ ખોરાકમાં લાળરસ ભેળવે છે.' },
+    { id:'d2', name:'અન્નનળી', en:'Oesophagus', bx:14, by:176, tx:494, ty:192, fn:'તરંગવત સંકોચન (Peristalsis) દ્વારા ખોરાકને મુખમાંથી જઠર સુધી પહોંચાડે છે.' },
+    { id:'d3', name:'યકૃત (લિવર)', en:'Liver', bx:14, by:278, tx:436, ty:252, fn:'શરીરની સૌથી મોટી ગ્રંથિ; પિત્તરસનો સ્રાવ કરે છે જે ચરબીનું તેલોદીકરણ કરે છે.' },
+    { id:'d4', name:'પિત્તાશય', en:'Gall Bladder', bx:14, by:380, tx:445, ty:296, fn:'યકૃત દ્વારા ઉત્પન્ન થયેલા પિત્તરસનો સંગ્રહ કરે છે અને નાના આંતરડામાં મુક્ત કરે છે.' },
+    { id:'d5', name:'નાનું આંતરડું', en:'Small Intestine', bx:14, by:482, tx:495, ty:456, fn:'સૌથી લાંબો ભાગ (~6.5m); કાર્બોદિત, પ્રોટીન અને ચરબીનું સંપૂર્ણ પાચન તથા રસાંકુરો દ્વારા શોષણ થાય છે.' },
+    { id:'d6', name:'લાળગ્રંથિ', en:'Salivary Gland', bx:770, by:74, tx:522, ty:112, fn:'લાળરસમાં રહેલો એમાયલેઝ ઉત્સેચક જટિલ સ્ટાર્ચનું સરળ શર્કરામાં પાચન કરે છે.' },
+    { id:'d7', name:'જઠર', en:'Stomach', bx:770, by:176, tx:558, ty:312, fn:'HCl (જંતુનાશક અને એસિડિક માધ્યમ), પેપ્સિન (પ્રોટીન પાચન) અને શ્લેષ્મનો સ્રાવ કરે છે.' },
+    { id:'d8', name:'સ્વાદુપિંડ', en:'Pancreas', bx:770, by:278, tx:556, ty:372, fn:'ટ્રિપ્સિન, લાયપેઝ ઉત્સેચકો તથા રુધિરમાં શર્કરા નિયંત્રિત કરતો ઇન્સ્યુલિન અંતઃસ્રાવ આપે છે.' },
+    { id:'d9', name:'મોટું આંતરડું', en:'Large Intestine', bx:770, by:380, tx:586, ty:448, fn:'અપાચિત ખોરાકમાંથી વધારાના પાણી અને ક્ષારનું શોષણ કરે છે.' },
+    { id:'d10', name:'મળાશય અને મળદ્વાર', en:'Rectum & Anus', bx:770, by:482, tx:504, ty:546, fn:'અપાચિત ઘન કચરાનો કામચલાઉ સંગ્રહ કરે છે અને મળદ્વાર દ્વારા નિકાલ કરે છે.' }
   ]
 };
-// --- 3C. DIAGRAM 3: માનવ ઉત્સર્જનતંત્ર (HUMAN EXCRETORY SYSTEM — 8 NCERT PARTS) ---
+// DIAGRAM 3: ઉત્સર્જનતંત્ર (Human Excretory System — 8 NCERT Parts)
 const ORGAN_EXCRETORY = {
-  key: 'excretory',
-  title: 'માનવ ઉત્સર્જનતંત્ર (Human Excretory System)',
+  key: 'excretory', icon: '🫘', shortName: 'ઉત્સર્જન',
+  title: 'માનવ ઉત્સર્જનતંત્ર (Excretory System)',
   chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ',
   boardTip: 'દરેક મૂત્રપિંડમાં લાખો સૂક્ષ્મ ગાળણ એકમો હોય છે જેને "ઉત્સર્ગ એકમ (નેફ્રોન)" કહે છે. જમણું મૂત્રપિંડ યકૃતને કારણે સહેજ નીચું હોય છે.',
   artwork: `
-    <!-- Aorta (Red vertical main trunk) -->
-    <rect x="474" y="68" width="22" height="310" rx="8" fill="#dc2626" stroke="#fca5a5" stroke-width="2.5"/>
-    <!-- Inferior Vena Cava (Blue vertical main trunk) -->
-    <rect x="506" y="68" width="22" height="310" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
-    <!-- Renal Arteries (Red horizontal branches to kidneys) -->
+    <rect x="474" y="68" width="22" height="312" rx="8" fill="url(#gRedV)" stroke="#fca5a5" stroke-width="2.4"/>
+    <rect x="506" y="68" width="22" height="312" rx="8" fill="url(#gBlueV)" stroke="#93c5fd" stroke-width="2.4"/>
     <path d="M 476 218 L 414 218" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>
     <path d="M 494 198 L 585 198" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>
-    <!-- Renal Veins (Blue horizontal branches from kidneys) -->
     <path d="M 508 238 L 414 238" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
     <path d="M 526 218 L 585 218" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
-    <!-- Right Kidney (Viewer Left, slightly lower) -->
-    <path d="M 412 182 C 362 154, 326 205, 336 258 C 344 304, 384 316, 412 282 C 424 266, 412 248, 412 232 C 412 216, 424 196, 412 182 Z" fill="#991b1b" stroke="#f87171" stroke-width="3.5"/>
+    <path d="M 412 182 C 362 154, 326 205, 336 258 C 344 304, 384 316, 412 282 C 424 266, 412 248, 412 232 C 412 216, 424 196, 412 182 Z" fill="url(#gLiver)" stroke="#f87171" stroke-width="3.2"/>
     <path d="M 382 204 C 356 204, 356 266, 382 266" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4,4"/>
-    <!-- Left Kidney (Viewer Right, slightly higher) -->
-    <path d="M 588 164 C 638 136, 674 188, 664 242 C 656 286, 616 298, 588 264 C 576 248, 588 230, 588 214 C 588 198, 576 178, 588 164 Z" fill="#991b1b" stroke="#f87171" stroke-width="3.5"/>
+    <path d="M 588 164 C 638 136, 674 188, 664 242 C 656 286, 616 298, 588 264 C 576 248, 588 230, 588 214 C 588 198, 576 178, 588 164 Z" fill="url(#gLiver)" stroke="#f87171" stroke-width="3.2"/>
     <path d="M 618 186 C 644 186, 644 248, 618 248" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4,4"/>
-    <!-- Ureters (Yellow-peach tubes descending to bladder) -->
     <path d="M 414 252 C 430 330, 466 392, 480 462" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
     <path d="M 586 234 C 570 322, 534 392, 520 462" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
-    <!-- Urinary Bladder (Pear-shaped muscular sac) -->
-    <path d="M 456 462 C 454 432, 546 432, 544 462 C 542 508, 518 524, 500 526 C 482 524, 458 508, 456 462 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3.5"/>
-    <!-- Urethra -->
-    <rect x="492" y="522" width="16" height="44" rx="6" fill="#d97706" stroke="#fde68a" stroke-width="2.5"/>
+    <path d="M 456 462 C 454 432, 546 432, 544 462 C 542 508, 518 524, 500 526 C 482 524, 458 508, 456 462 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3.2"/>
+    <rect x="492" y="522" width="16" height="44" rx="6" fill="#d97706" stroke="#fde68a" stroke-width="2.4"/>
   `,
   labels: [
-    { id:'e1', name:'મહાધમની', en:'Aorta', bx:16, by:100, tx:484, ty:125, fn:'હૃદયમાંથી શુદ્ધ રુધિરને મૂત્રપિંડ ધમની દ્વારા બંને મૂત્રપિંડ સુધી પહોંચાડે છે.' },
-    { id:'e2', name:'મૂત્રપિંડ ધમની', en:'Renal Artery', bx:16, by:225, tx:446, ty:218, fn:'યુરિયા જેવા નાઇટ્રોજનયુક્ત કચરાવાળું રુધિર ગાળણ માટે મૂત્રપિંડમાં દાખલ કરે છે.' },
-    { id:'e3', name:'જમણું મૂત્રપિંડ', en:'Right Kidney', bx:16, by:350, tx:368, ty:245, fn:'વાલના દાણા જેવા આકારનું મુખ્ય ઉત્સર્જન અંગ; નેફ્રોન દ્વારા રુધિર ગાળી મૂત્રનું નિર્માણ કરે છે.' },
-    { id:'e4', name:'મૂત્રવાહિની', en:'Ureter', bx:16, by:475, tx:448, ty:372, fn:'બંને મૂત્રપિંડમાં તૈયાર થયેલા મૂત્રને મૂત્રાશય સુધી લઈ જતી સાંકડી નળીઓ.' },
-    { id:'e5', name:'પશ્ચ મહાશિરા', en:'Inferior Vena Cava', bx:774, by:100, tx:518, ty:125, fn:'મૂત્રપિંડમાંથી ગળાઈને શુદ્ધ થયેલા રુધિરને પરત હૃદય તરફ લઈ જાય છે.' },
-    { id:'e6', name:'મૂત્રપિંડ શિરા', en:'Renal Vein', bx:774, by:225, tx:558, ty:218, fn:'મૂત્રપિંડમાંથી કચરામુક્ત થયેલા રુધિરને મહાશિરામાં પહોંચાડે છે.' },
-    { id:'e7', name:'ડાબું મૂત્રપિંડ', en:'Left Kidney', bx:774, by:350, tx:632, ty:220, fn:'ઉદરગુહામાં કરોડસ્તંભની બંને બાજુ આવેલ અંગ; પાણી અને ક્ષારનું સંતુલન જાળવે છે.' },
-    { id:'e8', name:'મૂત્રાશય અને મૂત્રમાર્ગ', en:'Bladder & Urethra', bx:774, by:475, tx:500, ty:488, fn:'મૂત્રાશય સ્નાયુલ કોથળી છે જેમાં મૂત્રનો સંગ્રહ થાય છે અને મૂત્રમાર્ગ દ્વારા શરીરની બહાર ત્યાગ થાય છે.' }
+    { id:'e1', name:'મહાધમની', en:'Aorta', bx:14, by:92, tx:484, ty:125, fn:'હૃદયમાંથી શુદ્ધ રુધિરને મૂત્રપિંડ ધમની દ્વારા બંને મૂત્રપિંડ સુધી પહોંચાડે છે.' },
+    { id:'e2', name:'મૂત્રપિંડ ધમની', en:'Renal Artery', bx:14, by:218, tx:446, ty:218, fn:'યુરિયા જેવા નાઇટ્રોજનયુક્ત કચરાવાળું રુધિર ગાળણ માટે મૂત્રપિંડમાં દાખલ કરે છે.' },
+    { id:'e3', name:'જમણું મૂત્રપિંડ', en:'Right Kidney', bx:14, by:346, tx:368, ty:245, fn:'વાલના દાણા જેવા આકારનું મુખ્ય ઉત્સર્જન અંગ; નેફ્રોન દ્વારા રુધિર ગાળી મૂત્રનું નિર્માણ કરે છે.' },
+    { id:'e4', name:'મૂત્રવાહિની', en:'Ureter', bx:14, by:474, tx:448, ty:372, fn:'બંને મૂત્રપિંડમાં તૈયાર થયેલા મૂત્રને મૂત્રાશય સુધી લઈ જતી સાંકડી નળીઓ.' },
+    { id:'e5', name:'પશ્ચ મહાશિરા', en:'Inferior Vena Cava', bx:770, by:92, tx:518, ty:125, fn:'મૂત્રપિંડમાંથી ગળાઈને શુદ્ધ થયેલા રુધિરને પરત હૃદય તરફ લઈ જાય છે.' },
+    { id:'e6', name:'મૂત્રપિંડ શિરા', en:'Renal Vein', bx:770, by:218, tx:558, ty:218, fn:'મૂત્રપિંડમાંથી કચરામુક્ત થયેલા રુધિરને મહાશિરામાં પહોંચાડે છે.' },
+    { id:'e7', name:'ડાબું મૂત્રપિંડ', en:'Left Kidney', bx:770, by:346, tx:632, ty:220, fn:'ઉદરગુહામાં કરોડસ્તંભની બંને બાજુ આવેલ અંગ; પાણી અને ક્ષારનું સંતુલન જાળવે છે.' },
+    { id:'e8', name:'મૂત્રાશય અને મૂત્રમાર્ગ', en:'Bladder & Urethra', bx:770, by:474, tx:500, ty:488, fn:'મૂત્રાશયમાં મૂત્રનો સંગ્રહ થાય છે અને મૂત્રમાર્ગ દ્વારા શરીરની બહાર ત્યાગ થાય છે.' }
   ]
 };
 
-// --- 3D. DIAGRAM 4: ચેતાકોષ (NEURON / NERVE CELL — 8 NCERT PARTS) ---
+// NEW DIAGRAM 4: ઉત્સર્ગ એકમ — નેફ્રોન (Nephron — 8 NCERT Board IMP Parts)
+const ORGAN_NEPHRON = {
+  key: 'nephron', icon: '🔬', shortName: 'નેફ્રોન',
+  title: 'ઉત્સર્ગ એકમ — નેફ્રોનની રચના (Nephron)',
+  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ (IMP)',
+  boardTip: 'નેફ્રોનમાં રુધિરનું ગાળણ બાઉમેનની કોથળી (રુધિરકેશિકાગુચ્છ) માં થાય છે, જ્યારે ગ્લુકોઝ, એમિનો એસિડ અને પાણીનું પસંદગીશીલ પુનઃશોષણ નલિકાકાર ભાગમાં થાય છે.',
+  artwork: `
+    <!-- Afferent & Efferent Arterioles (Red blood vessels) -->
+    <path d="M 310 142 L 386 172" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 412 198 C 446 212, 466 244, 456 320 C 446 410, 502 440, 514 480" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-dasharray="7,5"/>
+    <!-- Glomerulus (Tangled red capillary ball) -->
+    <g fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round">
+      <circle cx="395" cy="186" r="22" fill="rgba(239,68,68,0.22)"/>
+      <path d="M 378 180 Q 395 162 412 182 Q 395 204 380 192 Q 398 178 408 196"/>
+    </g>
+    <!-- Bowman's Capsule (C-shaped cup surrounding Glomerulus) -->
+    <path d="M 426 146 C 350 132, 336 236, 422 232 C 378 224, 372 162, 426 146 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>
+    <!-- Proximal Convoluted Tubule (PCT) -->
+    <path d="M 418 226 C 468 232, 434 274, 488 278 C 522 280, 486 320, 486 346" fill="none" stroke="#fbbf24" stroke-width="15" stroke-linecap="round"/>
+    <!-- U-shaped Loop of Henle -->
+    <path d="M 486 346 L 486 496 C 486 534, 542 534, 542 496 L 542 332" fill="none" stroke="#f59e0b" stroke-width="13" stroke-linecap="round"/>
+    <!-- Distal Convoluted Tubule (DCT) -->
+    <path d="M 542 332 C 542 292, 588 308, 582 266 C 578 236, 616 238, 636 238" fill="none" stroke="#fbbf24" stroke-width="15" stroke-linecap="round"/>
+    <!-- Collecting Duct (Vertical main collector) -->
+    <rect x="632" y="132" width="26" height="414" rx="10" fill="#eab308" stroke="#fef08a" stroke-width="3"/>
+    <path d="M 612 180 L 634 190 M 612 320 L 634 330 M 612 430 L 634 440" stroke="#fde047" stroke-width="8" stroke-linecap="round"/>
+    <!-- Peritubular Capillary Network around Loop of Henle -->
+    <path d="M 464 384 Q 514 370 562 396 Q 514 424 468 446 Q 518 468 560 486" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  `,
+  labels: [
+    { id:'nf1', name:'અંતર્વાહી ધમનિકા', en:'Afferent Arteriole', bx:14, by:92, tx:342, ty:154, fn:'મૂત્રપિંડ ધમનીની શાખા જે કચરાયુક્ત રુધિરને ઊંચા દબાણે રુધિરકેશિકાગુચ્છમાં લાવે છે.' },
+    { id:'nf2', name:'રુધિરકેશિકાગુચ્છ', en:'Glomerulus', bx:14, by:218, tx:394, ty:186, fn:'અત્યંત પાતળી રુધિરકેશિકાઓનું જાળું, જ્યાં દબાણથી રુધિરનું ગાળણ (Ultrafiltration) થાય છે.' },
+    { id:'nf3', name:'બાઉમેનની કોથળી', en:"Bowman's Capsule", bx:14, by:346, tx:362, ty:206, fn:'કપ આકારની રચના જે રુધિરકેશિકાગુચ્છમાંથી ગળાયેલા પ્રવાહી (ગાળણ) ને એકત્ર કરે છે.' },
+    { id:'nf4', name:'હેન્લેનો પાશ', en:'Loop of Henle', bx:14, by:474, tx:486, ty:492, fn:'U-આકારનો નલિકાકાર ભાગ જે પાણી અને ઉપયોગી ક્ષારોનું મહત્તમ પુનઃશોષણ કરે છે.' },
+    { id:'nf5', name:'સંગ્રહણ નલિકા', en:'Collecting Duct', bx:770, by:92, tx:645, ty:168, fn:'અનેક નેફ્રોનમાંથી તૈયાર થયેલું મૂત્ર એકત્ર કરી તેને મૂત્રવાહિની તરફ મોકલે છે.' },
+    { id:'nf6', name:'દૂરસ્થ ગૂંચળામય નલિકા', en:'Distal Tubule (DCT)', bx:770, by:218, tx:586, ty:254, fn:'વધારાના આયનોનું નિયમન અને પસંદગીશીલ સ્રાવ કરી મૂત્રને સંગ્રહણ નલિકામાં મોકલે છે.' },
+    { id:'nf7', name:'નિકટવર્તી ગૂંચળામય નલિકા', en:'Proximal Tubule (PCT)', bx:770, by:346, tx:490, ty:292, fn:'ગાળણમાંથી લગભગ બધો ગ્લુકોઝ, એમિનો એસિડ અને જરૂરી પાણીનું રુધિરમાં પુનઃશોષણ કરે છે.' },
+    { id:'nf8', name:'રુધિરકેશિકા જાળ', en:'Capillary Network', bx:770, by:474, tx:554, ty:402, fn:'નલિકાની ફરતે વીંટળાયેલી કેશિકાઓ જે પુનઃશોષિત ઉપયોગી પદાર્થોને પાછા રુધિરમાં ભેળવે છે.' }
+  ]
+};
+// DIAGRAM 5: શ્વસનતંત્ર (Human Respiratory System — 9 NCERT Parts)
+const ORGAN_RESPIRATORY = {
+  key: 'respiratory', icon: '🫁', shortName: 'શ્વસનતંત્ર',
+  title: 'માનવ શ્વસનતંત્ર (Respiratory System)',
+  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ',
+  boardTip: 'શ્વાસનળીમાં હવાની ગેરહાજરીમાં તે સંકોચાઈ ન જાય તે માટે C-આકારની કાસ્થિની વલય રચના હોય છે; વાયુ વિનિમય વાયુકોષ્ઠો (Alveoli) માં થાય છે.',
+  artwork: `
+    <path d="M 444 94 C 462 70, 516 74, 516 112 L 516 168 L 484 168 L 484 116 L 444 112 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2.5"/>
+    <rect x="480" y="168" width="40" height="28" rx="8" fill="#fb923c" stroke="#fed7aa" stroke-width="2.5"/>
+    <rect x="484" y="196" width="32" height="110" rx="6" fill="#38bdf8" stroke="#bae6fd" stroke-width="2.5"/>
+    <g stroke="#0c4a6e" stroke-width="3">
+      <line x1="485" y1="212" x2="515" y2="212"/><line x1="485" y1="228" x2="515" y2="228"/>
+      <line x1="485" y1="244" x2="515" y2="244"/><line x1="485" y1="260" x2="515" y2="260"/>
+      <line x1="485" y1="276" x2="515" y2="276"/><line x1="485" y1="292" x2="515" y2="292"/>
+    </g>
+    <path d="M 476 266 C 412 246, 354 316, 350 420 C 348 474, 386 492, 464 476 C 478 472, 480 356, 476 266 Z" fill="url(#gLung)" stroke="#fb7185" stroke-width="3.5"/>
+    <path d="M 524 266 C 588 246, 646 316, 650 420 C 652 474, 614 492, 536 476 C 522 472, 520 356, 524 266 Z" fill="url(#gLung)" stroke="#fb7185" stroke-width="3.5"/>
+    <path d="M 494 302 L 424 352 M 506 302 L 576 352" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+    <g stroke="#7dd3fc" stroke-width="5" stroke-linecap="round">
+      <path d="M 424 352 L 386 382 M 424 352 L 406 426 M 424 352 L 448 416"/>
+      <path d="M 576 352 L 614 382 M 576 352 L 594 426 M 576 352 L 552 416"/>
+    </g>
+    <g fill="#facc15" stroke="#fef08a" stroke-width="1.5">
+      <circle cx="378" cy="388" r="8"/><circle cx="390" cy="396" r="8"/><circle cx="384" cy="378" r="7"/>
+      <circle cx="404" cy="434" r="8"/><circle cx="416" cy="438" r="8"/><circle cx="448" cy="424" r="8"/>
+      <circle cx="620" cy="388" r="8"/><circle cx="608" cy="396" r="8"/><circle cx="614" cy="378" r="7"/>
+      <circle cx="596" cy="434" r="8"/><circle cx="584" cy="438" r="8"/><circle cx="552" cy="424" r="8"/>
+    </g>
+    <path d="M 342 522 Q 500 462 658 522 L 658 548 Q 500 492 342 548 Z" fill="#a855f7" stroke="#e9d5ff" stroke-width="3"/>
+  `,
+  labels: [
+    { id:'r1', name:'નાસિકા કોટર', en:'Nasal Cavity', bx:14, by:74, tx:468, ty:98, fn:'નાકના બારીક વાળ અને શ્લેષ્મ દ્વારા શ્વાસની હવામાંથી ધૂળના રજકણો ગાળી શુદ્ધ કરે છે.' },
+    { id:'r2', name:'સ્વરપેટી', en:'Larynx', bx:14, by:176, tx:484, ty:182, fn:'ગળામાં આવેલો ભાગ જ્યાં સ્વરતંતુઓના કંપનથી અવાજ (ધ્વનિ) ઉત્પન્ન થાય છે.' },
+    { id:'r3', name:'શ્વાસવાહિની', en:'Bronchi', bx:14, by:278, tx:446, ty:336, fn:'શ્વાસનળી ઉરસીય ગુહામાં બે મુખ્ય શાખાઓમાં વહેંચાઈને બંને ફેફસાંમાં દાખલ થાય છે.' },
+    { id:'r4', name:'વાયુકોષ્ઠો', en:'Alveoli', bx:14, by:380, tx:384, ty:390, fn:'ફુગ્ગા જેવી અસંખ્ય કોથળીઓ જે O₂ અને CO₂ ના વિનિમય માટે વિશાળ (~80 m²) સપાટી પૂરી પાડે છે.' },
+    { id:'r5', name:'ઉરોદરપટલ', en:'Diaphragm', bx:14, by:484, tx:426, ty:512, fn:'ઉરસીય અને ઉદરીય ગુહાને અલગ કરતો પડદો; શ્વાસ લેતી વખતે ચપટો થઈ ફેફસાંનું કદ વધારે છે.' },
+    { id:'r6', name:'કંઠનળી', en:'Pharynx', bx:770, by:92, tx:512, ty:142, fn:'હવા અને ખોરાક બંનેનો સામાન્ય માર્ગ; ઘાંટીઢાંકણ ખોરાકને શ્વાસનળીમાં જતો રોકે છે.' },
+    { id:'r7', name:'શ્વાસનળી', en:'Trachea', bx:770, by:218, tx:514, ty:246, fn:'C-આકારની કાસ્થિની વલય રચના ધરાવતી નળી જે હવાનો માર્ગ હંમેશા ખુલ્લો રાખે છે.' },
+    { id:'r8', name:'શ્વાસવાહિકા', en:'Bronchioles', bx:770, by:346, tx:596, ty:370, fn:'શ્વાસવાહિનીની અત્યંત બારીક શાખાઓ જે હવાને સીધી વાયુકોષ્ઠો સુધી પહોંચાડે છે.' },
+    { id:'r9', name:'ફેફસાં', en:'Lungs', bx:770, by:474, tx:638, ty:426, fn:'શ્વસનતંત્રના મુખ્ય સ્પંજી અંગો જે પાંસળીપિંજરની અંદર સુરક્ષિત રહે છે.' }
+  ]
+};
+
+// DIAGRAM 6: ચેતાકોષ (Neuron — 8 NCERT Parts)
 const ORGAN_NEURON = {
-  key: 'neuron',
+  key: 'neuron', icon: '⚡', shortName: 'ચેતાકોષ',
   title: 'ચેતાકોષની રચના (Structure of Neuron)',
   chapter: 'ધોરણ ૧૦ • પ્રકરણ ૭: નિયંત્રણ અને સંકલન',
   boardTip: 'ચેતાકોષમાં ઊર્મિવેગનો સાચો માર્ગ (બોર્ડ IMP): શિખાતંતુ → કોષકાય → અક્ષતંતુ → ચેતાંત → ચેતોપાગમ (Synapse).',
   artwork: `
-    <!-- Dendrites (Branching tree-like extensions around top cell body) -->
     <g stroke="#38bdf8" stroke-width="5" stroke-linecap="round" fill="none">
       <path d="M 465 138 L 415 96 L 385 88 M 415 96 L 408 62"/>
       <path d="M 495 122 L 492 70 L 468 46 M 492 70 L 520 48"/>
@@ -1071,23 +1318,16 @@ const ORGAN_NEURON = {
       <path d="M 458 224 L 408 252 L 386 270"/>
       <path d="M 540 224 L 590 252 L 614 270"/>
     </g>
-    <!-- Cell Body / Cyton (Star-shaped soma) -->
-    <path d="M 498 118 Q 528 142 562 142 Q 548 178 564 218 Q 526 226 512 256 L 486 256 Q 472 226 434 218 Q 450 178 436 142 Q 470 142 498 118 Z" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="3.5"/>
-    <!-- Nucleus inside Cyton -->
+    <path d="M 498 118 Q 528 142 562 142 Q 548 178 564 218 Q 526 226 512 256 L 486 256 Q 472 226 434 218 Q 450 178 436 142 Q 470 142 498 118 Z" fill="url(#gBlueV)" stroke="#7dd3fc" stroke-width="3.2"/>
     <circle cx="499" cy="182" r="24" fill="#a855f7" stroke="#f3e8ff" stroke-width="3"/>
     <circle cx="499" cy="182" r="8" fill="#fef08a"/>
-    <!-- Long Central Axon Fiber -->
     <rect x="492" y="252" width="14" height="235" rx="6" fill="#38bdf8"/>
-    <!-- Myelin Sheath Segments (3 insulating sleeves) + Schwann Cell Nuclei -->
     <rect x="476" y="268" width="46" height="52" rx="18" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
     <ellipse cx="486" cy="294" rx="5" ry="9" fill="#78350f"/>
-
     <rect x="476" y="334" width="46" height="52" rx="18" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
     <ellipse cx="512" cy="360" rx="5" ry="9" fill="#78350f"/>
-
     <rect x="476" y="400" width="46" height="52" rx="18" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
     <ellipse cx="486" cy="426" rx="5" ry="9" fill="#78350f"/>
-    <!-- Nerve Endings / Axon Terminals at bottom -->
     <g stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" fill="none">
       <path d="M 499 478 L 436 534"/><path d="M 499 478 L 472 544"/>
       <path d="M 499 478 L 500 552"/><path d="M 499 478 L 528 544"/>
@@ -1096,118 +1336,184 @@ const ORGAN_NEURON = {
     <circle cx="436" cy="534" r="6" fill="#4ade80"/><circle cx="472" cy="544" r="6" fill="#4ade80"/>
     <circle cx="500" cy="552" r="6" fill="#4ade80"/><circle cx="528" cy="544" r="6" fill="#4ade80"/>
     <circle cx="564" cy="534" r="6" fill="#4ade80"/>
-    <text x="500" y="592" text-anchor="middle" fill="#facc15" font-size="13" font-weight="800">⚡ ઊર્મિવેગનો પ્રવાહ: શિખાતંતુ → કોષકાય → અક્ષતંતુ → ચેતાંત</text>
+    <text x="500" y="586" text-anchor="middle" fill="#facc15" font-size="13" font-weight="800">⚡ ઊર્મિવેગનો માર્ગ: શિખાતંતુ → કોષકાય → અક્ષતંતુ → ચેતાંત</text>
   `,
   labels: [
-    { id:'n1', name:'શિખાતંતુ', en:'Dendrite', bx:16, by:95, tx:412, ty:94, fn:'બાહ્ય પર્યાવરણમાંથી માહિતી (સંવેદના) ગ્રહણ કરે છે અને વિદ્યુત ઊર્મિવેગ ઉત્પન્ન કરે છે.' },
-    { id:'n2', name:'કોષકાય', en:'Cell Body (Cyton)', bx:16, by:225, tx:456, ty:192, fn:'શિખાતંતુમાંથી આવેલા ઊર્મિવેગને અક્ષતંતુ તરફ મોકલે છે; તેમાં કોષરસ અને નિસલની કણિકાઓ હોય છે.' },
-    { id:'n3', name:'માયેલિન આવરણ', en:'Myelin Sheath', bx:16, by:355, tx:478, ty:294, fn:'અક્ષતંતુની ફરતે આવેલું ચરબીયુક્ત અવાહક આવરણ, જે ઊર્મિવેગના વહનની ઝડપ વધારે છે.' },
-    { id:'n4', name:'રેનવિયરની ગાંઠ', en:'Node of Ranvier', bx:16, by:485, tx:498, ty:393, fn:'બે માયેલિન આવરણ વચ્ચેની ખુલ્લી જગ્યા, જ્યાંથી ઊર્મિવેગ કૂદકા મારી ઝડપથી આગળ વધે છે.' },
-    { id:'n5', name:'કોષકેન્દ્ર', en:'Nucleus', bx:774, by:95, tx:502, ty:182, fn:'કોષકાયના મધ્યમાં આવેલું નિયંત્રણ કેન્દ્ર જે સમગ્ર ચેતાકોષની જૈવિક ક્રિયાઓનું સંચાલન કરે છે.' },
-    { id:'n6', name:'અક્ષતંતુ', en:'Axon', bx:774, by:225, tx:499, ty:327, fn:'ચેતાકોષનો સૌથી લાંબો તંતુ જે વિદ્યુત ઊર્મિવેગને કોષકાયથી ચેતાંત સુધી દૂર સુધી લઈ જાય છે.' },
-    { id:'n7', name:'શ્વાન કોષ', en:'Schwann Cell', bx:774, by:355, tx:514, ty:360, fn:'અક્ષતંતુની ફરતે માયેલિન આવરણનું નિર્માણ અને જાળવણી કરતા વિશિષ્ટ કોષો.' },
-    { id:'n8', name:'ચેતાંત', en:'Nerve Ending', bx:774, by:485, tx:542, ty:538, fn:'અહીં વિદ્યુત ઊર્મિવેગનું રાસાયણિક સંદેશા (ન્યુરોટ્રાન્સમીટર) માં રૂપાંતર થઈ ચેતોપાગમ દ્વારા આગળ જાય છે.' }
+    { id:'n1', name:'શિખાતંતુ', en:'Dendrite', bx:14, by:92, tx:412, ty:94, fn:'બાહ્ય પર્યાવરણમાંથી માહિતી (સંવેદના) ગ્રહણ કરે છે અને વિદ્યુત ઊર્મિવેગ ઉત્પન્ન કરે છે.' },
+    { id:'n2', name:'કોષકાય', en:'Cell Body (Cyton)', bx:14, by:218, tx:456, ty:192, fn:'શિખાતંતુમાંથી આવેલા ઊર્મિવેગને અક્ષતંતુ તરફ મોકલે છે; તેમાં કોષરસ અને નિસલની કણિકાઓ હોય છે.' },
+    { id:'n3', name:'માયેલિન આવરણ', en:'Myelin Sheath', bx:14, by:346, tx:478, ty:294, fn:'અક્ષતંતુની ફરતે આવેલું ચરબીયુક્ત અવાહક આવરણ, જે ઊર્મિવેગના વહનની ઝડપ વધારે છે.' },
+    { id:'n4', name:'રેનવિયરની ગાંઠ', en:'Node of Ranvier', bx:14, by:474, tx:498, ty:393, fn:'બે માયેલિન આવરણ વચ્ચેની ખુલ્લી જગ્યા, જ્યાંથી ઊર્મિવેગ કૂદકા મારી ઝડપથી આગળ વધે છે.' },
+    { id:'n5', name:'કોષકેન્દ્ર', en:'Nucleus', bx:770, by:92, tx:502, ty:182, fn:'કોષકાયના મધ્યમાં આવેલું નિયંત્રણ કેન્દ્ર જે સમગ્ર ચેતાકોષની જૈવિક ક્રિયાઓનું સંચાલન કરે છે.' },
+    { id:'n6', name:'અક્ષતંતુ', en:'Axon', bx:770, by:218, tx:499, ty:327, fn:'ચેતાકોષનો સૌથી લાંબો તંતુ જે વિદ્યુત ઊર્મિવેગને કોષકાયથી ચેતાંત સુધી દૂર સુધી લઈ જાય છે.' },
+    { id:'n7', name:'શ્વાન કોષ', en:'Schwann Cell', bx:770, by:346, tx:514, ty:360, fn:'અક્ષતંતુની ફરતે માયેલિન આવરણનું નિર્માણ અને જાળવણી કરતા વિશિષ્ટ કોષો.' },
+    { id:'n8', name:'ચેતાંત', en:'Nerve Ending', bx:770, by:474, tx:542, ty:538, fn:'અહીં વિદ્યુત ઊર્મિવેગનું રાસાયણિક સંદેશામાં રૂપાંતર થઈ ચેતોપાગમ દ્વારા આગળ જાય છે.' }
   ]
 };
-// --- 3E. DIAGRAM 5: માનવ શ્વસનતંત્ર (HUMAN RESPIRATORY SYSTEM — 9 NCERT PARTS) ---
-const ORGAN_RESPIRATORY = {
-  key: 'respiratory',
-  title: 'માનવ શ્વસનતંત્ર (Human Respiratory System)',
-  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૬: જૈવિક ક્રિયાઓ',
-  boardTip: 'શ્વાસનળીમાં હવાની ગેરહાજરીમાં તે સંકોચાઈ ન જાય તે માટે C-આકારની કાસ્થિની વલય રચનાઓ હોય છે; વાયુઓની આપ-લે વાયુકોષ્ઠો (Alveoli) માં થાય છે.',
-  artwork: `
-    <!-- Nasal Cavity & Pharynx -->
-    <path d="M 444 96 C 462 72, 516 74, 516 112 L 516 168 L 484 168 L 484 116 L 444 112 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2.5"/>
-    <!-- Larynx (Voice Box) -->
-    <rect x="480" y="168" width="40" height="28" rx="8" fill="#fb923c" stroke="#fed7aa" stroke-width="2.5"/>
-    <!-- Trachea with Cartilage Rings -->
-    <rect x="484" y="196" width="32" height="110" rx="6" fill="#38bdf8" stroke="#bae6fd" stroke-width="2.5"/>
-    <g stroke="#0c4a6e" stroke-width="3">
-      <line x1="485" y1="212" x2="515" y2="212"/><line x1="485" y1="228" x2="515" y2="228"/>
-      <line x1="485" y1="244" x2="515" y2="244"/><line x1="485" y1="260" x2="515" y2="260"/>
-      <line x1="485" y1="276" x2="515" y2="276"/><line x1="485" y1="292" x2="515" y2="292"/>
-    </g>
-    <!-- Right Lung (Viewer Left) & Left Lung (Viewer Right) -->
-    <path d="M 476 266 C 412 246, 354 316, 350 420 C 348 474, 386 492, 464 476 C 478 472, 480 356, 476 266 Z" fill="rgba(244,63,94,0.34)" stroke="#fb7185" stroke-width="3.5"/>
-    <path d="M 524 266 C 588 246, 646 316, 650 420 C 652 474, 614 492, 536 476 C 522 472, 520 356, 524 266 Z" fill="rgba(244,63,94,0.34)" stroke="#fb7185" stroke-width="3.5"/>
-    <!-- Bronchi (Main Split) -->
-    <path d="M 494 302 L 424 352 M 506 302 L 576 352" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-    <!-- Bronchioles Tree -->
-    <g stroke="#7dd3fc" stroke-width="5" stroke-linecap="round">
-      <path d="M 424 352 L 386 382 M 424 352 L 406 426 M 424 352 L 448 416"/>
-      <path d="M 576 352 L 614 382 M 576 352 L 594 426 M 576 352 L 552 416"/>
-    </g>
-    <!-- Alveoli (Grape-like Air Sacs) -->
-    <g fill="#facc15" stroke="#fef08a" stroke-width="1.5">
-      <circle cx="378" cy="388" r="8"/><circle cx="390" cy="396" r="8"/><circle cx="384" cy="378" r="7"/>
-      <circle cx="404" cy="434" r="8"/><circle cx="416" cy="438" r="8"/><circle cx="448" cy="424" r="8"/>
-      <circle cx="620" cy="388" r="8"/><circle cx="608" cy="396" r="8"/><circle cx="614" cy="378" r="7"/>
-      <circle cx="596" cy="434" r="8"/><circle cx="584" cy="438" r="8"/><circle cx="552" cy="424" r="8"/>
-    </g>
-    <!-- Dome-shaped Muscular Diaphragm -->
-    <path d="M 342 522 Q 500 462 658 522 L 658 548 Q 500 492 342 548 Z" fill="#a855f7" stroke="#e9d5ff" stroke-width="3"/>
-  `,
-  labels: [
-    { id:'r1', name:'નાસિકા કોટર', en:'Nasal Cavity', bx:16, by:85, tx:468, ty:98, fn:'નાકના બારીક વાળ અને શ્લેષ્મ દ્વારા શ્વાસની હવામાંથી ધૂળના રજકણો ગાળી શુદ્ધ કરે છે.' },
-    { id:'r2', name:'સ્વરપેટી', en:'Larynx', bx:16, by:185, tx:484, ty:182, fn:'ગળામાં આવેલો ભાગ જ્યાં સ્વરતંતુઓના કંપનથી અવાજ (ધ્વનિ) ઉત્પન્ન થાય છે.' },
-    { id:'r3', name:'શ્વાસવાહિની', en:'Bronchi', bx:16, by:285, tx:446, ty:336, fn:'શ્વાસનળી ઉરસીય ગુહામાં બે મુખ્ય શાખાઓમાં વહેંચાઈને બંને ફેફસાંમાં દાખલ થાય છે.' },
-    { id:'r4', name:'વાયુકોષ્ઠો', en:'Alveoli', bx:16, by:385, tx:384, ty:390, fn:'ફુગ્ગા જેવી અસંખ્ય કોથળીઓ જે O₂ અને CO₂ ના વિનિમય માટે વિશાળ (~80 m²) સપાટી પૂરી પાડે છે.' },
-    { id:'r5', name:'ઉરોદરપટલ', en:'Diaphragm', bx:16, by:495, tx:426, ty:512, fn:'ઉરસીય અને ઉદરીય ગુહાને અલગ કરતો પડદો; શ્વાસ લેતી વખતે ચપટો થઈ ફેફસાંનું કદ વધારે છે.' },
-    { id:'r6', name:'કંઠનળી', en:'Pharynx', bx:774, by:95, tx:512, ty:142, fn:'હવા અને ખોરાક બંનેનો સામાન્ય માર્ગ; ઘાંટીઢાંકણ ખોરાકને શ્વાસનળીમાં જતો રોકે છે.' },
-    { id:'r7', name:'શ્વાસનળી', en:'Trachea', bx:774, by:215, tx:514, ty:246, fn:'C-આકારની કાસ્થિની વલય રચના ધરાવતી નળી જે હવાનો માર્ગ હંમેશા ખુલ્લો રાખે છે.' },
-    { id:'r8', name:'શ્વાસવાહિકા', en:'Bronchioles', bx:774, by:340, tx:596, ty:370, fn:'શ્વાસવાહિનીની અત્યંત બારીક શાખાઓ જે હવાને સીધી વાયુકોષ્ઠો સુધી પહોંચાડે છે.' },
-    { id:'r9', name:'ફેફસાં', en:'Lungs', bx:774, by:465, tx:638, ty:426, fn:'શ્વસનતંત્રના મુખ્ય સ્પંજી અંગો જે પાંસળીપિંજરની અંદર સુરક્ષિત રહે છે.' }
-  ]
-};
-
-// --- 3F. DIAGRAM 6: માનવ મગજ (HUMAN BRAIN — 9 NCERT PARTS) ---
+// DIAGRAM 7: માનવ મગજ (Human Brain — 9 NCERT Parts)
 const ORGAN_BRAIN = {
-  key: 'brain',
+  key: 'brain', icon: '🧠', shortName: 'મગજ',
   title: 'માનવ મગજનો આયામ છેદ (Human Brain)',
   chapter: 'ધોરણ ૧૦ • પ્રકરણ ૭: નિયંત્રણ અને સંકલન',
-  boardTip: 'મગજના ૩ મુખ્ય ભાગ છે: અગ્રમગજ (બૃહદમસ્તિષ્ક - વિચાર, યાદશક્તિ), મધ્યમગજ અને પશ્ચમગજ (અનુમસ્તિષ્ક - સમતોલન, પોન્સ, લંબમજ્જા - અનૈચ્છિક ક્રિયાઓ).',
+  boardTip: 'બૃહદમસ્તિષ્ક વિચાર-યાદશક્તિનું કેન્દ્ર છે, અનુમસ્તિષ્ક શરીરનું સંતુલન જાળવે છે અને લંબમજ્જા હૃદયના ધબકારા-BP જેવી અનૈચ્છિક ક્રિયાઓ નિયંત્રિત કરે છે.',
   artwork: `
-    <!-- Protective Cranium (Skull Shell) -->
     <path d="M 332 342 C 314 176, 412 88, 534 94 C 652 100, 704 202, 686 336 C 674 404, 622 442, 578 446" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
     <path d="M 332 342 C 314 176, 412 88, 534 94 C 652 100, 704 202, 686 336 C 674 404, 622 442, 578 446" fill="none" stroke="#e2e8f0" stroke-width="3"/>
-    <!-- Cerebrum (Large Folded Forebrain) -->
-    <path d="M 358 326 C 344 196, 424 116, 532 120 C 632 124, 672 212, 654 318 C 636 356, 588 352, 548 336 C 502 318, 434 358, 358 326 Z" fill="#ec4899" stroke="#fbcfe8" stroke-width="3.5"/>
-    <!-- Cerebrum Gyri/Sulci Folds -->
-    <g stroke="#9d174d" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M 358 326 C 344 196, 424 116, 532 120 C 632 124, 672 212, 654 318 C 636 356, 588 352, 548 336 C 502 318, 434 358, 358 326 Z" fill="url(#gBrain)" stroke="#fbcfe8" stroke-width="3.2"/>
+    <g stroke="#831843" stroke-width="3" fill="none" stroke-linecap="round">
       <path d="M 398 228 Q 444 178 498 206 Q 554 166 606 208"/>
       <path d="M 386 276 Q 438 242 486 266 Q 542 232 624 268"/>
       <path d="M 442 152 Q 492 174 544 146"/>
       <path d="M 556 286 Q 598 308 632 292"/>
     </g>
-    <!-- Corpus Callosum Inner Arch -->
     <path d="M 432 288 C 446 238, 546 238, 566 288 C 538 272, 464 272, 432 288 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
-    <!-- Hypothalamus -->
     <ellipse cx="478" cy="316" rx="22" ry="15" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
-    <!-- Pituitary Gland (Hanging Master Gland) -->
     <line x1="464" y1="328" x2="454" y2="352" stroke="#facc15" stroke-width="4"/>
     <circle cx="450" cy="362" r="13" fill="#facc15" stroke="#fef08a" stroke-width="2.5"/>
-    <!-- Mid-Brain -->
     <path d="M 498 312 L 538 312 L 534 358 L 494 358 Z" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="2.5"/>
-    <!-- Pons (Bulge on Brainstem) -->
     <ellipse cx="508" cy="382" rx="26" ry="22" fill="#38bdf8" stroke="#bae6fd" stroke-width="2.5"/>
-    <!-- Medulla Oblongata -->
     <path d="M 498 402 L 534 402 L 538 468 L 508 468 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2.5"/>
-    <!-- Spinal Cord Continuation -->
     <path d="M 510 468 L 538 468 L 548 564 L 520 564 Z" fill="#14b8a6" stroke="#99f6e4" stroke-width="2.5"/>
-    <!-- Cerebellum (Tree-like Hindbrain at back) -->
     <path d="M 550 356 C 618 338, 668 386, 636 440 C 608 476, 550 456, 542 406 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="3"/>
     <path d="M 556 398 L 606 382 M 574 392 L 602 418 M 586 388 L 622 396" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
   `,
   labels: [
-    { id:'b1', name:'ખોપરી (મસ્તિષ્કપેટી)', en:'Cranium', bx:16, by:80, tx:370, ty:168, fn:'મજબૂત અસ્થિની બનેલી પેટી જે મસ્તિષ્કમેરુજળ સાથે મગજને આંચકાઓથી રક્ષણ આપે છે.' },
-    { id:'b2', name:'બૃહદમસ્તિષ્ક', en:'Cerebrum', bx:16, by:185, tx:436, ty:210, fn:'અગ્રમગજનો સૌથી મોટો ભાગ; વિચારવું, યાદશક્તિ, તર્ક, જોવું, સાંભળવું અને ઐચ્છિક ક્રિયાઓનું કેન્દ્ર.' },
-    { id:'b3', name:'હાઇપોથેલેમસ', en:'Hypothalamus', bx:16, by:295, tx:476, ty:316, fn:'ભૂખ, તરસ, ઊંઘ, શરીરનું તાપમાન અને લાગણીઓનું નિયંત્રણ કરે છે.' },
-    { id:'b4', name:'પિટ્યુટરી ગ્રંથિ', en:'Pituitary Gland', bx:16, by:405, tx:450, ty:362, fn:'વૃદ્ધિ અંતઃસ્રાવ (Growth Hormone) નો સ્રાવ કરતી માસ્ટર અંતઃસ્રાવી ગ્રંથિ.' },
-    { id:'b5', name:'સેતુ (પોન્સ)', en:'Pons', bx:16, by:510, tx:498, ty:384, fn:'પશ્ચમગજનો ભાગ જે શ્વાસોચ્છ્વાસની ક્રિયાના નિયમનમાં મહત્વનો ભાગ ભજવે છે.' },
-    { id:'b6', name:'મધ્યમગજ', en:'Mid-brain', bx:774, by:110, tx:522, ty:332, fn:'અગ્ર અને પશ્ચમગજને જોડે છે; દ્રષ્ટિ અને શ્રવણની પરાવર્તી ક્રિયાઓ (કીકીનું સંકોચન) નિયંત્રિત કરે છે.' },
-    { id:'b7', name:'અનુમસ્તિષ્ક', en:'Cerebellum', bx:774, by:240, tx:608, ty:408, fn:'શરીરની સમસ્થિતિ અને સંતુલન જાળવે છે (દા.ત. સીધી રેખામાં ચાલવું, સાયકલ ચલાવવી, પેન્સિલ ઉપાડવી).' },
-    { id:'b8', name:'લંબમજ્જા', en:'Medulla Oblongata', bx:774, by:375, tx:526, ty:438, fn:'રુધિરનું દબાણ, લાળરસનો સ્રાવ, હૃદયના ધબકારા અને ઊલટી જેવી અનૈચ્છિક ક્રિયાઓનું નિયંત્રણ કરે છે.' },
-    { id:'b9', name:'કરોડરજ્જુ', en:'Spinal Cord', bx:774, by:505, tx:532, ty:528, fn:'મગજ અને શરીર વચ્ચે સંદેશાનું વહન કરે છે તથા તાત્કાલિક પરાવર્તી ક્રિયાઓનું સંચાલન કરે છે.' }
+    { id:'b1', name:'ખોપરી (મસ્તિષ્કપેટી)', en:'Cranium', bx:14, by:74, tx:370, ty:168, fn:'મજબૂત અસ્થિની બનેલી પેટી જે મસ્તિષ્કમેરુજળ સાથે મગજને આંચકાઓથી રક્ષણ આપે છે.' },
+    { id:'b2', name:'બૃહદમસ્તિષ્ક', en:'Cerebrum', bx:14, by:176, tx:436, ty:210, fn:'અગ્રમગજનો સૌથી મોટો ભાગ; વિચારવું, યાદશક્તિ, તર્ક અને ઐચ્છિક ક્રિયાઓનું કેન્દ્ર.' },
+    { id:'b3', name:'હાઇપોથેલેમસ', en:'Hypothalamus', bx:14, by:278, tx:476, ty:316, fn:'ભૂખ, તરસ, ઊંઘ, શરીરનું તાપમાન અને લાગણીઓનું નિયંત્રણ કરે છે.' },
+    { id:'b4', name:'પિટ્યુટરી ગ્રંથિ', en:'Pituitary Gland', bx:14, by:380, tx:450, ty:362, fn:'વૃદ્ધિ અંતઃસ્રાવ (Growth Hormone) નો સ્રાવ કરતી માસ્ટર અંતઃસ્રાવી ગ્રંથિ.' },
+    { id:'b5', name:'સેતુ (પોન્સ)', en:'Pons', bx:14, by:484, tx:498, ty:384, fn:'પશ્ચમગજનો ભાગ જે શ્વાસોચ્છ્વાસની ક્રિયાના નિયમનમાં મહત્વનો ભાગ ભજવે છે.' },
+    { id:'b6', name:'મધ્યમગજ', en:'Mid-brain', bx:770, by:92, tx:522, ty:332, fn:'અગ્ર અને પશ્ચમગજને જોડે છે; દ્રષ્ટિ અને શ્રવણની પરાવર્તી ક્રિયાઓ નિયંત્રિત કરે છે.' },
+    { id:'b7', name:'અનુમસ્તિષ્ક', en:'Cerebellum', bx:770, by:218, tx:608, ty:408, fn:'શરીરની સમસ્થિતિ અને સંતુલન જાળવે છે (દા.ત. સીધી રેખામાં ચાલવું, સાયકલ ચલાવવી).' },
+    { id:'b8', name:'લંબમજ્જા', en:'Medulla Oblongata', bx:770, by:346, tx:526, ty:438, fn:'રુધિરનું દબાણ, લાળરસ, હૃદયના ધબકારા અને ઊલટી જેવી અનૈચ્છિક ક્રિયાઓ નિયંત્રિત કરે છે.' },
+    { id:'b9', name:'કરોડરજ્જુ', en:'Spinal Cord', bx:770, by:474, tx:532, ty:528, fn:'મગજ અને શરીર વચ્ચે સંદેશાનું વહન કરે છે તથા તાત્કાલિક પરાવર્તી ક્રિયાઓનું સંચાલન કરે છે.' }
+  ]
+};
+
+// NEW DIAGRAM 8: માનવ આંખ (Human Eye — 9 NCERT Board IMP Parts)
+const ORGAN_EYE = {
+  key: 'eye', icon: '👁️', shortName: 'માનવ આંખ',
+  title: 'માનવ આંખની રચના (Human Eye)',
+  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૧૦: માનવ આંખ (IMP)',
+  boardTip: 'માનવ આંખનો સ્ફટિકમય લેન્સ નેત્રપટલ (Retina) પર વસ્તુનું વાસ્તવિક અને ઊલટું પ્રતિબિંબ રચે છે. સિલિયરી સ્નાયુઓ લેન્સની કેન્દ્રલંબાઈ બદલે છે.',
+  artwork: `
+    <!-- Optic Nerve Exit Stem (Right) -->
+    <path d="M 628 310 L 708 326 L 702 372 L 620 356 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+    <!-- Outer Sclera & Choroid Globe -->
+    <circle cx="508" cy="316" r="148" fill="url(#gEyeBall)" stroke="#cbd5e1" stroke-width="11"/>
+    <!-- Inner Retina Lining (Golden-Orange back layer) -->
+    <path d="M 432 192 A 136 136 0 1 1 432 440" fill="none" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+    <!-- Bulging Transparent Cornea (Front Left) -->
+    <path d="M 378 214 C 314 246, 314 386, 378 418 C 362 364, 362 268, 378 214 Z" fill="rgba(56,189,248,0.38)" stroke="#38bdf8" stroke-width="4"/>
+    <!-- Ciliary Muscles (Top & Bottom red cushions) -->
+    <path d="M 380 212 Q 414 218 416 254 L 392 256 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+    <path d="M 380 420 Q 414 414 416 378 L 392 376 Z" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+    <!-- Iris (Colored diaphragm leaving Pupil gap) -->
+    <rect x="372" y="232" width="14" height="54" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="372" y="346" width="14" height="54" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+    <!-- Pupil Opening Highlight -->
+    <rect x="373" y="288" width="12" height="56" rx="4" fill="#0f172a"/>
+    <!-- Crystalline Biconvex Lens -->
+    <ellipse cx="412" cy="316" rx="22" ry="62" fill="url(#gLens)" stroke="#bae6fd" stroke-width="3"/>
+    <!-- Subtle Light Rays Focusing on Retina -->
+    <g stroke="#facc15" stroke-width="2.2" stroke-dasharray="6,5" opacity="0.85">
+      <line x1="296" y1="294" x2="412" y2="294"/><line x1="412" y1="294" x2="642" y2="316"/>
+      <line x1="296" y1="338" x2="412" y2="338"/><line x1="412" y1="338" x2="642" y2="316"/>
+    </g>
+    <circle cx="642" cy="316" r="5" fill="#facc15"/>
+  `,
+  labels: [
+    { id:'ey1', name:'પારદર્શક પટલ (કોર્નિયા)', en:'Cornea', bx:14, by:74, tx:336, ty:282, fn:'આંખના આગળનો પારદર્શક ઉપસેલો ભાગ; પ્રકાશનું મોટાભાગનું વક્રીભવન તેની બાહ્ય સપાટી પર થાય છે.' },
+    { id:'ey2', name:'કનીનિકા (આઇરિસ)', en:'Iris', bx:14, by:176, tx:379, ty:258, fn:'ઘેરો સ્નાયુલ પડદો જે કીકીનું કદ નિયંત્રિત કરે છે અને આંખને રંગ આપે છે.' },
+    { id:'ey3', name:'કીકી (પ્યુપિલ)', en:'Pupil', bx:14, by:278, tx:379, ty:316, fn:'કનીનિકાની વચ્ચેનું નાનું છિદ્ર, જે આંખમાં પ્રવેશતા પ્રકાશના જથ્થાનું નિયમન કરે છે.' },
+    { id:'ey4', name:'સ્ફટિકમય લેન્સ', en:'Crystalline Lens', bx:14, by:380, tx:412, ty:340, fn:'રેસામય જેલી જેવો બહિર્ગોળ લેન્સ, જે દૂર અને નજીકની વસ્તુઓનું સ્પષ્ટ પ્રતિબિંબ નેત્રપટલ પર પાડે છે.' },
+    { id:'ey5', name:'સિલિયરી સ્નાયુઓ', en:'Ciliary Muscles', bx:14, by:484, tx:402, ty:400, fn:'લેન્સની વક્રતા અને કેન્દ્રલંબાઈ બદલીને આંખની સમાવેશ ક્ષમતા (Accommodation) પૂરી પાડે છે.' },
+    { id:'ey6', name:'તરલ રસ', en:'Aqueous Humour', bx:770, by:92, tx:360, ty:238, fn:'કોર્નિયા અને લેન્સ વચ્ચે આવેલું પારદર્શક પ્રવાહી જે આંખનો આકાર જાળવે છે.' },
+    { id:'ey7', name:'કાચરસ', en:'Vitreous Humour', bx:770, by:218, tx:542, ty:262, fn:'લેન્સ અને નેત્રપટલ વચ્ચે ભરેલું પારદર્શક જેલી જેવું દ્રવ્ય જે આંખના ગોળાને ટેકો આપે છે.' },
+    { id:'ey8', name:'નેત્રપટલ (રેટિના)', en:'Retina', bx:770, by:346, tx:638, ty:266, fn:'અસંખ્ય પ્રકાશસંવેદી કોષો ધરાવતો નાજુક પડદો જ્યાં વાસ્તવિક અને ઊલટું પ્રતિબિંબ રચાય છે.' },
+    { id:'ey9', name:'દ્રષ્ટિચેતા', en:'Optic Nerve', bx:770, by:474, tx:672, ty:346, fn:'નેત્રપટલ પર ઉત્પન્ન થતા વિદ્યુત સંદેશાઓને મગજ સુધી પહોંચાડે છે, જેથી આપણે વસ્તુ સીધી જોઈ શકીએ.' }
+  ]
+};
+// NEW DIAGRAM 9: પુષ્પનો આયામ છેદ (Flower Longitudinal Section — 8 NCERT IMP Parts)
+const ORGAN_FLOWER = {
+  key: 'flower', icon: '🌺', shortName: 'પુષ્પ',
+  title: 'પુષ્પનો આયામ છેદ (Longitudinal Section of Flower)',
+  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૮: સજીવો કેવી રીતે પ્રજનન કરે છે?',
+  boardTip: 'પુંકેસર (પરાગાશય + તંતુ) એ નર પ્રજનન અંગ છે અને સ્ત્રીકેસર (પરાગાસન + પરાગવાહિની + અંડાશય) એ માદા પ્રજનન અંગ છે.',
+  artwork: `
+    <!-- Green Pedicel (Stalk) & Receptacle -->
+    <rect x="490" y="458" width="20" height="104" rx="8" fill="#16a34a" stroke="#86efac" stroke-width="2.5"/>
+    <ellipse cx="500" cy="462" rx="44" ry="18" fill="#15803d" stroke="#86efac" stroke-width="2.5"/>
+    <!-- Bright Colorful Petals (Corolla) -->
+    <path d="M 462 442 C 344 378, 324 218, 422 146 C 468 184, 480 318, 488 442 Z" fill="url(#gPetal)" stroke="#fecdd3" stroke-width="3"/>
+    <path d="M 538 442 C 656 378, 676 218, 578 146 C 532 184, 520 318, 512 442 Z" fill="url(#gPetal)" stroke="#fecdd3" stroke-width="3"/>
+    <path d="M 474 438 C 392 312, 412 128, 500 92 C 588 128, 608 312, 526 438 Z" fill="rgba(244,63,94,0.42)" stroke="#fda4af" stroke-width="2.5"/>
+    <!-- Green Sepals (Calyx) -->
+    <path d="M 462 464 C 414 484, 370 468, 354 432 C 398 430, 434 440, 466 452 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2.5"/>
+    <path d="M 538 464 C 586 484, 630 468, 646 432 C 602 430, 566 440, 534 452 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2.5"/>
+    <!-- Stamens (Filaments + Golden Anthers) -->
+    <path d="M 476 426 Q 438 326 424 234" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 524 426 Q 562 326 576 234" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="422" cy="222" rx="18" ry="11" transform="rotate(-22 422 222)" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+    <ellipse cx="578" cy="222" rx="18" ry="11" transform="rotate(22 578 222)" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+    <!-- Central Pistil / Carpel (Stigma + Style + Swollen Ovary) -->
+    <path d="M 484 182 L 490 342 C 454 362, 454 446, 500 450 C 546 446, 546 362, 510 342 L 516 182 Z" fill="#84cc16" stroke="#d9f99d" stroke-width="3"/>
+    <!-- Sticky Stigma Top -->
+    <ellipse cx="500" cy="178" rx="28" ry="13" fill="#eab308" stroke="#fef08a" stroke-width="3"/>
+    <!-- Ovules Inside Ovary -->
+    <ellipse cx="500" cy="402" rx="26" ry="34" fill="#3f6212" stroke="#bef264" stroke-width="2"/>
+    <circle cx="492" cy="390" r="7" fill="#fef08a"/><circle cx="508" cy="390" r="7" fill="#fef08a"/>
+    <circle cx="492" cy="412" r="7" fill="#fef08a"/><circle cx="508" cy="412" r="7" fill="#fef08a"/>
+  `,
+  labels: [
+    { id:'f1', name:'પરાગાસન', en:'Stigma', bx:14, by:92, tx:484, ty:176, fn:'સ્ત્રીકેસરનો ટોચનો ચીકણો ભાગ, જે પરાગનયન દરમિયાન પરાગરજને ગ્રહણ કરે છે.' },
+    { id:'f2', name:'પરાગવાહિની', en:'Style', bx:14, by:218, tx:492, ty:276, fn:'પરાગાસનને અંડાશય સાથે જોડતો નલિકાકાર ભાગ, જેમાંથી પરાગનલિકા પસાર થાય છે.' },
+    { id:'f3', name:'અંડાશય', en:'Ovary', bx:14, by:346, tx:472, ty:400, fn:'સ્ત્રીકેસરનો તલસ્થ ફૂલેલો ભાગ જેમાં અંડકો હોય છે; ફલન પછી તે ફળમાં રૂપાંતરિત થાય છે.' },
+    { id:'f4', name:'વજ્રપત્ર', en:'Sepal', bx:14, by:474, tx:406, ty:456, fn:'પુષ્પની બહારનું લીલું રક્ષણાત્મક ચક્ર જે કળી અવસ્થામાં પુષ્પનું રક્ષણ કરે છે.' },
+    { id:'f5', name:'પરાગાશય', en:'Anther', bx:770, by:92, tx:582, ty:220, fn:'પુંકેસરનો ઉપલો ભાગ જે પીળા રંગની પરાગરજ (નર જન્યુ) ઉત્પન્ન કરે છે.' },
+    { id:'f6', name:'તંતુ', en:'Filament', bx:770, by:218, tx:558, ty:312, fn:'પુંકેસરનો લાંબો પાતળો દંડ જે પરાગાશયને ઊંચે ટેકવી રાખે છે.' },
+    { id:'f7', name:'દલપત્ર (પાંખડી)', en:'Petal', bx:770, by:346, tx:620, ty:296, fn:'રંગબેરંગી અને સુગંધિત ભાગ જે પરાગનયન માટે કીટકોને આકર્ષે છે.' },
+    { id:'f8', name:'અંડક (બીજાંડ)', en:'Ovule', bx:770, by:474, tx:508, ty:412, fn:'અંડાશયની અંદર આવેલ રચના જેમાં અંડકોષ હોય છે; ફલન બાદ અંડકમાંથી બીજ બને છે.' }
+  ]
+};
+
+// NEW DIAGRAM 10: પરાવર્તી કમાન (Reflex Arc — 8 NCERT IMP Parts)
+const ORGAN_REFLEX = {
+  key: 'reflex', icon: '🔁', shortName: 'પરાવર્તી કમાન',
+  title: 'પરાવર્તી કમાનનો માર્ગ (Reflex Arc)',
+  chapter: 'ધોરણ ૧૦ • પ્રકરણ ૭: નિયંત્રણ અને સંકલન (IMP)',
+  boardTip: 'ગરમ વસ્તુને અડતાં જ હાથ ખેંચાઈ જવો એ કરોડરજ્જુ દ્વારા સંચાલિત ઝડપી પરાવર્તી ક્રિયા છે: ગ્રાહી અંગ → સંવેદી ચેતા → કરોડરજ્જુ → ચાલક ચેતા → સ્નાયુ.',
+  artwork: `
+    <!-- Spinal Cord Cross Section (Right Center) -->
+    <ellipse cx="602" cy="306" rx="92" ry="78" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/>
+    <!-- Butterfly-shaped Grey Matter inside Spinal Cord -->
+    <path d="M 556 266 C 578 262, 588 286, 602 286 C 616 286, 626 262, 648 266 C 660 288, 636 306, 648 346 C 626 350, 616 326, 602 326 C 588 326, 578 350, 556 346 C 568 306, 544 288, 556 266 Z" fill="#a855f7" stroke="#f3e8ff" stroke-width="2.5"/>
+    <!-- Message Track to Brain (Top Arrow) -->
+    <path d="M 602 228 L 602 108" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="602,88 586,118 618,118" fill="#facc15"/>
+    <!-- Hot Flame / Stimulus (Bottom Left) -->
+    <path d="M 326 436 C 304 412, 318 378, 332 356 C 344 380, 360 408, 338 436 Z" fill="#f97316" stroke="#fef08a" stroke-width="2.5"/>
+    <!-- Hand / Skin Receptor (Left) -->
+    <rect x="306" y="294" width="66" height="44" rx="14" fill="#fb923c" stroke="#fed7aa" stroke-width="3"/>
+    <!-- Arm Effector Muscle (Bottom Center-Left) -->
+    <ellipse cx="388" cy="466" rx="54" ry="24" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
+    <!-- Sensory Neuron Path (Cyan Upper Arc: Skin -> Spinal Cord) -->
+    <path d="M 342 294 C 348 188, 492 182, 566 276" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="448" cy="212" r="14" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5"/>
+    <!-- Relay Neuron inside Grey Matter -->
+    <path d="M 566 276 Q 602 306 572 336" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+    <!-- Motor Neuron Path (Green Lower Arc: Spinal Cord -> Muscle) -->
+    <path d="M 572 336 C 534 452, 476 472, 438 466" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+    <text x="500" y="564" text-anchor="middle" fill="#facc15" font-size="13" font-weight="800">⚡ ગ્રાહી અંગ → સંવેદી ચેતા → પૃથક્કરણ ચેતા → ચાલક ચેતા → પ્રતિચારક સ્નાયુ</text>
+  `,
+  labels: [
+    { id:'rf1', name:'સંવેદી ચેતાકોષ', en:'Sensory Neuron', bx:14, by:92, tx:448, ty:212, fn:'ત્વચાના ગ્રાહી અંગોમાંથી ઉષ્મા/પીડાનો સંદેશો ઝડપથી કરોડરજ્જુ સુધી લઈ જાય છે.' },
+    { id:'rf2', name:'ગ્રાહી અંગ (ત્વચા)', en:'Receptor (Skin)', bx:14, by:218, tx:336, ty:316, fn:'ગરમી, ઠંડી કે સ્પર્શ જેવી બાહ્ય ઉત્તેજનાને સૌપ્રથમ પારખતા સંવેદનાગ્રાહી કોષો.' },
+    { id:'rf3', name:'ઉત્તેજના (ગરમી)', en:'Stimulus (Heat)', bx:14, by:346, tx:332, ty:398, fn:'બાહ્ય પર્યાવરણનો ફેરફાર (જેમ કે ગરમ પાત્ર કે જ્યોત) જે પરાવર્તી ક્રિયા શરૂ કરે છે.' },
+    { id:'rf4', name:'પ્રતિચારક સ્નાયુ', en:'Effector Muscle', bx:14, by:474, tx:388, ty:466, fn:'ચાલક ચેતાનો આદેશ મળતાં તરત સંકોચાઈને હાથને ગરમ વસ્તુથી દૂર ખેંચી લે છે.' },
+    { id:'rf5', name:'મગજ તરફ સંદેશો', en:'Message to Brain', bx:770, by:92, tx:602, ty:142, fn:'પરાવર્તી ક્રિયા પૂર્ણ થયા બાદ ઘટનાની જાણકારી અને યાદ રાખવા સંદેશો મગજને પહોંચે છે.' },
+    { id:'rf6', name:'કરોડરજ્જુ (CNS)', en:'Spinal Cord', bx:770, by:218, tx:658, ty:276, fn:'પરાવર્તી ક્રિયાનું મુખ્ય નિયંત્રણ કેન્દ્ર જે વિચારવામાં સમય બગાડ્યા વગર તરત નિર્ણય લે છે.' },
+    { id:'rf7', name:'પૃથક્કરણ ચેતાકોષ', en:'Relay Neuron', bx:770, by:346, tx:594, ty:306, fn:'કરોડરજ્જુની અંદર સંવેદી અને ચાલક ચેતાકોષને જોડતો મધ્યસ્થી ચેતાકોષ.' },
+    { id:'rf8', name:'ચાલક ચેતાકોષ', en:'Motor Neuron', bx:770, by:474, tx:528, ty:424, fn:'કરોડરજ્જુમાંથી પ્રતિચારનો આદેશ પ્રતિચારક અંગ (હાથના સ્નાયુ) સુધી પહોંચાડે છે.' }
   ]
 };
 
@@ -1215,83 +1521,201 @@ const ORGANS = {
   heart: ORGAN_HEART,
   digestive: ORGAN_DIGESTIVE,
   excretory: ORGAN_EXCRETORY,
-  neuron: ORGAN_NEURON,
+  nephron: ORGAN_NEPHRON,
   respiratory: ORGAN_RESPIRATORY,
-  brain: ORGAN_BRAIN
+  neuron: ORGAN_NEURON,
+  brain: ORGAN_BRAIN,
+  eye: ORGAN_EYE,
+  flower: ORGAN_FLOWER,
+  reflex: ORGAN_REFLEX
 };
-const ORGAN_KEYS = Object.keys(ORGANS);
-// --- 4. INTERACTIVE SVG DIAGRAM & OVERLAY RENDERER ---
+// ============================================================================
+// 5. SVG DIAGRAM RENDERER + SMOOTH ZOOM IN / ZOOM OUT / PINCH / PAN ENGINE
+// ============================================================================
 const svgEl = document.getElementById('diagramSvg');
-const BOX_W = 210;
-const BOX_H = 42;
+const BOX_W = 216;
+const BOX_H = 44;
 
-function getCurrentOrgan() {
-  return ORGANS[state.organKey];
+const view = {
+  scale: 1,
+  tx: 0,
+  ty: 0,
+  minScale: 0.9,
+  maxScale: 2.6
+};
+
+function clampView() {
+  view.scale = Math.max(view.minScale, Math.min(view.maxScale, view.scale));
+  if (view.scale <= 1.01) {
+    view.tx = 0;
+    view.ty = 0;
+  } else {
+    const maxPanX = 500 * (view.scale - 1);
+    const maxPanY = 310 * (view.scale - 1);
+    view.tx = Math.max(-maxPanX, Math.min(maxPanX, view.tx));
+    view.ty = Math.max(-maxPanY, Math.min(maxPanY, view.ty));
+  }
+}
+
+function applySvgTransform() {
+  clampView();
+  const vp = document.getElementById('zoomViewport');
+  if (vp) {
+    const cx = 500, cy = 310;
+    const x = cx - cx * view.scale + view.tx;
+    const y = cy - cy * view.scale + view.ty;
+    vp.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${view.scale.toFixed(3)})`);
+  }
+  document.getElementById('zoomBadge').textContent = `${Math.round(view.scale * 100)}%`;
+}
+
+function zoomBy(delta) {
+  playTone('pick');
+  view.scale += delta;
+  applySvgTransform();
+}
+
+function resetZoom() {
+  view.scale = 1;
+  view.tx = 0;
+  view.ty = 0;
+  applySvgTransform();
+}
+
+// 100% Pixel-Accurate Screen -> Diagram Coordinate Mapping at ANY Zoom & Pan!
+function screenToDiagramPoint(clientX, clientY) {
+  const vp = document.getElementById('zoomViewport');
+  if (vp && vp.getScreenCTM) {
+    const ctm = vp.getScreenCTM();
+    if (ctm) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const loc = pt.matrixTransform(ctm.inverse());
+      return { x: loc.x, y: loc.y };
+    }
+  }
+  const rect = svgEl.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * 1000,
+    y: ((clientY - rect.top) / rect.height) * 620
+  };
 }
 
 function renderDiagramSVG() {
   const org = getCurrentOrgan();
-  const isStudy = state.mode === 'study';
-  let out = '';
+  const isStudy = state.studyMode;
+  let inner = SVG_SHARED_DEFS;
 
   // Subtle Grid Background
-  for (let gx = 40; gx < 1000; gx += 45) out += `<line x1="${gx}" y1="0" x2="${gx}" y2="620" stroke="var(--grid-line)" stroke-width="1"/>`;
-  for (let gy = 40; gy < 620; gy += 45) out += `<line x1="0" y1="${gy}" x2="1000" y2="${gy}" stroke="var(--grid-line)" stroke-width="1"/>`;
+  for (let gx = 40; gx < 1000; gx += 48) inner += `<line x1="${gx}" y1="0" x2="${gx}" y2="620" stroke="var(--grid-line)" stroke-width="1"/>`;
+  for (let gy = 40; gy < 620; gy += 48) inner += `<line x1="0" y1="${gy}" x2="1000" y2="${gy}" stroke="var(--grid-line)" stroke-width="1"/>`;
 
-  // Diagram Title & NJ Classes Watermark inside SVG
-  out += `<text x="500" y="30" text-anchor="middle" fill="var(--accent)" font-size="18" font-weight="900">${org.title}</text>`;
-  out += `<text x="984" y="608" text-anchor="end" fill="var(--text-muted)" opacity="0.6" font-size="12.5" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
-  out += `<text x="16" y="608" text-anchor="start" fill="var(--text-muted)" opacity="0.6" font-size="12" font-weight="700">${org.chapter}</text>`;
+  // Diagram Title & Watermark
+  inner += `<text x="500" y="30" text-anchor="middle" fill="var(--accent)" font-size="18" font-weight="900">${org.title}</text>`;
+  inner += `<text x="984" y="608" text-anchor="end" fill="var(--muted)" opacity="0.65" font-size="12" font-weight="800">NJ Classes • Nitesh Jogal</text>`;
+  inner += `<text x="16" y="608" text-anchor="start" fill="var(--muted)" opacity="0.65" font-size="12" font-weight="700">${org.chapter}</text>`;
 
-  // Anatomical SVG Artwork
-  out += `<g id="organArtwork">${org.artwork}</g>`;
+  // High-Detail Anatomical Artwork
+  inner += `<g id="organArtwork">${org.artwork}</g>`;
 
-  // Leader Lines, Pin Dots & Interactive Drop Zone Boxes
+  // Elbow Leader Lines, Target Pins & Drop-Zone Boxes
   org.labels.forEach((lbl, idx) => {
     const isPlaced = isStudy || state.placedIds.has(lbl.id);
     const isActive = state.activeHighlightId === lbl.id;
-    const isLeftCol = lbl.bx < 500;
-    const lineStartX = isLeftCol ? (lbl.bx + BOX_W) : lbl.bx;
-    const lineStartY = lbl.by + BOX_H / 2;
-    const elbowX = isLeftCol ? (lineStartX + 26) : (lineStartX - 26);
+    const isMagnet = !isPlaced && state.magnetActive && state.selectedLabelId === lbl.id;
+    const isLeft = lbl.bx < 500;
+    const lsx = isLeft ? (lbl.bx + BOX_W) : lbl.bx;
+    const lsy = lbl.by + BOX_H / 2;
+    const elbowX = isLeft ? (lsx + 24) : (lsx - 24);
 
-    const lineCol = isActive ? '#facc15' : (isPlaced ? '#22c55e' : '#38bdf8');
-    const boxStroke = isActive ? '#facc15' : (isPlaced ? '#22c55e' : '#38bdf8');
-    const boxFill = isActive
+    const lineCol = (isActive || isMagnet) ? '#facc15' : (isPlaced ? '#22c55e' : '#38bdf8');
+    const boxStroke = (isActive || isMagnet) ? '#facc15' : (isPlaced ? '#22c55e' : '#38bdf8');
+    const boxFill = (isActive || isMagnet)
       ? 'rgba(250, 204, 21, 0.24)'
-      : (isPlaced ? 'rgba(34, 197, 94, 0.16)' : 'rgba(15, 23, 42, 0.78)');
-    const dashAttr = isPlaced ? '' : 'stroke-dasharray="6,4"';
+      : (isPlaced ? 'rgba(34, 197, 94, 0.18)' : 'rgba(13, 23, 48, 0.86)');
+    const dash = isPlaced ? '' : 'stroke-dasharray="6,4"';
 
-    // Crisp Elbow Pointer Line
-    out += `<polyline points="${lineStartX},${lineStartY} ${elbowX},${lineStartY} ${lbl.tx},${lbl.ty}" fill="none" stroke="${lineCol}" stroke-width="${isActive ? 3 : 2.1}" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>`;
+    inner += `<polyline points="${lsx},${lsy} ${elbowX},${lsy} ${lbl.tx},${lbl.ty}" fill="none" stroke="${lineCol}" stroke-width="${(isActive || isMagnet) ? 3.2 : 2.1}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    inner += `<circle cx="${lbl.tx}" cy="${lbl.ty}" r="${(isActive || isMagnet) ? 7.5 : 5.5}" fill="${lineCol}" stroke="#0f172a" stroke-width="1.8"/>`;
 
-    // Target Anatomical Pin Dot
-    out += `<circle cx="${lbl.tx}" cy="${lbl.ty}" r="${isActive ? 7.5 : 5.5}" fill="${lineCol}" stroke="#0f172a" stroke-width="1.8" class="${isPlaced ? '' : 'pin-pulse'}"/>`;
-
-    // Interactive Drop Zone / Label Box
-    out += `<g class="dz-group" data-dzid="${lbl.id}" id="dz-${lbl.id}">`;
-    out += `<rect class="dz-rect" x="${lbl.bx}" y="${lbl.by}" width="${BOX_W}" height="${BOX_H}" rx="11" fill="${boxFill}" stroke="${boxStroke}" stroke-width="${isActive ? 3 : 2}" ${dashAttr}/>`;
+    inner += `<g class="dz-group ${isMagnet ? 'magnet-glow' : ''}" data-dzid="${lbl.id}" id="dz-${lbl.id}">`;
+    inner += `<rect class="dz-rect" x="${lbl.bx}" y="${lbl.by}" width="${BOX_W}" height="${BOX_H}" rx="11" fill="${boxFill}" stroke="${boxStroke}" stroke-width="${(isActive || isMagnet) ? 3 : 2}" ${dash}/>`;
 
     if (isPlaced) {
-      out += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 20}" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">${isStudy ? `${idx + 1}. ` : '✓ '}${lbl.name}</text>`;
-      out += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 35}" text-anchor="middle" fill="var(--text-muted)" font-size="10.2" font-weight="700">${lbl.en}</text>`;
+      inner += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 20}" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">${isStudy ? `${idx + 1}. ` : '✓ '}${lbl.name}</text>`;
+      inner += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 36}" text-anchor="middle" fill="var(--muted)" font-size="10.2" font-weight="700">${lbl.en}</text>`;
     } else {
-      out += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 25}" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">${idx + 1}. અહીં નામ મૂકો ⬇</text>`;
+      inner += `<text x="${lbl.bx + BOX_W / 2}" y="${lbl.by + 26}" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">${idx + 1}. અહીં નામ મૂકો</text>`;
     }
-    out += `</g>`;
+    inner += `</g>`;
   });
 
-  svgEl.innerHTML = out;
+  svgEl.innerHTML = `<g id="zoomViewport">${inner}</g>`;
+  applySvgTransform();
 
-  // Bind Tap/Click on every Drop Zone / Study Label
   org.labels.forEach(lbl => {
     const grp = document.getElementById(`dz-${lbl.id}`);
-    if (!grp) return;
-    grp.onclick = () => handleDropZoneClick(lbl.id);
+    if (grp) grp.onclick = (e) => { e.stopPropagation(); handleDropZoneClick(lbl.id); };
   });
 }
 
-// --- 5. LABEL TRAY RENDERING & DUAL INPUT (DRAG + TAP) ---
+// Smooth Mouse Wheel Zoom + 2-Finger Pinch Zoom + 1-Finger Pan when Zoomed!
+const activePointers = new Map();
+let panStart = null;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+
+svgEl.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  view.scale += (e.deltaY < 0 ? 0.16 : -0.16);
+  applySvgTransform();
+}, { passive: false });
+
+svgEl.addEventListener('pointerdown', (e) => {
+  if (dragInfo) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 2) {
+    const pts = Array.from(activePointers.values());
+    pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    pinchStartScale = view.scale;
+    panStart = null;
+  } else if (activePointers.size === 1 && view.scale > 1.02) {
+    panStart = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
+  }
+});
+
+svgEl.addEventListener('pointermove', (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (activePointers.size === 2 && pinchStartDist > 10) {
+    const pts = Array.from(activePointers.values());
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    view.scale = pinchStartScale * (d / pinchStartDist);
+    applySvgTransform();
+  } else if (activePointers.size === 1 && panStart && view.scale > 1.02) {
+    const rect = svgEl.getBoundingClientRect();
+    const ratio = 1000 / Math.max(200, rect.width);
+    view.tx = panStart.tx + (e.clientX - panStart.x) * ratio;
+    view.ty = panStart.ty + (e.clientY - panStart.y) * ratio;
+    applySvgTransform();
+  }
+});
+
+function clearSvgPointer(e) {
+  activePointers.delete(e.pointerId);
+  if (activePointers.size < 2) pinchStartDist = 0;
+  if (activePointers.size === 0) panStart = null;
+}
+svgEl.addEventListener('pointerup', clearSvgPointer);
+svgEl.addEventListener('pointercancel', clearSvgPointer);
+// ============================================================================
+// 6. FINGER-FREE OFFSET DRAG & DROP + TAP-TO-PLACE ENGINE
+// ============================================================================
+const dragGhost = document.getElementById('dragGhost');
+let dragInfo = null;
+
 function shuffleLabels() {
   const org = getCurrentOrgan();
   state.shuffledOrder = [...org.labels];
@@ -1303,16 +1727,12 @@ function shuffleLabels() {
 
 function renderLabelTray() {
   const tray = document.getElementById('labelTray');
-  const isStudy = state.mode === 'study';
   const org = getCurrentOrgan();
+  const isStudy = state.studyMode;
 
   document.getElementById('trayHeading').textContent = isStudy
-    ? '📖 અંગોની યાદી (ક્લિક કરી કાર્ય જુઓ)'
-    : '🏷️ અંગોના નામ (Drag અથવા Tap કરો)';
-
-  document.getElementById('trayHint').innerHTML = isStudy
-    ? '💡 <b>અભ્યાસ મોડ:</b> કોઈપણ અંગના નામ પર અથવા આકૃતિ પર ટચ કરશો એટલે તે અંગ હાઇલાઇટ થશે અને તેનું કાર્ય નીચે દેખાશે.'
-    : '💡 <b>સરળ રીત:</b> નામ ખેંચીને સાચા ખાનામાં મૂકો, અથવા નામ પર ટચ કરી ખાના પર ટચ કરો.';
+    ? '📖 અંગ પર ટચ કરી કાર્ય વાંચો'
+    : '🏷️ નામ ખેંચો અથવા ટચ કરો';
 
   const list = isStudy ? org.labels : state.shuffledOrder;
   tray.innerHTML = '';
@@ -1320,10 +1740,9 @@ function renderLabelTray() {
   list.forEach((lbl, idx) => {
     const chip = document.createElement('div');
     const placed = !isStudy && state.placedIds.has(lbl.id);
-    const sel = !isStudy && state.selectedLabelId === lbl.id;
-    chip.className = `label-chip ${placed ? 'placed' : ''} ${sel ? 'selected' : ''}`;
+    const selected = !isStudy && state.selectedLabelId === lbl.id;
+    chip.className = `label-chip ${placed ? 'placed' : ''} ${selected ? 'selected' : ''}`;
     chip.textContent = isStudy ? `${idx + 1}. ${lbl.name}` : lbl.name;
-    chip.dataset.lid = lbl.id;
 
     if (isStudy) {
       chip.style.cursor = 'pointer';
@@ -1334,41 +1753,29 @@ function renderLabelTray() {
         renderDiagramSVG();
       };
     } else if (!placed) {
-      attachDragAndTap(chip, lbl);
+      attachFingerFreeDragAndTap(chip, lbl);
     }
     tray.appendChild(chip);
   });
 }
 
-// Smooth Unified Pointer Drag & Tap Engine (Works flawlessly on Android, iOS & PC)
-const dragGhost = document.getElementById('dragGhost');
-let dragInfo = null;
-
-function clientToSvgPoint(clientX, clientY) {
+function findSnappedDropZone(targetClientX, targetClientY) {
   const rect = svgEl.getBoundingClientRect();
-  return {
-    x: ((clientX - rect.left) / rect.width) * 1000,
-    y: ((clientY - rect.top) / rect.height) * 620
-  };
-}
-
-function findSnappedDropZone(clientX, clientY) {
-  const rect = svgEl.getBoundingClientRect();
-  if (clientX < rect.left - 30 || clientX > rect.right + 30 || clientY < rect.top - 30 || clientY > rect.bottom + 30) {
+  if (targetClientX < rect.left - 32 || targetClientX > rect.right + 32 ||
+      targetClientY < rect.top - 32 || targetClientY > rect.bottom + 32) {
     return null;
   }
-  const pt = clientToSvgPoint(clientX, clientY);
+  const pt = screenToDiagramPoint(targetClientX, targetClientY);
   const org = getCurrentOrgan();
   let bestId = null;
   let bestDist = Infinity;
 
   org.labels.forEach(lbl => {
     if (state.placedIds.has(lbl.id)) return;
-    const pad = 24;
-    if (pt.x >= lbl.bx - pad && pt.x <= lbl.bx + BOX_W + pad && pt.y >= lbl.by - pad && pt.y <= lbl.by + BOX_H + pad) {
-      const cx = lbl.bx + BOX_W / 2;
-      const cy = lbl.by + BOX_H / 2;
-      const d = Math.hypot(pt.x - cx, pt.y - cy);
+    const pad = 28;
+    if (pt.x >= lbl.bx - pad && pt.x <= lbl.bx + BOX_W + pad &&
+        pt.y >= lbl.by - pad && pt.y <= lbl.by + BOX_H + pad) {
+      const d = Math.hypot(pt.x - (lbl.bx + BOX_W / 2), pt.y - (lbl.by + BOX_H / 2));
       if (d < bestDist) {
         bestDist = d;
         bestId = lbl.id;
@@ -1382,34 +1789,40 @@ function clearHoverSnap() {
   document.querySelectorAll('.dz-group.hover-snap').forEach(el => el.classList.remove('hover-snap'));
 }
 
-function attachDragAndTap(chip, lbl) {
+function attachFingerFreeDragAndTap(chip, lbl) {
   chip.addEventListener('pointerdown', (e) => {
     if (state.placedIds.has(lbl.id)) return;
     e.preventDefault();
-    chip.setPointerCapture(e.pointerId);
+    try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+    // Touch gets 58px upward offset so user's finger NEVER blocks the label or target box!
+    const offsetY = (e.pointerType === 'touch') ? 58 : 16;
     dragInfo = {
       lbl,
+      pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
-      isDragging: false,
-      pointerId: e.pointerId
+      offsetY,
+      isDragging: false
     };
   });
 
   chip.addEventListener('pointermove', (e) => {
     if (!dragInfo || dragInfo.pointerId !== e.pointerId) return;
     const dist = Math.hypot(e.clientX - dragInfo.startX, e.clientY - dragInfo.startY);
-    if (!dragInfo.isDragging && dist > 8) {
+    if (!dragInfo.isDragging && dist > 7) {
       dragInfo.isDragging = true;
       state.selectedLabelId = lbl.id;
       dragGhost.textContent = `🏷️ ${lbl.name}`;
       dragGhost.style.display = 'block';
+      if (state.magnetActive) renderDiagramSVG();
     }
     if (dragInfo.isDragging) {
-      dragGhost.style.left = `${e.clientX}px`;
-      dragGhost.style.top = `${e.clientY}px`;
+      const tipX = e.clientX;
+      const tipY = e.clientY - dragInfo.offsetY;
+      dragGhost.style.left = `${tipX}px`;
+      dragGhost.style.top = `${tipY}px`;
       clearHoverSnap();
-      const snappedId = findSnappedDropZone(e.clientX, e.clientY);
+      const snappedId = findSnappedDropZone(tipX, tipY);
       if (snappedId) {
         const dz = document.getElementById(`dz-${snappedId}`);
         if (dz) dz.classList.add('hover-snap');
@@ -1417,37 +1830,181 @@ function attachDragAndTap(chip, lbl) {
     }
   });
 
-  const endPointer = (e) => {
+  const finishDrag = (e) => {
     if (!dragInfo || dragInfo.pointerId !== e.pointerId) return;
     const wasDragging = dragInfo.isDragging;
     const currentLbl = dragInfo.lbl;
+    const tipX = e.clientX;
+    const tipY = e.clientY - dragInfo.offsetY;
     dragInfo = null;
     dragGhost.style.display = 'none';
     clearHoverSnap();
 
     if (wasDragging) {
-      const targetDzId = findSnappedDropZone(e.clientX, e.clientY);
+      const targetDzId = findSnappedDropZone(tipX, tipY);
       if (targetDzId) {
         attemptPlacement(currentLbl.id, targetDzId);
       } else {
         renderLabelTray();
       }
     } else {
-      // Clean Tap-to-Select toggle
+      // Smooth Tap-to-Select fallback!
       playTone('pick');
       state.selectedLabelId = (state.selectedLabelId === currentLbl.id) ? null : currentLbl.id;
       renderLabelTray();
+      if (state.magnetActive) renderDiagramSVG();
     }
   };
 
-  chip.addEventListener('pointerup', endPointer);
-  chip.addEventListener('pointercancel', endPointer);
+  chip.addEventListener('pointerup', finishDrag);
+  chip.addEventListener('pointercancel', finishDrag);
 }
-// --- 6. PLACEMENT LOGIC, FUNCTION DISPLAY & EXAM ENGINE ---
-function showOrganFunction(lbl, prefix = '🧬 અંગનું કાર્ય (NCERT)') {
-  document.getElementById('funcBadge').textContent = prefix;
+// ============================================================================
+// 7. CORE LEVEL ENGINE, SCORING, BOSS TIMER & 4 USABLE POWER-UPS
+// ============================================================================
+const state = {
+  levelIdx: 0, // 0..19 -> Levels 1..20
+  studyMode: false,
+  placedIds: new Set(),
+  selectedLabelId: null,
+  activeHighlightId: null,
+  shuffledOrder: [],
+  attempts: 0,
+  corrects: 0,
+  combo: 0,
+  levelScore: 0,
+  levelCoinsEarned: 0,
+  usedHelper: false,
+
+  // Boss / Exam Timer & Lives
+  timeLeft: 0,
+  lives: 3,
+  shieldReady: false,
+  timerInterval: null,
+  freezeSecLeft: 0,
+
+  // Magnet Scanner Power-Up
+  magnetActive: false,
+  magnetTimer: null,
+  magnetSecLeft: 0
+};
+
+function getLevelObj() { return LEVELS[state.levelIdx] || LEVELS[0]; }
+function getCurrentOrgan() { return ORGANS[getLevelObj().organKey]; }
+
+function stopTimers() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+  if (state.magnetTimer) { clearInterval(state.magnetTimer); state.magnetTimer = null; }
+  state.magnetActive = false;
+  document.getElementById('magnetBanner').style.display = 'none';
+}
+
+function showOrganFunction(lbl, badgeTxt = '🧬 NCERT કાર્ય') {
+  document.getElementById('funcBadge').textContent = badgeTxt;
   document.getElementById('funcTitle').textContent = `${lbl.name} (${lbl.en})`;
   document.getElementById('funcDesc').textContent = lbl.fn;
+}
+
+function updateHUD() {
+  const lvl = getLevelObj();
+  const org = getCurrentOrgan();
+  const total = org.labels.length;
+  const done = state.studyMode ? total : state.placedIds.size;
+
+  document.getElementById('hudLevel').textContent = lvl.level;
+  document.getElementById('hudCoins').textContent = saveData.coins;
+  document.getElementById('hudPlaced').textContent = `${done}/${total}`;
+  document.getElementById('hudScoreInline').textContent = `⭐ સ્કોર: ${state.levelScore}`;
+  document.getElementById('progressFill').style.width = `${Math.round((done / total) * 100)}%`;
+
+  const tPill = document.getElementById('hudTimerPill');
+  const lPill = document.getElementById('hudLivesPill');
+  const showBoss = lvl.isBoss && !state.studyMode;
+  tPill.style.display = showBoss ? 'inline-flex' : 'none';
+  lPill.style.display = showBoss ? 'inline-flex' : 'none';
+  document.getElementById('hudTimer').textContent = state.freezeSecLeft > 0 ? `❄️${state.timeLeft}s` : `${state.timeLeft}s`;
+  lPill.textContent = (state.shieldReady ? '🛡️' : '') + '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, 3 - state.lives));
+
+  const cPill = document.getElementById('hudCombo');
+  cPill.style.display = (!state.studyMode && state.combo >= 2) ? 'inline-flex' : 'none';
+  cPill.textContent = `🔥${state.combo}x`;
+
+  const stTitle = document.getElementById('stageTitle');
+  stTitle.className = lvl.isBoss ? 'boss' : '';
+  stTitle.textContent = `${lvl.isBoss ? '👑 બોસ ' : org.icon + ' '}L${lvl.level} • ${org.title.split('(')[0].trim()}`;
+
+  document.getElementById('btnStudyToggle').classList.toggle('active', state.studyMode);
+
+  // Power-Up Counts & Availability
+  const inv = saveData.inventory;
+  document.getElementById('cntHint').textContent = inv.hint;
+  document.getElementById('cntMagnet').textContent = inv.magnet;
+  document.getElementById('cntFreeze').textContent = inv.freeze;
+  document.getElementById('cntShield').textContent = inv.shield;
+
+  document.getElementById('puHint').disabled = state.studyMode || inv.hint <= 0;
+  document.getElementById('puMagnet').disabled = state.studyMode || state.magnetActive || inv.magnet <= 0;
+  document.getElementById('puFreeze').disabled = !showBoss || inv.freeze <= 0;
+  document.getElementById('puShield').disabled = !showBoss || state.shieldReady || inv.shield <= 0;
+  document.getElementById('puShield').classList.toggle('active-pu', state.shieldReady);
+  document.getElementById('puMagnet').classList.toggle('active-pu', state.magnetActive);
+}
+
+function startLevel(levelNum) {
+  stopTimers();
+  closeAllOverlays();
+
+  const idx = Math.max(0, Math.min(LEVELS.length - 1, levelNum - 1));
+  state.levelIdx = idx;
+  state.studyMode = false;
+  state.placedIds = new Set();
+  state.selectedLabelId = null;
+  state.activeHighlightId = null;
+  state.attempts = 0;
+  state.corrects = 0;
+  state.combo = 0;
+  state.levelScore = 0;
+  state.levelCoinsEarned = 0;
+  state.usedHelper = false;
+  state.shieldReady = false;
+  state.freezeSecLeft = 0;
+
+  saveData.currentLevel = levelNum;
+  saveCache();
+
+  const lvl = getLevelObj();
+  const org = getCurrentOrgan();
+  shuffleLabels();
+  resetZoom();
+
+  document.getElementById('funcBadge').textContent = lvl.isBoss ? '👑 બોસ ટેસ્ટ (2x 🪙)' : '🧬 NCERT કાર્ય';
+  document.getElementById('funcTitle').textContent = org.title;
+  document.getElementById('funcDesc').textContent = lvl.isBoss
+    ? `૯૦ સેકન્ડ અને ૩ લાઇફમાં બધા ${org.labels.length} અંગો સાચા ગોઠવી 2x સિક્કા જીતો!`
+    : 'નામ પર આંગળી રાખી સાચા ખાના પર મૂકો (અથવા નામ ટચ કરી ખાના પર ટચ કરો).';
+
+  if (lvl.isBoss) {
+    state.timeLeft = lvl.timeSec;
+    state.lives = lvl.lives;
+    state.timerInterval = setInterval(() => {
+      if (state.studyMode) return;
+      if (state.freezeSecLeft > 0) {
+        state.freezeSecLeft--;
+        updateHUD();
+        return;
+      }
+      state.timeLeft--;
+      updateHUD();
+      if (state.timeLeft <= 0) {
+        stopTimers();
+        finishLevel(false, '⏱️ બોસ એક્ઝામનો સમય પૂર્ણ થઈ ગયો!');
+      }
+    }, 1000);
+  }
+
+  updateHUD();
+  renderDiagramSVG();
+  renderLabelTray();
 }
 
 function handleDropZoneClick(targetDzId) {
@@ -1455,7 +2012,7 @@ function handleDropZoneClick(targetDzId) {
   const targetLbl = org.labels.find(l => l.id === targetDzId);
   if (!targetLbl) return;
 
-  if (state.mode === 'study' || state.placedIds.has(targetDzId)) {
+  if (state.studyMode || state.placedIds.has(targetDzId)) {
     playTone('pick');
     state.activeHighlightId = targetDzId;
     showOrganFunction(targetLbl);
@@ -1467,270 +2024,413 @@ function handleDropZoneClick(targetDzId) {
     attemptPlacement(state.selectedLabelId, targetDzId);
   } else {
     playTone('pick');
-    document.getElementById('funcBadge').textContent = '👆 ટિપ';
-    document.getElementById('funcTitle').textContent = 'પહેલા અંગનું નામ પસંદ કરો!';
-    document.getElementById('funcDesc').textContent = 'જમણી બાજુ (અથવા નીચે) આપેલી યાદીમાંથી કોઈ નામ પર ટચ કરો અને પછી આ ખાના પર ટચ કરો.';
+    showToast('👆 પહેલા નીચે/બાજુમાંથી અંગનું નામ પસંદ કરો!');
   }
 }
 
 function attemptPlacement(labelId, targetDzId) {
+  const lvl = getLevelObj();
   const org = getCurrentOrgan();
   state.attempts++;
 
   if (labelId === targetDzId) {
-    // Correct Placement!
     state.corrects++;
+    state.combo++;
     state.placedIds.add(targetDzId);
     state.selectedLabelId = null;
     state.activeHighlightId = targetDzId;
-    state.score += state.mode === 'exam' ? 20 : 10;
-    playTone('ok');
 
+    const pts = (15 + Math.min(20, (state.combo - 1) * 5)) * lvl.coinMult;
+    const cGain = (state.combo >= 3 ? 4 : 2) * lvl.coinMult;
+    state.levelScore += pts;
+    state.levelCoinsEarned += cGain;
+    saveData.coins += cGain;
+    saveCache();
+
+    playTone('ok');
     const lbl = org.labels.find(l => l.id === targetDzId);
-    showOrganFunction(lbl, '✅ સાચો જવાબ! (+' + (state.mode === 'exam' ? '20' : '10') + ' પોઇન્ટ)');
+    showOrganFunction(lbl, `✅ સાચું! +${pts} સ્કોર • +${cGain} 🪙`);
     updateHUD();
     renderDiagramSVG();
     renderLabelTray();
 
     if (state.placedIds.size === org.labels.length) {
-      finishDiagram(true);
+      finishLevel(true);
     }
   } else {
-    // Wrong Placement!
+    state.combo = 0;
     playTone('err');
-    const dzEl = document.getElementById(`dz-${targetDzId}`);
-    if (dzEl) {
-      dzEl.classList.remove('wrong-shake');
-      void dzEl.offsetWidth;
-      dzEl.classList.add('wrong-shake');
+    const dz = document.getElementById(`dz-${targetDzId}`);
+    if (dz) {
+      dz.classList.add('wrong-flash');
+      setTimeout(() => dz.classList.remove('wrong-flash'), 420);
     }
 
-    if (state.mode === 'exam') {
-      state.examLives--;
-      updateHUD();
-      document.getElementById('funcBadge').textContent = '❌ ખોટું સ્થાન (−1 ❤️)';
-      document.getElementById('funcTitle').textContent = 'ફરીથી ધ્યાનથી જુઓ!';
-      document.getElementById('funcDesc').textContent = `એક્ઝામ મોડમાં ખોટા જવાબ પર 1 લાઇફ કપાય છે. બાકી લાઇફ: ${state.examLives}`;
-      if (state.examLives <= 0) {
-        finishDiagram(false, 'બધી લાઇફ (❤️) પૂરી થઈ ગઈ!');
+    if (lvl.isBoss) {
+      if (state.shieldReady) {
+        state.shieldReady = false;
+        showToast('🛡️ લાઇફ શીલ્ડે તમારી ❤️ લાઇફ બચાવી લીધી!');
+      } else {
+        state.lives--;
+        showToast(`❌ ખોટું સ્થાન! બાકી લાઇફ: ${state.lives}`);
+        if (state.lives <= 0) {
+          stopTimers();
+          finishLevel(false, '💔 બધી ૩ લાઇફ પૂરી થઈ ગઈ!');
+          return;
+        }
       }
     } else {
-      document.getElementById('funcBadge').textContent = '❌ ખોટું સ્થાન';
-      document.getElementById('funcTitle').textContent = 'બીજા ખાનામાં પ્રયત્ન કરો!';
-      document.getElementById('funcDesc').textContent = 'પોઇન્ટર લાઇન કયા અંગ તરફ ઈશારો કરે છે તે ધ્યાનથી જુઓ અથવા "💡 હિન્ટ" બટન વાપરો.';
+      showToast('❌ ખોટું સ્થાન — પોઇન્ટર લાઇન ધ્યાનથી જુઓ!');
     }
-  }
-}
-
-function stopExamTimer() {
-  if (state.examTimer) {
-    clearInterval(state.examTimer);
-    state.examTimer = null;
-  }
-}
-
-function startExamTimer() {
-  stopExamTimer();
-  state.examTimeLeft = 90;
-  state.examLives = 3;
-  updateHUD();
-  state.examTimer = setInterval(() => {
-    state.examTimeLeft--;
     updateHUD();
-    if (state.examTimeLeft <= 0) {
-      stopExamTimer();
-      finishDiagram(false, '૯૦ સેકન્ડનો સમય પૂર્ણ થઈ ગયો!');
-    }
-  }, 1000);
+  }
 }
 
-function finishDiagram(isWin, failMsg = '') {
-  stopExamTimer();
+function finishLevel(isWin, failMsg = '') {
+  stopTimers();
+  const lvl = getLevelObj();
   const org = getCurrentOrgan();
   const acc = state.attempts > 0 ? Math.round((state.corrects / state.attempts) * 100) : 100;
 
+  let stars = 0;
+  let bonusCoins = 0;
+
   if (isWin) {
     playTone('win');
-    if (state.mode === 'exam') state.score += state.examTimeLeft; // Speed Bonus!
-    state.masteredOrgans.add(state.organKey);
-    saveMastery();
-    syncMasteredTicks();
+    stars = (acc >= 92 && !state.usedHelper) ? 3 : (acc >= 75 ? 2 : 1);
+    bonusCoins = (15 + stars * 10) * lvl.coinMult;
+    if (lvl.isBoss) state.levelScore += state.timeLeft * 2;
+
+    saveData.coins += bonusCoins;
+    state.levelCoinsEarned += bonusCoins;
+
+    const prevStars = saveData.stars[String(lvl.level)] || 0;
+    if (stars > prevStars) saveData.stars[String(lvl.level)] = stars;
+    if (lvl.level >= saveData.maxUnlocked && lvl.level < LEVELS.length) {
+      saveData.maxUnlocked = lvl.level + 1;
+    }
+    if (state.levelScore > saveData.bestScore) saveData.bestScore = state.levelScore;
+    saveCache();
   }
 
-  let rank = '🌱 શિખાઉ';
-  if (isWin && acc >= 95) rank = '👑 બોર્ડ ટોપર';
-  else if (isWin && acc >= 80) rank = '🏆 વિજ્ઞાન માસ્ટર';
-  else if (isWin) rank = '🎯 સારો પ્રયાસ';
-
-  document.getElementById('resModalTitle').textContent = isWin ? '🎉 અભિનંદન! આકૃતિ પૂર્ણ થઈ' : '⏱️ બોર્ડ ટેસ્ટ પૂર્ણ';
-  document.getElementById('resEmoji').textContent = isWin ? '🏆' : '💪';
-  document.getElementById('resHeadline').textContent = isWin ? `${org.title} — 100% પૂર્ણ!` : failMsg;
+  document.getElementById('resEmoji').textContent = isWin ? (lvl.isBoss ? '👑' : '🏆') : '💪';
+  document.getElementById('resStars').textContent = isWin ? ('⭐'.repeat(stars) + '☆'.repeat(3 - stars)) : '☆☆☆';
+  document.getElementById('resTitle').style.color = isWin ? '#4ade80' : '#ff3d68';
+  document.getElementById('resTitle').textContent = isWin ? `લેવલ ${lvl.level} પૂર્ણ! 🎉` : 'ફરી પ્રયાસ કરો!';
   document.getElementById('resSub').textContent = isWin
-    ? 'તમે બધા અંગો સાચી જગ્યાએ ગોઠવ્યા છે. હવે આગળની બોર્ડ IMP આકૃતિ પ્રેક્ટિસ કરો!'
-    : 'ચિંતા ન કરો! "📖 કાર્યો વાંચો" અથવા પ્રેક્ટિસ મોડથી ફરી શીખીને ટેસ્ટ આપો.';
-  document.getElementById('resScore').textContent = state.score;
+    ? `${org.title} — આગળનું લેવલ અનલોક થઈને સેવ થઈ ગયું છે!`
+    : failMsg;
   document.getElementById('resAcc').textContent = `${acc}%`;
-  document.getElementById('resRank').textContent = rank;
+  document.getElementById('resCoins').textContent = `+${state.levelCoinsEarned} 🪙`;
+  document.getElementById('resScore').textContent = state.levelScore;
 
-  document.getElementById('resultModal').classList.add('open');
-}
-
-// --- 7. HUD, MODE & ORGAN SWITCHING ---
-function syncMasteredTicks() {
-  document.querySelectorAll('.organ-tab').forEach(tab => {
-    tab.classList.toggle('mastered', state.masteredOrgans.has(tab.dataset.organ));
-  });
-}
-
-function updateHUD() {
-  const org = getCurrentOrgan();
-  const total = org.labels.length;
-  const done = state.mode === 'study' ? total : state.placedIds.size;
-
-  document.getElementById('scoreVal').textContent = state.score;
-  document.getElementById('placedVal').textContent = `${done} / ${total}`;
-  document.getElementById('progressFill').style.width = `${Math.round((done / total) * 100)}%`;
-
-  const isExam = state.mode === 'exam';
-  document.getElementById('timerChip').style.display = isExam ? 'inline-flex' : 'none';
-  document.getElementById('livesChip').style.display = isExam ? 'inline-flex' : 'none';
-  document.getElementById('timerVal').textContent = `${state.examTimeLeft}s`;
-  document.getElementById('livesChip').textContent = '❤️'.repeat(Math.max(0, state.examLives)) + '🖤'.repeat(Math.max(0, 3 - state.examLives));
-
-  document.getElementById('hintBtn').style.display = state.mode === 'practice' ? 'inline-block' : 'none';
-  document.getElementById('shuffleBtn').style.display = state.mode === 'study' ? 'none' : 'inline-block';
-  document.getElementById('boardTipText').textContent = org.boardTip;
-}
-
-function loadOrganAndMode(organKey = state.organKey, mode = state.mode) {
-  stopExamTimer();
-  state.organKey = organKey;
-  state.mode = mode;
-  state.placedIds = new Set();
-  state.selectedLabelId = null;
-  state.activeHighlightId = null;
-  state.attempts = 0;
-  state.corrects = 0;
-
-  document.querySelectorAll('.organ-tab').forEach(t => t.classList.toggle('active', t.dataset.organ === organKey));
-  document.querySelectorAll('.mode-pill').forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
-
-  const guideMap = {
-    practice: '👆 નામ ખેંચીને સાચા ખાનામાં મૂકો અથવા નામ પર ટચ કરી ખાના પર ટચ કરો!',
-    study: '📖 અભ્યાસ મોડ: કોઈપણ અંગ પર ક્લિક કરી તેનું NCERT કાર્ય અને બોર્ડ IMP મુદ્દા વાંચો.',
-    exam: '⏱️ બોર્ડ એક્ઝામ ટેસ્ટ: ૯૦ સેકન્ડ અને ૩ લાઇફમાં બધા અંગો સાચા ગોઠવો!'
-  };
-  document.getElementById('stageGuide').textContent = guideMap[mode];
-
-  shuffleLabels();
-  if (mode === 'exam') startExamTimer();
-
-  const org = getCurrentOrgan();
-  document.getElementById('funcBadge').textContent = '🧬 અંગનું કાર્ય (NCERT)';
-  document.getElementById('funcTitle').textContent = org.title;
-  document.getElementById('funcDesc').textContent = 'આકૃતિમાં અંગ ગોઠવો અથવા અભ્યાસ મોડમાં કોઈપણ નામ પર ક્લિક કરો.';
-
+  const hasNext = isWin && lvl.level < LEVELS.length;
+  document.getElementById('btnResNext').style.display = hasNext ? 'block' : 'none';
   updateHUD();
-  renderDiagramSVG();
-  renderLabelTray();
+  document.getElementById('resultOverlay').classList.add('open');
 }
 
-// --- 8. BUTTONS, HINT, NOTES MODAL & PNG EXPORT ---
-document.querySelectorAll('.organ-tab').forEach(tab => {
-  tab.onclick = () => loadOrganAndMode(tab.dataset.organ, state.mode);
-});
-
-document.querySelectorAll('.mode-pill').forEach(pill => {
-  pill.onclick = () => loadOrganAndMode(state.organKey, pill.dataset.mode);
-});
-
-document.getElementById('resetDiagramBtn').onclick = () => loadOrganAndMode(state.organKey, state.mode);
-
-document.getElementById('shuffleBtn').onclick = () => {
-  playTone('pick');
-  shuffleLabels();
-  renderLabelTray();
-};
-
-document.getElementById('hintBtn').onclick = () => {
-  if (state.mode !== 'practice') return;
+// 4 Usable Power-Up Handlers
+document.getElementById('puHint').onclick = () => {
+  if (state.studyMode || saveData.inventory.hint <= 0) return;
   const org = getCurrentOrgan();
-  const remaining = org.labels.filter(l => !state.placedIds.has(l.id));
-  if (!remaining.length) return;
-  const pick = remaining[0];
+  const rem = org.labels.filter(l => !state.placedIds.has(l.id));
+  if (!rem.length) return;
+  saveData.inventory.hint--;
+  state.usedHelper = true;
+  saveCache();
+
+  const pick = rem[0];
   state.placedIds.add(pick.id);
   state.selectedLabelId = null;
   state.activeHighlightId = pick.id;
-  playTone('ok');
-  showOrganFunction(pick, '💡 હિન્ટ દ્વારા ગોઠવેલું અંગ');
+  playTone('power');
+  showOrganFunction(pick, '💡 સ્માર્ટ હિન્ટ દ્વારા ગોઠવેલું અંગ');
   updateHUD();
   renderDiagramSVG();
   renderLabelTray();
-  if (state.placedIds.size === org.labels.length) finishDiagram(true);
+  if (state.placedIds.size === org.labels.length) finishLevel(true);
 };
 
-// Quick Board Notes Modal
-const notesModal = document.getElementById('notesModal');
-document.getElementById('notesModalBtn').onclick = () => {
+document.getElementById('puMagnet').onclick = () => {
+  if (state.studyMode || state.magnetActive || saveData.inventory.magnet <= 0) return;
+  saveData.inventory.magnet--;
+  saveCache();
+  playTone('power');
+  state.magnetActive = true;
+  state.magnetSecLeft = 15;
+  const mb = document.getElementById('magnetBanner');
+  mb.style.display = 'block';
+  mb.textContent = `🧲 મેગ્નેટ ON (15s) — નામ પસંદ કરો!`;
+  state.magnetTimer = setInterval(() => {
+    state.magnetSecLeft--;
+    mb.textContent = `🧲 મેગ્નેટ ON (${state.magnetSecLeft}s)`;
+    if (state.magnetSecLeft <= 0) {
+      clearInterval(state.magnetTimer);
+      state.magnetTimer = null;
+      state.magnetActive = false;
+      mb.style.display = 'none';
+      updateHUD();
+      renderDiagramSVG();
+    }
+  }, 1000);
+  updateHUD();
+  renderDiagramSVG();
+};
+
+document.getElementById('puFreeze').onclick = () => {
+  const lvl = getLevelObj();
+  if (!lvl.isBoss || state.studyMode || saveData.inventory.freeze <= 0) return;
+  saveData.inventory.freeze--;
+  saveCache();
+  playTone('power');
+  state.timeLeft += 30;
+  state.freezeSecLeft = 10;
+  showToast('❄️ +30 સેકન્ડ મળ્યા અને સમય ૧૦ સેકન્ડ ફ્રીઝ!');
+  updateHUD();
+};
+
+document.getElementById('puShield').onclick = () => {
+  const lvl = getLevelObj();
+  if (!lvl.isBoss || state.studyMode || state.shieldReady || saveData.inventory.shield <= 0) return;
+  saveData.inventory.shield--;
+  saveCache();
+  playTone('power');
+  if (state.lives < 3) {
+    state.lives++;
+    showToast('🛡️ +1 એક્સ્ટ્રા લાઇફ (❤️) મળી ગઈ!');
+  } else {
+    state.shieldReady = true;
+    showToast('🛡️ લાઇફ શીલ્ડ ON — ૧ ખોટા જવાબથી સુરક્ષિત!');
+  }
+  updateHUD();
+};
+// ============================================================================
+// 8. LEVEL MAP, COIN SHOP (BUY & USE), BOARD NOTES, BACK BUTTON & INIT
+// ============================================================================
+function closeAllOverlays() {
+  ['introOverlay', 'levelOverlay', 'shopOverlay', 'notesOverlay', 'resultOverlay'].forEach(id => {
+    document.getElementById(id).classList.remove('open');
+  });
+}
+
+function applyTheme() {
+  const th = SHOP_THEMES.find(t => t.id === saveData.themeId) || SHOP_THEMES[0];
+  document.body.className = th.cls;
+}
+
+function syncIntro() {
+  document.getElementById('introMaxLvl').textContent = `${saveData.maxUnlocked} / ${LEVELS.length}`;
+  document.getElementById('introStars').textContent = `${getTotalStars()} ⭐`;
+  document.getElementById('introCoins').textContent = `${saveData.coins} 🪙`;
+  document.getElementById('introRank').textContent = `🏅 તમારો રેન્ક: ${getBioRank()}`;
+  document.getElementById('btnPlayContinue').textContent = saveData.maxUnlocked > 1
+    ? `લેવલ ${saveData.maxUnlocked} ચાલુ રાખો ▶️`
+    : 'લેવલ 1 શરૂ કરો ▶️';
+}
+
+function openLevelMap() {
+  document.getElementById('levelMapStats').textContent =
+    `⭐ ${getTotalStars()} / ${LEVELS.length * 3} સ્ટાર • 🪙 ${saveData.coins} સિક્કા • ${getBioRank()}`;
+
+  const g1 = document.getElementById('levelGrid1');
+  const g2 = document.getElementById('levelGrid2');
+  g1.innerHTML = '';
+  g2.innerHTML = '';
+
+  LEVELS.forEach(lv => {
+    const org = ORGANS[lv.organKey];
+    const unlocked = lv.level <= saveData.maxUnlocked;
+    const st = saveData.stars[String(lv.level)] || 0;
+    const cell = document.createElement('button');
+    cell.className = `lvl-cell ${!unlocked ? 'locked' : ''} ${lv.isBoss ? 'boss' : ''} ${st > 0 ? 'cleared' : ''} ${lv.level === saveData.maxUnlocked ? 'current' : ''}`;
+    cell.innerHTML = `
+      <span class="lvl-ico">${unlocked ? (lv.isBoss ? '👑' : org.icon) : '🔒'}</span>
+      <span class="lvl-num">L${lv.level}</span>
+      <span class="lvl-stars">${unlocked ? ('⭐'.repeat(st) + '·'.repeat(3 - st)) : ''}</span>
+      <span class="lvl-name">${org.shortName}</span>
+    `;
+    if (unlocked) cell.onclick = () => startLevel(lv.level);
+    (lv.level <= 10 ? g1 : g2).appendChild(cell);
+  });
+
+  document.getElementById('levelOverlay').classList.add('open');
+}
+
+function openShopModal() {
+  document.getElementById('shopCoinsVal').textContent = saveData.coins;
+
+  // Power-Ups Store
+  const pGrid = document.getElementById('shopPowerGrid');
+  pGrid.innerHTML = SHOP_POWERUPS.map(item => `
+    <div class="shop-item">
+      <div>
+        <div class="si-top"><span class="si-ico">${item.ico}</span><span class="si-name">${item.name} (પાસે: ${saveData.inventory[item.key]})</span></div>
+        <div class="si-desc">${item.desc}</div>
+      </div>
+      <button class="si-buy" onclick="buyPowerUp('${item.key}')">🛒 ખરીદો — ${item.price} 🪙</button>
+    </div>
+  `).join('');
+
+  // Themes Store
+  const tGrid = document.getElementById('shopThemeGrid');
+  tGrid.innerHTML = SHOP_THEMES.map(th => {
+    const owned = saveData.ownedThemes.includes(th.id);
+    const active = saveData.themeId === th.id;
+    const btnCls = active ? 'si-buy done' : (owned ? 'si-buy equip' : 'si-buy');
+    const btnTxt = active ? '✓ ચાલુ છે' : (owned ? '🎨 લાગુ કરો' : `🛒 ખરીદો — ${th.price} 🪙`);
+    return `
+      <div class="shop-item ${active ? 'equipped' : ''}">
+        <div>
+          <div class="si-top"><span class="si-ico">${th.ico}</span><span class="si-name">${th.name}</span></div>
+          <div class="si-desc">${th.desc}</div>
+        </div>
+        <button class="${btnCls}" onclick="buyOrEquipTheme('${th.id}')">${btnTxt}</button>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('shopOverlay').classList.add('open');
+}
+
+window.buyPowerUp = function(key) {
+  const item = SHOP_POWERUPS.find(x => x.key === key);
+  if (!item) return;
+  if (saveData.coins < item.price) {
+    playTone('err');
+    showToast(`🪙 પૂરતા ${item.price} સિક્કા નથી! લેવલ રમીને સિક્કા કમાઓ.`);
+    return;
+  }
+  saveData.coins -= item.price;
+  saveData.inventory[key] = (saveData.inventory[key] || 0) + 1;
+  saveCache();
+  playTone('buy');
+  showToast(`✅ ${item.name} ખરીદ્યું! હવે ગેમમાં વાપરો.`);
+  updateHUD();
+  openShopModal();
+};
+
+window.buyOrEquipTheme = function(tid) {
+  const th = SHOP_THEMES.find(t => t.id === tid);
+  if (!th) return;
+  const owned = saveData.ownedThemes.includes(tid);
+  if (!owned) {
+    if (saveData.coins < th.price) {
+      playTone('err');
+      showToast(`🪙 આ થીમ માટે ${th.price} સિક્કા જરૂરી છે!`);
+      return;
+    }
+    saveData.coins -= th.price;
+    saveData.ownedThemes.push(tid);
+    showToast(`🎉 ${th.name} થીમ અનલોક અને લાગુ થઈ ગઈ!`);
+  } else {
+    showToast(`🎨 ${th.name} થીમ લાગુ થઈ ગઈ!`);
+  }
+  saveData.themeId = tid;
+  saveCache();
+  playTone('buy');
+  applyTheme();
+  updateHUD();
+  renderDiagramSVG();
+  openShopModal();
+};
+
+function openNotesModal() {
   const org = getCurrentOrgan();
-  document.getElementById('notesModalTitle').textContent = `📚 ${org.title} — બોર્ડ IMP નોટ્સ (NJ Classes)`;
-  document.getElementById('notesModalBody').innerHTML = org.labels.map((l, i) => `
+  document.getElementById('notesTitle').textContent = `📚 ${org.title} — બોર્ડ નોટ્સ`;
+  document.getElementById('notesTipBox').innerHTML = `<b>🏆 બોર્ડ IMP ટિપ:</b> ${org.boardTip}`;
+  document.getElementById('notesBody').innerHTML = org.labels.map((l, i) => `
     <div class="note-row">
       <strong>${i + 1}. ${l.name} (${l.en})</strong>
       <span>${l.fn}</span>
     </div>
   `).join('');
-  notesModal.classList.add('open');
-};
-document.getElementById('closeNotesModal').onclick = () => notesModal.classList.remove('open');
-notesModal.onclick = (e) => { if (e.target === notesModal) notesModal.classList.remove('open'); };
+  document.getElementById('notesOverlay').classList.add('open');
+}
 
-// Result Modal Actions
-const resultModal = document.getElementById('resultModal');
-document.getElementById('closeResultModal').onclick = () => resultModal.classList.remove('open');
-document.getElementById('resReplayBtn').onclick = () => {
-  resultModal.classList.remove('open');
-  loadOrganAndMode(state.organKey, state.mode);
-};
-document.getElementById('resStudyBtn').onclick = () => {
-  resultModal.classList.remove('open');
-  loadOrganAndMode(state.organKey, 'study');
-};
-document.getElementById('resNextOrganBtn').onclick = () => {
-  resultModal.classList.remove('open');
-  const nextIdx = (ORGAN_KEYS.indexOf(state.organKey) + 1) % ORGAN_KEYS.length;
-  loadOrganAndMode(ORGAN_KEYS[nextIdx], state.mode);
-};
-
-// Theme, Sound, Fullscreen & PNG Study Sheet Export
-document.getElementById('soundBtn').onclick = () => {
-  state.soundOn = !state.soundOn;
-  document.getElementById('soundBtn').textContent = state.soundOn ? '🔊 અવાજ' : '🔇 મ્યૂટ';
-};
-
-document.getElementById('themeBtn').onclick = () => {
-  document.body.classList.toggle('light-mode');
-  const isL = document.body.classList.contains('light-mode');
-  document.getElementById('themeBtn').textContent = isL ? '🌙 ડાર્ક' : '☀️ લાઇટ';
-  renderDiagramSVG();
-};
-
-document.getElementById('fullscreenBtn').onclick = () => {
-  if (!document.fullscreenElement) {
-    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-  } else {
-    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+// Top-Left Back Button Smart Navigation
+document.getElementById('btnBack').onclick = () => {
+  playTone('pick');
+  const openModal = document.querySelector('.overlay.open');
+  if (openModal) {
+    if (openModal.id !== 'introOverlay') {
+      openModal.classList.remove('open');
+    }
+    return;
   }
+  stopTimers();
+  syncIntro();
+  openLevelMap();
 };
 
-document.getElementById('downloadPngBtn').onclick = () => {
+// Wire All Controls
+document.getElementById('btnZoomIn').onclick = () => zoomBy(0.25);
+document.getElementById('btnZoomOut').onclick = () => zoomBy(-0.25);
+document.getElementById('zoomBadge').onclick = () => { playTone('pick'); resetZoom(); };
+
+document.getElementById('btnStudyToggle').onclick = () => {
+  playTone('pick');
+  state.studyMode = !state.studyMode;
+  state.selectedLabelId = null;
+  state.activeHighlightId = null;
+  updateHUD();
+  renderDiagramSVG();
+  renderLabelTray();
+};
+
+document.getElementById('btnResetLvl').onclick = () => startLevel(getLevelObj().level);
+document.getElementById('btnShuffle').onclick = () => { playTone('pick'); shuffleLabels(); renderLabelTray(); };
+
+document.getElementById('btnLevels').onclick = openLevelMap;
+document.getElementById('btnIntroMap').onclick = () => { closeAllOverlays(); openLevelMap(); };
+document.getElementById('btnCloseLevels').onclick = () => document.getElementById('levelOverlay').classList.remove('open');
+
+document.getElementById('btnShop').onclick = openShopModal;
+document.getElementById('btnCoinsShop').onclick = openShopModal;
+document.getElementById('btnIntroShop').onclick = openShopModal;
+document.getElementById('btnCloseShop').onclick = () => document.getElementById('shopOverlay').classList.remove('open');
+
+document.getElementById('btnNotes').onclick = openNotesModal;
+document.getElementById('btnCloseNotes').onclick = () => document.getElementById('notesOverlay').classList.remove('open');
+
+document.getElementById('btnPlayContinue').onclick = () => startLevel(saveData.maxUnlocked);
+document.getElementById('btnResNext').onclick = () => startLevel(getLevelObj().level + 1);
+document.getElementById('btnResReplay').onclick = () => startLevel(getLevelObj().level);
+document.getElementById('btnResShop').onclick = () => { closeAllOverlays(); openShopModal(); };
+document.getElementById('btnResMap').onclick = () => { closeAllOverlays(); openLevelMap(); };
+
+document.getElementById('btnSound').onclick = () => {
+  saveData.soundOn = !saveData.soundOn;
+  saveCache();
+  document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+};
+
+document.getElementById('btnFs').onclick = () => {
   try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch (_) {}
+};
+
+document.getElementById('btnDownloadPng').onclick = () => {
+  try {
+    const prevS = view.scale, prevX = view.tx, prevY = view.ty;
+    resetZoom();
     const cs = getComputedStyle(document.body);
     let txt = new XMLSerializer().serializeToString(svgEl);
-    ['--canvas-bg', '--grid-line', '--text', '--text-muted', '--accent'].forEach(v => {
+    ['--canvas-bg', '--grid-line', '--text', '--muted', '--accent'].forEach(v => {
       txt = txt.split(`var(${v})`).join(cs.getPropertyValue(v).trim());
     });
-    const bg = cs.getPropertyValue('--canvas-bg').trim();
+    view.scale = prevS; view.tx = prevX; view.ty = prevY;
+    applySvgTransform();
+
+    const bg = cs.getPropertyValue('--canvas-bg').trim() || '#070e20';
     const img = new Image();
     const url = URL.createObjectURL(new Blob([txt], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {
@@ -1741,20 +2441,38 @@ document.getElementById('downloadPngBtn').onclick = () => {
       ctx.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
       const a = document.createElement('a');
-      a.download = `NJ_Classes_${state.organKey}_Diagram.png`;
+      a.download = `NJ_Classes_${getCurrentOrgan().key}_Diagram.png`;
       a.href = c.toDataURL('image/png');
       a.click();
     };
     img.src = url;
-  } catch (e) {
-    alert('તમારા બ્રાઉઝરમાં PNG ડાઉનલોડ સપોર્ટ નથી. તમે સ્ક્રીનશોટ લઈ શકો છો.');
+  } catch (_) {
+    showToast('📥 તમે આકૃતિનો સ્ક્રીનશોટ લઈ શકો છો!');
   }
 };
 
-// Init
-loadSavedMastery();
-syncMasteredTicks();
-loadOrganAndMode('heart', 'practice');
+document.getElementById('btnResetCache').onclick = () => {
+  if (confirm('શું તમે બધા ૨૦ લેવલ, સ્ટાર, સિક્કા અને થીમ્સ રીસેટ કરવા માંગો છો?')) {
+    try { localStorage.removeItem(CACHE_KEY); } catch (_) {}
+    saveData = {
+      maxUnlocked: 1, currentLevel: 1, stars: {}, coins: 100, bestScore: 0,
+      soundOn: true, themeId: 'cyber', ownedThemes: ['cyber', 'light'],
+      inventory: { hint: 3, magnet: 1, freeze: 1, shield: 1 }
+    };
+    applyTheme(); syncIntro(); updateHUD(); closeAllOverlays();
+    document.getElementById('introOverlay').classList.add('open');
+  }
+};
+
+// Initialize App Cleanly
+loadCache();
+document.getElementById('btnSound').textContent = saveData.soundOn ? '🔊' : '🔇';
+state.levelIdx = Math.max(0, Math.min(LEVELS.length - 1, saveData.maxUnlocked - 1));
+shuffleLabels();
+syncIntro();
+updateHUD();
+renderDiagramSVG();
+renderLabelTray();
 </script>
 </body>
 </html>
